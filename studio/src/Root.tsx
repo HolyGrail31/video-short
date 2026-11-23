@@ -1,0 +1,73 @@
+import React from 'react';
+import { Composition } from 'remotion';
+import { ParameterizedStage, ShotcraftClipProps } from './components/ParameterizedStage';
+import { SHOT_REGISTRY } from './shots/registry';
+import { ShotHoldShell } from './components/ShotHoldShell';
+
+export const RemotionRoot: React.FC = () => {
+  const defaultProps: ShotcraftClipProps = {
+    shotKey: 'card-stack',
+    durationInFrames: 150,
+    nativeFrames: 150,
+    theme: 'warm_paper',
+    renderMode: 'parameterized',
+    anchorTitle: '核心看点',
+    subtitle: '三层时间模型 · 原版缓动零失真',
+    kicker: 'SHOTCRAFT // 16:9 STUDIO',
+    bullets: ['语音网格精准锚定', '动效本体一帧不动', '落定呼吸平滑衔接'],
+    metricValue: '+38.4%',
+    metricLabel: '核心指标',
+    mediaUrls: [],
+    videoUrl: '',
+    clipIndex: 0,
+  };
+
+  return (
+    <>
+      {/* 主流水线动态切片合成器：支持传入任意 durationInFrames、shotKey、theme 与当期素材 */}
+      <Composition
+        id="ShotcraftClip"
+        component={ParameterizedStage as React.FC<any>}
+        durationInFrames={150}
+        fps={30}
+        width={1920}
+        height={1080}
+        defaultProps={defaultProps}
+        calculateMetadata={({ props }) => {
+          const p = props as ShotcraftClipProps;
+          const reg = SHOT_REGISTRY[p.shotKey || 'card-stack'];
+          const nativeF = p.nativeFrames || reg?.nativeFrames || 150;
+          const totalF = Math.max(45, Number(p.durationInFrames) || nativeF);
+          return {
+            durationInFrames: totalF,
+            fps: 30,
+            width: 1920,
+            height: 1080,
+          };
+        }}
+      />
+
+      {/* 同时将菜单内全部 36+ 个原版动效独立注册，支持 npx remotion still src/index.ts <shotKey> 静帧验货 */}
+      {Object.values(SHOT_REGISTRY).map((shot) => {
+        const Comp = shot.component;
+        const safeId = shot.key.replace(/[^a-zA-Z0-9\u4e00-\u9fff-]/g, '-');
+        const Wrapped: React.FC = () => (
+          <ShotHoldShell nativeFrames={shot.nativeFrames}>
+            <Comp />
+          </ShotHoldShell>
+        );
+        return (
+          <Composition
+            key={shot.key}
+            id={safeId}
+            component={Wrapped}
+            durationInFrames={shot.nativeFrames || 150}
+            fps={30}
+            width={1920}
+            height={1080}
+          />
+        );
+      })}
+    </>
+  );
+};

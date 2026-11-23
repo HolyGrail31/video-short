@@ -1,0 +1,819 @@
+{
+  "generatedAt": "2026-11-23T17:48:54.185Z",
+  "libraryRevision": "bdd94be16d60fa8f",
+  "fps": 30,
+  "resolution": "1920x1080",
+  "rules": {
+    "threeLayerTiming": "trigger=speech_segment_start_sec; body=native_frames_untouched; hold=absorb_remaining_sec_with_2pct_linear_breathe",
+    "maxPeakImpactShots": 3,
+    "minPeakGapSec": 25,
+    "oneHeroTechniquePerEpisode": true,
+    "recommendedHoldSec": [
+      0.8,
+      3.5
+    ]
+  },
+  "count": 40,
+  "shots": [
+    {
+      "key": "SVG-photo-wall",
+      "source": "custom",
+      "adapted": true,
+      "card": "SVG-photo-wall",
+      "role": "opening",
+      "energy_level": "high",
+      "is_impact": false,
+      "sound_dep": false,
+      "asset": "mixed",
+      "min_images": 0,
+      "native_frames": 225,
+      "native_sec": 7.5,
+      "recommended_seg_sec": [
+        7.1,
+        11
+      ],
+      "hint": "替换 5 张图片（1 张主视觉 + 4 张上下文辅图）与主副标题/核心指标/4 条短句，保留开场弧线波浪字、挤压砸落标题、两段式缩入 30 卡 3D 墙与高速俯冲闪电切屏。",
+      "use": "适用于品牌/体系重磅开场、多案例矩阵全貌展示后高速潜入单个核心主图的高能叙事段落。"
+    },
+    {
+      "key": "photo-wall",
+      "source": "custom",
+      "adapted": true,
+      "card": "photo-wall",
+      "role": "opening",
+      "energy_level": "high",
+      "is_impact": false,
+      "sound_dep": false,
+      "asset": "image-set",
+      "min_images": 5,
+      "native_frames": 250,
+      "native_sec": 8.33,
+      "recommended_seg_sec": [
+        7.93,
+        11.83
+      ],
+      "hint": "替换 5 张图片（1 张中心主视觉 + 4 张背景墙上下文辅图）与主标题/指标/筛选文案，保留 -13.5° 倾斜照片墙、标签退灰筛选、5x 指数推镜回正及详情卡收束动作",
+      "use": "适用于开场总览、图库/作品集/案例库功能展示，或口播中从“海量候选筛选”聚焦到“单一核心案例参数与结论”的叙事节点"
+    },
+    {
+      "key": "SVG-Fly-in",
+      "source": "custom",
+      "adapted": true,
+      "card": "SVG-Fly-in",
+      "role": "entrance",
+      "energy_level": "high",
+      "is_impact": false,
+      "sound_dep": false,
+      "asset": "mixed",
+      "min_images": 0,
+      "native_frames": 300,
+      "native_sec": 10,
+      "recommended_seg_sec": [
+        9.6,
+        13.5
+      ],
+      "hint": "替换 5 张图片（1 张主视觉用于最终落定大窗 + 4 张上下文辅图用于 3D 隧道飞入）以及主副标题、指标与 4 条要点文案，保留授权点击横甩、SVG 拓扑连线盖章闪白与 3D 针孔 Z 轴飞入骨骼。",
+      "use": "适用于产品发布核心高潮、多平台生态互联展示，以及从『一键授权接入 → 全生态打通 → 核心能力库总览』的连贯高能口播段落。"
+    },
+    {
+      "key": "100k",
+      "source": "custom",
+      "adapted": true,
+      "card": "100k",
+      "role": "data",
+      "energy_level": "high",
+      "is_impact": false,
+      "sound_dep": false,
+      "asset": "mixed",
+      "min_images": 0,
+      "native_frames": 336,
+      "native_sec": 11.2,
+      "recommended_seg_sec": [
+        10.8,
+        14.7
+      ],
+      "hint": "替换 3 张图片（0=主产品窗口主图，1=品牌头像辅图，2=用户证言头像辅图）与核心里程碑数字/标题/最多4条要点文案，保留87f点星爆发、荧光绿笔刷、穿字头像墙与3D球绿点推镜骨骼",
+      "use": "开源项目破十万星、产品用户数突破、年度增长里程碑发布或社区规模与真实用户好评高潮段落"
+    },
+    {
+      "key": "basic-3d-scene",
+      "source": "shotcraft",
+      "adapted": true,
+      "card": "basic-3d-scene",
+      "role": "camera",
+      "energy_level": "medium",
+      "is_impact": false,
+      "sound_dep": false,
+      "asset": "image-set",
+      "min_images": 3,
+      "native_frames": 225,
+      "native_sec": 7.5,
+      "recommended_seg_sec": [
+        7.1,
+        11
+      ],
+      "hint": "把 3D 空间里的卡片换成你的图片/页面，保留相机飞行",
+      "use": "概念/路线图/三步法的空间化讲述；替代平面 slides 的\"每一步都换个空间视角\""
+    },
+    {
+      "key": "bullet-time-freeze-orbit",
+      "source": "shotcraft",
+      "adapted": true,
+      "card": "tension-camera-moves",
+      "role": "data",
+      "energy_level": "high",
+      "is_impact": false,
+      "sound_dep": false,
+      "asset": "data",
+      "min_images": 0,
+      "native_frames": 170,
+      "native_sec": 5.67,
+      "recommended_seg_sec": [
+        5.27,
+        9.17
+      ],
+      "hint": "替换数据面板/图表与数字，保留冻结环绕",
+      "use": "核心数据/图表的加冕时刻；\"值得停表看\"的一格"
+    },
+    {
+      "key": "crash-zoom-punch",
+      "source": "shotcraft",
+      "adapted": true,
+      "card": "crash-zoom-punch",
+      "role": "camera",
+      "energy_level": "peak",
+      "is_impact": true,
+      "sound_dep": false,
+      "asset": "image",
+      "min_images": 1,
+      "native_frames": 132,
+      "native_sec": 4.4,
+      "recommended_seg_sec": [
+        4,
+        7.9
+      ],
+      "hint": "替换目标图片/页面，保留急推与落点",
+      "use": "功能段\"点名\"镜头——把观众视线一拍按到目标卡/模块上；强调级用撞停"
+    },
+    {
+      "key": "cursor-flyover",
+      "source": "shotcraft",
+      "adapted": true,
+      "card": "cursor-flyover",
+      "role": "ui",
+      "energy_level": "medium",
+      "is_impact": false,
+      "sound_dep": false,
+      "asset": "page",
+      "min_images": 0,
+      "native_frames": 240,
+      "native_sec": 8,
+      "recommended_seg_sec": [
+        7.6,
+        11.5
+      ],
+      "hint": "替换页面截图与四角重点区域，保留光标飞行",
+      "use": "单页产品的功能巡览：一镜带观众看完四个功能区，光标当\"导游手指\""
+    },
+    {
+      "key": "exploded-view",
+      "source": "shotcraft",
+      "adapted": true,
+      "card": "space-camera-moves",
+      "role": "camera",
+      "energy_level": "high",
+      "is_impact": false,
+      "sound_dep": false,
+      "asset": "page",
+      "min_images": 0,
+      "native_frames": 170,
+      "native_sec": 5.67,
+      "recommended_seg_sec": [
+        5.27,
+        9.17
+      ],
+      "hint": "替换页面与拆解元素，保留爆炸拆解",
+      "use": "架构/组成展示：\"这个产品里有什么\"；模块总览段"
+    },
+    {
+      "key": "graze-face-tour",
+      "source": "shotcraft",
+      "adapted": true,
+      "card": "graze-face-tour",
+      "role": "camera",
+      "energy_level": "high",
+      "is_impact": false,
+      "sound_dep": false,
+      "asset": "page",
+      "min_images": 0,
+      "native_frames": 150,
+      "native_sec": 5,
+      "recommended_seg_sec": [
+        4.6,
+        8.5
+      ],
+      "hint": "替换页面截图与悬浮文字，保留贴面巡游",
+      "use": "功能区巡礼（把 UI 当地景飞掠）；配合暗场+霓虹缘光做产品\"内部世界\"段落；界面内容逐区登场"
+    },
+    {
+      "key": "multiplane",
+      "source": "shotcraft",
+      "adapted": true,
+      "card": "depth-layer-moves",
+      "role": "camera",
+      "energy_level": "medium",
+      "is_impact": false,
+      "sound_dep": false,
+      "asset": "image-set",
+      "min_images": 3,
+      "native_frames": 165,
+      "native_sec": 5.5,
+      "recommended_seg_sec": [
+        5.1,
+        9
+      ],
+      "hint": "替换多层图片，保留三档视差",
+      "use": "平面截图要\"有厚度\"的段落：卡组 / 列表 / 整页的横向巡览"
+    },
+    {
+      "key": "steep-tilt-glide",
+      "source": "shotcraft",
+      "adapted": true,
+      "card": "steep-tilt-glide",
+      "role": "camera",
+      "energy_level": "high",
+      "is_impact": false,
+      "sound_dep": false,
+      "asset": "page",
+      "min_images": 0,
+      "native_frames": 120,
+      "native_sec": 4,
+      "recommended_seg_sec": [
+        3.6,
+        7.5
+      ],
+      "hint": "替换长页面截图，保留 60° 侧掠",
+      "use": "长页面/多区块 UI 的炫技巡览（内容依次滑过固定机位）；暗场霓虹调性；与贴面运镜卡互补的\"侧掠\"机位"
+    },
+    {
+      "key": "tilt-reveal",
+      "source": "shotcraft",
+      "adapted": true,
+      "card": "overhead-camera-moves",
+      "role": "camera",
+      "energy_level": "high",
+      "is_impact": false,
+      "sound_dep": false,
+      "asset": "page",
+      "min_images": 0,
+      "native_frames": 120,
+      "native_sec": 4,
+      "recommended_seg_sec": [
+        3.6,
+        7.5
+      ],
+      "hint": "替换页面/卡片，保留倾斜转正",
+      "use": "开场 establishing；单主体"
+    },
+    {
+      "key": "oscilloscope-stream",
+      "source": "shotcraft",
+      "adapted": true,
+      "card": "chart-live-moves",
+      "role": "data",
+      "energy_level": "high",
+      "is_impact": false,
+      "sound_dep": false,
+      "asset": "data",
+      "min_images": 0,
+      "native_frames": 165,
+      "native_sec": 5.5,
+      "recommended_seg_sec": [
+        5.1,
+        9
+      ],
+      "hint": "替换波形/数据轨迹与标签",
+      "use": "监控/实时类产品：\"活着\"的系统"
+    },
+    {
+      "key": "glow-orb-ambient",
+      "source": "shotcraft",
+      "adapted": false,
+      "card": "glow-flyline-moves",
+      "role": "ambient",
+      "energy_level": "high",
+      "is_impact": false,
+      "sound_dep": false,
+      "asset": "ambient",
+      "min_images": 0,
+      "native_frames": 170,
+      "native_sec": 5.67,
+      "recommended_seg_sec": [
+        5.27,
+        9.17
+      ],
+      "hint": "替换环境色/光球颜色，不需要具体素材",
+      "use": "暗场段落铺底；卡呼吸感"
+    },
+    {
+      "key": "hit-counter",
+      "source": "shotcraft",
+      "adapted": true,
+      "card": "impact-feedback",
+      "role": "emphasis",
+      "energy_level": "peak",
+      "is_impact": true,
+      "sound_dep": false,
+      "asset": "text",
+      "min_images": 0,
+      "native_frames": 176,
+      "native_sec": 5.87,
+      "recommended_seg_sec": [
+        5.47,
+        9.37
+      ],
+      "hint": "替换连击数字/反馈文字与颜色",
+      "use": "功能点连打段--\"功能很多\"用连招讲；游戏化语言浓"
+    },
+    {
+      "key": "panel-to-canvas",
+      "source": "shotcraft",
+      "adapted": true,
+      "card": "canvas-materialize-moves",
+      "role": "ui",
+      "energy_level": "medium",
+      "is_impact": false,
+      "sound_dep": false,
+      "asset": "mixed",
+      "min_images": 0,
+      "native_frames": 150,
+      "native_sec": 5,
+      "recommended_seg_sec": [
+        4.6,
+        8.5
+      ],
+      "hint": "替换面板/卡片与画布内容，保留材质化变形",
+      "use": "批量导入/一键上板：内容从列表态迁移为空间态"
+    },
+    {
+      "key": "type-and-filter",
+      "source": "shotcraft",
+      "adapted": true,
+      "card": "type-and-filter",
+      "role": "ui",
+      "energy_level": "high",
+      "is_impact": false,
+      "sound_dep": false,
+      "asset": "page",
+      "min_images": 0,
+      "native_frames": 73,
+      "native_sec": 2.43,
+      "recommended_seg_sec": [
+        2.5,
+        5.93
+      ],
+      "hint": "替换搜索/筛选页面与结果卡",
+      "use": "功能演示的\"操作叙事\"段；搜索/筛选/进入详情的任何交互链路"
+    },
+    {
+      "key": "dataviz-landscape-open",
+      "source": "shotcraft",
+      "adapted": true,
+      "card": "dataviz-landscape-open",
+      "role": "opening",
+      "energy_level": "low",
+      "is_impact": false,
+      "sound_dep": false,
+      "asset": "data",
+      "min_images": 0,
+      "native_frames": 180,
+      "native_sec": 6,
+      "recommended_seg_sec": [
+        5.6,
+        9.5
+      ],
+      "hint": "替换数据标签与光带景观，保留推进感",
+      "use": "品牌级抽象开场（\"数据宇宙\"隐喻），接亮场产品段或字标；与 glow-flyline-moves 分工：那卡是段落内卡片之间的连线叙事，本卡是开场专用的全画幅地景"
+    },
+    {
+      "key": "orbit-ring-title-open",
+      "source": "shotcraft",
+      "adapted": true,
+      "card": "orbit-ring-title-open",
+      "role": "opening",
+      "energy_level": "medium",
+      "is_impact": false,
+      "sound_dep": false,
+      "asset": "image-set",
+      "min_images": 8,
+      "native_frames": 150,
+      "native_sec": 5,
+      "recommended_seg_sec": [
+        4.6,
+        8.5
+      ],
+      "hint": "替换 8 张 16:9 图片与标题",
+      "use": "开场第一镜 = 「这个产品有一整套东西」；素材库/模板库/功能矩阵/案例集的门面拍；需要用真实运动的产品画面托住一句主张，而不是把截图摆成静态九宫格"
+    },
+    {
+      "key": "beat-step-list-theme-cycle",
+      "source": "shotcraft",
+      "adapted": false,
+      "card": "beat-step-list-theme-cycle",
+      "role": "typography",
+      "energy_level": "high",
+      "is_impact": false,
+      "sound_dep": true,
+      "asset": "text",
+      "min_images": 0,
+      "native_frames": 140,
+      "native_sec": 4.67,
+      "recommended_seg_sec": [
+        4.27,
+        8.17
+      ],
+      "hint": "替换逐个上浮的词条与主题色，保留节拍步进",
+      "use": "\"同一产品多种气质/多主题展示\"段落（modern/playful/expressive 式形容词连打）；全片节奏最密的一段；音乐段对拍"
+    },
+    {
+      "key": "freeze-annotate",
+      "source": "shotcraft",
+      "adapted": true,
+      "card": "speed-ramp-freeze",
+      "role": "emphasis",
+      "energy_level": "high",
+      "is_impact": false,
+      "sound_dep": false,
+      "asset": "image",
+      "min_images": 1,
+      "native_frames": 158,
+      "native_sec": 5.27,
+      "recommended_seg_sec": [
+        4.87,
+        8.77
+      ],
+      "hint": "替换定格图片与标注文字/箭头",
+      "use": "卡片流/长横移中把一个重点\"停下给人看\"；教学解说、评审语境"
+    },
+    {
+      "key": "paparazzi-flash",
+      "source": "shotcraft",
+      "adapted": true,
+      "card": "beat-cut-moves",
+      "role": "emphasis",
+      "energy_level": "high",
+      "is_impact": false,
+      "sound_dep": true,
+      "asset": "image",
+      "min_images": 1,
+      "native_frames": 140,
+      "native_sec": 4.67,
+      "recommended_seg_sec": [
+        4.27,
+        8.17
+      ],
+      "hint": "替换同一主体的不同裁切与关键数字",
+      "use": "高光时刻仪式感：颁奖连拍、关键数字的加冕"
+    },
+    {
+      "key": "card-flip-reveal",
+      "source": "shotcraft",
+      "adapted": true,
+      "card": "card-flip-reveal",
+      "role": "transition",
+      "energy_level": "high",
+      "is_impact": false,
+      "sound_dep": false,
+      "asset": "image-set",
+      "min_images": 3,
+      "native_frames": 150,
+      "native_sec": 5,
+      "recommended_seg_sec": [
+        4.6,
+        8.5
+      ],
+      "hint": "替换正反面图片/功能卡，保留 Y 轴翻面",
+      "use": "\"功能→成果\"的成对叙事：一排功能卡逐张翻出各自的指标/结论；元素级转场卡"
+    },
+    {
+      "key": "card-flock-tumble",
+      "source": "shotcraft",
+      "adapted": true,
+      "card": "card-flock-tumble",
+      "role": "transition",
+      "energy_level": "peak",
+      "is_impact": true,
+      "sound_dep": false,
+      "asset": "image-set",
+      "min_images": 3,
+      "native_frames": 135,
+      "native_sec": 4.5,
+      "recommended_seg_sec": [
+        4.1,
+        8
+      ],
+      "hint": "替换卡面图片与结尾大字",
+      "use": "能量高潮段（功能页群→品牌口号的爆点转场）；霓虹/极光暗场调性；\"多页面能力\"收束成一句话的段落"
+    },
+    {
+      "key": "circle-match-iris",
+      "source": "shotcraft",
+      "adapted": true,
+      "card": "circle-match-iris",
+      "role": "transition",
+      "energy_level": "high",
+      "is_impact": false,
+      "sound_dep": false,
+      "asset": "image",
+      "min_images": 1,
+      "native_frames": 165,
+      "native_sec": 5.5,
+      "recommended_seg_sec": [
+        5.1,
+        9
+      ],
+      "hint": "替换前后两张图/两个场景，保留圆形虹膜对位",
+      "use": "前景有圆形元素（头像/图标/圆钮）、后景有圆形主体（donut 图/圆环进度）的接缝；转场技法卡"
+    },
+    {
+      "key": "letterform-zoom",
+      "source": "shotcraft",
+      "adapted": true,
+      "card": "transition-travel",
+      "role": "transition",
+      "energy_level": "medium",
+      "is_impact": false,
+      "sound_dep": false,
+      "asset": "mixed",
+      "min_images": 0,
+      "native_frames": 150,
+      "native_sec": 5,
+      "recommended_seg_sec": [
+        4.6,
+        8.5
+      ],
+      "hint": "替换巨型字母与下一场景，保留字腔穿越",
+      "use": "章节标题→正文；替代 D 式黑场字卡的高能量款"
+    },
+    {
+      "key": "line-carry-transition",
+      "source": "shotcraft",
+      "adapted": true,
+      "card": "line-carry-transition",
+      "role": "transition",
+      "energy_level": "medium",
+      "is_impact": false,
+      "sound_dep": false,
+      "asset": "image",
+      "min_images": 1,
+      "native_frames": 190,
+      "native_sec": 6.33,
+      "recommended_seg_sec": [
+        5.93,
+        9.83
+      ],
+      "hint": "替换前后两个场景，保留线条引导换场",
+      "use": "两个有图形亲缘的场景之间（进度条→卡框、下划线→图表轴）；一支片子的招牌转场位，Catch Me If You Can 片头的图形接力"
+    },
+    {
+      "key": "flying-words",
+      "source": "shotcraft",
+      "adapted": false,
+      "card": "flying-words",
+      "role": "typography",
+      "energy_level": "high",
+      "is_impact": false,
+      "sound_dep": false,
+      "asset": "text",
+      "min_images": 0,
+      "native_frames": 180,
+      "native_sec": 6,
+      "recommended_seg_sec": [
+        5.6,
+        9.5
+      ],
+      "hint": "替换关键词，保留透视隧道飞行",
+      "use": "关键词云/能力清单的动态背景；片头片尾的\"信息量\"垫底层；需要纵深穿越感的转场"
+    },
+    {
+      "key": "bezier-source-converge-merge",
+      "source": "shotcraft",
+      "adapted": false,
+      "card": "bezier-source-converge-merge",
+      "role": "data",
+      "energy_level": "high",
+      "is_impact": false,
+      "sound_dep": false,
+      "asset": "icons",
+      "min_images": 0,
+      "native_frames": 168,
+      "native_sec": 5.6,
+      "recommended_seg_sec": [
+        5.2,
+        9.1
+      ],
+      "hint": "替换四个来源节点/图标与汇聚标签",
+      "use": "\"多源整合/统一接入/数据汇聚\"的核心机制镜头；集成、聚合、单一入口类产品的说明段落"
+    },
+    {
+      "key": "card-stack",
+      "source": "shotcraft",
+      "adapted": true,
+      "card": "card-stack",
+      "role": "entrance",
+      "energy_level": "high",
+      "is_impact": false,
+      "sound_dep": false,
+      "asset": "image-set",
+      "min_images": 9,
+      "native_frames": 150,
+      "native_sec": 5,
+      "recommended_seg_sec": [
+        4.6,
+        8.5
+      ],
+      "hint": "替换一摞卡片图片，保留叠放与扇形展开",
+      "use": "需要交代\"我们有一组东西\"的产品段落；卡片墙/模板库/方案列表的建立镜头，也能当 logo 前的一拍蓄势"
+    },
+    {
+      "key": "carousel-3d",
+      "source": "shotcraft",
+      "adapted": true,
+      "card": "carousel-3d",
+      "role": "entrance",
+      "energy_level": "medium",
+      "is_impact": false,
+      "sound_dep": false,
+      "asset": "image-set",
+      "min_images": 8,
+      "native_frames": 168,
+      "native_sec": 5.6,
+      "recommended_seg_sec": [
+        5.2,
+        9.1
+      ],
+      "hint": "替换环形卡片图片，保留整圈旋转",
+      "use": "作品集/模板库/集成清单的循环展示；需要无缝 loop 的背景拍或落地页 hero"
+    },
+    {
+      "key": "cloner-depth-echo",
+      "source": "shotcraft",
+      "adapted": true,
+      "card": "cloner-depth-echo",
+      "role": "entrance",
+      "energy_level": "medium",
+      "is_impact": false,
+      "sound_dep": false,
+      "asset": "image",
+      "min_images": 1,
+      "native_frames": 138,
+      "native_sec": 4.6,
+      "recommended_seg_sec": [
+        4.2,
+        8.1
+      ],
+      "hint": "替换单张主图，保留克隆纵深残影",
+      "use": "\"多副本/多租户/规模感/批量处理\"卖点；一镜讲完\"一个=很多\""
+    },
+    {
+      "key": "deck-deal-flyin",
+      "source": "shotcraft",
+      "adapted": true,
+      "card": "deck-deal-flyin",
+      "role": "entrance",
+      "energy_level": "high",
+      "is_impact": false,
+      "sound_dep": false,
+      "asset": "image-set",
+      "min_images": 9,
+      "native_frames": 150,
+      "native_sec": 5,
+      "recommended_seg_sec": [
+        4.6,
+        8.5
+      ],
+      "hint": "替换 26 张卡面图片/页面切片，保留发牌加速",
+      "use": "展示\"内容量大/源源不断汇入\"的列表页与卡片墙；建立信息密度的第一印象"
+    },
+    {
+      "key": "doc-park-left-pill-deal",
+      "source": "shotcraft",
+      "adapted": false,
+      "card": "doc-park-left-pill-deal",
+      "role": "ui",
+      "energy_level": "low",
+      "is_impact": false,
+      "sound_dep": false,
+      "asset": "page",
+      "min_images": 0,
+      "native_frames": 174,
+      "native_sec": 5.8,
+      "recommended_seg_sec": [
+        5.4,
+        9.3
+      ],
+      "hint": "替换文档截图、三枚 pill 与逐词字幕",
+      "use": "旁白驱动的\"分析结论逐条给出\"段落；文档理解、推荐理由、审阅意见类产品的核心说明镜头"
+    },
+    {
+      "key": "draw-svg-trace",
+      "source": "shotcraft",
+      "adapted": false,
+      "card": "draw-svg-trace",
+      "role": "entrance",
+      "energy_level": "medium",
+      "is_impact": false,
+      "sound_dep": false,
+      "asset": "icons",
+      "min_images": 0,
+      "native_frames": 132,
+      "native_sec": 4.4,
+      "recommended_seg_sec": [
+        4,
+        7.9
+      ],
+      "hint": "替换描线图标/轮廓与揭示内容",
+      "use": "单个卡片/图表/标题的被点名入场；元素级手法（整页级蓝图描线归 wall-reveal-moves B 式）"
+    },
+    {
+      "key": "integration-hub-map",
+      "source": "shotcraft",
+      "adapted": false,
+      "card": "integration-hub-map",
+      "role": "entrance",
+      "energy_level": "high",
+      "is_impact": false,
+      "sound_dep": false,
+      "asset": "icons",
+      "min_images": 0,
+      "native_frames": 150,
+      "native_sec": 5,
+      "recommended_seg_sec": [
+        4.6,
+        8.5
+      ],
+      "hint": "替换应用图标/logo 与连接光管",
+      "use": "集成/生态能力段（一个产品连一切）；版本翻新叙事（旧页翻成新页）；暗场霓虹调性的功能高潮"
+    },
+    {
+      "key": "neon-frame-forerun",
+      "source": "shotcraft",
+      "adapted": false,
+      "card": "neon-frame-forerun",
+      "role": "entrance",
+      "energy_level": "high",
+      "is_impact": false,
+      "sound_dep": false,
+      "asset": "page",
+      "min_images": 0,
+      "native_frames": 140,
+      "native_sec": 4.67,
+      "recommended_seg_sec": [
+        4.27,
+        8.17
+      ],
+      "hint": "替换页面/卡片与霓虹框颜色",
+      "use": "暗场品牌片里给 UI 面板做\"登场仪式\"（框先到、内容后落）；功能区首次亮相；霓虹/赛博调性的段落开场"
+    },
+    {
+      "key": "neon-frame-orbit-drop",
+      "source": "shotcraft",
+      "adapted": false,
+      "card": "neon-frame-orbit-drop",
+      "role": "entrance",
+      "energy_level": "high",
+      "is_impact": false,
+      "sound_dep": false,
+      "asset": "page",
+      "min_images": 0,
+      "native_frames": 140,
+      "native_sec": 4.67,
+      "recommended_seg_sec": [
+        4.27,
+        8.17
+      ],
+      "hint": "替换页面组件与霓虹框，保留环绕落位",
+      "use": "单页 UI 的一次性隆重登场（与巡礼/逐区亮相相对）；暗场霓虹调性段落的主视觉揭幕；neon-frame-forerun 的姊妹镜"
+    },
+    {
+      "key": "page-waterfall-wall",
+      "source": "shotcraft",
+      "adapted": true,
+      "card": "page-waterfall-wall",
+      "role": "entrance",
+      "energy_level": "medium",
+      "is_impact": false,
+      "sound_dep": false,
+      "asset": "image-set",
+      "min_images": 3,
+      "native_frames": 150,
+      "native_sec": 5,
+      "recommended_seg_sec": [
+        4.6,
+        8.5
+      ],
+      "hint": "替换多张页面截图，保留瀑布墙滚动",
+      "use": "\"多页面/多功能/多模板\"体量感段落；montage 中段铺陈或 intro 后的产品广度镜头"
+    }
+  ]
+}

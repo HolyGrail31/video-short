@@ -1,0 +1,882 @@
+#!/usr/bin/env python
+# -*- coding: utf-8 -*-
+"""
+全新 16:9 菜谱驱动国际版剪映 (CapCut) 5 轨草稿总装主控流水线 (pipeline/build_capcut_draft.py)
+全链路工业级闭环：
+1. 预处理 (prepare_episode)：直接读取当期 .srt + 音频 + clips/，生成零漂移语音节拍网格 timeline_grid.json；
+2. 智能配菜 (auto_match)：读取 menu/director-index.json 与可选 selection.json 点菜单，产出三层时间模型 episode_plan.json；
+3. 门禁校验 (validate_plan.mjs --strict)：100% 校验时长闭合、冲击上限、相邻去重与素材真实性；
+4. 分段断点续渲 (studio/ Remotion 16:9 @ 30fps, concurrency=2)：
+   - 若当期段落绑定的是纯实拍视频且指定直通，可直接上轨；
+   - 其余段落调用 studio/ 渲染高清切片至 work/<episode>/generated_clips/，Props 未变则秒级复用缓存；
+   - 自动截取首个切片高清帧生成 cover.png 与草稿封面 draft_cover.jpg；
+5. 国际版剪映 (CapCut) 5 轨全自动组装：
+   ① Motion_Video (+ Brand_Watermark)：无缝闭合切片 + 可选片头/片尾/品牌水印
+   ② Editable_Subtitles：直接由 .srt 生成单行高对比原生字幕 + 每行最多 1 处带单位金额/比例 1.15x 克制高亮
+   ③ Voiceover_Audio：主配音轨（无音频时支持自动合成基准静音 WAV 以供测试）
+   ④ UI_SFX_Audio：按切点相对挂载 assets/sfx/ 电影级微拟音（-24dB，带防重叠间隔门控）
+   ⑤ BGM_Ambient_Audio：自动扫描 assets/bgm/ 循环铺满正片（-24dB 压音）
+"""
+
+import argparse
+import copy
+import hashlib
+import json
+import math
+import os
+import re
+import shutil
+import struct
+import subprocess
+import sys
+import time
+import uuid
+import wave
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Tuple
+
+PIPELINE_DIR = Path(__file__).resolve().parent
+ROOT_DIR = PIPELINE_DIR.parent
+if str(PIPELINE_DIR) not in sys.path:
+    sys.path.insert(0, str(PIPELINE_DIR))
+
+from prepare_episode import get_audio_duration, prepare_episode
+from auto_match import auto_match_episode
+
+DEFAULT_CAPCUT_PLATFORM = {
+    "os": "windows",
+    "os_version": "10.0.26100",
+    "app_id": 359289,
+    "app_version": "7.7.0",
+    "app_source": "cc",
+    "device_id": "dda04a5cdc0e26f086dafbea123eee6c",
+    "hard_disk_id": "",
+    "mac_address": "8c6f457a98944a9a1bf1b24196552f64,eddd69bf27fcdc611aef6fcb3d5402d1",
+}
+
+SUBTITLE_METRIC_PATTERN = re.compile(
+    r"(?:"
+    r"百分之[零一二三四五六七八九十百千万亿点两]+|"
+    r"\d+(?:\.\d+)?\s*(?:多|余|近)?\s*(?:[%％万亿千百倍元块美金刀]|个点|纳米|厘米|成|家|支|只|板)|"
+    r"[零一二三四五六七八九十百千万亿两]+(?:[%％万亿千百倍元块美金刀]|个点|纳米|厘米|成|家|支|只|板)"
+    r")"
+)
+
+SUBTITLE_KEYWORD_PATTERN = re.compile(
+    r"(?:"
+    r"免征不退|无票免税|合法出口|市场采购|简化归类|出口退税|阳光结汇|实质审查|"
+    r"冰点大洗盘|神秘大资金|彻底摊牌|宽基基金|最大回撤|夏普比率|超额收益|底层逻辑"
+    r")"
+)
+
+
+def load_config() -> Dict[str, Any]:
+    cfg_path = ROOT_DIR / "config.json"
+    if cfg_path.is_file():
+        return json.loads(cfg_path.read_text(encoding="utf-8"))
+    return {}
+
+
+def ensure_audio_wav(episode_dir: Path, target_duration: float) -> Path:
+    """查找当期音频文件；若缺失则生成对应时长的标准 24kHz 静音 WAV 兜底，保证剪映 5 轨完整"""
+    for ext in ("*.wav", "*.mp3", "*.m4a", "*.flac"):
+        hits = sorted(episode_dir.glob(ext))
+        if hits:
+            preferred = next((p for p in hits if "voiceover" in p.stem.lower()), hits[0])
+            return preferred.resolve()
+
+    fallback_wav = episode_dir / "voiceover_silent.wav"
+    sample_rate = 24000
+    n_samples = max(sample_rate, int(round(target_duration * sample_rate)))
+    with wave.open(str(fallback_wav), "wb") as wf:
+        wf.setnchannels(1)
+        wf.setsampwidth(2)
+        wf.setframerate(sample_rate)
+        wf.writeframes(b"\x00\x00" * n_samples)
+    return fallback_wav.resolve()
+
+
+def extract_draft_cover_images(
+    first_video_path: Path,
+    dst_cover_jpg: Path,
+    episode_cover_png: Optional[Path] = None,
+) -> None:
+    try:
+        import av
+        with av.open(str(first_video_path)) as container:
+            stream = container.streams.video[0]
+            target_sec = 1.5
+            seek_pts = int(target_sec / float(stream.time_base))
+            container.seek(seek_pts, backward=True, stream=stream)
+            fallback = None
+            for frame in container.decode(stream):
+                fallback = frame
+                if frame.time is not None and float(frame.time) >= target_sec:
+                    img = frame.to_image()
+                    img.save(str(dst_cover_jpg), format="JPEG", quality=92)
+                    if episode_cover_png is not None:
+                        img.save(str(episode_cover_png), format="PNG")
+                    return
+            if fallback is not None:
+                img = fallback.to_image()
+                img.save(str(dst_cover_jpg), format="JPEG", quality=92)
+                if episode_cover_png is not None:
+                    img.save(str(episode_cover_png), format="PNG")
+    except Exception:
+        pass
+
+
+def stage_episode_media_to_studio(
+    episode_dir: Path,
+    studio_dir: Path,
+    props: Dict[str, Any],
+) -> Dict[str, Any]:
+    """将当期 clips/ 下的图片与视频同步至 studio/public/_episode_media/<ep_slug>/ 以便 staticFile() 安全加载"""
+    ep_slug = re.sub(r"[^a-zA-Z0-9_\-]", "_", episode_dir.name).strip("_") or "ep"
+    pub_dir = studio_dir / "public" / "_episode_media" / ep_slug
+    updated = copy.deepcopy(props)
+
+    raw_urls = updated.get("mediaUrls") or []
+    resolved_urls: List[str] = []
+    for idx, rel_u in enumerate(raw_urls):
+        if not isinstance(rel_u, str) or not rel_u:
+            continue
+        if rel_u.startswith(("http://", "https://", "data:", "_episode_media/")):
+            resolved_urls.append(rel_u)
+            continue
+        cand = Path(rel_u) if Path(rel_u).is_absolute() else (episode_dir / rel_u)
+        if cand.is_file():
+            pub_dir.mkdir(parents=True, exist_ok=True)
+            h8 = hashlib.md5(str(cand.resolve()).encode("utf-8")).hexdigest()[:8]
+            safe_name = f"img_{h8}{cand.suffix.lower()}"
+            dst = pub_dir / safe_name
+            if not dst.is_file() or dst.stat().st_size != cand.stat().st_size:
+                shutil.copy2(cand, dst)
+            resolved_urls.append(f"_episode_media/{ep_slug}/{safe_name}")
+    updated["mediaUrls"] = resolved_urls
+
+    raw_vid = updated.get("videoUrl") or ""
+    if isinstance(raw_vid, str) and raw_vid and not raw_vid.startswith(("http://", "https://", "_episode_media/")):
+        cand_v = Path(raw_vid) if Path(raw_vid).is_absolute() else (episode_dir / raw_vid)
+        if cand_v.is_file():
+            pub_dir.mkdir(parents=True, exist_ok=True)
+            safe_vname = f"vid_{cand_v.stem[:12]}{cand_v.suffix.lower()}"
+            safe_vname = re.sub(r"[^a-zA-Z0-9_\-\.]", "_", safe_vname)
+            dst_v = pub_dir / safe_vname
+            if not dst_v.is_file() or dst_v.stat().st_size != cand_v.stat().st_size:
+                shutil.copy2(cand_v, dst_v)
+            updated["videoUrl"] = f"_episode_media/{ep_slug}/{safe_vname}"
+
+    return updated
+
+
+def render_plan_clips_with_studio(
+    episode_dir: Path,
+    plan: Dict[str, Any],
+    studio_dir: Path,
+    force_render: bool = False,
+    max_render_clips: Optional[int] = None,
+) -> List[Dict[str, Any]]:
+    gen_dir = episode_dir / "generated_clips"
+    gen_dir.mkdir(parents=True, exist_ok=True)
+    npx_cmd = "npx.cmd" if os.name == "nt" else "npx"
+    rendered: List[Dict[str, Any]] = []
+
+    clips = plan.get("clips", [])
+    for idx, clip in enumerate(clips):
+        clip_id = clip.get("clip_id", f"clip_{idx + 1:02d}")
+        shot_key = clip.get("shot_key", "card-stack")
+        total_frames = max(45, int(clip.get("total_frames", 150)))
+
+        props = stage_episode_media_to_studio(episode_dir, studio_dir, clip.get("props", {}))
+        props["shotKey"] = shot_key
+        props["durationInFrames"] = total_frames
+        props["nativeFrames"] = int(clip.get("native_frames", 150))
+        props["theme"] = clip.get("theme", plan.get("theme", "warm_paper"))
+        props["renderMode"] = clip.get("render_mode", plan.get("render_mode", "parameterized"))
+        props["clipIndex"] = idx
+
+        output_mp4 = gen_dir / f"{clip_id}_{shot_key}.mp4"
+        props_file = gen_dir / f"{clip_id}_props.json"
+        new_props_str = json.dumps(props, ensure_ascii=False, indent=2)
+
+        if (
+            not force_render
+            and output_mp4.is_file()
+            and output_mp4.stat().st_size > 10_000
+            and props_file.is_file()
+            and props_file.read_text(encoding="utf-8") == new_props_str
+        ):
+            print(f"[build_capcut_draft] 断点续渲：复用已缓存切片 {output_mp4.name}")
+            clip["resolved_video_path"] = str(output_mp4.resolve())
+            rendered.append(clip)
+            continue
+
+        # 若设置了 max_render_clips（例如极速冒烟测试只真渲前 K 段，其余复用本地 video/<shot_key>.mp4 样片），避免全量等待
+        if max_render_clips is not None and idx >= max_render_clips:
+            preview_mp4 = ROOT_DIR / "video" / f"{shot_key}.mp4"
+            if preview_mp4.is_file():
+                clip["resolved_video_path"] = str(preview_mp4.resolve())
+                rendered.append(clip)
+                continue
+
+        props_file.write_text(new_props_str, encoding="utf-8")
+        cmd = [
+            npx_cmd,
+            "remotion",
+            "render",
+            "src/index.ts",
+            "ShotcraftClip",
+            str(output_mp4.resolve()),
+            f"--props={str(props_file.resolve())}",
+            "--concurrency=2",
+            "--log=error",
+        ]
+        print(
+            f"[build_capcut_draft] 正在渲染切片 {clip_id} ({shot_key} · {clip.get('duration')}s / {total_frames}f · {props['theme']})..."
+        )
+        subprocess.run(cmd, cwd=str(studio_dir.resolve()), check=True)
+
+        if not output_mp4.is_file() or output_mp4.stat().st_size == 0:
+            raise RuntimeError(f"Remotion 切片渲染失败: {output_mp4}")
+
+        clip["resolved_video_path"] = str(output_mp4.resolve())
+        rendered.append(clip)
+
+    if rendered:
+        first_vid = Path(rendered[0]["resolved_video_path"])
+        cover_png = episode_dir / "cover.png"
+        tmp_jpg = episode_dir / "_cover_tmp.jpg"
+        extract_draft_cover_images(first_vid, tmp_jpg, episode_cover_png=cover_png)
+        if tmp_jpg.is_file():
+            tmp_jpg.unlink(missing_ok=True)
+
+    return rendered
+
+
+def detect_local_capcut_signature(draft_root_dirs: List[Path], exclude_draft_name: str) -> Dict[str, Any]:
+    for root_dir in draft_root_dirs:
+        if not root_dir.is_dir():
+            continue
+        for sub in sorted(root_dir.iterdir(), reverse=True):
+            if not sub.is_dir() or sub.name.startswith(".") or sub.name == exclude_draft_name:
+                continue
+            content_file = sub / "draft_content.json"
+            if not content_file.is_file():
+                continue
+            try:
+                data = json.loads(content_file.read_text(encoding="utf-8"))
+                plat = data.get("last_modified_platform") or data.get("platform") or {}
+                if plat.get("app_source") == "cc" or plat.get("app_id") == 359289:
+                    return {
+                        "version": int(data.get("version", 360000)),
+                        "new_version": str(data.get("new_version", "110.0.0")),
+                        "platform": dict(data.get("platform") or plat),
+                        "last_modified_platform": dict(plat),
+                    }
+            except Exception:
+                continue
+
+    return {
+        "version": 360000,
+        "new_version": "110.0.0",
+        "platform": dict(DEFAULT_CAPCUT_PLATFORM),
+        "last_modified_platform": dict(DEFAULT_CAPCUT_PLATFORM),
+    }
+
+
+def build_highlighted_subtitle_styles(
+    text_str: str,
+    base_style: Dict[str, Any],
+    highlight_color: Tuple[float, float, float] = (0.784, 0.118, 0.118),
+    highlight_scale: float = 1.15,
+) -> List[Dict[str, Any]]:
+    text_len = len(text_str)
+    if text_len == 0:
+        return [base_style]
+
+    chosen_span: Optional[Tuple[int, int]] = None
+    m_metric = SUBTITLE_METRIC_PATTERN.search(text_str)
+    if m_metric and m_metric.end() > m_metric.start():
+        chosen_span = m_metric.span()
+    else:
+        m_kw = SUBTITLE_KEYWORD_PATTERN.search(text_str)
+        if m_kw and m_kw.end() > m_kw.start():
+            chosen_span = m_kw.span()
+
+    if not chosen_span:
+        return [base_style]
+
+    st, ed = chosen_span
+    base_size = float(base_style.get("size", 7.0))
+    styles_list: List[Dict[str, Any]] = []
+
+    def _make_slice(s_i: int, e_i: int, is_hi: bool) -> Dict[str, Any]:
+        s = copy.deepcopy(base_style)
+        s["range"] = [s_i, e_i]
+        if is_hi:
+            s["size"] = round(base_size * highlight_scale, 1)
+            s["bold"] = True
+            s["fill"] = {
+                "alpha": 1.0,
+                "content": {
+                    "render_type": "solid",
+                    "solid": {"alpha": 1.0, "color": list(highlight_color)},
+                },
+            }
+        return s
+
+    if st > 0:
+        styles_list.append(_make_slice(0, st, False))
+    styles_list.append(_make_slice(st, ed, True))
+    if ed < text_len:
+        styles_list.append(_make_slice(ed, text_len, False))
+    return styles_list
+
+
+def ensure_sfx_map() -> Dict[str, Path]:
+    sfx_dir = ROOT_DIR / "assets" / "sfx"
+    sfx_dir.mkdir(parents=True, exist_ok=True)
+    names = ["pop", "swoosh", "chime", "nd_sub_whoosh", "nd_soft_tick", "nd_card_glide", "nd_glass_chime"]
+    out: Dict[str, Path] = {}
+    for n in names:
+        p = sfx_dir / f"{n}.wav"
+        if p.is_file():
+            out[n] = p
+    # 若某个音效缺失，使用已存在音效或合成轻音效兜底
+    if not out:
+        sample_rate = 44100
+        p = sfx_dir / "nd_soft_tick.wav"
+        samples = [
+            int(8000 * math.exp(-i / 1200.0) * math.sin(2.0 * math.pi * 320.0 * (i / sample_rate)))
+            for i in range(int(sample_rate * 0.14))
+        ]
+        with wave.open(str(p), "wb") as wf:
+            wf.setnchannels(1)
+            wf.setsampwidth(2)
+            wf.setframerate(sample_rate)
+            wf.writeframes(b"".join(struct.pack("<h", x) for x in samples))
+        out["nd_soft_tick"] = p
+    any_sfx = next(iter(out.values()))
+    for n in names:
+        out.setdefault(n, any_sfx)
+    return out
+
+
+def scan_brand_and_bgm(episode_dir: Path) -> Dict[str, Optional[Path]]:
+    brand_dir = ROOT_DIR / "assets" / "brand"
+    bgm_dir = ROOT_DIR / "assets" / "bgm"
+    intro_file: Optional[Path] = None
+    outro_file: Optional[Path] = None
+    watermark_file: Optional[Path] = None
+    bgm_file: Optional[Path] = None
+
+    ep_name = episode_dir.name
+    customs_kws = ("报关", "1039", "9610", "外贸", "集装箱", "海运", "航运", "船司", "出口", "货代")
+    stock_kws = ("复盘", "量化", "股票", "a股", "打板", "交易")
+    is_customs = any(k in ep_name.lower() for k in customs_kws)
+
+    for s_dir in (episode_dir, episode_dir.parent, brand_dir):
+        if not s_dir.is_dir():
+            continue
+        is_shared_dir = s_dir != episode_dir
+        for p in sorted(s_dir.iterdir()):
+            if not p.is_file():
+                continue
+            stem = p.stem.lower()
+            ext = p.suffix.lower()
+            if ext in {".mp4", ".mov", ".mkv"}:
+                if is_shared_dir:
+                    if is_customs and any(k in stem for k in stock_kws):
+                        continue
+                    if (not is_customs) and any(k in stem for k in ("报关", "外贸")):
+                        continue
+                if intro_file is None and (stem.startswith("intro") or "片头" in stem):
+                    intro_file = p
+                elif outro_file is None and (stem.startswith("outro") or "片尾" in stem):
+                    outro_file = p
+            if watermark_file is None and stem.startswith(("watermark", "logo", "badge")) and ext in {".png", ".webp", ".jpg"}:
+                watermark_file = p
+
+    if bgm_dir.is_dir():
+        for p in sorted(bgm_dir.iterdir()):
+            if p.is_file() and p.suffix.lower() in {".wav", ".mp3", ".m4a", ".flac"}:
+                bgm_file = p
+                break
+
+    return {"intro": intro_file, "outro": outro_file, "watermark": watermark_file, "bgm": bgm_file}
+
+
+def update_draft_folder_metadata(
+    draft_dir_path: Path,
+    draft_name: str,
+    draft_uuid: str,
+    duration_us: int,
+    materials_size: int,
+    first_video_path: Optional[Path],
+    episode_dir: Path,
+) -> None:
+    now_us = int(time.time() * 1_000_000)
+    now_sec = int(time.time())
+    fold_str = str(draft_dir_path.resolve()).replace("\\", "/")
+    root_str = str(draft_dir_path.resolve().parent).replace("\\", "/")
+    drive_str = draft_dir_path.resolve().drive or "D:"
+
+    if first_video_path and first_video_path.is_file():
+        extract_draft_cover_images(first_video_path, draft_dir_path / "draft_cover.jpg", episode_cover_png=episode_dir / "cover.png")
+
+    meta_path = draft_dir_path / "draft_meta_info.json"
+    meta_data: Dict[str, Any] = {}
+    if meta_path.is_file():
+        try:
+            meta_data = json.loads(meta_path.read_text(encoding="utf-8"))
+        except Exception:
+            meta_data = {}
+
+    meta_data.update({
+        "cloud_draft_cover": True,
+        "cloud_draft_sync": True,
+        "draft_cover": "draft_cover.jpg",
+        "draft_fold_path": fold_str,
+        "draft_id": draft_uuid,
+        "draft_name": draft_name,
+        "draft_removable_storage_device": drive_str,
+        "draft_root_path": root_str,
+        "draft_timeline_materials_size_": materials_size,
+        "tm_draft_create": now_us,
+        "tm_draft_modified": now_us,
+        "tm_draft_removed": 0,
+        "tm_duration": duration_us,
+    })
+    meta_path.write_text(json.dumps(meta_data, ensure_ascii=False), encoding="utf-8")
+
+    (draft_dir_path / "draft_settings").write_text(
+        f"[General]\r\ndraft_create_time={now_sec}\r\ndraft_last_edit_time={now_sec}\r\n"
+        "real_edit_seconds=60\r\nreal_edit_keys=4\r\ncloud_last_modify_platform=windows\r\n",
+        encoding="utf-8",
+    )
+    content_path = draft_dir_path / "draft_content.json"
+    if content_path.is_file():
+        shutil.copyfile(content_path, draft_dir_path / "draft_content.json.bak")
+        shutil.copyfile(content_path, draft_dir_path / "template-2.tmp")
+
+
+def register_in_capcut_root_meta(
+    meta_root_dir: Path,
+    draft_folder_path: Path,
+    draft_name: str,
+    draft_uuid: str,
+    duration_us: int,
+    materials_size: int,
+) -> None:
+    root_meta_path = meta_root_dir / "root_meta_info.json"
+    if not root_meta_path.is_file():
+        return
+    try:
+        data = json.loads(root_meta_path.read_text(encoding="utf-8"))
+        store = [item for item in data.get("all_draft_store", []) if item.get("draft_name") != draft_name]
+        now_us = int(time.time() * 1_000_000)
+        fold_str = str(draft_folder_path.resolve()).replace("\\", "/")
+        root_str = str(draft_folder_path.resolve().parent).replace("\\", "/")
+
+        store.insert(0, {
+            "cloud_draft_cover": True,
+            "cloud_draft_sync": True,
+            "draft_cover": fold_str + "\\draft_cover.jpg",
+            "draft_fold_path": fold_str,
+            "draft_id": draft_uuid,
+            "draft_json_file": fold_str + "\\draft_content.json",
+            "draft_name": draft_name,
+            "draft_root_path": root_str,
+            "draft_timeline_materials_size": materials_size,
+            "streaming_edit_draft_ready": True,
+            "tm_draft_create": now_us,
+            "tm_draft_modified": now_us,
+            "tm_draft_removed": 0,
+            "tm_duration": duration_us,
+        })
+        data["all_draft_store"] = store
+        data["draft_ids"] = len(store)
+        root_meta_path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    except Exception as e:
+        print(f"[build_capcut_draft] 更新 root_meta_info.json 提示: {e}")
+
+
+def assemble_capcut_draft(
+    episode_dir: Path,
+    draft_name: str,
+    audio_path: Path,
+    grid_data: Dict[str, Any],
+    plan: Dict[str, Any],
+    rendered_clips: List[Dict[str, Any]],
+) -> List[Path]:
+    import pyJianYingDraft as draft
+
+    cfg = load_config()
+    candidate_dirs = [
+        Path(cfg.get("capcut_custom_draft_dir", "D:/Program Files (x86)/CapCut Drafts")),
+        Path(cfg.get("capcut_draft_dir", "C:/Users/loone/AppData/Local/CapCut/User Data/Projects/com.lveditor.draft")),
+    ]
+    existing_dirs = [d for d in candidate_dirs if d.is_dir()]
+    if not existing_dirs:
+        local_fallback = episode_dir / "capcut_drafts"
+        local_fallback.mkdir(parents=True, exist_ok=True)
+        existing_dirs = [local_fallback]
+
+    target_draft_root = existing_dirs[0]
+    width = 1920
+    height = 1080
+    fps = 30
+    total_duration = float(grid_data.get("total_duration", 15.0))
+    subtitles = grid_data.get("subtitles", [])
+
+    sig = detect_local_capcut_signature(existing_dirs, exclude_draft_name=draft_name)
+    draft_uuid = str(uuid.uuid4()).upper()
+    sfx_map = ensure_sfx_map()
+    brand_bgm = scan_brand_and_bgm(episode_dir)
+
+    role_sfx = {
+        "opening": sfx_map["nd_glass_chime"],
+        "entrance": sfx_map["nd_card_glide"],
+        "transition": sfx_map["nd_sub_whoosh"],
+        "camera": sfx_map["nd_sub_whoosh"],
+        "data": sfx_map["nd_soft_tick"],
+        "emphasis": sfx_map["chime"],
+        "typography": sfx_map["nd_soft_tick"],
+        "ui": sfx_map["nd_card_glide"],
+        "ambient": sfx_map["nd_glass_chime"],
+    }
+
+    materials_size = audio_path.stat().st_size if audio_path.is_file() else 0
+    for c in rendered_clips:
+        vp = Path(c["resolved_video_path"])
+        if vp.is_file():
+            materials_size += vp.stat().st_size
+
+    df = draft.DraftFolder(str(target_draft_root))
+    script = df.create_draft(draft_name, width, height, fps, allow_replace=True)
+
+    video_track = script.append_track(draft.TrackSpec(draft.TrackType.video, "Motion_Video"))
+    watermark_track = (
+        script.append_track(draft.TrackSpec(draft.TrackType.video, "Brand_Watermark"))
+        if brand_bgm["watermark"] is not None
+        else None
+    )
+    text_track = script.append_track(draft.TrackSpec(draft.TrackType.text, "Editable_Subtitles"))
+    audio_track = script.append_track(draft.TrackSpec(draft.TrackType.audio, "Voiceover_Audio"))
+    sfx_track = script.append_track(draft.TrackSpec(draft.TrackType.audio, "UI_SFX_Audio"))
+    bgm_track = script.append_track(draft.TrackSpec(draft.TrackType.audio, "BGM_Ambient_Audio"))
+
+    video_cursor_us = 0
+    intro_offset_us = 0
+
+    if brand_bgm["intro"] is not None:
+        v_intro_mat = draft.VideoMaterial(str(brand_bgm["intro"].resolve()))
+        intro_dur_us = max(100_000, int(v_intro_mat.duration))
+        script.add_segment(
+            draft.VideoSegment(v_intro_mat, draft.Timerange(0, intro_dur_us), source_timerange=draft.Timerange(0, intro_dur_us)),
+            video_track,
+        )
+        video_cursor_us += intro_dur_us
+        intro_offset_us = intro_dur_us
+
+    # 主配音轨
+    audio_file_dur = get_audio_duration(audio_path) or total_duration
+    audio_dur_us = max(100_000, int(round(min(total_duration, audio_file_dur) * 1_000_000)))
+    script.add_segment(
+        draft.AudioSegment(str(audio_path.resolve()), draft.Timerange(intro_offset_us, audio_dur_us)),
+        audio_track,
+    )
+
+    # 视频轨 + 声画咬合微音效轨（间隔 >= 3.6s，严防轰炸与同轨重叠）
+    last_sfx_trigger_us = -9_999_999
+    last_sfx_end_us = -9_999_999
+
+    for idx, clip in enumerate(rendered_clips):
+        v_path = clip["resolved_video_path"]
+        v_mat = draft.VideoMaterial(v_path)
+        clip_dur_sec = float(clip.get("duration", 5.0))
+        clip_dur_us = max(100_000, int(round(clip_dur_sec * 1_000_000)))
+        mat_dur_us = max(100_000, int(v_mat.duration))
+
+        # 若复用的是较短的预览视频样片，自动通过 speed 微调或截断确保草稿轨道 100% 时长闭合无黑缝
+        src_dur_us = min(clip_dur_us, mat_dur_us)
+        clip_start_us = video_cursor_us
+        clip_end_us = clip_start_us + clip_dur_us
+
+        video_seg = draft.VideoSegment(
+            v_mat,
+            draft.Timerange(clip_start_us, src_dur_us),
+            source_timerange=draft.Timerange(0, src_dur_us),
+        )
+        script.add_segment(video_seg, video_track)
+
+        # 若样片短于段落，自动续接一段尾部定格/循环补齐，彻底消灭黑场缝隙
+        rem_video_us = clip_dur_us - src_dur_us
+        fill_cursor_us = clip_start_us + src_dur_us
+        while rem_video_us >= 100_000:
+            chunk_us = min(rem_video_us, mat_dur_us)
+            tail_seg = draft.VideoSegment(
+                v_mat,
+                draft.Timerange(fill_cursor_us, chunk_us),
+                source_timerange=draft.Timerange(max(0, mat_dur_us - chunk_us), chunk_us),
+            )
+            script.add_segment(tail_seg, video_track)
+            fill_cursor_us += chunk_us
+            rem_video_us -= chunk_us
+
+        if clip_start_us - last_sfx_trigger_us >= 3_600_000:
+            chosen_sfx = role_sfx.get(str(clip.get("role", "")), sfx_map["nd_soft_tick"])
+            sfx_dur_sec = get_audio_duration(chosen_sfx) or 0.25
+            sfx_dur_us = max(50_000, int(round(sfx_dur_sec * 1_000_000)))
+            entry_sfx_start_us = max(intro_offset_us, clip_start_us)
+            if entry_sfx_start_us >= last_sfx_end_us + 80_000 and entry_sfx_start_us + sfx_dur_us <= clip_end_us:
+                script.add_segment(
+                    draft.AudioSegment(
+                        str(chosen_sfx.resolve()),
+                        draft.Timerange(entry_sfx_start_us, sfx_dur_us),
+                        source_timerange=draft.Timerange(0, sfx_dur_us),
+                        volume=0.55,
+                    ),
+                    sfx_track,
+                )
+                last_sfx_trigger_us = entry_sfx_start_us
+                last_sfx_end_us = entry_sfx_start_us + sfx_dur_us
+
+        video_cursor_us += clip_dur_us
+
+    body_end_us = video_cursor_us
+
+    if brand_bgm["outro"] is not None:
+        v_outro_mat = draft.VideoMaterial(str(brand_bgm["outro"].resolve()))
+        outro_dur_us = max(100_000, int(v_outro_mat.duration))
+        script.add_segment(
+            draft.VideoSegment(
+                v_outro_mat,
+                draft.Timerange(video_cursor_us, outro_dur_us),
+                source_timerange=draft.Timerange(0, outro_dur_us),
+            ),
+            video_track,
+        )
+        video_cursor_us += outro_dur_us
+
+    final_duration_us = max(int(script.duration), intro_offset_us + audio_dur_us, video_cursor_us)
+
+    if watermark_track is not None and brand_bgm["watermark"] is not None:
+        script.add_segment(
+            draft.VideoSegment(
+                str(brand_bgm["watermark"].resolve()),
+                draft.Timerange(0, final_duration_us),
+                clip_settings=draft.ClipSettings(scale_x=0.18, scale_y=0.18, transform_x=0.78, transform_y=0.82),
+            ),
+            watermark_track,
+        )
+
+    # BGM 轨（-24dB 循环铺底）
+    if brand_bgm["bgm"] is not None:
+        bgm_path = brand_bgm["bgm"]
+        bgm_src_dur_sec = max(1.0, get_audio_duration(bgm_path) or 30.0)
+        bgm_src_dur_us = max(1_000_000, int(round(bgm_src_dur_sec * 1_000_000)))
+        bgm_cursor_us = intro_offset_us
+        bgm_stop_us = body_end_us if brand_bgm["outro"] is not None else final_duration_us
+        bgm_vol_linear = round(10.0 ** (-24.0 / 20.0), 4)
+        while bgm_cursor_us < bgm_stop_us:
+            seg_us = min(bgm_src_dur_us, bgm_stop_us - bgm_cursor_us)
+            if seg_us < 100_000:
+                break
+            script.add_segment(
+                draft.AudioSegment(
+                    str(bgm_path.resolve()),
+                    draft.Timerange(bgm_cursor_us, seg_us),
+                    source_timerange=draft.Timerange(0, seg_us),
+                    volume=bgm_vol_linear,
+                ),
+                bgm_track,
+            )
+            bgm_cursor_us += seg_us
+
+    # 原生单行字幕轨（直接吃 .srt 切分结果，零漂移）
+    theme_name = str(plan.get("theme", "warm_paper")).lower()
+    is_light_theme = theme_name in {"warm_paper", "paper", "porcelain", "editorial_gray", "modern_light", "sand"}
+    base_text_color = (0.094, 0.094, 0.106) if is_light_theme else (1.0, 1.0, 1.0)
+    border_color = (1.0, 1.0, 1.0) if is_light_theme else (0.0, 0.0, 0.0)
+    highlight_rgb = (0.784, 0.118, 0.118) if is_light_theme else (0.95, 0.72, 0.08)
+
+    prev_end_us = intro_offset_us
+    for sub in subtitles:
+        text_str = str(sub.get("text", "")).strip()
+        if not text_str:
+            continue
+        st_us = max(prev_end_us, intro_offset_us + int(round(float(sub["start"]) * 1_000_000)))
+        ed_us = max(st_us + 200_000, intro_offset_us + int(round(float(sub["end"]) * 1_000_000)))
+        dur_us = ed_us - st_us
+        prev_end_us = ed_us
+
+        script.add_segment(
+            draft.TextSegment(
+                text_str,
+                draft.Timerange(st_us, dur_us),
+                style=draft.TextStyle(
+                    size=7.0,
+                    bold=True,
+                    color=base_text_color,
+                    align=1,
+                    auto_wrapping=False,
+                ),
+                clip_settings=draft.ClipSettings(transform_y=-0.78),
+                border=draft.TextBorder(color=border_color, width=44.0),
+            ),
+            text_track,
+        )
+
+    script.duration = final_duration_us
+    script.content["id"] = draft_uuid
+    script.content["version"] = sig["version"]
+    script.content["new_version"] = sig["new_version"]
+    script.content["platform"] = sig["platform"]
+    script.content["last_modified_platform"] = sig["last_modified_platform"]
+    script.content["config"]["export_range"] = {"start": 0, "duration": final_duration_us}
+    script.content["config"]["zoom_info_params"] = {"zoom_ratio": 1.0, "offset_x": 0.0, "offset_y": 0.0}
+    script.save()
+
+    draft_dir_path = target_draft_root / draft_name
+    content_json_path = draft_dir_path / "draft_content.json"
+    content_obj = json.loads(content_json_path.read_text(encoding="utf-8"))
+    for mat_list_key in ("audios", "videos"):
+        for item in content_obj.get("materials", {}).get(mat_list_key, []):
+            if "path" in item and isinstance(item["path"], str):
+                item["path"] = item["path"].replace("\\", "/")
+
+    for text_item in content_obj.get("materials", {}).get("texts", []):
+        raw_content = text_item.get("content")
+        if not raw_content or not isinstance(raw_content, str):
+            continue
+        try:
+            parsed_content = json.loads(raw_content)
+            txt_val = str(parsed_content.get("text", ""))
+            styles_arr = parsed_content.get("styles", [])
+            if txt_val and styles_arr:
+                parsed_content["styles"] = build_highlighted_subtitle_styles(
+                    txt_val,
+                    styles_arr[0],
+                    highlight_color=highlight_rgb,
+                    highlight_scale=1.15,
+                )
+                text_item["content"] = json.dumps(parsed_content, ensure_ascii=False)
+        except Exception:
+            continue
+
+    content_json_path.write_text(json.dumps(content_obj, ensure_ascii=False), encoding="utf-8")
+
+    first_vid = Path(rendered_clips[0]["resolved_video_path"]) if rendered_clips else None
+    update_draft_folder_metadata(
+        draft_dir_path=draft_dir_path,
+        draft_name=draft_name,
+        draft_uuid=draft_uuid,
+        duration_us=final_duration_us,
+        materials_size=materials_size,
+        first_video_path=first_vid,
+        episode_dir=episode_dir,
+    )
+
+    for m_dir in existing_dirs:
+        if m_dir.resolve() != target_draft_root.resolve():
+            dup_dir = m_dir / draft_name
+            if dup_dir.is_dir():
+                shutil.rmtree(dup_dir, ignore_errors=True)
+        register_in_capcut_root_meta(
+            meta_root_dir=m_dir,
+            draft_folder_path=draft_dir_path,
+            draft_name=draft_name,
+            draft_uuid=draft_uuid,
+            duration_us=final_duration_us,
+            materials_size=materials_size,
+        )
+
+    print(f"[build_capcut_draft] ✅ 5 轨国际版剪映草稿已生成: {draft_dir_path} (总长 {final_duration_us / 1_000_000:.2f}s)")
+    return [draft_dir_path]
+
+
+def run_full_pipeline(
+    episode_dir: Path,
+    draft_name: Optional[str] = None,
+    theme: str = "warm_paper",
+    render_mode: str = "parameterized",
+    pick_file: Optional[Path] = None,
+    force_render: bool = False,
+    max_render_clips: Optional[int] = None,
+) -> Dict[str, Any]:
+    episode_dir = episode_dir.resolve()
+    draft_name = draft_name or episode_dir.name
+    studio_dir = ROOT_DIR / "studio"
+
+    # 1. 预处理 SRT 与素材
+    grid_data, _ = prepare_episode(episode_dir)
+
+    # 2. 生成或读取 episode_plan.json
+    plan_path = episode_dir / "episode_plan.json"
+    if not plan_path.is_file() or force_render or pick_file:
+        plan = auto_match_episode(episode_dir, theme=theme, render_mode=render_mode, pick_file=pick_file)
+    else:
+        plan = json.loads(plan_path.read_text(encoding="utf-8"))
+
+    # 3. 执行 --strict 门禁校验
+    subprocess.run(
+        ["node", str(PIPELINE_DIR / "validate_plan.mjs"), "--plan", str(plan_path), "--strict"],
+        cwd=str(ROOT_DIR),
+        check=True,
+    )
+
+    # 4. 渲染或复用 Remotion 切片
+    rendered_clips = render_plan_clips_with_studio(
+        episode_dir=episode_dir,
+        plan=plan,
+        studio_dir=studio_dir,
+        force_render=force_render,
+        max_render_clips=max_render_clips,
+    )
+
+    # 5. 准备音频并组装 5 轨 CapCut 草稿
+    audio_path = ensure_audio_wav(episode_dir, target_duration=float(grid_data["total_duration"]))
+    draft_paths = assemble_capcut_draft(
+        episode_dir=episode_dir,
+        draft_name=draft_name,
+        audio_path=audio_path,
+        grid_data=grid_data,
+        plan=plan,
+        rendered_clips=rendered_clips,
+    )
+
+    return {
+        "episode": episode_dir.name,
+        "draft_name": draft_name,
+        "draft_paths": [str(p) for p in draft_paths],
+        "clip_count": len(rendered_clips),
+        "total_duration": grid_data["total_duration"],
+    }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="16:9 菜谱驱动一键自动匹配 + Remotion 分段切片 + 国际版剪映 5 轨总装")
+    parser.add_argument("--episode", required=True, help="当期工作目录，如 work/20261122_复盘")
+    parser.add_argument("--draft-name", default=None, help="剪映草稿名称（默认取文件夹名）")
+    parser.add_argument("--theme", default="warm_paper", help="主题色板: warm_paper / porcelain / sand / tech_dark / graphite / lime / ember / aurora")
+    parser.add_argument("--mode", default="parameterized", choices=["parameterized", "raw_demo", "hybrid_overlay"], help="渲染模式")
+    parser.add_argument("--pick", default=None, help="可选：指定点菜单 selection.json 或 selection.txt")
+    parser.add_argument("--force-render", action="store_true", help="忽略缓存强制重新配菜与渲染")
+    parser.add_argument("--max-render-clips", type=int, default=None, help="可选：限制真实 Remotion 渲染的切片数（其余段使用本地样片快速合成草稿）")
+    args = parser.parse_args()
+
+    run_full_pipeline(
+        episode_dir=Path(args.episode),
+        draft_name=args.draft_name,
+        theme=args.theme,
+        render_mode=args.mode,
+        pick_file=Path(args.pick) if args.pick else None,
+        force_render=args.force_render,
+        max_render_clips=args.max_render_clips,
+    )
+
+
+if __name__ == "__main__":
+    main()

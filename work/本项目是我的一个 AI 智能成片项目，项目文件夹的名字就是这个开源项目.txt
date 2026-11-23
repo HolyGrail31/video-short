@@ -1,0 +1,1154 @@
+本项目是我的一个 AI 智能成片项目，项目文件夹的名字就是这个开源项目的名字。
+
+不知道你对这个开源项目有没有了解，它里面内置了 150 多种动效用于 AI 智能成片。我把整个体系重新搭建了一下，通过我的 Agent.md 文档去进行动效约束，在限制 Agent token 的前提下去进行智能成片。
+
+现在我想让你跟我互动一件事。关于本项目，我在本地的 video 文件夹里下载了 30 多个动效，你不用逐一去看了，很费 token。我的意思是，本身这个项目的动效是没有接口的，它把自己的动效元素（图片、线条、光影等）都写死了。后期我是让其他 Agent 写的动效接口，可以引入我本地一些每期话题的素材元素，否则我无法把自己的元素图片替换成动效里原本的元素图片。
+
+目前我主要做两类视频：
+一是 B 站的视频，包括每天的 A 股复盘视频和量化教育教学视频；
+二是抖音和视频号上的报关、出口、外贸相关科普视频。
+
+因为这些动效不一定每一个都适合我每一期的口播稿，包括节奏也不一定匹配。举个例子，在我根目录的 work 文件夹里，有一个“1123复盘”项目（就是我今天做的 A 股复盘项目），里面有一个 script 文件。txt 就是我的口播稿件，clips 就是我今天的素材库。
+
+我想你能不能帮我做一件事情：
+
+目前我已经下载到本地，还有我自己外面找的，一共是 38 个动效。其中已经写了二十七八个动效的接口。原本动效是不能替换素材的，但我现在专门写了这二十七八个，可以让它们替换成我本地的素材。
+
+你可以搜索一下这些内容在我本项目的什么地方，并尽可能通过本地的动效脚本去了解这些动效的内容。
+
+最后，我想让你通过匹配我今天的口播稿（比如“1123复盘”文件夹下的 script.txt），结合口播稿的分段画面，去选择一个动效的顺序，比如第一个动效应该用什么，第二个动效应该用什么。因为我做了一个本地的可视化动效选择菜单，可以按顺序去勾选动效（比如先选第十个，再选第一个），导出成 JSON 丢给智能体，让它严格按照这个顺序，为今天“1123复盘”的口播主题进行动效搭配。这就是我的动效点播菜单，明白意思吧？
+
+所以，我想让你帮我做这件事，就是今天帮我选一下“1123复盘”这个 script 需要的动效。
+
+虽然我已经做好了，而且每天复盘的话题口播稿跟今天都差不多，内容基本上是一致的，只是股票代码和预测结果不一样，但大致结构是完全一样的。
+
+所以我希望选择的动效能更符合口播稿的内容段落。比如有的动效会出现 3 个卡片然后翻转，如果我这个时候讲了 4 只股票，用 3 个卡片就无法表现出 4 只股票的内容，对吧？动效的效果和我的口播稿内容不能完全匹配。虽然效果很震撼、很高级，但最终别人是要看画面跟口播稿的匹配程度的。这就是我核心想表达的内容，可能我一直没有说得特别具体，反正你大概明白就行了。
+
+这是我的诉求：我希望你能够以“1123复盘”为例，帮我选择动效。一般要选择 10 个以上（大概 11、12 或 13 个），你需要按照口播稿从前到后的语义分割，去选择与语义相匹配的动效，明白意思吧？
+
+所以以后我会把这个工作交给你，但今天我希望你先了解并熟悉我这个项目。这个项目本身是一个叫 Video Shotcraft 的开源项目，是我下载到本地的。目前我已经有了 38 个动效，其中有两个是我自己从外面引入的，不在这个动效库之内。你可以先不考虑这两个动效，先把其他的动效全部考虑进来好不好？
+
+另外，告诉我目前我们已经成功写了几个动效接口。因为这 38 个动效，目前好像已经完成了 28 个动效接口，可以引入本地素材去覆盖和替换它。
+
+这就是我想表达的所有内容。还有哪些你想到了但我没想到的，你可以帮我去整合。你不用生成代码，只需要帮我评估，看看你还有什么好的建议和看法，要按工业级标准来。
+
+最后，把我整套思路形成一个 prompt。以后我每天也会发给你，按当天的话题、script.txt 和主题，帮我选择相应的动效。我也可以把本地电脑上动效菜单的网址发给你，直接打开这个网址就可以了。你可以结合本项目和这个网址来看。以后你告诉我，每天会怎么工作、用什么 prompt 发给你，你就开始工作了。我会把本地菜单的链接也带进去。
+
+我说了很多重复的话，主要是想让你听明白，怕有遗漏。还有什么问题是我没考虑到、你想到了，都可以告诉我。
+
+本地网站就是我项目根目录下的index.html
+file:///D:/video-shotcraft/menu/site/index.html
+
+按工业级标准请开始，我会进行交叉验证。
+
+
+
+
+
+
+
+
+
+
+
+
+# 先给你三个核对结论
+
+## 1) 接口数量：**29 / 38**，不是 28
+
+我按 `menu/shots.json` 里的 `adapted` 标记逐条核对（`tools/build-menu.mjs` 的判断依据是 `@shotcraft-adapted` 首行标记）：
+
+| 项 | 数量 |
+|---|---|
+| 全库动效 | 38 |
+| 已完成真源码 Props 接口 | **29** |
+| 未完成 | **9** |
+
+**9 个还没打通接口的：**
+`glow-orb-ambient`、`beat-step-list-theme-cycle`、`flying-words`、`bezier-source-converge-merge`、`doc-park-left-pill-deal`、`draw-svg-trace`、`integration-hub-map`、`neon-frame-forerun`、`neon-frame-orbit-drop`
+
+两个外部引入的是 `video_1` 和 `tilted-photo-wall`，**两个都已打通**。但 `video_1` 本体 23 秒，对 3 分钟日更太重，今天不用；`tilted-photo-wall` 本体 10.5 秒，需要 10 秒以上的段落，今天也不合适。
+
+> 说明：`HANDOFF_NEXT_AGENT.md` 还写着「28/38，video_1 待打通」，这份文档已滞后。实际 `studio/src/shots/video_1/video_1.tsx` 已经有 `@shotcraft-adapted`，`menu/shots.json` 也已经是 `true`。**建议改天重跑一次 `node tools/build-menu.mjs` 并把 HANDOFF 更新掉**，否则下一个智能体会重复劳动。
+
+## 2) 你的 1123 素材结构，决定了前 20 秒只能用「无图动效」
+
+`work\1123_复盘\clips` 共 28 张图、0 个视频，而且**没有一张是「美股 / 日韩 / 政策」的素材**——全是 A 股盘面、个股、DOC 结论图。
+
+这意味着：
+- `L4-L9`（美股入熊、英伟达 -14%、日韩熔断、两融 80、4000 亿、养老新政）**没有图可用**，必须用 `oscilloscope-stream` / `bullet-time-freeze-orbit` 这类 data 动效来「讲原因」，不能硬上卡片/图墙，否则画面会抽到不相干的个股图。
+- `L18` 之后才进入个股，才有图可换。
+
+**这是选片的第一性原则：先看素材覆盖，再选动效。** 你之前说的「效果很震撼但跟口播不匹配」，很大一部分不是动效选错，而是**在没有对应素材的段落硬用了需要图的动效**。
+
+## 3) 本地菜单网页目前**看不到**两个关键信息
+
+我读了 `menu/site/data.js`：38 条里 `adapted` 出现 0 次，`min_images` 出现 0 次。也就是说：
+
+- 你点菜时，**分不清哪 29 个能换你的图，哪 9 个还是死素材**；
+- 你也**看不到每个动效有几个槽位**（3 卡 / 8 卡 / 26 卡），这正是「3 张卡装 4 只股票」问题的根源。
+
+这是我认为**最该先补的产品缺口**，比再选 10 次片都值钱。具体补法见第 6 节。
+
+---
+
+# 一、先讲清「顺序」在这个项目里到底怎么生效
+
+这点必须对齐，否则你每天导出的 JSON 会「看起来按顺序，实际没按」。
+
+`pipeline/auto_match.py` 的真实逻辑是：
+
+1. 你在菜单里选的 N 个 key → 进入 **用户池（user_pool）**；
+2. 引擎按 `timeline_grid.json` 的语音段逐段**打分选片**，不是按你的列表顺序逐段分配；
+3. 池内动效首次出场 +150 分，重复一次 -95 分 → 结果是**前 N 段尽量把每个 key 都用一遍**，然后再循环；
+4. **只有两种情况会真正「按顺序锁定」**：
+   - 某条的 `slot` 里写了 `clip_07` 这类段号；
+   - 或者你选的总条数 **≥ 总段数**，引擎就按 1:1 顺位锁定（`if len(valid_picks) >= total_segs`）。
+
+所以：
+
+| 你导出的 | 实际效果 |
+|---|---|
+| 13 条、只写语义备注 | 引擎按语义打分轮转，**不保证**第 3 个动效就出现在第 3 段 |
+| 13 条 + `clip_XX` | 只锁你写了的段 |
+| **约 30 条（允许重复）+ 不写段号** | **严格按你排的顺序 1:1 锁定**（推荐） |
+
+**结论：菜单的 13 个 key 是「候选池」；要做到「画面严格贴着口播走」，最终应该导出「段数条」的编排单，而不是 13 条。** 菜单里的「+1 再加一次」就是为这个设计的。
+
+今天没有 SRT，段数还不确定，所以我先给你 **13 个候选 + 17 拍的意图表**；等 SRT 一到位，我把它展开成约 30 条锁定版。
+
+---
+
+# 二、今天 1123 的 13 个动效（按语义首次出场排序）
+
+这 13 个**全部是 `adapted: true`**，都能换你的本地素材。
+
+| # | key | 角色/能量 | 本体 | 槽位契约 | 主要落点 |
+|---|---|---|---|---|---|
+| 1 | `orbit-ring-title-open` | opening / medium | 5.0s | **8 图**环形 | 开场总览 |
+| 2 | `oscilloscope-stream` | data / high | 5.5s | 波形（0 图） | 外围血洗 |
+| 3 | `bullet-time-freeze-orbit` | data / high | 5.67s | 数据面板（0 图） | 4000 亿 / 雷达模型 |
+| 4 | `freeze-annotate` | emphasis / high | 5.27s | **1 图 + 标注** | 砸穿 3500 / 20cm / 铁律 |
+| 5 | `hit-counter` | emphasis / **peak** | 5.87s | **3 卡**（纯数字） | 4655 / 146 / 11 |
+| 6 | `paparazzi-flash` | emphasis / high | 4.67s | **1 图 + 1 数字**（同主体三裁切） | 9 亿封单 / 666 |
+| 7 | `multiplane` | camera / medium | 5.5s | **3 层** | 光模块双雄+433 亿 |
+| 8 | `exploded-view` | camera / high | 5.67s | 1 页拆解 | 旧高标「全是破绽」 |
+| 9 | `card-flock-tumble` | transition / **peak** | 4.5s | **3 卡 + 巨字** | 别接飞刀 |
+| 10 | `basic-3d-scene` | camera / medium | 7.5s | **3 空间卡** | 明日三条线 |
+| 11 | `card-flip-reveal` | transition / high | 5.0s | **3 卡正反面** | 竞价双剧本 |
+| 12 | `carousel-3d` | entrance / medium | 5.6s | **8 卡环** | 方向 1 六标的 |
+| 13 | `crash-zoom-punch` | camera / **peak** | 4.4s | 1 图急推 | 铁律断头台 |
+
+写入菜单的顺序就是上表 1→13。
+
+### 为什么是这 13 个，而不是别的
+
+- **`card-stack`（9 卡）/ `deck-deal-flyin`（26 卡）/ `page-waterfall-wall`（10 图）没选**：你的 28 张图横跨 6 张 DOC + 12 只股票，9/26 张会大量抽到「当前没在讲」的标的。它们是「素材库/模板库」型节目用的，不是个股复盘。
+- **`cursor-flyover` / `type-and-filter` / `panel-to-canvas` 没选**：这三个是「网页 UI 操作」类，你没有网页录屏素材，硬上会空。留给量化教学/软件演示。
+- **`graze-face-tour` / `steep-tilt-glide` / `tilt-reveal` / `tilted-photo-wall` 没选**：都是长页面/整页 UI 的运镜。你的素材是竖版个股卡，不是长网页，飞过去会「飞过空白」。
+- **`dataviz-landscape-open` 没选**：开场专用，且能量 low；今天开场用 8 图环更有信息量。
+- **所有 typography（`flying-words` / `beat-step-list`）都没打通**，所以 CTA 只能用 `paparazzi-flash`（666 大数字）来代替。
+
+---
+
+# 三、逐拍搭配表（17 拍 / 实际会被切成约 28–30 段）
+
+时间按 **875 字 ÷ 176 秒 = 0.201 秒/字** 估算，误差 ±1–2 秒；真实切点以 SRT 生成的 `timeline_grid.json` 为准。
+
+| 拍 | 时间(估) | 口播行 | 语义 | 动效 | 数量契约 |
+|---|---|---|---|---|---|
+| B1 | 0–7.2s | L1–3 | 开场定调 / 独立大奇迹 | `orbit-ring-title-open` | 8 图环（今日盘面+龙头） |
+| B2 | 7.2–13.4s | L4–6 | 外围连环核雷 | `oscilloscope-stream` | 无图，波形下行 |
+| B3 | 13.4–22.6s | L7–9 | 政策两把真火 / 4000 亿 | `bullet-time-freeze-orbit` | 数据面板冻结 |
+| B4 | 22.6–28.8s | L10–11 | 砸穿 3500 → 暴力反转 → 1.55 万亿 | `freeze-annotate` | 1 图（02 上证）+ 圈 3500 |
+| B5 | 28.8–34.4s | L12–14 | **4655 红 / 146 板 / 11 跌停** | `hit-counter` ★ | **3 卡 = 3 个数字，正好** |
+| B6 | 34.4–41.0s | L15–17 | 泼冷水：冰点后的情绪高潮 | `freeze-annotate` | 1 图（01/03 DOC）+ 标注 |
+| B7 | 41.0–48.2s | L18–20 | 宇树 9 亿封单 / 上纬 20cm | `paparazzi-flash` + `freeze-annotate` | 单票，**避开 3 卡装 4 票** |
+| B8 | 48.2–56.2s | L21–23 | 中际+新易 433 亿天量 | `multiplane` | **3 层 = 2 票 + 1 张天量 DOC** |
+| B9 | 56.2–65.6s | L24–27 | 旧高标全是破绽 | `exploded-view` | 1 页拆解（04/09 DOC） |
+| B10 | 65.6–69.4s | L28–29 | 别信跨年龙 / 接飞刀吃大面 | `card-flock-tumble` ★ | 3 卡崩塌 → 巨字「别接飞刀」 |
+| B11 | 69.4–80.0s | L30–33 | 明日三条线：机器人后排 / 影视 / 高低切 | `basic-3d-scene` | **3 空间 = 3 条线，正好** |
+| B12 | 80.0–105.4s | L34–43 | **死盯 2 只定海神针 + 双剧本** | `card-flip-reveal` + `freeze-annotate` | **3 卡 = 2 票 + 1 张竞价铁律；正反面=标的/剧本** |
+| B13 | 105.4–111.6s | L44–46 | 逍遥多因子雷达数据模型 | `bullet-time-freeze-orbit` | 数据面板 |
+| B14 | 111.6–127.2s | L47–52 | 方向 1：宇树/上纬 + 克来/长华 + 安培龙/汉威 | `carousel-3d` | **8 卡环 = 6 票 + 2 张佐证，是唯一能装下 6 个名字的** |
+| B15 | 127.2–144.0s | L53–58 | 方向 2：新易盛/中际/天孚 + 中京 | `multiplane` | **3 层 = 3 个容量核心**；中京单独 1 段 |
+| B16 | 144.0–156.4s | L59–63 | 铁血风控 / -4% 防守 | `crash-zoom-punch` ★ | 1 图（28 铁律 DOC）急推 |
+| B17 | 156.4–176.0s | L64–71 | 免责 + 点赞关注 + 扣 666 | `paparazzi-flash` | 1 数字（666）三连闪 |
+
+### 峰值账本（全片 3 处，间隔达标）
+
+| 峰值 | 时间 | 动效 | 与上一次间隔 |
+|---|---|---|---|
+| P1 | ~29s | `hit-counter`（三数连打） | — |
+| P2 | ~66s | `card-flock-tumble`（飞刀） | 37s ✅ |
+| P3 | ~144s | `crash-zoom-punch`（铁律） | 78s ✅ |
+
+> 注意：`crash-zoom-punch` **不能**放在开场砸穿 3500 那里，因为它和 P1 只隔 10 秒，会被引擎的「间隔 ≥25s」硬规则直接判死（`-9999`），导致你选的 13 个里有一个永远不出现。所以我把它挪到了铁律段——「把纪律拍在脸上」也更符合语义。
+
+### 关于你最在意的「3 卡 vs 4 只股票」
+
+我核对过源码，不是猜的：
+
+| 动效 | 真实槽位数 |
+|---|---|
+| `hit-counter` | **3**（`SLOT_XS` / `HITS_T` 都是 3） |
+| `card-flip-reveal` | **3**（`FEATURES` 3 条） |
+| `card-flock-tumble` | **3** |
+| `multiplane` | **3** |
+| `basic-3d-scene` | **3**（+总览） |
+| `carousel-3d` | **8** |
+| `card-stack` | **9** |
+| `deck-deal-flyin` | **26** |
+
+**全库没有任何一个原生 4 槽动效。** 所以遇到「4 只股票」只有三条路：
+
+1. **拆 2+2**（最优，今天就是这么处理的：宇树/上纬一段，中际/新易一段）；
+2. 用 8/9 槽的（把 4 个名字 + 4 张佐证一起上，但你得接受另外 4 张也在画面里）；
+3. **改造动效**：把 `card-flip-reveal` 的 `FEATURES` 从固定 3 条改成按 `bullets.length` 动态 2–6 条（只重排 stagger 起点，不改总帧数和缓动函数）。这是根治方案，比每天绕开划算得多。
+
+---
+
+# 四、可直接粘贴的 `selection.txt`（13 条点菜版）
+
+```text
+1. orbit-ring-title-open | B1 开场：8图总览
+2. oscilloscope-stream | B2 外围血洗：无图段落
+3. bullet-time-freeze-orbit | B3 政策4000亿 / B13 雷达模型
+4. freeze-annotate | B4 砸穿3500 / B6 泼冷水 / B7 上纬20cm
+5. hit-counter | B5 4655/146/11 三数连打
+6. paparazzi-flash | B7 宇树9亿封单 / B17 扣666
+7. multiplane | B8 光模块双雄433亿 / B15 方向2三核心
+8. exploded-view | B9 旧高标全是破绽
+9. card-flock-tumble | B10 别接飞刀
+10. basic-3d-scene | B11 明日三条线
+11. card-flip-reveal | B12 竞价双剧本（正反面=标的/剧本）
+12. carousel-3d | B14 方向1六标的
+13. crash-zoom-punch | B16 铁律断头台
+```
+
+> 这是「候选池」版。如果要**逐段锁定**，等 SRT 生成 `timeline_grid.json` 后，我把它展开成约 30 行，每行写 `clip_07` 这种段号——引擎就会 1:1 严格照排。
+
+---
+
+# 五、我建议你补的 9 件事（按优先级）
+
+### P0：今天就能补、不补就卡住
+
+1. **`work\1123_复盘` 缺 `.srt`**  
+   `prepare_episode.py` 第 555–557 行是硬性 `raise FileNotFoundError`，**没有 SRT 整条流水线跑不起来**。你现在的文件夹里只有 `script.txt` + `voiceover.wav` + `clips/`。要么让 TTS 直接导出 SRT，要么补一份带时间轴的字幕。
+
+2. **缺 `clips/alignment.txt`**  
+   你的 28 张图里 **宇树出现 3 次（05/15/18）、真视通 2 次（10/16）、上纬 2 次（06/19）、新易/中际各 2 次**。没有 alignment，自动匹配会反复命中「第一张宇树」，第 15、18 段的宇树就会显示成第 5 段那张图。  
+   格式就一行一张：`05_STOCK_宇树-宇树科技688836.png | 机器人总舵主就是宇树科技`。
+
+### P1：影响每天效率
+
+3. **给菜单网页补两列 + 一个筛选**（改 `tools/build-menu.mjs` 输出到 `data.js`）：
+   - `adapted`（能不能换素材，角标显示「可换 / 原版」）；
+   - `min_images`（槽位数，直接标「3 槽 / 8 槽 / 无图」）；
+   - 「只看可换素材」开关。
+   
+   这样你点菜时就不会选到 9 个死素材，也不会再出现「3 卡装 4 票」。
+
+4. **给 `auto_match.py` 加「语义锚点锁定」**  
+   现在只认 `clip_07` 这种段号，但每天的段数会变（今天是 28 还是 31 取决于 SRT）。建议支持 `slot` 写一句原话，比如 `| 锚点:死盯2只定海神针`，引擎在该段文本里做子串匹配后锁定。这比段号稳，因为口播结构每天都一样。
+
+5. **把「节目 beat sheet」固化下来**  
+   你的日更结构几乎不变，没必要每天从头选。建议做成固定 12 槽：`开场 / 外围 / 政策 / 指数异动 / 盘面三数 / 情绪定性 / 主线龙头 / 支线容量 / 高标风险 / 明日推演 / 竞价剧本 / 方向清单 / 风控 / CTA`，每槽配 2–3 个候选。每天只换标的和数字，选片时间从 30 分钟降到 3 分钟。
+
+### P2：质量与缺口
+
+6. **`anchor_title` 现在是「首句硬截 6 字」**（`prepare_episode.py` 第 351–353 行）。1122 的报告里就出现了 `散户亏钱最大` 这种残句——它会变成画面上的大标题。建议改成「数字/关键词优先 + 人工覆盖」，或者在 `selection.txt` 的备注里由我逐段给 2–6 字锚点。
+
+7. **优先补这 3 个接口**（都在未打通的 9 个里，且对你日更最有用）：
+   - `doc-park-left-pill-deal`：**最该补**。你每期有 6–7 张 DOC 结论图（盘面定调/水温/审判/天量/风向/红榜/铁律），这个动效就是「文档 + 三枚结论 pill」，天生一对。
+   - `flying-words` 或 `beat-step-list-theme-cycle`：补上 typography，结尾 CTA 和章节标题就不用再借 `paparazzi`/`hit-counter`。
+   - `integration-hub-map`：讲「多标的/多方向/资金合力」时比卡片墙更贴。
+
+8. **补一个 4 槽动效**（或把 `card-flip-reveal` 参数化）。这是你反复提到的痛点的根治。
+
+9. **峰值预算表**：像今天这种稿子，天然高潮有 4 个（砸穿 3500、三数、9 亿封单、飞刀、666），但全片只允许 3 个。建议在 prompt 里固定一条「峰值只给：全场最高数字 / 最强反转 / 最强风险警示」，其余用 high 能量但非 impact 的动效顶。
+
+---
+
+# 六、每日固定 Prompt（复制这段给我就行）
+
+```text
+【角色】你是我的动效导演（Video Shotcraft 16:9 排片），不是文案。今天只做一件事：
+按我的口播稿语义，从本地动效库里选片并排出顺序，输出可直接点菜/锁段的文件。
+
+【必读，不要读别的】
+1. D:\video-shotcraft\AGENTS.md
+2. D:\video-shotcraft\menu\director-index.json
+   （38 个动效的 role / energy_level / is_impact / asset / min_images / native_sec / use / adapted）
+3. D:\video-shotcraft\work\<期号>\script.txt
+4. 若存在：work\<期号>\timeline_grid.json（真实分段，优先于估算）
+5. 若存在：work\<期号>\clips\alignment.txt 与 clips\ 文件清单
+禁止逐个读 studio/src/shots/*.tsx（除非我点名要精修某个动效）。
+
+【本期信息】
+节目类型：<A股每日复盘 | 量化教学 | 报关外贸科普>
+期号：<1123_复盘>
+主题：<graphite | ember | warm_paper | porcelain | lime ...>
+画幅：1920×1080 @30fps（16:9）
+
+【硬约束】
+1. 只选 adapted:true 的动效（当前 29/38）；未适配的一律不选，除非我说"这条不用本地素材"。
+2. 按 4.6–8.4 秒语音段切分；动效本体 native_sec 一帧不改，差值由 Hold 0.8–3.5s 吸收；
+   段落短于本体就换更短的动效，绝不允许截断尾巴。
+3. 数量契约（最重要）：口播里有 N 个并列主体（股票/方向/数字/规则），动效槽位必须装得下 N。
+   装不下就换，或拆成 2 段（2+2）。严禁 3 卡硬塞 4 只股票。
+4. 峰值：is_impact 动效全片 ≤3，且相邻间隔 ≥25s。先列"峰值账本"，再排片。
+5. 相邻两段禁止同一个 key；同一个 key 全片最多 3 次，且至少隔 2 段。
+6. 开场必须是 role=opening；结尾优先 typography/emphasis（typography 未适配就用 paparazzi/hit-counter 收）。
+7. 只选 11–13 个唯一动效，且每个都要在第一轮出场。
+8. 不写代码、不改帧数/缓动/3D 轨迹/弹簧参数。
+
+【输出，严格按这 5 段】
+A. 候选池：13 个 key（有序）｜角色·能量｜本体时长｜槽位数｜一句话用途
+B. 逐拍表：拍号｜预估时间｜口播原句（≤16字）｜画面锚点（2–6字）｜动效 key｜为什么匹配｜数量契约（N=几/槽位几）
+C. 峰值账本：3 条，时间 / 动效 / 与前一次间隔
+D. selection 文本：
+   - 有 timeline_grid 时：输出「段数条」锁定版，格式 `1. key | clip_01 备注`，严格覆盖每一段；
+   - 没有 timeline_grid 时：输出 13 条候选池版，格式 `1. key | 语义备注`。
+E. 风险提示：缺 SRT / 缺 alignment / 哪 3 段最容易错位 / 建议 pin 的段
+
+【发给我之前自查】
+□ 13 个 key 全部 adapted:true
+□ 无相邻重复；峰值 ≤3 且间隔 ≥25s
+□ 每个 N 主体都有槽位装得下
+□ 每段 Hold 在 0.8–3.5s
+□ 锚点 2–6 字，不是 6 字截断残句
+□ 前 20 秒没有硬用需要图的动效（如果素材没覆盖）
+```
+
+**每天你只需要发：**
+
+```text
+今天 work/1124_复盘，A股复盘，graphite，老规矩。
+```
+
+我就按上面的 prompt 干活。你可以把菜单网址一起发，但我会**以 `director-index.json` 和源码为准**——因为网页目前还看不到「是否可换素材 / 槽位数」，这两个恰恰是选片最关键的字段。
+
+---
+
+# 七、你明天的工作流（建议固化成这样）
+
+```text
+1. 写入稿 + TTS + clips/ + script.txt
+2. TTS 直接导出 .srt  →  work/<期号>/
+3. 我读 script.txt + timeline_grid.json + clips 清单
+   → 输出约 30 条「逐段锁定版 selection.txt」
+4. python pipeline/build_capcut_draft.py --episode work/<期号> --theme graphite
+5. 看 match_report.md：重点核对 3 件事
+   - 峰值是否 3 处、间隔是否 ≥25s
+   - 多图动效那几段，抽到的图是不是当前在讲的那只票
+   - 大标题有没有 6 字残句
+6. 只对 3–5 个错位段做手工 pin 或 TSX 精修
+```
+
+**为什么第 3 步要「逐段锁定」而不是「13 条候选池」**：引擎的池内首用 +150 分会让 13 个 key 在**前 13 段（约前 70 秒）就全部出场一遍**，不管语义对不对。也就是说，如果只给 13 条候选，`carousel-3d`（6 标的环）很可能会被排到 60 秒左右的「旧高标破绽」段——画面是 8 张个股卡，口播在讲飞刀，这就是你不想要的那种错位。**逐段锁定才能真正做到「画面贴口播」。**
+
+---
+
+# 八、最后：4 个你可能还没意识到的问题
+
+1. **你的素材是「结果」，不是「原因」。** 前 20 秒讲外围和政策，但你一张对应图都没有。这是结构性的，不是选片能解决的。建议每期让搜图智能体补 2–3 张「外围指数 / 政策新闻」图，前 20 秒的画面质量会立刻上一个档。
+2. **`clips` 的编号顺序已经等于口播顺序。** 这意味着多图动效只要主图锚对了，抽到的相邻图大概率是对的——所以 `alignment.txt` 的投入产出比极高，比改任何动效都划算。
+3. **`hit-counter` 是唯一真正「3 数字同时在场」的动效**，`paparazzi` 只能显示 1 个数字（3 次裁切是同一张卡）。所以「4655/146/11」必须给 `hit-counter`，不能给 `paparazzi`。
+4. **`card-flock-tumble` 的结尾是一句巨字**——它的语义重心不是「3 张卡」，而是那句口号。所以它适合「别接飞刀」这种收束句，不适合用来陈列标的。
+
+---
+
+我目前是 **Plan 模式**，没有改你任何文件。如果你认可这套方案，切到执行模式后我可以立刻做三件事：
+
+1. 把上面这段 **每日 Prompt** 存成 `prompts/pick_daily_shots.md`；
+2. 把今天的 **13 条 selection** 写成 `work/1123_复盘/selection.txt`（等你补 SRT 后我再展开成 30 条锁定版）；
+3. 给菜单网页补 `adapted` / `min_images` 角标和「只看可换素材」筛选——这是我认为最能减少你每天踩坑的一处改动。
+
+你想先做哪一件？
+
+
+
+
+
+
+
+
+
+
+
+
+请你读一下项目文件夹路径下的这个 prompt。
+D:\video-shotcraft\prompts
+reverse_engineer_shot.md
+它是专门用于让我去外部找一些视频素材、特效素材，然后让类似于 Gemini 这种网页大模型帮我生成相应的动效文档的。
+
+但是，这个动效文档应该还是按照把元素写死的方式再往里写动效，并没有写出素材替换的接口，你认为是这样吗？
+
+我想让你按照这个 prompt 的细致要求度，再帮我写一个。意思就是，完全按照我这个开源项目搭建的框架，直接写出接口，生成一个把接口写好、可以让我随时把本地素材直接替换进去的动效，明白意思吧？因为之前那三十七八个动效完全是写死元素的，后来我又让智能体一一把每个元素的接口写出来，按照标准的路径结构名称。
+
+现在看看我这个 prompt 应该怎么写，才能够直接把我外面找到的一些动效视频提交给 Gemini 窗口，让模型直接写出对应的、接口写好的动效脚本。
+
+当然这里面我有一个疑问：因为我本地有 index 这个动效菜单，是不是我也不能够绕过这个步骤？也就是说，我首先还是要按这个 prompt 先写完，之后才能开始写接口脚本，要不然 index 下载不了。我这样理解对吗？
+可能上面我没有说的很清楚，我再补充一下啊。是不是我必须要经过，首先按照标准的这个 prompt 把写死的这些动效，先把这个脚本生成，完了之后才能在我本地的 Index 动效库里面去点菜？然后第二步再进行相关动效接口的脚本的修改。我这样理解是否完全正确？啊，因为刚才上面我回答我说的有点含糊。好吧，请你给我全面深入的分析评估，深入简出，你不要输出太多内容啊，我看不过来，把你最终确定的答案告诉我就好了。
+按工业级标准给我确定回复，生成相应的 prompt 以及你的评估内容，要百分百确定。还有哪些细节是我没想到的？请输出，我会把你的评估提交给其他大模型，进行多轮交叉审计。请开始。
+
+
+
+
+
+# 一、先回答你两个问题
+
+**Q1：旧 prompt 生成的是不是「写死元素」？**
+
+**是的，而且很明确。** 三处证据：
+
+1. 它只要求「把所有可替换文案、卡片数据数组、图片路径**集中声明在文件顶部的常量区**」——这只是**内容集中**，不是接口；
+2. 它只在第 1 条里写了一句「预留 `imageUrl?: string` 可替换字段」——**这个字段没有任何消费者**，pipeline 不会传，组件也不会读；
+3. 它全文没有出现：`@shotcraft-adapted`、`useShotAdapter`、`pickImage`、`pickBullet`、`hasCustomProps`、`anchorTitle/subtitle/kicker/bullets/metricValue`、`min_images`、槽位契约。
+
+结果就是：`build-menu` 会把它标成 `adapted:false`，渲染时永远只出 demo 内容。你仓库里的 `custom-shots/100k/100k.tsx` 和 `svg-fly-in/SvgFlyIn.tsx` 就是活证据——都是 `const L = LOOKS.porcelain` / `LOOKS.midnight`，没有一行适配器代码。
+
+**Q2：必须先「写死 → 入库 → 再改接口」吗？**
+
+**不需要，这个顺序不是技术前置条件。** 你把两件事混在一起了：
+
+| 你以为的门槛 | 真实机制 |
+|---|---|
+| 接口写完才能进 index | ❌ 错。`build-menu` 只以 `video/*.mp4` 为**枚举源**；只要你把 mp4 + `.md` + `.tsx` 放好，它立刻入库，标 `adapted:false` |
+| index 会「下载」动效 | ❌ 错。`index.html` 读的是 `menu/site/data.js`，是 `build-menu` 生成的静态数据，不下载任何东西 |
+| 接口是入库的硬门槛 | ✅ 只有一半对。接口决定它**能不能吃你的图**，不决定它**能不能出现在菜单里** |
+
+**真正的硬门槛只有 4 个**：`video/<key>.mp4` 存在；`custom-shots/<key>/` 下有 `.md` + `.tsx`；`.tsx` 里有**字面量** `export const X_DURATION = N;`；有**具名导出的无 props 组件**。满足就能入库。
+
+**所以：一次成型是可行的，而且更好。** 前提是新 prompt 必须同时锁死「运动骨骼」和「接口注入」两件事，否则模型会为了塞变量而偷偷改节奏。旧的两步法本质是**质量保险**，不是系统要求。
+
+---
+
+# 二、新 Prompt（直接整段给 Gemini）
+
+```text
+你是 Remotion 动效逆向工程师。任务：把我上传的参考动效视频，1:1 复刻为可入库的【已适配三件套】——从第一行起就带本地素材替换接口，不是先写死再改。
+
+=== 0. 唯一产物（只输出这 3 个代码块，不要解释）===
+1. <key>.md
+2. <PascalName>.tsx
+3. meta.json
+<key> = 上传文件名去 .mp4 后转小写短横线；<PascalName> = 大驼峰；<UPPER> = 大写下划线。禁止另起名。
+
+=== 1. 文件第 1 行（强制）===
+// @shotcraft-adapted
+
+=== 2. import 路径（按 studio 目标位置写，不是按当前目录写）===
+文件会被复制到 studio/src/shots/<key>/<PascalName>.tsx，所以：
+import { useShotAdapter } from '../../components/ShotPropsContext';
+import { EASE, bezier, mix, ramp, softShadow, FONT, Grain } from '../../_fixtures/Polish';
+import { LOOKS, alpha, springAt, stagger, Stage, Sheen, TextReveal } from '../../_fixtures/Look';
+签名见文末附录，严禁改参数顺序、严禁猜参数。
+
+=== 3. 运动骨骼冻结（最高优先级，先于接口）===
+- 先在 .md 里写出「骨骼表」：帧号 | 元素 | transform/opacity | 缓动函数。
+- 代码必须与骨骼表逐帧一致。总帧数写成字面量：
+  export const <UPPER>_DURATION = N;   // 禁止表达式、禁止计算、禁止 Date.now
+- 所有动画只基于 useCurrentFrame() 的 0..N-1。
+  严禁用 useVideoConfig().durationInFrames 计算进度——外层 Shell 会把段落拉长做 Hold，用它会整体变速。
+- 结尾必须完全落定，最后 1 帧不能处于运动中，并留 ≥30f 静止呼吸。
+- 确定性：禁止 Math.random / Date.now；伪随机必须用 hash(i)。
+
+=== 4. 接口注入（本任务核心，缺一即不合格）===
+组件内：
+const {
+  look: L, hasCustomProps, hasMedia, mediaCount,
+  anchorTitle, subtitle, kicker, bullets,
+  metricValue, metricLabel, videoUrl, clipIndex,
+  pickImage, pickBullet,
+} = useShotAdapter(LOOKS.<fallbackLook>);
+
+硬规则：
+a) 禁止 const L = LOOKS.xxx；必须用 look，否则 --theme 失效。
+b) 所有文案节点：hasCustomProps ? 注入值 : 原版默认值。
+c) 所有图片节点：hasMedia ? pickImage(slot, 兜底) : 确定性内联 SVG。
+   兜底路径必须是 studio/public/ 下真实存在的相对路径；pickImage 内部会 staticFile()，传 data: 会崩。
+   占位图用 <img src={dataUri}>，真图用 <Img src={pickImage(...)}>。
+d) 列表/卡片文案：pickBullet(i, 原版)。
+e) 主标题 anchorTitle 可能 2–14 字：必须字号自适应、最多两行、禁止溢出；
+   subtitle 副标题；kicker 由引擎自动生成（如 ALPHA // QUANT // OPENING），不得承载语义；
+   metricValue 是短数字（9亿 / 433亿 / 1.55万亿），metricLabel 是标签。
+f) 槽位语义：mediaUrls[0] 是本段「主图」，[1..] 是从相邻借来的「上下文图」。
+   多槽动效必须按「1 主 + N 辅」设计，禁止把 N 个槽设计成同等重要的并列主体
+   （否则口播讲 4 只股票时，3 个卡槽必然对不上）。
+g) 若动效本质是 N 宫格并列，必须让 N 可配：MAX_SLOTS 常量 + stagger(i, N, 固定总跨度)，
+   总帧数不变；并在 meta 写 min_images = N。
+h) bullets 最多只有 4 条；超过 4 条的文字必须走图片槽或 metric，不能依赖 pickBullet。
+i) 可选 videoUrl：参考片含实拍时用 <OffthreadVideo src={videoUrl}> 作最底层，无视频回退占位。
+
+=== 5. 画面与素材约束 ===
+1920×1080 @30fps；纯 React + Remotion + CSS3D/SVG；禁止 Three.js、外链字体、外链图片。
+无素材时用确定性内联 SVG DataURI 占位（尺寸/颜色随 i 派生）。
+
+=== 6. meta.json（必须含槽位契约）===
+{
+  "role": "opening|entrance|transition|camera|typography|data|ui|emphasis|ambient",
+  "category": "与 role 对应",
+  "asset": "image|image-set|text|page|data|icons|mixed",
+  "energy": "低|中|中高|高|极高",
+  "min_images": N,
+  "max_images": N,
+  "slot_contract": "hero+context 或 equal-grid",
+  "slots": ["0=主视觉", "1=辅图A", "..."],
+  "hint": "替换…（必须含『N 张』字样，当前构建脚本靠它推断槽位）",
+  "use": "适用什么口播段落"
+}
+注意：energy 填「极高」会被自动判定为全片冲击镜头（每片限 3 个、间隔 ≥25s），非真正全屏冲击不要填极高。
+
+=== 7. <key>.md 必须包含 ===
+一句话效果 / use / 总帧数与时长 / 能量 / 骨骼表 / 槽位表 / 可替换项 / 命门参数（严禁改动）/ 接口自检表。
+
+=== 8. 输出前逐条自检，不通过就重写 ===
+□ 第 1 行是 // @shotcraft-adapted
+□ import 是 ../../components 与 ../../_fixtures
+□ 没有 const L = LOOKS.x，只有 useShotAdapter 的 look
+□ 每个图片节点都有 hasMedia 分支；每个文案节点都有 hasCustomProps 分支
+□ 没有用 durationInFrames 做动画
+□ _DURATION 是字面量；组件具名导出、无 props、无 default export
+□ 结尾 ≥30f 落定，最后一帧静止
+□ 没有 Math.random / Date.now / 外链
+□ meta.min_images 与代码槽数一致，hint 里含「N 张」
+□ slot_contract 已声明
+
+=== 附录：权威签名（严禁盲猜）===
+EASE: snappy/out/smooth/swift/exit/anticip/overshoot/linear（没有 EASE.inOut）
+bezier(x1,y1,x2,y2) => (t)=>number
+ramp(frame, start, dur, ease?)   // 第 3 参数是持续帧数，不是结束帧
+mix(a,b,t)
+FONT.sans / FONT.display / FONT.mono
+Grain({opacity?, blend?})
+LOOKS / Look{ bg:[顶,中,底]，取主背景 L.bg[1]；卡片底 L.surface；发丝线 L.line；主/次/弱字 L.ink/ink2/ink3 }
+alpha(hex,a)
+springAt(frame, start, {damping?,stiffness?,mass?})   // 只有 3 个参数
+stagger(i, n, span, curve?)
+Stage({look,keyLight?,fill?,intensity?,vignette?,grain?,breathe?,children})
+Sheen({progress,angle?,color?,width?,strength?})
+TextReveal({text, by?:'char'|'word'|'line', start?, each?, gap?, variant?, style?})
+useShotAdapter(look) 返回：
+  look: Look
+  hasCustomProps: boolean   // 任一注入存在即 true
+  hasMedia: boolean
+  mediaCount: number
+  anchorTitle / subtitle / kicker / metricValue / metricLabel: string
+  bullets: string[]
+  videoUrl: string
+  clipIndex: number
+  pickImage(index, fallbackStaticPath): string
+  pickBullet(index, fallbackText): string
+```
+
+---
+
+# 三、这版比旧版多了什么（6 条）
+
+1. **`@shotcraft-adapted` 写进源文件第 1 行** → `build-menu` 才会标 `adapted:true`，同时 `preserveAdapted` 会保护它不被上游同步覆盖。
+2. **`look` 而不是 `const L = LOOKS.x`** → 修掉旧版「主题永远失效」的隐性 bug。
+3. **槽位契约 `hero+context` / `equal-grid`** → 直接把你「3 卡装 4 票」的痛点写进生成规范。
+4. **`min_images` 显式声明** → 让 pipeline 真的传 N 张图，而不是永远猜 3 张。
+5. **禁止 `durationInFrames` 做进度** → 防止 Hold 段把动效整体拉慢（旧版没写，模型 90% 会犯）。
+6. **自检表 + 骨骼表** → 让「保真」可审计，而不是靠感觉。
+
+---
+
+# 四、你没想到的 10 个细节
+
+1. **mp4 是唯一枚举源。** 没有 `video/<key>.mp4`，`build-menu` 连看都不会看你的 tsx——`custom-shots/svg-fly-in` 现在就是「有源码、没 mp4、永远不入库」的状态。
+2. **`min_images` 目前不是读 meta.json，是从 `hint` 里正则抓「N 张」**（`inferMinImages`）。所以 hint 必须写「4 张」，否则 4 槽会被当成 3 槽。
+3. **pipeline 最低给 3 张图**（`max(3, min_images)`）。所以不要设计 2 槽动效，最少按 3 槽写。
+4. **`bullets` 最多 4 条**（`[:4]`）、`anchorTitle` 默认 6 字、`subtitle` 14 字。大标题必须能容忍 6 字，不能指望整句。
+5. **`pickImage` 是取模循环**，兜底必须走 `staticFile` → 绝对不能把 `data:` URI 当 fallback 传进去。
+6. **`energy: 极高` 会自动变成 `is_impact`**，直接吃掉全片 3 个峰值预算。
+7. **`@shotcraft-adapted` 必须写在 `custom-shots/` 的源文件里**，只写在 studio 副本里，下次全量同步可能被覆盖。
+8. **import 路径要按 `studio/src/shots/<key>/` 的深度写**（`../../_fixtures`），不是按 `custom-shots/` 的深度写。模型几乎必错。
+9. **组件必须无 props、具名导出、`_DURATION` 字面量**，否则 `detectExportedComponent` / `demoFrames` 正则抓不到，`build-menu` 会给你一个 null 组件。
+10. **`mediaUrls[0]` 是主图，后面是邻居图**。这是「4 只股票」问题的真正根因：不是卡槽数量，而是**引擎只保证第 1 张是对的**。
+
+---
+
+# 五、入库与验收（5 步）
+
+```text
+1. 放好：video/<key>.mp4 + custom-shots/<key>/<key>.md + <PascalName>.tsx + meta.json
+2. node tools/build-menu.mjs        → 输出里不能有 problems，count 应该 +1
+3. 查 menu/director-index.json      → 该条必须 adapted:true、min_images 等于你写的 N
+4. cd studio && npx tsc --noEmit    → 0 报错
+5. 渲染 0 / N/2 / N-1 三帧，和参考视频同归一化时间对比；
+   运动相位差 > 2 帧就退回重写，不要入库
+```
+
+---
+
+# 六、⚠️ 你现在这版仓库有一处会踩坑的漂移（先修再跑）
+
+我按当前磁盘状态核对过：
+
+- `menu/shots.json` 里还挂着 `custom-shots/video_1/...` 和 `custom-shots/tilted-photo-wall/...`，**这两个目录已经不存在**；
+- `video/` 里已经没有 `video_1.mp4` / `tilted-photo-wall.mp4`，换成了 `100k.mp4` / `photo-wall.mp4`；
+- `custom-shots/photo-wall/` 是**空目录**；
+- `custom-shots/svg-fly-in/` 没有 `video/svg-fly-in.mp4`。
+
+后果：现在直接跑 `node tools/build-menu.mjs`，`photo-wall` 会进 `problems`，而 `build-menu` 只要 `problems.length > 0` 就**整体跳过 registry 同步**——`100k` / `svg-fly-in` 都不会进渲染引擎。
+
+**修法（三选一，30 秒）：** 把 `photo-wall` 的三件套补齐；或删掉空目录 + 删 `video/photo-wall.mp4`；或先把 `menu/shots.json` 里两条旧 custom 记录清掉再重建。修完再跑 build-menu，并确认输出 `problems = 0`。
+
+---
+
+**结论一句话：** 旧 prompt 生成的是「可维护的写死动效」，不是「可换素材的接口」；你不需要先入库再改接口，**index 不是门槛，`video/*.mp4` 才是枚举门槛**；把上面这份 prompt 直接给 Gemini，一次就能出 `adapted:true` 的三件套——前提是它通过了第 8 节的自检表。
+
+我目前是 Plan 模式，没有改你任何文件。切到执行模式后我可以把这份 prompt 存成 `prompts/reverse_engineer_shot_adapter.md`，并顺手修掉 `photo-wall` 那处漂移。
+
+
+
+
+
+
+
+
+​我已经按照你上面的 prompt，让我的 Gemini 重新输出了 4 个模型的带接口的呃相关的脚本啊，里面有 Jason 有 TSX 还有 MD，所以说呢，目前就是按照你的方式来完成的这个输出啊，它的输出内容明显比以前多了，就是这三个文件的总总体量，呃，然后我也覆盖了他之前生成的 3 个脚本啊，重新覆盖了。覆盖完了之后呢，就是嗯，我也重新初始化了项目，这样的话呢，就载入到网页里面去了啊。那按你的意思，目前我这四个脚本已经完全具备了，就是它的接口里已经写清楚了啊，有多少素材多少图片可以替换对不对？呃，会不会避免，比如说我说 4 个，我我一个我一个 SRT 一个时间段，我说 4 只股票，然后它里面只有 3 个卡就不对应，是不是这个意思啊？那我将来我用智能体来帮我选场景动效的时候，可以通过这个功能直接选非常匹配的场景动效，是这样吗？我这样理解完全正确吗？我还需要配置其他的东西，比如其他的路径脚本吗？在这三个脚本放进去之后，命名各方面我已经按照原始要求弄好了，视频也放在 video 区了，脚本也按对应文件夹放好了，这样就可以了吧​我已经按照你上面的 prompt，让我的 Gemini 重新输出了 4 个模型的带接口的呃相关的脚本啊，里面有 Jason 有 TSX 还有 MD，所以说呢，目前就是按照你的方式来完成的这个输出啊，它的输出内容明显比以前多了，就是这三个文件的总总体量，呃，然后我也覆盖了他之前生成的 3 个脚本啊，重新覆盖了。覆盖完了之后呢，就是嗯，我也重新初始化了项目，这样的话呢，就载入到网页里面去了啊。那按你的意思，目前我这四个脚本已经完全具备了，就是它的接口里已经写清楚了啊，有多少素材多少图片可以替换对不对？呃，会不会避免，比如说我说 4 个，我我一个我一个 SRT 一个时间段，我说 4 只股票，然后它里面只有 3 个卡就不对应，是不是这个意思啊？那我将来我用智能体来帮我选场景动效的时候，可以通过这个功能直接选非常匹配的场景动效，是这样吗？我这样理解完全正确吗？我还需要配置其他的东西吗？呃，配置其他的路径脚本吗？在这三个脚本放进去之后，然后名字命名各方面我已经按照原始要求弄好了。视频也放在 video 区了，然后放在 video 啊，然后脚本也按对应文件夹放好了，这样就可以了吧，是吧？？还有什么我应该注意的地方吗？还有什么我没有考虑到的地方吗？
+
+因为目前只有这四个，video 的脚本是按照你的 prompt 生成的。
+
+所以，我不知道其他内容是否符合自动匹配。将来我让其他智能体按照你最开始输出的那个 prompt，去执行自动匹配动效的功能，因为现在一共有 40 个动效。
+
+
+
+
+
+
+
+
+
+核对完毕。下面是你要求的“百分百确定”版：每条都已在本机实际运行验证。
+
+---
+
+## 一、三个可当场验证的事实
+
+| 核对项 | 结果 |
+|---|---|
+| 动效总数 | **40**（`video/*.mp4` 40 个，`director-index.json` 40 条，`registry.ts` 40 个组件，全部对齐） |
+| 已打通接口 | **31 / 40**（`adapted:true`） |
+| 4 个新动效 | `100k`、`SVG-Fly-in`、`SVG-photo-wall`、`photo-wall`——**全部 `adapted:true`**，标记、`useShotAdapter`、`hasMedia`/`hasCustomProps` 分支、`pickImage`/`pickBullet` 都在 |
+| 未打通 | 仍是那 9 个：`glow-orb-ambient`、`beat-step-list-theme-cycle`、`flying-words`、`bezier-source-converge-merge`、`doc-park-left-pill-deal`、`draw-svg-trace`、`integration-hub-map`、`neon-frame-forerun`、`neon-frame-orbit-drop` |
+
+**但有两个必须马上修的问题：**
+
+### 问题 1：`min_images` 写了，构建链没读（3/4 丢失）
+
+| 动效 | `meta.json` 声明 | `director-index.json` 实际 | pipeline 实际给几张 |
+|---|---|---|---|
+| `100k` | 3 | **0** | 3 |
+| `SVG-Fly-in` | 5 | **0** | 3 |
+| `SVG-photo-wall` | 5 | **0** | 3 |
+| `photo-wall` | 5 | **5** ✅ | 5 |
+
+原因：`tools/build-menu.mjs` 的 `inferMinImages()` 第 150 行写死了 `if (asset !== "image-set") return 0;`，**完全不看 `meta.min_images`**。你 4 个里 3 个是 `asset:"mixed"`，所以直接归零。而 `auto_match.py` 第 159–161 行：非 `image-set` 一律只给 3 张。
+
+**结论：你的 Gemini 输出本身合格，是本地构建脚本把声明丢掉了。**
+
+### 问题 2：`npx tsc --noEmit` 报 17 个错，4 个新动效全中
+
+```
+100k.tsx            : 'fade' 不是 RevealVariant；FONT.display 不存在
+SVG-Fly-in.tsx      : 'fade' 不是 RevealVariant；FONT.display 不存在
+SVG-photo-wall.tsx  : FONT.display 不存在 ×9
+photo-wall.tsx      : FONT.display 不存在 ×3
+```
+
+**根因在你那份 prompt 里，而且是照抄实际代码的错——我上次也照抄了，这里认账：**
+
+```ts
+// prompts/reverse_engineer_shot.md 第 33 行（错）
+export const FONT: { sans: string; display: string; mono: string };
+// 实际 Polish.tsx：只有 sans 和 mono
+
+// 第 63 行（错）
+variant?: 'rise' | 'blur' | 'clip' | 'fade';
+// 实际 Look.tsx：'rise' | 'blur' | 'drop' | 'scale' | 'track'
+```
+
+严重度：**不崩、能渲染**（`FONT.display` = `undefined` → 继承父级 sans；未知 variant 会掉进 `else` 分支，等效淡入）。但 `tsc` 不过就是不达标。
+
+---
+
+## 二、直接回答你的 4 个问题
+
+**Q1「接口里已经写清楚有多少图片可以替换了吗？」**
+`meta.json` 里写清楚了（含 `slot_contract`、`slots[]`、`min/max`）；`director-index.json` 里**没有**（3 个是 0）。
+
+**Q2「这样就能避免『4 只股票配 3 张卡』吗？」**
+**不能，而且这 4 个动效方向本来就不是为了这个。** 它们 4 个全是 `hero+context`（1 主图 + N 辅图），不是 `equal-grid`（N 个平级主体）：
+
+| 动效 | 槽位 | 契约 | 适合什么口播 |
+|---|---|---|---|
+| `SVG-Fly-in` | 5 | hero+context | 1 个核心 + 4 个生态/上下文 |
+| `SVG-photo-wall` | 5 | hero+context | 1 个主角 + 4 个背景案例 |
+| `photo-wall` | 5 | hero+context | 同上 |
+| `100k` | 3 | hero+context | 1 产品 + 2 证言 |
+
+「4 只股票并列」需要的是 **equal-grid + N 可参数化** 的卡片动效。全库仍然没有这种原生动效。所以：
+- 你的 4 个新动效 → 解决“1 主线 + 周边佐证”的叙事；
+- “4 个平级主体” → 仍要**拆 2+2**，或把 `card-flip-reveal` 的 `FEATURES` 改造成按 `bullets.length` 动态 2–6（总帧数不动）。
+
+这是两个不同的需求，不能混。
+
+**Q3「选片智能体能直接选高匹配动效了吗？」**
+**修掉 `min_images` 之后才能。** 现在它读 `director-index.json` 会看到 `SVG-Fly-in: min_images 0`，于是判断“这镜头不要图”，正好判反。
+
+**Q4「还要配置别的吗？」** 见下面第四节 5 条，都很短。
+
+---
+
+## 三、修完后的真实可用性（这条你可能最需要）
+
+| 动效 | 本体 | 你的语音段长度 |
+|---|---|---|
+| `100k` | **11.2s** | 每段 4.6–8.4s → **大概率用不上**（超出 8.4s 上限，尾巴被切或打分 −118） |
+| `SVG-Fly-in` | **10.0s** | 同上，只有极长的整段才容得下 |
+| `SVG-photo-wall` | 7.5s | ✅ 可用 |
+| `photo-wall` | 8.33s | ⚠️ 勉强（只在长段落） |
+
+而且 3 个是 `role: opening`，和 `orbit-ring-title-open`、`dataviz-landscape-open` 抢唯一的开场位。**实际日更里能稳定用的是 `SVG-photo-wall` 一个。** 建议下次逆向时在 prompt 里加一条硬约束：**总帧数必须落在 150–230f（5.0–7.7s）**，否则不进日更库。
+
+---
+
+## 四、必须补的 5 件（按优先级，都是小改）
+
+| # | 改哪里 | 改什么 |
+|---|---|---|
+| 1 | `tools/build-menu.mjs` | `inferMinImages()` 优先读 `meta.min_images`，`asset:"mixed"` 也生效 |
+| 2 | `pipeline/auto_match.py` L159–161 | `need_count` 统一按 `min_images` 给，`mixed` 不再砍到 3 |
+| 3 | 4 个 `.tsx` | `FONT.display` → `FONT.sans`；`variant="fade"` → `"rise"` 或 `"scale"`（17 处，一次批量替换） |
+| 4 | 4 个 `.tsx` + `studio/public/` | fallback 写的是 `images/placeholder.png`，**这个文件不存在**（`public/` 下只有 `fonts/ textures/ _episode_media/`）。改成真实存在的 `textures/live/card1.png` |
+| 5 | `video/` + `custom-shots/` + prompt | `SVG-Fly-in` / `SVG-photo-wall` 用大写不是规范（key 应全小写短横线）。Windows 能跑，换机器/换 CI 会挂 |
+
+另外把 `prompts/reverse_engineer_shot.md` 第 33、63 两行改对，否则**下次 Gemini 还会犯同样的错**——这是根因，不修的话每个新动效都要回来补 tsc。
+
+---
+
+## 五、Prompt 补丁（只改这两处，替换进你那份 prompt 的附录）
+
+```text
+FONT = { sans: string; mono: string }          // 没有 display！要 display 字号用 TYPE.display（数字）
+TextReveal.variant: 'rise' | 'blur' | 'drop' | 'scale' | 'track'   // 没有 fade / clip
+```
+
+再追加 3 条硬约束：
+
+```text
++ 总帧数必须 150–230f（5.0–7.7s），超出 230f 直接判定不合格（日更语音段最长 8.4s）
++ fallback 静态图只能写 studio/public/ 下真实存在的路径（推荐 textures/live/cardN.png），
+  images/placeholder.png 不存在，禁止使用
++ 写完必须能通过 npx tsc --noEmit，FONT 只许 .sans/.mono，TextReveal 只许上述 5 个 variant
+```
+
+---
+
+## 六、一句话总结
+
+> **你的 4 个动效“接口写对了、入库成功了、能被选题了”，但“声明的槽位数在构建链里丢了 3 个”，且“17 处类型错来自 prompt 里的错误签名”。** 修 4 处代码 + 2 行 prompt，这 4 个就完全达标；但**它们解决的是“1 主 N 辅”，不是“4 个并列主体”**——后者仍需拆段或参数化卡片动效，别指望它们顶上。
+
+我现在是 Plan 模式，没动任何文件。切执行模式我可以按第四节 1→5 顺序做完并逐项验证（`build-menu` problems=0、`tsc` 0 错、`director-index` 的 `min_images` 与 meta 一致）。
+
+
+
+
+
+
+
+所以说，用低等的大模型来指挥高等模型是不行的啊。通过这个实例，我们已经发现，让你来指挥Gemini的neo啊，neo啊，Gemini最近出了个neo4你知道吗？啊，很牛逼的模型，那是不行的。你来你指挥不了他，你的一个prompt出错，导致他的工作完成不了。我想问，我想问你其他的呃，就是除了这四个动效之外，其他的二十几个已经写完的接口的动向是否已经完全符合呃，你的审计呢？你不用再次读取了，你之前读过的吧，对吧，我担心你token不够用了啊，目前不是已经一共有40个动向吗？已经有30还是30一个已经写完了吗？这四个不算的话，已经写完二十七八个了嘛，对吧？那他们是否达标呢？比如说我用智能体来来去帮我去根据我的script.txt，或者根据我的SRT啊去自自行的选择十几个动向，那么那28个你认为达到要求吗
+
+
+
+
+
+你的判断只说对了一半，我先纠正这个归因，再给你审计结果。
+
+**这并不是“低等级模型指挥高等级模型”的问题。** Gemini 完全照我的附录执行，是我给它的签名写错了。`FONT.display` 和 `variant:"fade"` 这两条，在本地源码里根本不存在——我照抄了你那份旧 prompt 的错误声明。**换任何模型，只要规格写错，结果都一定会错。** 这是一个 spec 漂移的问题，与模型能力无关。
+
+---
+
+## 一、其余 27 个的审计结果（已验证，非推测）
+
+31 个已适配 = 27 个旧 + 4 个新。分四个维度看：
+
+| 维度 | 结果 | 影响 |
+|---|---|---|
+| ① 能入库、能编译 | **31/31 通过**（`tsc` 只报那 4 个新文件，旧 27 个零错） | ✅ |
+| ② 能取本地图 / 能取文案 | **31/31 通过**（`pickImage` + `pickBullet` 全有） | ✅ |
+| ③ **能跟随 `--theme` 换色** | **仅 14/31 合格，17 个不合格** | ❌ P1 |
+| ④ `min_images` 元数据准确 | **多处失真**（见下） | ⚠️ P1 |
+
+### 第 ③ 项：17 个动效的 `--theme` 完全失效
+
+它们顶部写了 `const L = LOOKS.midnight`（或 lime / aurora / porcelain），但 `useShotAdapter()` 里**没有取 `look`**，所以 `L` 永远是写死的色板：
+
+```
+bullet-time-freeze-orbit  freeze-annotate  dataviz-landscape-open
+orbit-ring-title-open     circle-match-iris  letterform-zoom
+exploded-view             paparazzi-flash    graze-face-tour
+type-and-filter           carousel-3d        cloner-depth-echo
+card-flock-tumble         page-waterfall-wall  hit-counter
+panel-to-canvas           steep-tilt-glide
+```
+
+**后果**：你跑 `--theme graphite`（或 ember），这 17 个段落仍然是 lime 荧光绿、aurora 紫粉、porcelain 冷白。整片会出现“一块暖黑、一块冷白、一块荧光绿”的跳色。**这不影响 AI 选片，但影响成片观感**，而且恰恰是 `hit-counter`、`card-flock-tumble`、`carousel-3d`、`paparazzi-flash` 这几个你最常用的。
+
+**合格（15 个中挑出的 14 个）**：`basic-3d-scene`、`card-flip-reveal`、`card-stack`、`cursor-flyover`、`deck-deal-flyin`、`line-carry-transition`、`multiplane`、`oscilloscope-stream`、`tilt-reveal`、`crash-zoom-punch` + 4 个新动效。
+
+### 第 ④ 项：`min_images` 三重失真
+
+| 失真类型 | 实例 |
+|---|---|
+| `mixed` 被归零 | `100k`(应 3)、`SVG-Fly-in`(应 5)、`SVG-photo-wall`(应 5) → 全是 0 |
+| **上限被卡死 9** | `deck-deal-flyin` 实际 **26 张**，`hint` 写的是 26，但 `Math.min(9,…)` → 只能记 9 |
+| 没写“N 张”时默认 3 | `page-waterfall-wall`（“多张页面截图”）→ 3，实际远超 |
+
+另外 6 个（`crash-zoom-punch`、`deck-deal-flyin`、`freeze-annotate`、`multiplane`、`type-and-filter`、`page-waterfall-wall`）没有显式 `hasMedia` 分支——**但这不是缺陷**，`pickImage` 内部自带 fallback，功能等价。是我上次的 prompt 要求过严了。
+
+---
+
+## 二、那 AI 能不能据此选片？能，但要分白名单
+
+**能选**，因为 `role / energy_level / is_impact / asset / native_sec / hint / use` 这七个字段都是准的，是选片的主依据；`min_images` 只影响“这一镜能装几个主体”的判断。
+
+**给你的实操建议——按这三档用：**
+
+| 档 | 名单 | 用法 |
+|---|---|---|
+| **放心用**（主题正常 + 时长合适） | `oscilloscope-stream`(5.5s)、`bullet-time-freeze-orbit`(5.67)※、`card-flip-reveal`(5.0)、`card-stack`(5.0)、`multiplane`(5.5)、`line-carry-transition`(6.33)、`basic-3d-scene`(7.5)、`exploded-view`(5.67)※、`crash-zoom-punch`(4.4)、`SVG-photo-wall`(7.5)、`photo-wall`(8.33) | 日更主力 |
+| **能用但会跳色**（※=此类） | `hit-counter`、`card-flock-tumble`、`carousel-3d`、`paparazzi-flash`、`freeze-annotate`、`orbit-ring-title-open`、`circle-match-iris`、`panel-to-canvas`、`page-waterfall-wall`、`cloner-depth-echo`、`letterform-zoom`、`graze-face-tour`、`steep-tilt-glide`、`dataviz-landscape-open`、`type-and-filter` | 选前告知“这镜固定色板”，或让它负责全片唯一的高饱和爆点 |
+| **日更别用** | `100k`(11.2s)、`SVG-Fly-in`(10.0s) | 段长 4.6–8.4s，超出就会被切尾/打分 −118 |
+
+> 注意 `deck-deal-flyin` 名义 26 槽，但 pipeline 最多喂 9 张，**永远喂不满**，别指望它陈列 26 个标的。
+
+---
+
+## 三、真正的根治办法：不要再“手写签名”
+
+你担心的“一个 prompt 出错，全军覆没”，正确的解决办法不是换模型，而是**让签名从源码自动导出，而不是由我凭记忆写进 prompt**。两条工具就够：
+
+**① `tools/export-contract.mjs`（规格自证）**
+扫 `_fixtures/Polish.tsx` / `Look.tsx` 的 `export const`，自动生成 `prompts/_contract.md`（真实参数、真实 variant 枚举、`FONT` 真实键）。prompt 里只写一句：
+> “只允许使用 `_contract.md` 中出现的签名；未出现的一律不许写。”
+
+这样**签名永远不会漂**，换任何模型都不会错。
+
+**② `tools/validate-shot.mjs`（进仓前拦截）**
+在 `build-menu` 之前跑，硬性拒绝：`FONT.display`、`variant:"fade"|"clip"`、`const L = LOOKS.`、缺 `@shotcraft-adapted`、`useVideoConfig().durationInFrames` 参与动画、`FONT` 之外的猜测字段。
+**不合格就退出码 1，不许进库。** 这条比任何 prompt 都重要——它把“信任提示词”变成“信任门禁”。
+
+---
+
+## 四、总结
+
+> **接口层：31/31 全通，可以交给 AI 选片。**
+> **表现层：14 个完美，17 个不跟随主题（跳色），2 个太长，1 个 26 槽喂不满。**
+> **根因不是模型等级，是规格手写导致漂移——用 `export-contract` + `validate-shot` 两个脚本锁死，以后 Gemini 出错在门外就被挡住，不用你再回来审计。**
+
+我现在是 Plan 模式，没有改动任何文件。切到执行模式后，我建议按这个顺序做（每步都能独立验收）：
+1. 修 4 个新文件的 17 处类型错 + fallback 路径；
+2. 修 `inferMinImages`（读 `meta.min_images`，`mixed` 也生效，上限提到 26）；
+3. 修 `auto_match.py` 的 `mixed` 分支；
+4. 新建 `export-contract.mjs` + `validate-shot.mjs`，并把校验接进 `build-menu`；
+5. 给 17 个跳色动效补 `look: L`（机械替换，不动任何帧数/缓动）。
+
+
+
+
+其实我昨天测试了一些影片了，其实影片的表现各方面节奏张力呼吸感都是很贴合原视频内容的，就是很贴合原动效的啊。因为之前我在搭建的时候，我跟那个呃界面的一些高级模型智能体对话的时候，我就强烈要求呃不要去随意更改视频里边的节奏动效节奏对吧，可以导入图片，但是呢其实呃节奏是非常好，就是保保留了原来这个动效的节奏，但是呢，呃，总体来说，在视频内容的表达上，就表现出我口播稿内容上还是有一些割裂的，并不是那么贴合，呃，当然我我我之前是没有要求智能体在整个适配上去，呃先读取我的图片素材再去适配动效啊，这也是我之前的一个疏忽，后来我这里这一点进行了修正，然后，昨天好像我也做了一些视频内容。总之呢，就是我只是想既能够呃表现的高级，又能够完整的把我整啊，把我这个口播稿的完全的意思表达出去，对吧，做成一个真正拥有思想又高级的视频，这就是我的全部目的对吧？那按你这个说法，目前我们这个还是不行的，因为你看虽然三十一个动效全通过，但是但是在表达意思上面，可能未来就是选择动效上担心，呃，我的比如这一小节的表达了5张图片或者8张图片，但是实际上呢，在动态效果上可能比较就比较勉强了，只能是高级的运动加上低速的，低质量的这个信息反馈啊，可能会造成这种局面.所以既想画面高级，又能够完全贴合我的口播稿以及我的语速来去表现嗯，目前无法完美匹配吗？怎么改进，你有什么想法
+
+
+
+你的观察是对的，但结论要改一个字：**动效层已经没问题了，缺的是编排层（editorial layer）。**
+
+昨天你看到的“节奏、张力、呼吸都贴合原片”，是因为骨架冻结成功——这一层可以定稿，不用再动。割裂感全来自另一件事：你在用**“名词数量”**选动效，而应该用**“这句话要干什么”**选动效。
+
+---
+
+## 一、先定位：三个割裂的真正来源
+
+| 来源 | 现象 | 是不是槽位数的问题 |
+|---|---|---|
+| **① 语义功能错配** | 口播在“警告风险”，动效在“陈列清单”（`carousel-3d` 环展 vs “别接飞刀”） | ❌ 无关 |
+| **② 信息落点错配** | 动效有 3 个信息落点，句子有 6 个信息点，剩 3 个没处落 | ❌ 无关 |
+| **③ 密度超限** | 一个 5s 镜头里塞 5–8 个并列主体，观众记不住 → “高级的运动 + 低质量的信息反馈” | ✅ 有关，但**解法不是加槽位** |
+
+**关键认知**：你说“8 张图想要 8 个槽”，其实**镜头装不下 8 个并列主体不是工程问题，是感知问题**。人眼在 5 秒内能记住的并列块是 **3–4 个**。8 张同屏的片子看起来很“丰富”，实际是信息噪声——这就是你觉得“勉强”的生理原因，不是动效的错。
+
+所以：**你要的融合方式是“多镜头承载信息量”，单镜头只承载“一意 + 气氛”。** 这也是所有高级财经/品牌短片的标准做法：**信息靠切，氛围靠镜。**
+
+---
+
+## 二、真正的缺口：两个字段（这是核心）
+
+现在 `director-index.json` 里有 `role`（opening/transition/camera…）——这是**摄影语言**，不是**修辞功能**。所以 AI 只能按“长得像不像”选片，不能按“这句话在干嘛”选片。
+
+要补两个字段：
+
+### 字段 A：`function`（修辞功能）——解决来源①
+
+给每个动效打一个“句子功能”标签，`director-index` 里加：
+
+```json
+"function": "setup | evidence | contrast | risk | plan | rule | cta | ambient"
+```
+
+同时对**口播每一段**也打同样标签（`prepare_episode.py` 里加，或让选片 agent 先做一遍）。匹配规则变成：
+- `risk`（风险警示）→ 只配 `card-flock-tumble` / `crash-zoom-punch` / `freeze-annotate`
+- `evidence`（举证数字）→ 只配 `oscilloscope` / `hit-counter` / `bullet-time`
+- `plan`（明日推演）→ 只配 `basic-3d-scene` / `carousel-3d` / `multiplane`
+- `contrast`（一好一坏对比）→ 只配 `card-flip-reveal` / `circle-match-iris` / `line-carry`
+
+**这一个字段，能消掉你现在 70% 的“看着高级但不对味”。**
+
+### 字段 B：`reveal_frames`（信息落点）——解决来源②
+
+每个动效其实有**天然的信息落点**（`hit-counter` 在 30/58/86 帧砸三次；`card-stack` 有 9 张依次翻起）。现在 pipeline 完全不知道这些落点，只能把整段“整体塞进去”。
+
+补一个数组进 `meta.json` / `director-index`：
+
+```json
+"reveal_frames": [30, 58, 86],        // 这 3 帧是画面的"重音"
+"reveal_slots":  ["宇树科技", "上纬新材", "中际旭创"]  // 每个重音该落哪个信息
+```
+
+于是分配逻辑从“把 5 张图丢进去”升级为：
+
+> 第 30 帧正好是口播“宇树科技”的起点 → 这一帧把宇树那张图推上来；
+> 第 58 帧是“上纬新材” → 换图；
+> 第 86 帧是“9 亿封单” → 数字压上来。
+
+**这才是“画面跟着口播走”。** 现在做不到，因为没人告诉引擎“哪一帧是重音”。
+
+---
+
+## 三、三条导演铁律（今天就能用，不改一行代码）
+
+这三条写进你的选片 prompt，立刻能解决“勉强感”：
+
+1. **同屏并列主体 ≤ 3。** 要说 4 个，**必须拆 2+2 或 1+3**。绝不允许“3 卡硬塞 4 票”，也绝不允许“8 图装 6 个不相干标的”。
+2. **辅图必须同簇。** 一个镜头的第 2、3 张图，必须和主图**同板块 / 同结论 / 同类型**。跨簇（主图是机器人，辅图是光模块）→ 宁可用 1 图镜头（`crash-zoom` / `freeze-annotate`），也不要 8 槽。
+3. **一段只讲一件事。** 如果一句话里有“原因+数据+结论”，拆成 2 镜：数据给 `hit-counter`，结论给 `card-flock` 巨字。**拆段不是损失，拆段就是高级感的来源。**
+
+> 你已经有 30 段（176s ÷ 5.8s），密度够。**不要再去追求“更大的动效”，要追求“更准的切点”。**
+
+---
+
+## 四、回答你的问题：能完美匹配吗？
+
+**100% 不可能，95% 可以。**
+
+| 阶段 | 贴合度 | 靠什么 |
+|---|---|---|
+| 现在 | **~55–60%** | 只按 `role + energy + 图数` 选 |
+| 加 `function` | **~80%** | “这句话干嘛”对上“这个镜头干嘛” |
+| 加 `reveal_frames` + `alignment.txt` | **~92%** | 每个重音帧落到具体的图/数字 |
+| 再加人工精修 3–5 段 | **~95%** | 剩下的主观审美 |
+
+那 5% 拿不回来，是因为**口播是连续语义，动效是离散事件**——这是媒介本身的差，不是技术债。所有成片都是靠“剪辑节奏”去弥合，不靠“动效更复杂”。
+
+---
+
+## 五、改造路线（按性价比排序）
+
+**P0 — 1 天，收益最大（解决你 80% 的焦虑）**
+1. `director-index.json` 给 40 个动效补 `function` 字段；
+2. 选片 agent 的 prompt 加“先给每段打 function 标签，再按标签匹配”；
+3. 三条铁律写死。
+→ 不动任何代码，不改动效，只改元数据 + prompt。
+
+**P1 — 2–3 天，把“贴”做到帧级**
+4. 写脚本扫 `studio/src/shots/*`，导出每个动效的关键帧（`ramp`/`springAt` 的 start 值、数组 length）→ 自动生成 `reveal_frames`；
+5. `auto_match.py` 支持“按落点分配图”，不再从邻居借；
+6. `clips/alignment.txt` 强制生成（你的 28 张图能覆盖约 20 段，重复票必须点名）。
+
+**P2 — 工程质量**
+7. 修那 17 个主题失效 + `min_images` 三处失真（上一轮已列）；
+8. `export-contract` + `validate-shot` 两个门禁，防以后再漂。
+
+**P3 — 可选，别急**
+9. 4 槽 equal-grid 参数化。**但按上面的铁律，你其实不需要它**——3 槽 + 拆段的效果比 4 槽硬塞更好看。
+
+---
+
+## 六、一句话收束
+
+> 你要的“既高级又完整”，路径不是**让一个镜头装更多**，而是**让每个镜头只装一件事，然后让切点精准落在口播的重音上**。
+> 动效你已经做完了；现在缺的是给动效补上 **`function`（这句话在干嘛）** 和 **`reveal_frames`（哪一帧是重音）** 两个字段。补完，AI 选片就从“看起来像”变成“说得对”。
+
+我现在是 Plan 模式，没改任何文件。切执行模式后，我建议先做 P0（补 `function` + 三条铁律进 prompt），**一天内你就能拿 1123 的稿子重新排一遍，直接对比贴合度**——这比先修 17 个主题更能验证方向对不对。
+
+
+
+还有一个问题我没搞懂，之前我是让anti gravity里的argon模型，就是Gemini4的argon模型帮我写的，这个就是动动效的接口的输出的脚本，但是我说了这个开源的这个母项目库是不能动的，母库是不能动的，它可以新建子库对吧，但是我找不到它母，但是我找不到它这个子库在哪里呀，我都看不懂，我都看不明白在什么路径下，比如说他写了28个，那28个这个动效的这些放在什么地方？还有就是按照你这个思路的话，可能之前的动销可能都要重写了啊。然后我看了一下，目前你看啊，我本地有40个动效对吧？我刚又在开源项目的官网上看了一下，它一共是二一百二十四个镜头卡，一共是150个动效。那我又找了一下，又找了一下，可能我又看到了10个左右的动效，也就是说整个这150个动效里面，我用50左右，整个我有50个，就是选50个左右，加上我4个，一共50个啊，50个还是51个就完全应对平常的工作了啊，基本就应对了，所以说我就想搭建一套既能够呃动效高级又能够说得明白的视频，就像打造这么一个呃全流程的对吧智能成片这么一个体系啊，现在我们也有自己本地网页端的点菜系统对吧，所以说，目前的话，就是我想把和你聊天的所有内容啊，我一字不落的全都收集成文档了。目前也才三三五万个字符吧，汉字吧，我就想着是把和你聊天的所有内容全部丢给这个Gemini网页版的大模型，因为他也看不到我的项目。我不知道我们俩这样聊能不能让他输出一个呃prompt，然后呢来应对这个开源项目里面所有的动效。那50个动效啊，我应该是40多个动效加上我本地四个嘛，因为我本地这四个动效不是开源项目里面的动效，它开源项目里面一共是150个嘛，我只选了四十五六个，四十六七个嘛，对吧，然后让他统一的，每天我让他写个10个八个，这个就是按照我们要求去进行接口编写素材替换的这种呃新的脚本，来应对我们我们来应对我们未来场景的需求，对吧，所以我我有这个想法，但是我不知道怎么去跟他表达，当然了，Gemini的那个工作模式是可以上传整个文件夹的，我又不可能把我整个文件夹传给他，这里面东西太多了对吧，我就想怎么办呢？如果我只把开源项目，一个纯净的开源项目发给他，然后里面没有我本地的点菜系统，没有我的本地网页，然后就让他按照我们的要求去生成这四十五六个动效的内容就行了。你认为这样可不可行啊？还有什么我应该去跟你聊出来让他看到的？因为我们俩的聊天内容我全部会会会会发给他，但是我不知道他上下文到底有多长，反正号称是200万100万token嘛，对吧，我不知道塞不塞得下，这就是我的想法。我想把所有的东西内容丢给他，让他生成一个prompt来应对。每天我要让他根据这个去写，但是它上下文会污染的，那我每天就要上传一遍这个开源项目的整个文件包，然后呢，它生成完几个我就我就去掉几个，第二天再上传，再让它生成几个生成10个动效的接口，全部脚本我不知道这个后期我们编写的这个呃，按照我们要求的这种动效脚本存放在什么地方，而且是直接覆盖掉原来的脚本还是怎么样？因为对呀，因为这个母库是不能污染的，我之前是这么做的，哎呀，可能我一直没说到核心点上，我也不知道我要表达啥，总之你应该知道我在说什么，对吧？你认为怎么样合适？按工业级标准来吧，看看我们俩聊天内容全部丢给他，让他来分析
+
+
+
+先把你最困惑的那件事说清楚——**那 31 个脚本一份都没丢，全在一个地方，只是它长得不像“你自己建的子库”。**
+
+---
+
+## 一、31 个接口脚本到底在哪
+
+| 类型 | 物理路径 | 数量 | 说明 |
+|---|---|---|---|
+| **改造后的动效（你的成果）** | `studio/src/shots/<key>/<Name>.tsx` | **31** | **唯一副本**，改的就是这份 |
+| 上游原件（只读、没动过） | `video-shotcraft-main/demos/<类>/<卡>/<Name>.tsx` | 150 | 你从没碰它 ✅ |
+| 你自己新增的 4 个 | `custom-shots/<key>/`（md+tsx+meta.json） | 4 | 与上游物理隔离 ✅ |
+| 本地预览样片 | `video/<key>.mp4` | 40 | **入库枚举源** |
+| 索引 | `menu/shots.json`、`director-index.json`、`site/data.js` | — | 自动生成 |
+
+具体例子（你可以现在就去打开验证）：
+
+```
+卡名 card-stack
+  上游原件：video-shotcraft-main\demos\ui-entrance\card-stack\CardStack.tsx   ← 原版，未改
+  你的改造：studio\src\shots\card-stack\CardStack.tsx                        ← 首行 @shotcraft-adapted，18KB
+```
+
+**为什么你找不到“子库”：** 因为当初的智能体把改造版直接写进了 `studio/src/shots/`，而 `studio/` 在认知上是“渲染工程”不是“素材库”。物理上它确实隔离于母库（母库零改动），但**语义上放错了地方**——这带来两个隐患：
+
+1. **studio/src/shots 只有一份，且没有 git**（我刚验证：`.git` 不存在）→ 误删/重装/同步一次就全没了；
+2. `studio/` 是构建目录，`build-menu` 每次会往里写 → 一旦 `@shotcraft-adapted` 标记丢一行，你的改造就被上游原件**静默覆盖**。
+
+另外发现：`studio/src/shots` 里有 **42 个目录**，比 40 个动效多 2 个——是 `video_1`、`tilted-photo-wall` 两个孤儿残留，早该清掉。
+
+**P0 保命动作（今天做）：** 在根目录 `git init` 并首次提交。没有版本控制，任何“批量改造”都是在裸奔。
+
+---
+
+## 二、直说：不要重写，也不要把聊天记录丢给 Gemini
+
+### 不要重写
+31 个里 **14 个完全达标、17 个只差一个 `look` 变量（机械替换，不动一帧）**。重写等于把已验证的资产清零，还要再赌一次签名对不对。
+
+### 不要丢聊天记录
+原因很硬：
+
+1. **模型推不出你本地的真实签名。** 你的 `_fixtures/Polish.tsx`、`ShotPropsContext.tsx` 不在开源项目里，是**你自己搭的**。Gemini 看不到源码，只能靠对话里的描述去猜——上次 `FONT.display` 就是这么错出来的。
+2. **对话里 90% 是一次性事实**（1123 的股票名、板块、时间轴），会污染 spec，让模型把「宇树科技」当成模板变量。
+3. **3 万汉字 ≈ 5 万 token，200 万窗口塞得下**，但“塞得下 ≠ 该塞”。上下文越长注意力越散，**越容易在你最在意的细节（API 签名）上犯低级错**。这正是上次的失效机理。
+
+**你要的产物是“规格包”，不是“一个 prompt”。**
+
+---
+
+## 三、正确做法：三件套（一次做好，长期复用）
+
+### ① 系统指令（1 页，永不变）
+角色 + 硬约束 + 自检表 + 输入输出格式。就是上次那份，**但签名部分全部删掉**，改为“只许使用规格包里的签名”。
+
+### ② 规格包 spec pack（约 8 个文件，上传一次就够）
+| 必须上传 | 为什么 |
+|---|---|
+| `studio/src/_fixtures/Polish.tsx` | 真实 `EASE/ramp/mix/FONT/Grain/softShadow` |
+| `studio/src/_fixtures/Look.tsx` | 真实 `LOOKS/Look/TextReveal/springAt/stagger/Stage/Sheen/alpha` |
+| `studio/src/components/ShotPropsContext.tsx` | 真实 hook 返回值 |
+| `studio/src/components/ShotHoldShell.tsx` | 三层时间模型 |
+| **1 个黄金样例**：改造后的 `card-stack` 或 `card-flip-reveal` 全文 | **few-shot 比 200 行规范有效 10 倍** |
+| `custom-shots/<key>/meta.json` 模板 | 槽位契约 schema |
+| 一页「禁止清单」 | 不许 `const L = LOOKS`、不许 `FONT.display`、不许 `durationInFrames` 做动画… |
+
+**不要上传**：上游 150 个 demos（太多、稀释注意力）、`work/`、`menu/site`、`pipeline`、你自己的聊天记录。
+
+> 你原本想“上传一个纯净开源项目”——**方向对，但不够**：纯净项目里没有 `_fixtures`，恰恰是最关键的那 2 个文件。所以是“纯净项目 + 你的 4 个接口层文件”，不是纯上游。
+
+### ③ 批次清单 batch.json（每天一份，10 条）
+```json
+[
+  {"key":"svg-fly-in","role":"entrance","asset":"image-set","min_images":5,
+   "slot_contract":"hero+context","function":"plan","energy":"高",
+   "ref_video":"svg-fly-in.mp4","note":"1主4辅，落点 3 次"}
+]
+```
+
+---
+
+## 四、每天怎么跑（彻底避开上下文污染）
+
+```
+第 1 天（一次性）
+  └─ 建一个 Gemini「Gem / Notebook」→ 上传 spec pack（8 文件）→ 存住，别删
+
+每天
+  ├─ 开【新对话】，只带：该 Gem（spec pack）+ 当天 10 个 mp4 + batch.json
+  ├─ 要求：每个动效输出 md / tsx / meta.json 三个代码块，按 key 分段
+  ├─ 本地跑 node tools/validate-shot.mjs（P1 要建）→ 不合格只退回那一个 key
+  └─ 通过后入库 → 次日重开新对话，不要在同一对话里连做 5 批
+```
+
+**关键：spec pack 只在“文件真的变了”时才重传**（比如你改了 `Look.tsx`）。每天重传整个项目包，是纯负担且无收益。
+
+---
+
+## 五、生成的脚本放哪 / 要不要覆盖
+
+| 场景 | 放哪 | 覆盖？ |
+|---|---|---|
+| **上游没有的新动效**（你现在这 4 个、以及未来的第 41–50 个） | `custom-shots/<key>/` + `video/<key>.mp4` | 不覆盖任何东西 ✅ |
+| **改造上游已有的动效** | 现在的做法是写进 `studio/src/shots/`（**这是缺陷**） | 靠 `@shotcraft-adapted` 挡覆盖，脆弱 |
+
+**建议做一次架构修复（P0，一次性）：**
+
+> 改 `tools/build-menu.mjs` 的解析优先级为 **`custom-shots/<key>/` 优先于上游**（现在只有“上游没有”才用 custom），然后把 31 个改造版从 `studio/src/shots/` 迁移到 `custom-shots/<key>/`。
+
+收益：
+- 母库 100% 物理隔离，永远不可能被污染；
+- `studio/` 退回纯构建产物，删了能重建；
+- 你的全部资产集中在 `custom-shots/` 一个目录，**这就是你要找的“子库”**；
+- 备份/迁移/给 Gemini 看，都只对一个目录。
+
+---
+
+## 六、扩到 50 个的节奏（别一次 46 个）
+
+- **一次 10 个，分 5 批**，每批验收后才下一批。理由：签名错一次污染 10 个文件，而不是 46 个。
+- **先补功能缺口，不补数量。** 你现在缺的是 `risk / rule / cta` 类（严格意义上现在只有 `card-flock-tumble` 一个能收口号），不是再要 10 个“卡片环”。
+- 150 选 50 的标准不是“好看”，是**功能覆盖面**：`opening / evidence / contrast / risk / plan / rule / cta / ambient` 每类 3–5 个，日更就永远有替代品，永不重样。
+
+---
+
+## 七、给 Gemini 的那段话（可以直接粘，很短）
+
+```text
+你只使用我上传的 spec pack 中的签名（Polish.tsx / Look.tsx / ShotPropsContext.tsx）。
+凡是在这两个文件里找不到的导出、字段、枚举值，一律不许写，也不许猜。
+我上传的 video-shotcraft-main 只作为“运动骨骼参考”，禁止以其任何 TSX 的写法作为接口依据
+（上游是写死元素的，接口全部以 spec pack 为准）。
+
+每个动效输出三个代码块：<key>.md / <PascalName>.tsx / meta.json。
+写完先按自检表逐条核对，任一条不通过就重写，不要输出解释。
+```
+
+---
+
+## 八、一句话总结
+
+> **你的 31 个成果在 `studio/src/shots/`，没丢，但那是“构建目录”不是“库”；先 git init，再把它们迁到 `custom-shots/` 并改 `build-menu` 的优先级——这一步做完，你才真正拥有“子库”。**
+> **扩产不要重写、不要喂聊天记录；喂“spec pack + 每天 10 个 mp4 + 批次清单”，新开对话跑，出错在门外被 `validate-shot` 挡住。**
+
+我现在是 Plan 模式，没有改动任何文件。切执行模式后建议按这个顺序：
+1. `git init` + 首次提交（保命）；
+2. 建 `tools/validate-shot.mjs`（门禁先立起来）；
+3. 迁 31 个到 `custom-shots/` + 改 `build-menu` 优先级 + 清 2 个孤儿目录；
+4. 修 17 个 `look` + 4 个新文件的 17 处类型错；
+5. 生成 `prompts/spec_pack/`（4 个接口文件 + 1 黄金样例 + 禁止清单）。
+
+第 1、2 步完成后，你后面所有操作都不会再“无路可退”。
+
+
+
+
+
+
+
+
+

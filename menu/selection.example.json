@@ -1,0 +1,15 @@
+{
+  "episode": "ep01-example",
+  "fps": 30,
+  "resolution": "1920x1080",
+  "note": "每天只改这个文件，或直接把 key 传给 node menu/pick.mjs",
+  "shots": [
+    { "key": "orbit-ring-title-open", "slot": "opening" },
+    { "key": "card-stack", "slot": "section-1 entrance" },
+    { "key": "circle-match-iris", "slot": "transition-1" },
+    { "key": "multiplane", "slot": "camera" },
+    { "key": "freeze-annotate", "slot": "emphasis" },
+    { "key": "line-carry-transition", "slot": "transition-2" },
+    { "key": "flying-words", "slot": "outro" }
+  ]
+}

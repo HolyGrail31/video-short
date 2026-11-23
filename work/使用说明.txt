@@ -1,0 +1,67 @@
+Analyzed library.json:L1
+Analyzed shots.json:L1-45
+Analyzed meta.json:L1-45
+Ran check upstream gallery directory
+
+沙盘推演已完成，确认全程**零修改 `video-shotcraft-main/` 上游源码**，仅升级本地菜单构建链路与可视化点菜系统。即将更新以下模块：
+
+- [tools/build-site.mjs](file:///d:/video-shotcraft/tools/build-site.mjs) 与 [tools/build-menu.mjs](file:///d:/video-shotcraft/tools/build-menu.mjs)：打通一条命令同步刷新 `shots.json` / `index.md` / `data.js`，支持未来直接放入新 MP4 自动入库扩容并去除 `36` 硬编码；
+- [menu/pick.mjs](file:///d:/video-shotcraft/menu/pick.mjs)：修复 `--file` 绝对路径问题，新增 `.txt` 清单解析并透传镜头序号与口播备注；
+- [menu/site/](file:///d:/video-shotcraft/menu/site)（`index.html` / `styles.css` / `app.js`）与根目录 [index.html](file:///d:/video-shotcraft/index.html)：补齐顺序编号、编排排序抽屉（拖拽/调序/口播备注/+1复用/导入清单）、高清放大与 `0.5x` 慢放预览、一键“复制给智能体”及中文搜索；
+- [AGENTS.md](file:///d:/video-shotcraft/AGENTS.md)：同步最新使用与扩容规范。
+
+开始后台写入并执行全量验证。
+
+Edited build-site.mjs
+Edited build-menu.mjs
+Edited pick.mjs
+Created index.html
+Edited index.html
+Edited styles.css
+Edited app.js
+Edited AGENTS.md
+Ran run build and end-to-end verification
+Ran verify all relative site asset paths
+
+✅ 架构修改已闭环并应用，全链路实测零报错、零断链，且上游 `video-shotcraft-main/` 源码保持 **0 修改**。
+
+---
+
+### 一、交付清单与验证结果
+
+| 验证项 | 结果 |
+|---|---|
+| `node tools/build-menu.mjs` 一键同步构建 | ✅ 36 个镜头全部唯一解析，同步产出 [shots.json](file:///d:/video-shotcraft/menu/shots.json)、[index.md](file:///d:/video-shotcraft/menu/index.md)、[data.js](file:///d:/video-shotcraft/menu/site/data.js) |
+| 从 `menu/site/` 出发的 108 条相对路径（36×视频/镜头卡/TSX） | ✅ 全部物理存在，**0 断链** |
+| `node --check` 静态语法检查（`app.js` / `data.js`） | ✅ 通过 |
+| [pick.mjs](file:///d:/video-shotcraft/menu/pick.mjs)（命令行 / 复用同镜头 / 相对 & 绝对路径 JSON / TXT / `--json`） | ✅ 全部通过，顺序编号与口播备注完整透传 |
+| `video-shotcraft-main/` 上游只读审计 | ✅ 修改文件数：**0** |
+
+---
+
+### 二、日常怎么用（3 步点菜出片）
+
+1. **双击打开菜谱**：直接双击根目录 [index.html](file:///d:/video-shotcraft/index.html)（会自动进入 [menu/site/index.html](file:///d:/video-shotcraft/menu/site/index.html)，无需启动服务器、不依赖外网）。
+2. **看片点菜 + 排顺序**：
+   - 滚动即自动静音循环播放（离屏自动暂停不卡顿）；单击画面可暂停，**双击视频或点右上角「放大」**可开高清大屏并支持 **`0.5×` 慢放** 细扒节奏；
+   - 按角色筛选或中英文搜索（如“转场 / 多图 / 3d”），点左上角打勾即显示顺序标号 `#1 #2 #3`；
+   - 点底部悬浮栏左侧计数区展开**「本期分镜编排」抽屉**：可拖拽或点 `↑ ↓` 调序、给每个镜头写一句口播段落备注、点 `+1` 复用同一个转场；也支持顶栏「导入清单」还原历史 `.json` / `.txt`。
+3. **一键交给智能体**：
+   - 点底部主按钮 **「复制给智能体」**，直接粘贴进对话再附上你的口播稿和素材路径；
+   - 或点 **「下载 JSON」/「下载 TXT」**，让智能体运行 `node menu/pick.mjs --file <文件路径>` 精准拿到那 5–6 个镜头的 `.md` + `.tsx` 路径，复制到当期工程做**纯内容替换**，锁死全部帧数、缓动、错峰与呼吸感。
+
+---
+
+### 三、未来怎么扩容动效库？（极简两步）
+
+本地 `video-shotcraft-main/` 里已经内置了 **124 张镜头卡 / 150 个动效风格**，以后你想再往菜单里加新动效（比如更多图片/3D/转场）：
+
+1. 把新挑选的样片放入 `video/<style-key>.mp4`（文件名与上游 `gallery/api/library.json` 的 `style.key` 保持一致）。
+2. 在根目录运行一条命令：
+   ```bash
+   node tools/build-menu.mjs
+   ```
+   - 即使你暂时没去写 [menu/meta.json](file:///d:/video-shotcraft/menu/meta.json)，脚本也会自动从上游匹配 `tsx` / `card_md` / 帧数 / 中文描述并按分类自动归位，同时刷新网页 [data.js](file:///d:/video-shotcraft/menu/site/data.js)，刷新浏览器立即可见。
+   - 如需精修中文替换提示或分类，随时在 [menu/meta.json](file:///d:/video-shotcraft/menu/meta.json) 补一条再跑一遍同一条命令即可；若未来官网上线了本地库里还没有的新动效，只需同步更新 `video-shotcraft-main/` 文件夹后重跑该命令。
+
+相关变更入口：[tools/build-menu.mjs](file:///d:/video-shotcraft/tools/build-menu.mjs)、[tools/build-site.mjs](file:///d:/video-shotcraft/tools/build-site.mjs)、[menu/pick.mjs](file:///d:/video-shotcraft/menu/pick.mjs)、[menu/site/index.html](file:///d:/video-shotcraft/menu/site/index.html)、[menu/site/app.js](file:///d:/video-shotcraft/menu/site/app.js)、[menu/site/styles.css](file:///d:/video-shotcraft/menu/site/styles.css)、[AGENTS.md](file:///d:/video-shotcraft/AGENTS.md)。随时欢迎做交叉审计。

@@ -1,0 +1,188 @@
+{
+  "basic-3d-scene": {
+    "role": "camera",
+    "asset": "image-set",
+    "hint": "把 3D 空间里的卡片换成你的图片/页面，保留相机飞行"
+  },
+  "beat-step-list-theme-cycle": {
+    "role": "typography",
+    "asset": "text",
+    "hint": "替换逐个上浮的词条与主题色，保留节拍步进"
+  },
+  "bezier-source-converge-merge": {
+    "role": "data",
+    "asset": "icons",
+    "hint": "替换四个来源节点/图标与汇聚标签"
+  },
+  "bullet-time-freeze-orbit": {
+    "role": "data",
+    "asset": "data",
+    "hint": "替换数据面板/图表与数字，保留冻结环绕"
+  },
+  "card-flip-reveal": {
+    "role": "transition",
+    "asset": "image-set",
+    "hint": "替换正反面图片/功能卡，保留 Y 轴翻面"
+  },
+  "card-flock-tumble": {
+    "role": "transition",
+    "asset": "image-set",
+    "hint": "替换卡面图片与结尾大字"
+  },
+  "card-stack": {
+    "role": "entrance",
+    "asset": "image-set",
+    "hint": "替换一摞卡片图片，保留叠放与扇形展开"
+  },
+  "carousel-3d": {
+    "role": "entrance",
+    "asset": "image-set",
+    "hint": "替换环形卡片图片，保留整圈旋转"
+  },
+  "circle-match-iris": {
+    "role": "transition",
+    "asset": "image",
+    "hint": "替换前后两张图/两个场景，保留圆形虹膜对位"
+  },
+  "cloner-depth-echo": {
+    "role": "entrance",
+    "asset": "image",
+    "hint": "替换单张主图，保留克隆纵深残影"
+  },
+  "crash-zoom-punch": {
+    "role": "camera",
+    "asset": "image",
+    "hint": "替换目标图片/页面，保留急推与落点",
+    "tsx": "demos/camera/crash-zoom-punch/CrashZoomReal.tsx"
+  },
+  "cursor-flyover": {
+    "role": "ui",
+    "asset": "page",
+    "hint": "替换页面截图与四角重点区域，保留光标飞行"
+  },
+  "dataviz-landscape-open": {
+    "role": "opening",
+    "asset": "data",
+    "hint": "替换数据标签与光带景观，保留推进感"
+  },
+  "deck-deal-flyin": {
+    "role": "entrance",
+    "asset": "image-set",
+    "hint": "替换 26 张卡面图片/页面切片，保留发牌加速"
+  },
+  "doc-park-left-pill-deal": {
+    "role": "ui",
+    "asset": "page",
+    "hint": "替换文档截图、三枚 pill 与逐词字幕"
+  },
+  "draw-svg-trace": {
+    "role": "entrance",
+    "asset": "icons",
+    "hint": "替换描线图标/轮廓与揭示内容"
+  },
+  "exploded-view": {
+    "role": "camera",
+    "asset": "page",
+    "hint": "替换页面与拆解元素，保留爆炸拆解"
+  },
+  "flying-words": {
+    "role": "typography",
+    "asset": "text",
+    "hint": "替换关键词，保留透视隧道飞行"
+  },
+  "freeze-annotate": {
+    "role": "emphasis",
+    "asset": "image",
+    "hint": "替换定格图片与标注文字/箭头",
+    "tsx": "demos/rhythm/speed-ramp-freeze/FreezeAnnotateReal.tsx"
+  },
+  "glow-orb-ambient": {
+    "role": "ambient",
+    "asset": "ambient",
+    "hint": "替换环境色/光球颜色，不需要具体素材"
+  },
+  "graze-face-tour": {
+    "role": "camera",
+    "asset": "page",
+    "hint": "替换页面截图与悬浮文字，保留贴面巡游"
+  },
+  "hit-counter": {
+    "role": "emphasis",
+    "asset": "text",
+    "hint": "替换连击数字/反馈文字与颜色"
+  },
+  "integration-hub-map": {
+    "role": "entrance",
+    "asset": "icons",
+    "hint": "替换应用图标/logo 与连接光管"
+  },
+  "letterform-zoom": {
+    "role": "transition",
+    "asset": "mixed",
+    "hint": "替换巨型字母与下一场景，保留字腔穿越"
+  },
+  "line-carry-transition": {
+    "role": "transition",
+    "asset": "image",
+    "hint": "替换前后两个场景，保留线条引导换场"
+  },
+  "multiplane": {
+    "role": "camera",
+    "asset": "image-set",
+    "hint": "替换多层图片，保留三档视差",
+    "tsx": "demos/camera/depth-layer-moves/MultiplaneReal.tsx"
+  },
+  "neon-frame-forerun": {
+    "role": "entrance",
+    "asset": "page",
+    "hint": "替换页面/卡片与霓虹框颜色"
+  },
+  "neon-frame-orbit-drop": {
+    "role": "entrance",
+    "asset": "page",
+    "hint": "替换页面组件与霓虹框，保留环绕落位",
+    "tsx": "demos/ui-entrance/neon-frame-orbit-drop/NeonFrameForerunOrbit.tsx"
+  },
+  "orbit-ring-title-open": {
+    "role": "opening",
+    "asset": "image-set",
+    "hint": "替换 8 张 16:9 图片与标题"
+  },
+  "oscilloscope-stream": {
+    "role": "data",
+    "asset": "data",
+    "hint": "替换波形/数据轨迹与标签",
+    "tsx": "demos/data/chart-live-moves/OscilloscopeStreamV2.tsx"
+  },
+  "page-waterfall-wall": {
+    "role": "entrance",
+    "asset": "image-set",
+    "hint": "替换多张页面截图，保留瀑布墙滚动"
+  },
+  "panel-to-canvas": {
+    "role": "ui",
+    "asset": "mixed",
+    "hint": "替换面板/卡片与画布内容，保留材质化变形",
+    "tsx": "demos/interaction/canvas-materialize-moves/PanelToCanvasMaterialize.tsx"
+  },
+  "paparazzi-flash": {
+    "role": "emphasis",
+    "asset": "image",
+    "hint": "替换同一主体的不同裁切与关键数字"
+  },
+  "steep-tilt-glide": {
+    "role": "camera",
+    "asset": "page",
+    "hint": "替换长页面截图，保留 60° 侧掠"
+  },
+  "tilt-reveal": {
+    "role": "camera",
+    "asset": "page",
+    "hint": "替换页面/卡片，保留倾斜转正"
+  },
+  "type-and-filter": {
+    "role": "ui",
+    "asset": "page",
+    "hint": "替换搜索/筛选页面与结果卡"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "capcut_draft_dir": "C:/Users/loone/AppData/Local/CapCut/User Data/Projects/com.lveditor.draft",
+  "capcut_custom_draft_dir": "D:/Program Files (x86)/CapCut Drafts",
+  "jianying_draft_dir": "C:/Users/loone/AppData/Local/JianyingPro/User Data/Projects/com.lveditor.draft",
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "aspect_ratio": "16:9",
+    "default_theme": "warm_paper"
+  },
+  "paths": {
+    "studio_dir": "studio",
+    "work_dir": "work",
+    "pipeline_dir": "pipeline",
+    "menu_dir": "menu",
+    "assets_dir": "assets",
+    "chrome_executable": ".remotion/chrome-headless-shell/win64/chrome-headless-shell-win64/chrome-headless-shell.exe",
+    "ffmpeg_dir": "D:/AI/GPT-SoVITS-new/GPT-SoVITS-beta0217"
+  }
+}

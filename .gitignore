@@ -1,0 +1,30 @@
+# ===== 环境依赖与缓存 =====
+.remotion/
+node_modules/
+**/node_modules/
+**/__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+.env
+.env.*
+
+# ===== 不上传的目录（视频 / 静态素材 / 体外备份） =====
+/video/
+/assets/
+/studio/public/
+/自建动效/
+
+# ===== work/ 仅上传根目录下的 .txt 和 .md 文档，屏蔽所有子文件夹与音视频 =====
+/work/*
+!/work/*.txt
+!/work/*.md
+
+# ===== 兜底屏蔽所有音视频与压缩包 =====
+*.mp4
+*.mov
+*.wav
+*.mp3
+*.zip
+*.rar
+*.7z
