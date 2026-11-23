@@ -139,7 +139,7 @@ const hash = (n: number) => {
 
 export const HitCounter: React.FC = () => {
   const frame = useCurrentFrame();
-  const { hasCustomProps, hasMedia, anchorTitle, subtitle, kicker, bullets, metricValue, pickImage, pickBullet } = useShotAdapter(LOOKS.midnight);
+  const { look: L, hasCustomProps, hasMedia, anchorTitle, subtitle, kicker, bullets, metricValue, pickImage, pickBullet } = useShotAdapter(LOOKS.midnight);
 
   const dmgList = hasCustomProps
     ? [
@@ -185,7 +185,7 @@ export const HitCounter: React.FC = () => {
   const stripeShift = t * 2.2;
 
   return (
-    <AbsoluteFill style={{ overflow: 'hidden', fontFamily: FONT.sans, background: `linear-gradient(170deg, ${C.bg0} 0%, ${C.bg1} 55%, ${C.bg2} 100%)` }}>
+    <AbsoluteFill style={{ overflow: 'hidden', fontFamily: FONT.sans, background: `linear-gradient(170deg, ${L.bg[0]} 0%, ${L.bg[1]} 55%, ${L.bg[2]} 100%)` }}>
       {/* 背景：主光 + 斜纹（速度线的静态版）+ 网点 */}
       <div style={{ position: 'absolute', inset: 0, background: `radial-gradient(ellipse 60% 55% at 38% 30%, ${alpha('#6f8dff', 0.45)} 0%, ${alpha('#6f8dff', 0)} 70%)` }} />
       <div

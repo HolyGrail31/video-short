@@ -618,7 +618,7 @@ export const PhotoWall: React.FC = () => {
               maxHeight: openingFontSize * 2.35,
               overflow: 'hidden',
               textAlign: 'center',
-              fontFamily: FONT.display,
+              fontFamily: FONT.sans,
               fontSize: openingFontSize,
               fontWeight: 500,
               fontStyle: 'italic',
@@ -784,7 +784,7 @@ export const PhotoWall: React.FC = () => {
                     maxHeight: overlayFontSize * 2.3,
                     overflow: 'hidden',
                     textAlign: 'center',
-                    fontFamily: FONT.display,
+                    fontFamily: FONT.sans,
                     fontSize: overlayFontSize,
                     fontWeight: 500,
                     fontStyle: 'italic',
@@ -943,7 +943,7 @@ export const PhotoWall: React.FC = () => {
               {/* 详情主标题（自适应字号、最多两行、禁止溢出） */}
               <div
                 style={{
-                  fontFamily: FONT.display,
+                  fontFamily: FONT.sans,
                   fontSize: detailTitleSize,
                   fontWeight: 500,
                   fontStyle: 'italic',

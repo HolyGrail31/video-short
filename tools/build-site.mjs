@@ -25,10 +25,16 @@ export function buildSite() {
     if (!tsxAbs || !existsSync(tsxAbs)) problems.push(`${s.key}: missing ${s.tsx || "(unresolved tsx)"}`);
     return {
       key: s.key,
+      source: s.source || "shotcraft",
+      adapted: Boolean(s.adapted),
       card: s.card,
       role: s.role,
       category: s.category,
       asset: s.asset,
+      min_images: s.min_images ?? 0,
+      max_images: s.max_images ?? (s.min_images ?? 0),
+      slot_contract: s.slot_contract || null,
+      function: s.function || null,
       hint: s.hint || "",
       summary: s.summary || "",
       use: s.use || "",

@@ -31,7 +31,7 @@ import { LOOKS, TextReveal, alpha, type } from '../../_fixtures/Look';
 import { BRAND, PITCH, ShotcraftMark } from '../../_fixtures/Brand';
 import { useShotAdapter } from '../../components/ShotPropsContext';
 
-const L = LOOKS.aurora;
+const DEFAULT_LOOK = LOOKS.aurora;
 const DISPLAY = '"Avenir Next", "SF Pro Display", "Helvetica Neue", sans-serif';
 
 // ---------- 时间轴 ----------
@@ -45,6 +45,7 @@ const CY_OFF = 30; // 卡片群 / 收束点相对画面中心的下移（构图�
 
 // ---------- 背景：单色描边字墙 + 极光主光 ----------
 const Backdrop: React.FC<{ frame: number }> = ({ frame }) => {
+  const { look: L } = useShotAdapter(DEFAULT_LOOK);
   const up = interpolate(frame, [WALL_UP[0], WALL_UP[1]], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: EASE.out });
   const k = ramp(frame, CARD_OUT[0], CARD_OUT[1] - CARD_OUT[0] + 4, EASE.exit); // 收束：向心收 + 淡出
   const wallOp = up * (1 - k);
@@ -189,7 +190,7 @@ const PageBody: React.FC<{ seed: number }> = ({ seed }) => {
   );
 };
 const UiCard: React.FC<{ seed: number; title: string }> = ({ seed, title }) => {
-  const { hasCustomProps, hasMedia, pickImage, pickBullet } = useShotAdapter(LOOKS.aurora);
+  const { look: L, hasCustomProps, hasMedia, pickImage, pickBullet } = useShotAdapter(DEFAULT_LOOK);
   const displayTitle = hasCustomProps ? pickBullet(seed, title).slice(0, 14) : title;
   return (
   <div
@@ -251,6 +252,7 @@ const UiCard: React.FC<{ seed: number; title: string }> = ({ seed, title }) => {
 
 // ---------- 闪核：吸入到点同一帧的白热核 + 一层全屏微曝（6f 衰减；不画几何描边环、不加粒子） ----------
 const CoreFlash: React.FC<{ frame: number }> = ({ frame }) => {
+  const { look: L } = useShotAdapter(DEFAULT_LOOK);
   const t = frame - RING_T0;
   if (t < -1 || t > 14) return null;
   const a = t < 0 ? 0.4 : Math.exp(-t / 3.2);
@@ -386,7 +388,7 @@ const idleAt = (f: number) => {
 
 export const CardFlockTumble: React.FC = () => {
   const frame = useCurrentFrame();
-  const { hasCustomProps, anchorTitle, subtitle, kicker } = useShotAdapter(LOOKS.aurora);
+  const { look: L, hasCustomProps, anchorTitle, subtitle, kicker } = useShotAdapter(DEFAULT_LOOK);
   const heroWord = hasCustomProps && anchorTitle ? anchorTitle : 'CINEMATIC';
 
   // 巨字：14f snappy 从 1.22 砸到 1、字距同步收拢，之后极缓长大（不停在死帧上）

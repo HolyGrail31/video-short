@@ -11,7 +11,7 @@ import { LOOKS, Sheen, Stage, TextReveal, alpha, springAt, stagger } from '../..
 
 export const SVG_FLY_IN_DURATION = 300;
 const IMAGE_SLOT_COUNT = 5; // 0=主视觉Hero大窗，1..4=上下文飞入卡片辅图
-const FALLBACK_STATIC_IMAGE = 'images/placeholder.png';
+const FALLBACK_STATIC_IMAGE = 'textures/live/card1.png';
 
 // ============================================================================
 // 2. 原版默认配置（仅在 !hasCustomProps / !hasMedia 时使用）
@@ -959,7 +959,7 @@ export const SvgFlyIn: React.FC = () => {
                     by="word"
                     start={2}
                     each={3}
-                    variant="fade"
+                    variant="rise"
                     style={{
                       fontFamily: FONT.mono,
                       fontSize: 23,
@@ -1474,7 +1474,7 @@ export const SvgFlyIn: React.FC = () => {
 
                       <div
                         style={{
-                          fontFamily: FONT.display,
+                          fontFamily: FONT.sans,
                           fontSize: getAdaptiveFontSize(heroTitle, 34),
                           fontWeight: 800,
                           color: paperInk,

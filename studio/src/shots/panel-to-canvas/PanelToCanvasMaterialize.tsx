@@ -28,9 +28,7 @@ import { useShotAdapter } from '../../components/ShotPropsContext';
 
 export const PANEL_TO_CANVAS_MATERIALIZE_DURATION = 150;
 
-const L = LOOKS.sand;
-const ACC = L.accent; // 赤陶
-const NAVY = L.accent2; // 藏青（点缀：标签）
+const DEFAULT_LOOK = LOOKS.sand;
 
 // ── 面板几何 ──
 const PANEL_X = 1164;
@@ -100,14 +98,18 @@ const Avatar: React.FC<{ s: string; c: string; size?: number }> = ({ s, c, size 
   }}>{s}</div>
 );
 
-const Tag: React.FC<{ s: string }> = ({ s }) => (
+const Tag: React.FC<{ s: string }> = ({ s }) => {
+  const { look: L } = useShotAdapter(DEFAULT_LOOK);
+  return (
   <span style={{
-    ...type(20, 650, { caps: true }), color: NAVY, padding: '6px 12px', borderRadius: 99,
-    background: alpha(NAVY, 0.09), border: `1px solid ${alpha(NAVY, 0.16)}`, whiteSpace: 'nowrap',
+    ...type(20, 650, { caps: true }), color: L.accent2, padding: '6px 12px', borderRadius: 99,
+    background: alpha(L.accent2, 0.09), border: `1px solid ${alpha(L.accent2, 0.16)}`, whiteSpace: 'nowrap',
   }}>{s}</span>
 );
+};
 
 const CheckBox: React.FC<{ frame: number; at: number | null }> = ({ frame, at }) => {
+  const { look: L } = useShotAdapter(DEFAULT_LOOK);
   const checked = at !== null && frame >= at;
   const pop = at === null ? 0 : springAt(frame, at, { damping: 11, stiffness: 300 });
   const draw = at === null ? 0 : ramp(frame, at + 1, 7, EASE.out);
@@ -115,8 +117,8 @@ const CheckBox: React.FC<{ frame: number; at: number | null }> = ({ frame, at })
     <div style={{
       width: 36, height: 36, borderRadius: 10, flex: 'none', boxSizing: 'border-box',
       border: checked ? 'none' : `2px solid ${alpha(L.ink, 0.22)}`,
-      background: checked ? `linear-gradient(180deg, #d4673e, ${ACC})` : L.surface,
-      boxShadow: checked ? `inset 0 1px 0 rgba(255,255,255,0.3), 0 3px 8px -3px ${alpha(ACC, 0.7)}` : `inset 0 1px 2px ${alpha(L.shadow, 0.08)}`,
+      background: checked ? `linear-gradient(180deg, #d4673e, ${L.accent})` : L.surface,
+      boxShadow: checked ? `inset 0 1px 0 rgba(255,255,255,0.3), 0 3px 8px -3px ${alpha(L.accent, 0.7)}` : `inset 0 1px 2px ${alpha(L.shadow, 0.08)}`,
       transform: checked ? `scale(${(0.75 + 0.25 * pop).toFixed(3)})` : undefined,
       display: 'grid', placeItems: 'center',
     }}>
@@ -132,7 +134,7 @@ const CheckBox: React.FC<{ frame: number; at: number | null }> = ({ frame, at })
 
 // 行形态内容（面板内的行与飞行中的行共用，保证起飞同形）
 const RowContent: React.FC<{ item: Item; slotIdx?: number; hue: string; check: React.ReactNode }> = ({ item, slotIdx = 0, hue, check }) => {
-  const { hasCustomProps, pickBullet } = useShotAdapter(LOOKS.sand);
+  const { look: L, hasCustomProps, pickBullet } = useShotAdapter(DEFAULT_LOOK);
   const titleText = hasCustomProps ? pickBullet(slotIdx, item.title).slice(0, 18) : item.title;
   return (
     <div style={{ position: 'absolute', left: 0, top: 0, width: ROW_W, height: ROW_H, display: 'flex', alignItems: 'center', gap: 22, padding: '0 24px', boxSizing: 'border-box' }}>
@@ -145,7 +147,7 @@ const RowContent: React.FC<{ item: Item; slotIdx?: number; hue: string; check: R
 
 // 卡形态内容（按卡终态尺寸布局，飞行中由外框裁切）
 const CardContent: React.FC<{ item: Item; slotIdx?: number; hue: string }> = ({ item, slotIdx = 0, hue }) => {
-  const { hasCustomProps, hasMedia, subtitle, pickImage, pickBullet } = useShotAdapter(LOOKS.sand);
+  const { look: L, hasCustomProps, hasMedia, subtitle, pickImage, pickBullet } = useShotAdapter(DEFAULT_LOOK);
   const titleText = hasCustomProps ? pickBullet(slotIdx, item.title).slice(0, 16) : item.title;
   const quoteText = hasCustomProps && subtitle ? subtitle.slice(0, 32) : item.quote;
   return (
@@ -171,6 +173,7 @@ const CardContent: React.FC<{ item: Item; slotIdx?: number; hue: string }> = ({ 
 };
 
 const Cursor: React.FC<{ frame: number }> = ({ frame }) => {
+  const { look: L } = useShotAdapter(DEFAULT_LOOK);
   // 光标路径：入画 → 三个复选框 → 按钮；段间 swift 缓动 + 轻弧线，点击时缩一下
   const cb = (slot: number) => ({ x: ROW_X + 24 + 18 + 6, y: rowY(slot) + ROW_H / 2 + 6 });
   const btn = { x: PANEL_X + PANEL_W / 2 + 190, y: PANEL_Y + PANEL_H - 70 };
@@ -206,7 +209,7 @@ const Cursor: React.FC<{ frame: number }> = ({ frame }) => {
 
 export const PanelToCanvasMaterialize: React.FC = () => {
   const frame = useCurrentFrame();
-  const { hasCustomProps, anchorTitle, subtitle, kicker } = useShotAdapter(LOOKS.sand);
+  const { look: L, hasCustomProps, anchorTitle, subtitle, kicker } = useShotAdapter(DEFAULT_LOOK);
 
   const panelIn = ramp(frame, 0, 18, EASE.snappy);
   const checkedCount = CHECK_AT.filter((c) => frame >= c).length;
@@ -237,7 +240,7 @@ export const PanelToCanvasMaterialize: React.FC = () => {
           <div style={{ display: 'flex', alignItems: 'center', gap: 14, opacity: ramp(frame, 2, 12, EASE.out) }}>
             <ShotcraftMark size={34} tone="light" />
             <span style={{ ...type(26, 680), letterSpacing: '0.01em', color: L.ink }}>{BRAND.name}</span>
-            <span style={{ ...type(22, 650, { caps: true }), letterSpacing: '0.2em', color: ACC }}>· {hasCustomProps && kicker ? kicker : 'Storyboard'}</span>
+            <span style={{ ...type(22, 650, { caps: true }), letterSpacing: '0.2em', color: L.accent }}>· {hasCustomProps && kicker ? kicker : 'Storyboard'}</span>
           </div>
           <div style={{ marginTop: 10, display: 'flex', alignItems: 'baseline', gap: 26 }}>
             <TextReveal text={hasCustomProps && anchorTitle ? anchorTitle : 'Launch film'} by="word" variant="rise" start={4} each={18} gap={5}
@@ -247,7 +250,7 @@ export const PanelToCanvasMaterialize: React.FC = () => {
                 ...type(32, 500), color: L.ink2, whiteSpace: 'nowrap',
                 transform: `translateY(${((1 - ramp(frame, LIFT_AT[0] + LIFT + 30, 14, EASE.snappy)) * 110).toFixed(1)}%)`,
               }}>
-                <span style={{ color: ACC, fontWeight: 700, fontVariantNumeric: 'tabular-nums' }}>{Math.max(1, doneCount)}</span> shot{doneCount === 1 ? '' : 's'} pinned
+                <span style={{ color: L.accent, fontWeight: 700, fontVariantNumeric: 'tabular-nums' }}>{Math.max(1, doneCount)}</span> shot{doneCount === 1 ? '' : 's'} pinned
               </div>
             </div>
           </div>
@@ -278,7 +281,7 @@ export const PanelToCanvasMaterialize: React.FC = () => {
           }}>
             <span style={{ ...type(32, 620), color: '#fff8f0' }}>Add to board</span>
             <span style={{
-              minWidth: 44, height: 44, borderRadius: 22, display: 'grid', placeItems: 'center', background: ACC,
+              minWidth: 44, height: 44, borderRadius: 22, display: 'grid', placeItems: 'center', background: L.accent,
               ...type(26, 700), color: '#fff8f0', transform: `scale(${(1 + 0.12 * Math.max(0, 1 - Math.min(...CHECK_AT.map((c) => Math.abs(frame - c - 2))) / 4)).toFixed(3)})`,
             }}>{checkedCount}</span>
           </div>
@@ -298,11 +301,11 @@ export const PanelToCanvasMaterialize: React.FC = () => {
             }}>
               {k >= 0 && (
                 <div style={{
-                  position: 'absolute', inset: 0, borderRadius: 18, border: `2px dashed ${alpha(ACC, 0.45)}`, boxSizing: 'border-box',
-                  background: alpha(ACC, 0.04), opacity: ghost, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 12,
-                  ...type(24, 600), color: alpha(ACC, 0.85),
+                  position: 'absolute', inset: 0, borderRadius: 18, border: `2px dashed ${alpha(L.accent, 0.45)}`, boxSizing: 'border-box',
+                  background: alpha(L.accent, 0.04), opacity: ghost, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 12,
+                  ...type(24, 600), color: alpha(L.accent, 0.85),
                 }}>
-                  <svg width={22} height={22} viewBox="0 0 18 18"><path d="M3.5 9.5 L7.3 13 L14.5 5" stroke={ACC} strokeWidth="2.4" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                  <svg width={22} height={22} viewBox="0 0 18 18"><path d="M3.5 9.5 L7.3 13 L14.5 5" stroke={L.accent} strokeWidth="2.4" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>
                   On board
                 </div>
               )}
@@ -310,8 +313,8 @@ export const PanelToCanvasMaterialize: React.FC = () => {
                 <div style={{
                   position: 'absolute', inset: 0, borderRadius: 18, overflow: 'hidden',
                   background: k >= 0 && frame >= CHECK_AT[k] ? `linear-gradient(180deg, #fffaf3, ${L.surface})` : L.surface2,
-                  border: `1px solid ${k >= 0 && frame >= CHECK_AT[k] ? alpha(ACC, 0.35) : L.line}`,
-                  boxShadow: k >= 0 && frame >= CHECK_AT[k] ? `0 0 0 3px ${alpha(ACC, 0.08)}` : undefined,
+                  border: `1px solid ${k >= 0 && frame >= CHECK_AT[k] ? alpha(L.accent, 0.35) : L.line}`,
+                  boxShadow: k >= 0 && frame >= CHECK_AT[k] ? `0 0 0 3px ${alpha(L.accent, 0.08)}` : undefined,
                 }}>
                   <RowContent item={item} slotIdx={slot} hue={AV[slot % 4]} check={<CheckBox frame={frame} at={k >= 0 ? CHECK_AT[k] : null} />} />
                 </div>
@@ -349,11 +352,11 @@ export const PanelToCanvasMaterialize: React.FC = () => {
                 transform: `rotate(${(flying ? g.rot : 0).toFixed(3)}deg) scaleY(${squash.toFixed(4)})`, transformOrigin: '50% 100%',
                 borderRadius: radius, overflow: 'hidden', boxSizing: 'border-box',
                 background: `linear-gradient(180deg, #fffaf3, ${L.surface})`,
-                border: `1px solid ${alpha(ACC, 0.35 * (1 - cardOp))}`,
+                border: `1px solid ${alpha(L.accent, 0.35 * (1 - cardOp))}`,
                 boxShadow: `inset 0 1px 0 rgba(255,255,255,0.95), ${softShadow(elev, { color: L.shadow, strength: 1.5 })}`,
               }}>
                 {/* 赤陶顶线：卡形态的身份标记 */}
-                <div style={{ position: 'absolute', left: 0, right: 0, top: 0, height: 6, background: ACC, opacity: cardOp }} />
+                <div style={{ position: 'absolute', left: 0, right: 0, top: 0, height: 6, background: L.accent, opacity: cardOp }} />
                 <div style={{ position: 'absolute', inset: 0, opacity: rowOp }}>
                   <RowContent item={item} slotIdx={slot} hue={AV[slot % 4]} check={<CheckBox frame={frame} at={CHECK_AT[k]} />} />
                 </div>

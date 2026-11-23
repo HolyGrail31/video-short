@@ -32,7 +32,7 @@ import { useShotAdapter } from '../../components/ShotPropsContext';
 
 export const EXPLODED_VIEW_DURATION = 170;
 
-const L = LOOKS.porcelain;
+const DEFAULT_LOOK = LOOKS.porcelain;
 const W = 1600;
 const H = 1000;
 const R = 26; // 页面圆角
@@ -62,7 +62,9 @@ const N = LAYERS.length;
 // ───────────── 各层 UI（页面坐标系内，相对层左上） ─────────────
 const ink = (c: string, s: number, w: number, extra: React.CSSProperties = {}): React.CSSProperties => ({ ...type(s, w), color: c, ...extra });
 
-const SideUI: React.FC = () => (
+const SideUI: React.FC = () => {
+  const { look: L } = useShotAdapter(DEFAULT_LOOK);
+  return (
   <div style={{ position: 'absolute', inset: 0, background: '#f6f8fc', borderRight: `2px solid ${L.line}` }}>
     <div style={{ position: 'absolute', left: 34, top: 32, display: 'flex', alignItems: 'center', gap: 14 }}>
       <ShotcraftMark size={44} tone="light" style={{ flex: 'none' }} />
@@ -80,8 +82,11 @@ const SideUI: React.FC = () => (
     ))}
   </div>
 );
+};
 
-const TopUI: React.FC = () => (
+const TopUI: React.FC = () => {
+  const { look: L } = useShotAdapter(DEFAULT_LOOK);
+  return (
   <div style={{ position: 'absolute', inset: 0, background: '#ffffff', borderBottom: `2px solid ${L.line}`, display: 'flex', alignItems: 'center', padding: '0 32px', gap: 24 }}>
     <div style={{ flex: 1, height: 58, borderRadius: 16, background: L.surface2, boxShadow: `inset 0 0 0 2px ${L.line}`, display: 'flex', alignItems: 'center', padding: '0 22px', gap: 14 }}>
       <svg width={26} height={26} viewBox="0 0 24 24" fill="none" stroke={L.ink3} strokeWidth={2.4} strokeLinecap="round"><circle cx={11} cy={11} r={7} /><path d="M20 20l-4-4" /></svg>
@@ -91,13 +96,16 @@ const TopUI: React.FC = () => (
     <div style={{ width: 52, height: 52, borderRadius: 26, background: 'linear-gradient(135deg,#7aa2ff,#2f5bff)' }} />
   </div>
 );
+};
 
 const KPIS = [
   { k: 'Avg. render time', v: '1m 42s', d: '−31%' },
   { k: 'Shots rendered', v: '2,184', d: '+12%' },
   { k: 'Cuts on the beat', v: '98.2%', d: '+0.6' },
 ];
-const KpiUI: React.FC = () => (
+const KpiUI: React.FC = () => {
+  const { look: L } = useShotAdapter(DEFAULT_LOOK);
+  return (
   <div style={{ position: 'absolute', inset: 0, display: 'flex', gap: 24 }}>
     {KPIS.map((k, i) => (
       <div key={k.k} style={{ flex: 1, borderRadius: 22, background: '#fff', boxShadow: `inset 0 0 0 2px ${L.line}`, padding: '34px 36px', boxSizing: 'border-box' }}>
@@ -110,9 +118,11 @@ const KpiUI: React.FC = () => (
     ))}
   </div>
 );
+};
 
 const VOL = [30, 34, 31, 42, 48, 45, 56, 61, 52, 66, 72, 69, 80, 76, 88];
 const ChartUI: React.FC = () => {
+  const { look: L } = useShotAdapter(DEFAULT_LOOK);
   const cw = 860 - 72;
   const ch = 330;
   const pts = VOL.map((v, i) => [(i / (VOL.length - 1)) * cw, ch - (v / 100) * ch] as const);
@@ -139,7 +149,9 @@ const ChartUI: React.FC = () => {
   );
 };
 
-const AiUI: React.FC = () => (
+const AiUI: React.FC = () => {
+  const { look: L } = useShotAdapter(DEFAULT_LOOK);
+  return (
   <div style={{
     position: 'absolute', inset: 0, borderRadius: 22, padding: '30px 28px', boxSizing: 'border-box',
     background: `linear-gradient(180deg, #ffffff 0%, ${alpha(L.accent, 0.06)} 100%)`, boxShadow: `inset 0 0 0 2px ${alpha(L.accent, 0.35)}`,
@@ -160,6 +172,7 @@ const AiUI: React.FC = () => (
     </div>
   </div>
 );
+};
 
 const LAYER_UI: Record<string, React.FC> = { side: SideUI, top: TopUI, kpi: KpiUI, chart: ChartUI, ai: AiUI };
 
@@ -203,7 +216,7 @@ const CLOSE = ASSEMBLE + (N - 1) * BACK + BACK_DUR; // 合体落座帧 = 134
 
 export const ExplodedView: React.FC = () => {
   const f = useCurrentFrame();
-  const { hasCustomProps, hasMedia, anchorTitle, subtitle, pickImage, pickBullet } = useShotAdapter(LOOKS.porcelain);
+  const { look: L, hasCustomProps, hasMedia, anchorTitle, subtitle, pickImage, pickBullet } = useShotAdapter(DEFAULT_LOOK);
   const cam = camAt(f);
   // 预备：层整体下压；落锤：整组下沉回弹
   const crouch = -6 * (ramp(f, 18, 6, EASE.out) * (1 - ramp(f, EXPLODE, 6, EASE.out)));
@@ -300,6 +313,7 @@ export const ExplodedView: React.FC = () => {
 // 标注分左右两栏：左栏贴层的最左角、右栏贴最右角，引线水平拉出、到栏前一折
 const COL = { L: 470, R: 1450 }; // 左栏右对齐线 / 右栏左对齐线
 const Callouts: React.FC<{ f: number; cam: Cam; hasCustomProps?: boolean; pickBullet?: (i: number, fb: string) => string }> = ({ f, cam, hasCustomProps, pickBullet }) => {
+  const { look: L } = useShotAdapter(DEFAULT_LOOK);
   const items = LAYERS.map((ly, i) => {
     const z = ly.z * layerP(f, i) + 2;
     const cs = [[ly.x, ly.y], [ly.x + ly.w, ly.y], [ly.x, ly.y + ly.h], [ly.x + ly.w, ly.y + ly.h]].map(([x, y]) => project(cam, x, y, z));

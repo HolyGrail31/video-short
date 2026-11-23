@@ -523,8 +523,9 @@ const FADE = 7;
 
 const Stage: React.FC = () => {
   const frame = useCurrentFrame();
+  const { look: themeLook } = useShotAdapter(LOOKS.midnight);
   return (
-    <AbsoluteFill style={{ background: '#07060c' }}>
+    <AbsoluteFill style={{ background: themeLook.bg[2] }}>
       {SEGS.map((s, i) => {
         const start = i * SEG_LEN;
         const local = frame - start;
@@ -548,6 +549,7 @@ const Stage: React.FC = () => {
 
 export const GrazeFaceTour: React.FC = () => {
   const frame = useCurrentFrame();
+  const { look: themeLook } = useShotAdapter(LOOKS.midnight);
   // 浅景深焦点带：焦点椭圆随段落平滑移动（段间 10f 过渡，不跳）
   const FX = [44, 40, 46];
   const FY = [46, 40, 50];
@@ -558,7 +560,7 @@ export const GrazeFaceTour: React.FC = () => {
   const focusX = lerpArr(FX);
   const focusY = lerpArr(FY);
   return (
-    <AbsoluteFill style={{ background: '#07060c' }}>
+    <AbsoluteFill style={{ background: themeLook.bg[2] }}>
       <Stage />
       {/* 屏幕空间浅景深：焦点带外整体模糊 */}
       <AbsoluteFill style={{

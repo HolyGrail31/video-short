@@ -83,7 +83,7 @@ const ptrAt = (f: number) => {
 
 export const TypeAndFilter: React.FC = () => {
   const frame = useCurrentFrame();
-  const { hasCustomProps, anchorTitle, pickImage } = useShotAdapter(LOOKS.sand);
+  const { look: L, hasCustomProps, anchorTitle, pickImage } = useShotAdapter(LOOKS.sand);
   const queryStr = hasCustomProps && anchorTitle ? anchorTitle.slice(0, 10) : QUERY;
 
   // typed chars: one every 3 frames (unhurried)
@@ -114,7 +114,7 @@ export const TypeAndFilter: React.FC = () => {
   const slideVy = velocity((f) => (NANO_TO.y - nano.y) * slideAt(f), frame);
 
   return (
-    <AbsoluteFill style={{ backgroundColor: PAPER }}>
+    <AbsoluteFill style={{ backgroundColor: L.bg[1] }}>
       <PageCam2D src="textures/live/projects-empty.png" pageH={PAGE_H} keys={CAM_KEYS} bg={PAPER}>
         {/* ---- 25 non-target cards: staggered fade+sink on filter ---- */}
         {cards.map((c, i) => {

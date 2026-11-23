@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 // Build the local shot menu, AI director index, visual site data, and studio shot registry.
-// Inputs : video-shotcraft-main/gallery/api/library.json (read-only upstream)
-//          custom-shots/<key>/*                          (private custom shots)
+// Inputs : custom-shots/<key>/*                          (private custom & adapted shots — HIGHEST PRIORITY)
+//          video-shotcraft-main/gallery/api/library.json (read-only upstream)
 //          video/*.mp4                                   (the shots in your active menu)
-//          menu/meta.json                                (role/asset/hint annotations)
+//          menu/meta.json                                (role/asset/hint/function/slot annotations)
 // Output : menu/shots.json                               (machine menu)
 //          menu/director-index.json                      (compact AI matching index)
 //          menu/index.md                                 (human/agent quick table)
@@ -69,6 +69,16 @@ for (const card of library.cards) {
   for (const style of card.styles) styleIndex.set(style.key, { card, style });
 }
 
+// Case-insensitive lookup map for custom-shots/<dir> (safe on Windows & Linux/CI).
+const customDirIndex = new Map();
+if (existsSync(customDir)) {
+  for (const entry of readdirSync(customDir, { withFileTypes: true })) {
+    if (entry.isDirectory()) {
+      customDirIndex.set(entry.name.toLowerCase(), join(customDir, entry.name));
+    }
+  }
+}
+
 // Only tsx that belong to the current upstream library (skip _legacy).
 const tsxFiles = walk(demos, (p) => p.endsWith(".tsx") && !p.includes(`${sep}_legacy${sep}`));
 
@@ -92,20 +102,21 @@ function resolveTsx(cardName, styleKey, styleCount, override) {
   return { files: inCard, how: "unresolved" };
 }
 
-function resolveCustomShot(key) {
-  const dir = join(customDir, key);
-  if (!existsSync(dir)) return null;
+function resolveCustomShot(key, allowWithoutMd = false) {
+  const dir = customDirIndex.get(key.toLowerCase());
+  if (!dir || !existsSync(dir)) return null;
   const files = readdirSync(dir);
-  const mdFile = files.find((f) => f.toLowerCase() === `${key.toLowerCase()}.md`) || files.find((f) => f.endsWith(".md"));
+  const mdFile = files.find((f) => f.toLowerCase() === `${key.toLowerCase()}.md`) || files.find((f) => f.endsWith(".md")) || null;
   const tsxList = files.filter((f) => f.endsWith(".tsx"));
   const primaryTsx = tsxList.find((f) => norm(basename(f, ".tsx")) === norm(key)) || tsxList[0] || null;
   const localMetaPath = join(dir, "meta.json");
   const localMeta = existsSync(localMetaPath) ? JSON.parse(readFileSync(localMetaPath, "utf8")) : {};
-  if (!mdFile || !primaryTsx) return null;
+  if (!primaryTsx) return null;
+  if (!allowWithoutMd && !mdFile) return null;
   return {
     cardName: localMeta.card || key,
     category: localMeta.category || localMeta.role || "custom",
-    mdAbs: join(dir, mdFile),
+    mdAbs: mdFile ? join(dir, mdFile) : null,
     tsxAbs: join(dir, primaryTsx),
     localMeta,
   };
@@ -145,17 +156,23 @@ function classifyEnergy(energyText = "", key = "", role = "") {
   return "medium";
 }
 
-function inferMinImages(asset, hint = "", summary = "") {
+function inferMinImages(asset, hint = "", summary = "", explicitMin = null) {
+  if (explicitMin !== null && explicitMin !== undefined && Number.isFinite(Number(explicitMin))) {
+    return Math.max(0, Math.floor(Number(explicitMin)));
+  }
   if (asset === "image") return 1;
-  if (asset !== "image-set") return 0;
+  if (asset === "text" || asset === "ambient") return 0;
   const text = `${hint} ${summary}`;
-  const m = /(\d+)\s*张/.exec(text);
-  if (m) return Math.min(9, Math.max(2, Number(m[1])));
-  if (/三张|三层|三个/.test(text)) return 3;
-  if (/四张|四个|四站/.test(text)) return 4;
-  if (/八张/.test(text)) return 8;
-  if (/九张/.test(text)) return 9;
-  return 3;
+  const m = /(\d+)\s*(?:张|卡|层|个槽|槽)/.exec(text);
+  if (m) return Math.max(1, Number(m[1]));
+  if (/三张|三层|三个|三卡/.test(text)) return 3;
+  if (/四张|四个|四站|四卡/.test(text)) return 4;
+  if (/五张|五个|五卡/.test(text)) return 5;
+  if (/八张|八个|八卡/.test(text)) return 8;
+  if (/九张|九个|九卡/.test(text)) return 9;
+  if (asset === "image-set") return 3;
+  if (asset === "page" || asset === "mixed") return 1;
+  return 0;
 }
 
 const videoKeys = readdirSync(videoDir)
@@ -169,7 +186,8 @@ const warnings = [];
 
 for (const key of videoKeys) {
   const hit = styleIndex.get(key);
-  const customHit = !hit ? resolveCustomShot(key) : null;
+  // custom-shots/<key>/ ALWAYS takes priority over upstream when present.
+  const customHit = resolveCustomShot(key, Boolean(hit));
 
   if (!hit && !customHit) {
     problems.push(`${key}: not found in library.json or custom-shots/${key}/`);
@@ -179,44 +197,71 @@ for (const key of videoKeys) {
   let entryShot;
   if (hit) {
     const { card, style } = hit;
-    const entry = meta[key] || null;
-    if (!entry) {
+    const localMeta = customHit?.localMeta || {};
+    const entry = { ...localMeta, ...(meta[key] || {}) };
+    if (!meta[key] && !customHit) {
       warnings.push(`${key}: not in menu/meta.json (auto-filled from library.json; optional to customize)`);
     }
-    const resolved = resolveTsx(card.name, key, card.styles.length, entry?.tsx);
-    const primary = resolved.files.length === 1
-      ? resolved.files[0]
-      : resolved.files.find((p) => norm(basename(p, ".tsx")) === norm(key)) || null;
+
+    let primary = null;
+    let resolvedHow = "unresolved";
+    let resolvedFiles = [];
+
+    if (customHit?.tsxAbs) {
+      primary = customHit.tsxAbs;
+      resolvedHow = "custom-override";
+      resolvedFiles = [customHit.tsxAbs];
+    } else {
+      const resolved = resolveTsx(card.name, key, card.styles.length, entry?.tsx);
+      resolvedFiles = resolved.files;
+      resolvedHow = resolved.how;
+      primary = resolved.files.length === 1
+        ? resolved.files[0]
+        : resolved.files.find((p) => norm(basename(p, ".tsx")) === norm(key)) || null;
+    }
+
     const primarySrc = primary ? readFileSync(primary, "utf8") : "";
     const d = parseDuration(card.duration);
     const frames = primary ? (demoFrames(primarySrc) || d.frames || 150) : (d.frames || 150);
-    const summary = style.description || card.summary || "";
-    const use = style.use || card.use || "";
+    const summary = entry.summary || style.description || card.summary || "";
+    const use = entry.use || style.use || card.use || "";
     const defaultRole = CATEGORY_DEFAULT_ROLE[card.category] || "unspecified";
     const componentName = primary ? detectExportedComponent(primarySrc, basename(primary, ".tsx")) : null;
+    const cardMdRel = customHit?.mdAbs ? rel(customHit.mdAbs) : `video-shotcraft-main/${card.source}`;
+    const minImages = inferMinImages(
+      entry.asset || "unspecified",
+      entry.hint || summary,
+      summary,
+      entry.min_images ?? null
+    );
 
     entryShot = {
       key,
-      source: "shotcraft",
+      source: customHit ? "custom-override" : "shotcraft",
       card: card.name,
-      category: card.category,
-      role: entry?.role || defaultRole,
-      asset: entry?.asset || "unspecified",
-      hint: entry?.hint || summary,
+      category: entry.category || card.category,
+      role: entry.role || defaultRole,
+      asset: entry.asset || "unspecified",
+      min_images: minImages,
+      max_images: entry.max_images ?? minImages,
+      slot_contract: entry.slot_contract || null,
+      function: entry.function || null,
+      reveal_frames: Array.isArray(entry.reveal_frames) ? entry.reveal_frames : null,
+      hint: entry.hint || summary,
       summary,
       use,
-      duration: card.duration || "",
+      duration: card.duration || `${(frames / 30).toFixed(1)}s (${frames}f@30fps)`,
       frames,
       seconds: frames ? Number((frames / 30).toFixed(2)) : d.seconds,
       fps: 30,
       resolution: "1920x1080",
-      energy: card.energy || "",
+      energy: entry.energy || card.energy || "",
       video: rel(join(videoDir, `${key}.mp4`)),
-      card_md: `video-shotcraft-main/${card.source}`,
+      card_md: cardMdRel,
       tsx: primary ? rel(primary) : null,
       component: componentName,
-      tsx_candidates: primary ? [] : resolved.files.map(rel),
-      resolve: resolved.how,
+      tsx_candidates: primary ? [] : resolvedFiles.map(rel),
+      resolve: resolvedHow,
       imports_fixtures: primary ? /from\s+['"][^'"]*_fixtures\//.test(primarySrc) : false,
       public_assets: primary
         ? [...primarySrc.matchAll(/staticFile\(\s*['"]([^'"]+)['"]/g)]
@@ -229,8 +274,8 @@ for (const key of videoKeys) {
         : [],
     };
 
-    if (resolved.how === "unresolved" || !primary) {
-      problems.push(`${key}: tsx not uniquely resolved (${resolved.files.map(rel).join(", ") || "none"})`);
+    if (resolvedHow === "unresolved" || !primary) {
+      problems.push(`${key}: tsx not uniquely resolved (${resolvedFiles.map(rel).join(", ") || "none"})`);
     }
     if (!existsSync(join(root, entryShot.card_md))) {
       problems.push(`${key}: card markdown missing -> ${entryShot.card_md}`);
@@ -240,15 +285,25 @@ for (const key of videoKeys) {
     const primarySrc = readFileSync(customHit.tsxAbs, "utf8");
     const frames = demoFrames(primarySrc) || entry.frames || 150;
     const componentName = detectExportedComponent(primarySrc, basename(customHit.tsxAbs, ".tsx"));
+    const assetType = entry.asset || "mixed";
+    const hintText = entry.hint || entry.summary || "自定义扩展动效";
+    const summaryText = entry.summary || entry.hint || "";
+    const minImages = inferMinImages(assetType, hintText, summaryText, entry.min_images ?? null);
+
     entryShot = {
       key,
       source: "custom",
       card: customHit.cardName,
       category: customHit.category,
       role: entry.role || CATEGORY_DEFAULT_ROLE[customHit.category] || "emphasis",
-      asset: entry.asset || "mixed",
-      hint: entry.hint || entry.summary || "自定义扩展动效",
-      summary: entry.summary || entry.hint || "",
+      asset: assetType,
+      min_images: minImages,
+      max_images: entry.max_images ?? minImages,
+      slot_contract: entry.slot_contract || null,
+      function: entry.function || null,
+      reveal_frames: Array.isArray(entry.reveal_frames) ? entry.reveal_frames : null,
+      hint: hintText,
+      summary: summaryText,
       use: entry.use || "",
       duration: `${(frames / 30).toFixed(1)}s (${frames}f@30fps)`,
       frames,
@@ -291,12 +346,12 @@ const out = {
   libraryRevision: library.revision,
   libraryStats: library.stats,
   count: shots.length,
-  note: "Menu layer only. Upstream files stay untouched. Do not restyle or re-time shots; swap content inside the referenced tsx.",
+  note: "Menu layer only. Upstream files stay untouched. custom-shots/<key>/ takes priority over upstream.",
   shots,
 };
 writeFileSync(join(menuDir, "shots.json"), JSON.stringify(out, null, 2) + "\n");
 
-// Build compact AI Director matching index (~2KB) for zero-bloat automated shot selection.
+// Build compact AI Director matching index for automated shot selection.
 const directorIndex = {
   generatedAt: out.generatedAt,
   libraryRevision: library.revision,
@@ -313,7 +368,7 @@ const directorIndex = {
   shots: shots.map((s) => {
     const energyLevel = classifyEnergy(s.energy, s.key, s.role);
     const nativeSec = s.seconds || 5.0;
-    const minImages = inferMinImages(s.asset, s.hint, s.summary);
+    const minImages = s.min_images ?? inferMinImages(s.asset, s.hint, s.summary);
     const soundDep = /声音强依赖|karaoke|beat-step|paparazzi/.test(`${s.key} ${s.summary}`);
     return {
       key: s.key,
@@ -326,6 +381,10 @@ const directorIndex = {
       sound_dep: soundDep,
       asset: s.asset,
       min_images: minImages,
+      max_images: s.max_images ?? minImages,
+      slot_contract: s.slot_contract || null,
+      function: s.function || null,
+      reveal_frames: s.reveal_frames || null,
       native_frames: s.frames || 150,
       native_sec: nativeSec,
       recommended_seg_sec: [
@@ -348,15 +407,20 @@ const lines = [
   "Pick shots by `key`. For AI auto-matching, read `menu/director-index.json` first, then run `node menu/pick.mjs <keys...>`.",
   "Never re-time or re-ease a shot: swap images/text/colors inside the tsx copy, keep duration, easing, stagger, hold.",
   "",
-  "| key | role | energy | asset | sec | frames | card | tsx |",
-  "|---|---|---|---|---|---|---|---|",
-  ...shots.map((s) => `| \`${s.key}\` | ${s.role} | ${classifyEnergy(s.energy, s.key, s.role)} | ${s.asset} | ${s.seconds ? s.seconds + "s" : "?"} | ${s.frames ?? "?"} | ${s.card} | ${s.tsx ? "`" + basename(s.tsx) + "`" : "**missing**"} |`),
+  "| key | adapted | role | energy | asset | min_imgs | sec | frames | card | tsx |",
+  "|---|---|---|---|---|---:|---:|---:|---|---|",
+  ...shots.map(
+    (s) =>
+      `| \`${s.key}\` | ${s.adapted ? "yes" : "no"} | ${s.role} | ${classifyEnergy(s.energy, s.key, s.role)} | ${s.asset} | ${s.min_images ?? 0} | ${s.seconds ? s.seconds + "s" : "?"} | ${s.frames ?? "?"} | ${s.card} | ${s.tsx ? "`" + basename(s.tsx) + "`" : "**missing**"} |`
+  ),
   "",
 ];
 writeFileSync(join(menuDir, "index.md"), lines.join("\n"));
 
-// Synchronize read-only copies into studio/src/shots/<key>/ and generate studio/src/shots/registry.ts
-// Depth studio/src/shots/<key>/<File>.tsx matches ../../_fixtures/* and ../../_textures/* identically!
+// Synchronize copies into studio/src/shots/<key>/ and generate studio/src/shots/registry.ts
+// Priority rule:
+// - If source is custom or custom-override -> ALWAYS sync from custom-shots/<key>/ (authoritative source of truth).
+// - If source is shotcraft (upstream) -> preserve existing @shotcraft-adapted file in studio/src/shots/ to prevent silent overwrite.
 if (problems.length === 0 && existsSync(join(root, "studio", "src"))) {
   mkdirSync(studioShotsDir, { recursive: true });
   const regImports = [];
@@ -371,8 +435,11 @@ if (problems.length === 0 && existsSync(join(root, "studio", "src"))) {
 
     const fileName = basename(srcAbs);
     const dstFile = join(dstFolder, fileName);
+    const isCustomAuthoritative = s.source === "custom" || s.source === "custom-override";
     const preserveAdapted =
-      existsSync(dstFile) && readFileSync(dstFile, "utf8").includes("@shotcraft-adapted");
+      !isCustomAuthoritative &&
+      existsSync(dstFile) &&
+      readFileSync(dstFile, "utf8").includes("@shotcraft-adapted");
     if (!preserveAdapted) {
       copyFileSync(srcAbs, dstFile);
     }

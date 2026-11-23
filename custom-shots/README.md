@@ -26,6 +26,13 @@
 
 ## 一键入库命令
 
+node tools/validate-shot.mjs
+node tools/build-menu.mjs
+cd studio && npx tsc --noEmit
+
+
+
+
 放好上述文件后，在仓库根目录运行：
 
 ```bash

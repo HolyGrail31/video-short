@@ -29,7 +29,7 @@ import { useShotAdapter } from '../../components/ShotPropsContext';
 
 export const BULLET_TIME_FREEZE_ORBIT_DURATION = 170;
 
-const L = LOOKS.midnight;
+const DEFAULT_LOOK = LOOKS.midnight;
 const PANEL = { w: 1180, h: 640 };
 const CH = { x: 90, y: 250, w: 1000, h: 300 }; // 图表区（面板内坐标）
 const BARS = [0.46, 0.58, 0.52, 0.7, 0.64, 0.82, 1.0];
@@ -91,6 +91,7 @@ const digitPos = (v: number, k: number) => {
 const STRIP = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '0'];
 
 const Odometer: React.FC<{ e: number }> = ({ e }) => {
+  const { look: L } = useShotAdapter(DEFAULT_LOOK);
   const v = valueAt(e);
   const v2 = valueAt(e + 0.5);
   const v1 = valueAt(e - 0.5);
@@ -132,7 +133,7 @@ const Odometer: React.FC<{ e: number }> = ({ e }) => {
 
 export const BulletTimeFreezeOrbit: React.FC = () => {
   const frame = useCurrentFrame();
-  const { hasCustomProps, hasMedia, anchorTitle, subtitle, kicker, pickImage } = useShotAdapter(LOOKS.midnight);
+  const { look: L, hasCustomProps, hasMedia, anchorTitle, subtitle, kicker, pickImage } = useShotAdapter(DEFAULT_LOOK);
   const e = effAt(frame);
   const frozen = 1 - speedAt(frame);
 

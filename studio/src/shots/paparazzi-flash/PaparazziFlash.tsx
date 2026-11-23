@@ -27,8 +27,7 @@ import { useShotAdapter } from '../../components/ShotPropsContext';
 
 export const PAPARAZZI_FLASH_DURATION = 140; // 活素材 30f + 三闪 40f + hold 70f
 
-const L = LOOKS.graphite;
-const GOLD = L.accent2;
+const DEFAULT_LOOK = LOOKS.graphite;
 const F1 = 30;
 const F2 = 52;
 const F3 = 70;
@@ -78,24 +77,27 @@ const Wall: React.FC = () => {
   );
 };
 
-const Laurel: React.FC<{ s?: number }> = ({ s = 70 }) => (
-  <svg width={s * 1.6} height={s} viewBox="0 0 112 70" fill="none" stroke={GOLD} strokeWidth={3} strokeLinecap="round">
+const Laurel: React.FC<{ s?: number }> = ({ s = 70 }) => {
+  const { look: L } = useShotAdapter(DEFAULT_LOOK);
+  return (
+  <svg width={s * 1.6} height={s} viewBox="0 0 112 70" fill="none" stroke={L.accent2} strokeWidth={3} strokeLinecap="round">
     {[-1, 1].map((side) => (
       <g key={side} transform={side === 1 ? 'translate(112 0) scale(-1 1)' : undefined}>
         <path d="M44 64 C24 58 12 42 12 18" />
         {[0, 1, 2, 3].map((k) => {
           const y = 56 - k * 12;
           const x = 30 - k * 4.5;
-          return <path key={k} d={`M${x} ${y} q -12 -2 -14 -12 q 12 0 14 12`} fill={alpha(GOLD, 0.25)} />;
+          return <path key={k} d={`M${x} ${y} q -12 -2 -14 -12 q 12 0 14 12`} fill={alpha(L.accent2, 0.25)} />;
         })}
       </g>
     ))}
-    <path d="M56 22 l4 8 9 1 -7 6 2 9 -8 -5 -8 5 2 -9 -7 -6 9 -1 z" fill={GOLD} stroke="none" />
+    <path d="M56 22 l4 8 9 1 -7 6 2 9 -8 -5 -8 5 2 -9 -7 -6 9 -1 z" fill={L.accent2} stroke="none" />
   </svg>
 );
+};
 
 const Scene: React.FC<{ f: number; live: boolean }> = ({ f, live }) => {
-  const { hasCustomProps, hasMedia, anchorTitle, subtitle, kicker, metricValue, pickImage } = useShotAdapter(LOOKS.graphite);
+  const { look: L, hasCustomProps, hasMedia, anchorTitle, subtitle, kicker, metricValue, pickImage } = useShotAdapter(DEFAULT_LOOK);
   return (
   <div style={{ position: 'absolute', inset: 0, fontFamily: FONT.sans, color: L.ink }}>
     <Wall />
@@ -122,7 +124,7 @@ const Scene: React.FC<{ f: number; live: boolean }> = ({ f, live }) => {
       <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse 80% 40% at 30% 0%, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0) 70%)' }} />
       <div style={{ position: 'absolute', left: 60, top: 56, display: 'flex', alignItems: 'center', gap: 20 }}>
         <Laurel s={52} />
-        <div style={{ ...type(22, 700, { caps: true }), letterSpacing: '0.24em', color: GOLD }}>
+        <div style={{ ...type(22, 700, { caps: true }), letterSpacing: '0.24em', color: L.accent2 }}>
           {hasCustomProps && kicker ? kicker : 'Best in Motion · 2026'}
         </div>
       </div>
@@ -133,7 +135,7 @@ const Scene: React.FC<{ f: number; live: boolean }> = ({ f, live }) => {
       {hasMedia ? (
         <div style={{
           position: 'absolute', left: 60, top: 268, width: 330, height: 320, borderRadius: 24, overflow: 'hidden',
-          border: `1.5px solid ${alpha(GOLD, 0.45)}`, boxShadow: '0 20px 50px -15px rgba(0,0,0,0.85)',
+          border: `1.5px solid ${alpha(L.accent2, 0.45)}`, boxShadow: '0 20px 50px -15px rgba(0,0,0,0.85)',
         }}>
           <Img src={pickImage(0, 'textures/desk/01.jpg')} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
         </div>
@@ -146,11 +148,11 @@ const Scene: React.FC<{ f: number; live: boolean }> = ({ f, live }) => {
       <div style={{ position: 'absolute', left: 420, right: 44, top: 300, ...type(40, 580), color: L.ink2, lineHeight: 1.22 }}>
         {hasCustomProps && (metricValue || subtitle) ? (
           <>
-            {metricValue && <div style={{ ...type(68, 820), color: GOLD, marginBottom: 12 }}>{metricValue}</div>}
+            {metricValue && <div style={{ ...type(68, 820), color: L.accent2, marginBottom: 12 }}>{metricValue}</div>}
             <div style={{ color: L.ink }}>{subtitle || anchorTitle}</div>
           </>
         ) : (
-          <>first<br />prompt,<br /><span style={{ color: GOLD }}>final cut.</span></>
+          <>first<br />prompt,<br /><span style={{ color: L.accent2 }}>final cut.</span></>
         )}
       </div>
       <div style={{ position: 'absolute', left: 60, right: 60, top: 624, height: 1.5, background: alpha('#ffffff', 0.12) }} />
@@ -197,6 +199,7 @@ const Still: React.FC<{ view: View; f: number; live: boolean }> = ({ view, f, li
 );
 
 export const PaparazziFlash: React.FC = () => {
+  const { look: L } = useShotAdapter(DEFAULT_LOOK);
   const frame = useCurrentFrame();
   let seg = -1;
   for (let i = 0; i < FLASHES.length; i++) if (frame >= FLASHES[i]) seg = i;
@@ -238,7 +241,7 @@ export const PaparazziFlash: React.FC = () => {
       const k = mix(1.3, 1, p);
       const cx = r.x + r.w / 2, cy = r.y + r.h / 2;
       const locked = frame >= fNext - 3;
-      af = <Brackets x={cx - (r.w * k) / 2} y={cy - (r.h * k) / 2} w={r.w * k} h={r.h * k} color={locked ? GOLD : '#ffffff'} width={locked ? 4 : 3} opacity={locked ? 1 : 0.85} arm={60} />;
+      af = <Brackets x={cx - (r.w * k) / 2} y={cy - (r.h * k) / 2} w={r.w * k} h={r.h * k} color={locked ? L.accent2 : '#ffffff'} width={locked ? 4 : 3} opacity={locked ? 1 : 0.85} arm={60} />;
     }
   }
 
@@ -277,10 +280,10 @@ export const PaparazziFlash: React.FC = () => {
       <div style={{ position: 'absolute', left: 130, top: 112, display: 'flex', alignItems: 'center', gap: 12, fontFamily: FONT.mono, fontSize: 24, fontWeight: 700, color: alpha('#ffffff', 0.7), letterSpacing: '0.08em' }}>
         <div style={{ width: 12, height: 12, borderRadius: 6, background: '#ff453a' }} />RAW · 45MP
       </div>
-      <div style={{ position: 'absolute', right: 130, top: 106, display: 'flex', alignItems: 'center', gap: 14, fontFamily: FONT.mono, fontSize: 24, fontWeight: 700, color: charge >= 1 ? GOLD : alpha('#ffffff', 0.55), letterSpacing: '0.08em' }}>
+      <div style={{ position: 'absolute', right: 130, top: 106, display: 'flex', alignItems: 'center', gap: 14, fontFamily: FONT.mono, fontSize: 24, fontWeight: 700, color: charge >= 1 ? L.accent2 : alpha('#ffffff', 0.55), letterSpacing: '0.08em' }}>
         <svg width={30} height={30} viewBox="0 0 30 30">
           <circle cx={15} cy={15} r={12} stroke={alpha('#ffffff', 0.2)} strokeWidth={3} fill="none" />
-          <circle cx={15} cy={15} r={12} stroke={charge >= 1 ? GOLD : '#ffffff'} strokeWidth={3} fill="none" strokeDasharray={`${(charge * 75.4).toFixed(1)} 76`} transform="rotate(-90 15 15)" strokeLinecap="round" />
+          <circle cx={15} cy={15} r={12} stroke={charge >= 1 ? L.accent2 : '#ffffff'} strokeWidth={3} fill="none" strokeDasharray={`${(charge * 75.4).toFixed(1)} 76`} transform="rotate(-90 15 15)" strokeLinecap="round" />
         </svg>
         {charge >= 1 ? 'FLASH READY' : 'CHARGING'}
       </div>
@@ -288,7 +291,7 @@ export const PaparazziFlash: React.FC = () => {
         <span>1/250</span><span>F2.8</span><span>ISO 1600</span><span style={{ color: alpha('#ffffff', 0.45) }}>±0.0</span>
       </div>
       <div style={{ position: 'absolute', right: 130, bottom: 102, display: 'flex', alignItems: 'baseline', gap: 22, fontFamily: FONT.mono, color: alpha('#ffffff', 0.8) }}>
-        <span style={{ fontSize: 24, fontWeight: 700, letterSpacing: '0.1em', color: GOLD, opacity: saved }}>✓ SAVED</span>
+        <span style={{ fontSize: 24, fontWeight: 700, letterSpacing: '0.1em', color: L.accent2, opacity: saved }}>✓ SAVED</span>
         <span style={{ fontSize: 40, fontWeight: 700, fontVariantNumeric: 'tabular-nums' }}>{String(shots).padStart(3, '0')}</span>
       </div>
 

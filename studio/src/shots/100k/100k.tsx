@@ -7,7 +7,7 @@ import { LOOKS, alpha, springAt, stagger, Stage, Sheen, TextReveal } from '../..
 
 export const SHOT_100K_DURATION = 336;
 
-const FALLBACK_IMAGE_PATH = 'images/placeholder.png';
+const FALLBACK_IMAGE_PATH = 'textures/live/card1.png';
 const CLICK_FRAME = 87;
 const BRUSH_START = 96;
 const SETTLE_FRAME = 302;
@@ -1238,7 +1238,7 @@ export const Shot100k: React.FC = () => {
                 by="word"
                 start={3}
                 each={5}
-                variant="fade"
+                variant="rise"
                 style={{
                   fontSize: fitAdaptiveFontSize(resolvedTitle, 38, 24, 10),
                   fontWeight: 600,
@@ -1538,7 +1538,7 @@ export const Shot100k: React.FC = () => {
               opacity: hero100kOpacity,
               transform: `translate(-50%, -50%) scale(${hero100kZoomScale})`,
               transformOrigin: HERO_ZOOM_ORIGIN,
-              fontFamily: FONT.display,
+              fontFamily: FONT.sans,
               fontSize: heroMetricFontSize,
               fontWeight: 900,
               letterSpacing: '-0.045em',

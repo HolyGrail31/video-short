@@ -30,7 +30,7 @@ import { useShotAdapter } from '../../components/ShotPropsContext';
 
 export const CLONER_DEPTH_ECHO_DURATION = 138;
 
-const L = LOOKS.lime;
+const DEFAULT_LOOK = LOOKS.lime;
 const N = 7; // 克隆数
 const GAP_Z = 250; // 相邻克隆的纵深间隔（px）
 const SPREAD = 24; // 排开起始帧
@@ -64,7 +64,7 @@ const depthOf = (f: number, idx: number) => spreadOf(f, idx) * (1 - mergeOf(f));
 
 // ───────────── 实例卡 ─────────────
 const InstanceCard: React.FC<{ region: string; clone: number; lit: number; frame: number; inP: number }> = ({ region, clone, lit, frame, inP }) => {
-  const { hasCustomProps, hasMedia, anchorTitle, pickImage } = useShotAdapter(LOOKS.lime);
+  const { look: L, hasCustomProps, hasMedia, anchorTitle, pickImage } = useShotAdapter(DEFAULT_LOOK);
   // clone: 0 = 本体，>0 越大越远 —— 越远填充越淡、只剩轮廓
   const c = clone / N;
   const fill = clone === 0 ? 1 : mix(0.55, 0.06, c);
@@ -168,6 +168,7 @@ const InstanceCard: React.FC<{ region: string; clone: number; lit: number; frame
 
 // ───────────── 计数器：每一格从下滚上来 ─────────────
 const Counter: React.FC<{ value: number; tickAge: number; punch: number }> = ({ value, tickAge, punch }) => {
+  const { look: L } = useShotAdapter(DEFAULT_LOOK);
   // tickAge：距上一次 +1 过了几帧（滚动 5f）；punch：合体回弹 0..1..0
   const roll = ramp(tickAge, 0, 5, EASE.snappy);
   const size = 260;
@@ -202,7 +203,7 @@ const Counter: React.FC<{ value: number; tickAge: number; punch: number }> = ({ 
 
 export const ClonerDepthEcho: React.FC = () => {
   const frame = useCurrentFrame();
-  const { hasCustomProps, anchorTitle, subtitle, kicker } = useShotAdapter(LOOKS.lime);
+  const { look: L, hasCustomProps, anchorTitle, subtitle, kicker } = useShotAdapter(DEFAULT_LOOK);
 
   // 主卡入场 / 预备按压 / 合体脉冲
   const enter = ramp(frame, 0, 16, EASE.snappy);

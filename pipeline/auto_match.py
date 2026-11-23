@@ -155,8 +155,11 @@ def assign_media_to_segment(
 
     n_imgs = len(images)
     asset_type = shot_meta.get("asset", "image")
-    if asset_type == "image-set":
-        need_count = min(max(3, int(shot_meta.get("min_images", 4))), max(3, n_imgs))
+    declared_min = int(shot_meta.get("min_images") or 0)
+    if declared_min > 3:
+        need_count = min(declared_min, n_imgs)
+    elif asset_type == "image-set":
+        need_count = min(max(3, declared_min or 4), n_imgs)
     else:
         need_count = min(3, n_imgs)
 

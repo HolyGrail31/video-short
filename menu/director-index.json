@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-23T17:48:54.185Z",
+  "generatedAt": "2026-11-23T21:51:06.066Z",
   "libraryRevision": "bdd94be16d60fa8f",
   "fps": 30,
   "resolution": "1920x1080",
@@ -13,7 +13,7 @@
       3.5
     ]
   },
-  "count": 40,
+  "count": 50,
   "shots": [
     {
       "key": "SVG-photo-wall",
@@ -25,7 +25,18 @@
       "is_impact": false,
       "sound_dep": false,
       "asset": "mixed",
-      "min_images": 0,
+      "min_images": 5,
+      "max_images": 5,
+      "slot_contract": "hero+context",
+      "function": "setup",
+      "reveal_frames": [
+        14,
+        27,
+        41,
+        82,
+        96,
+        122
+      ],
       "native_frames": 225,
       "native_sec": 7.5,
       "recommended_seg_sec": [
@@ -46,6 +57,17 @@
       "sound_dep": false,
       "asset": "image-set",
       "min_images": 5,
+      "max_images": 5,
+      "slot_contract": "hero+context",
+      "function": "setup",
+      "reveal_frames": [
+        29,
+        52,
+        67,
+        79,
+        96,
+        125
+      ],
       "native_frames": 250,
       "native_sec": 8.33,
       "recommended_seg_sec": [
@@ -65,7 +87,18 @@
       "is_impact": false,
       "sound_dep": false,
       "asset": "mixed",
-      "min_images": 0,
+      "min_images": 5,
+      "max_images": 5,
+      "slot_contract": "hero+context",
+      "function": "plan",
+      "reveal_frames": [
+        16,
+        29,
+        62,
+        113,
+        148,
+        165
+      ],
       "native_frames": 300,
       "native_sec": 10,
       "recommended_seg_sec": [
@@ -85,7 +118,18 @@
       "is_impact": false,
       "sound_dep": false,
       "asset": "mixed",
-      "min_images": 0,
+      "min_images": 3,
+      "max_images": 3,
+      "slot_contract": "hero+context",
+      "function": "evidence",
+      "reveal_frames": [
+        28,
+        46,
+        76,
+        91,
+        108,
+        122
+      ],
       "native_frames": 336,
       "native_sec": 11.2,
       "recommended_seg_sec": [
@@ -106,6 +150,13 @@
       "sound_dep": false,
       "asset": "image-set",
       "min_images": 3,
+      "max_images": 3,
+      "slot_contract": "equal-grid",
+      "function": "plan",
+      "reveal_frames": [
+        176,
+        196
+      ],
       "native_frames": 225,
       "native_sec": 7.5,
       "recommended_seg_sec": [
@@ -125,7 +176,17 @@
       "is_impact": false,
       "sound_dep": false,
       "asset": "data",
-      "min_images": 0,
+      "min_images": 1,
+      "max_images": 1,
+      "slot_contract": "hero+context",
+      "function": "evidence",
+      "reveal_frames": [
+        4,
+        40,
+        72,
+        84,
+        98
+      ],
       "native_frames": 170,
       "native_sec": 5.67,
       "recommended_seg_sec": [
@@ -146,6 +207,16 @@
       "sound_dep": false,
       "asset": "image",
       "min_images": 1,
+      "max_images": 1,
+      "slot_contract": "hero+context",
+      "function": "rule",
+      "reveal_frames": [
+        14,
+        34,
+        58,
+        76,
+        96
+      ],
       "native_frames": 132,
       "native_sec": 4.4,
       "recommended_seg_sec": [
@@ -165,7 +236,13 @@
       "is_impact": false,
       "sound_dep": false,
       "asset": "page",
-      "min_images": 0,
+      "min_images": 1,
+      "max_images": 4,
+      "slot_contract": "hero+context",
+      "function": "evidence",
+      "reveal_frames": [
+        222
+      ],
       "native_frames": 240,
       "native_sec": 8,
       "recommended_seg_sec": [
@@ -185,7 +262,17 @@
       "is_impact": false,
       "sound_dep": false,
       "asset": "page",
-      "min_images": 0,
+      "min_images": 1,
+      "max_images": 1,
+      "slot_contract": "hero+context",
+      "function": "risk",
+      "reveal_frames": [
+        18,
+        30,
+        104,
+        132,
+        156
+      ],
       "native_frames": 170,
       "native_sec": 5.67,
       "recommended_seg_sec": [
@@ -205,7 +292,15 @@
       "is_impact": false,
       "sound_dep": false,
       "asset": "page",
-      "min_images": 0,
+      "min_images": 3,
+      "max_images": 3,
+      "slot_contract": "hero+context",
+      "function": "evidence",
+      "reveal_frames": [
+        12,
+        48,
+        90
+      ],
       "native_frames": 150,
       "native_sec": 5,
       "recommended_seg_sec": [
@@ -226,6 +321,15 @@
       "sound_dep": false,
       "asset": "image-set",
       "min_images": 3,
+      "max_images": 3,
+      "slot_contract": "equal-grid",
+      "function": "plan",
+      "reveal_frames": [
+        4,
+        26,
+        122,
+        136
+      ],
       "native_frames": 165,
       "native_sec": 5.5,
       "recommended_seg_sec": [
@@ -245,7 +349,15 @@
       "is_impact": false,
       "sound_dep": false,
       "asset": "page",
-      "min_images": 0,
+      "min_images": 1,
+      "max_images": 1,
+      "slot_contract": "hero+context",
+      "function": "evidence",
+      "reveal_frames": [
+        12,
+        48,
+        90
+      ],
       "native_frames": 120,
       "native_sec": 4,
       "recommended_seg_sec": [
@@ -254,6 +366,46 @@
       ],
       "hint": "替换长页面截图，保留 60° 侧掠",
       "use": "长页面/多区块 UI 的炫技巡览（内容依次滑过固定机位）；暗场霓虹调性；与贴面运镜卡互补的\"侧掠\"机位"
+    },
+    {
+      "key": "terminal-3d",
+      "source": "custom-override",
+      "adapted": true,
+      "card": "terminal-3d",
+      "role": "camera",
+      "energy_level": "medium",
+      "is_impact": false,
+      "sound_dep": false,
+      "asset": "unspecified",
+      "min_images": 0,
+      "max_images": 0,
+      "slot_contract": {
+        "anchorTitle": "终端步骤1主目标(≤12字)",
+        "subtitle": "终端步骤3总结摘要(≤14字)",
+        "kicker": "终端标题栏路径标签(≤10字)",
+        "bullets": [
+          "步骤1/2信号要点1",
+          "步骤1/2信号要点2",
+          "步骤2节点要点3",
+          "步骤3核验状态"
+        ],
+        "metricValue": "尾帧READY泛光成片/结论标签(≤10字)",
+        "metricLabel": "步骤2汇总指标标签(≤8字)"
+      },
+      "function": "process_pipeline_steps",
+      "reveal_frames": [
+        8,
+        94,
+        184
+      ],
+      "native_frames": 246,
+      "native_sec": 8.2,
+      "recommended_seg_sec": [
+        7.8,
+        11.7
+      ],
+      "hint": "三个3D终端窗沿弧线排布，相机拉远飞行切换，每窗依次打字敲命令、吐出日志、进度格计数并以READY泛光收尾；极适合量化回测流水线、三步实操流程、系统执行链路演示（246f=8.2s）",
+      "use": "开发者产品的 CLI/工作流演示：把\"三步命令\"拍成三站空间旅程"
     },
     {
       "key": "tilt-reveal",
@@ -265,7 +417,14 @@
       "is_impact": false,
       "sound_dep": false,
       "asset": "page",
-      "min_images": 0,
+      "min_images": 1,
+      "max_images": 1,
+      "slot_contract": "hero+context",
+      "function": "setup",
+      "reveal_frames": [
+        30,
+        70
+      ],
       "native_frames": 120,
       "native_sec": 4,
       "recommended_seg_sec": [
@@ -285,7 +444,13 @@
       "is_impact": false,
       "sound_dep": false,
       "asset": "data",
-      "min_images": 0,
+      "min_images": 1,
+      "max_images": 1,
+      "slot_contract": "hero+context",
+      "function": "evidence",
+      "reveal_frames": [
+        4
+      ],
       "native_frames": 165,
       "native_sec": 5.5,
       "recommended_seg_sec": [
@@ -297,8 +462,8 @@
     },
     {
       "key": "glow-orb-ambient",
-      "source": "shotcraft",
-      "adapted": false,
+      "source": "custom-override",
+      "adapted": true,
       "card": "glow-flyline-moves",
       "role": "ambient",
       "energy_level": "high",
@@ -306,6 +471,13 @@
       "sound_dep": false,
       "asset": "ambient",
       "min_images": 0,
+      "max_images": 0,
+      "slot_contract": "none",
+      "function": "ambient",
+      "reveal_frames": [
+        8,
+        36
+      ],
       "native_frames": 170,
       "native_sec": 5.67,
       "recommended_seg_sec": [
@@ -325,7 +497,15 @@
       "is_impact": true,
       "sound_dep": false,
       "asset": "text",
-      "min_images": 0,
+      "min_images": 3,
+      "max_images": 3,
+      "slot_contract": "equal-grid",
+      "function": "evidence",
+      "reveal_frames": [
+        30,
+        58,
+        86
+      ],
       "native_frames": 176,
       "native_sec": 5.87,
       "recommended_seg_sec": [
@@ -334,6 +514,64 @@
       ],
       "hint": "替换连击数字/反馈文字与颜色",
       "use": "功能点连打段--\"功能很多\"用连招讲；游戏化语言浓"
+    },
+    {
+      "key": "misregistration-hit",
+      "source": "custom-override",
+      "adapted": true,
+      "card": "riso-print-hits",
+      "role": "emphasis",
+      "energy_level": "high",
+      "is_impact": false,
+      "sound_dep": false,
+      "asset": "text",
+      "min_images": 0,
+      "max_images": 0,
+      "slot_contract": "none",
+      "function": "risk",
+      "reveal_frames": [
+        28,
+        72
+      ],
+      "native_frames": 120,
+      "native_sec": 4,
+      "recommended_seg_sec": [
+        3.6,
+        7.5
+      ],
+      "hint": "套印错位冲击大字（母库卡片名 riso-print-hits），适合重磅结论/风险警示盖章",
+      "use": "全片 1-2 次的命中盖章；标题/大字的到位一瞬"
+    },
+    {
+      "key": "scanline-assemble-flyin",
+      "source": "custom-override",
+      "adapted": true,
+      "card": "scanline-assemble-flyin",
+      "role": "entrance",
+      "energy_level": "high",
+      "is_impact": false,
+      "sound_dep": false,
+      "asset": "image",
+      "min_images": 1,
+      "max_images": 1,
+      "slot_contract": "hero+context",
+      "function": "setup",
+      "reveal_frames": [
+        19,
+        29,
+        54,
+        66,
+        75,
+        87
+      ],
+      "native_frames": 156,
+      "native_sec": 5.2,
+      "recommended_seg_sec": [
+        4.8,
+        8.7
+      ],
+      "hint": "替换右侧 1 张主图 + 蓝图扫描装配 7 模块，适合体系拆解/总览开场",
+      "use": "\"页面自己生成\"的开场；AI 建站/自动排版类产品的核心演示；从空白到成品的能力叙事"
     },
     {
       "key": "panel-to-canvas",
@@ -345,7 +583,13 @@
       "is_impact": false,
       "sound_dep": false,
       "asset": "mixed",
-      "min_images": 0,
+      "min_images": 3,
+      "max_images": 4,
+      "slot_contract": "hero+context",
+      "function": "plan",
+      "reveal_frames": [
+        6
+      ],
       "native_frames": 150,
       "native_sec": 5,
       "recommended_seg_sec": [
@@ -365,7 +609,15 @@
       "is_impact": false,
       "sound_dep": false,
       "asset": "page",
-      "min_images": 0,
+      "min_images": 2,
+      "max_images": 3,
+      "slot_contract": "hero+context",
+      "function": "evidence",
+      "reveal_frames": [
+        12,
+        48,
+        90
+      ],
       "native_frames": 73,
       "native_sec": 2.43,
       "recommended_seg_sec": [
@@ -374,6 +626,40 @@
       ],
       "hint": "替换搜索/筛选页面与结果卡",
       "use": "功能演示的\"操作叙事\"段；搜索/筛选/进入详情的任何交互链路"
+    },
+    {
+      "key": "voice-waveform-live",
+      "source": "custom-override",
+      "adapted": true,
+      "card": "voice-waveform-live",
+      "role": "ui",
+      "energy_level": "medium",
+      "is_impact": false,
+      "sound_dep": false,
+      "asset": "unspecified",
+      "min_images": 0,
+      "max_images": 0,
+      "slot_contract": {
+        "anchorTitle": "第一句核心观点/口述金句(≤14字)",
+        "subtitle": "第二句补充结论/反转金句(≤14字)",
+        "kicker": "胶囊上方监听状态/提示语标签(≤8字)",
+        "metricValue": "提交后Sent行收录标签(≤8字)",
+        "metricLabel": "备用指标前缀"
+      },
+      "function": "voice_quote_capture",
+      "reveal_frames": [
+        17,
+        82,
+        126
+      ],
+      "native_frames": 172,
+      "native_sec": 5.73,
+      "recommended_seg_sec": [
+        5.33,
+        9.23
+      ],
+      "hint": "录音胶囊实时滚动64条声纹，上方同步按中英语义块逐词转写（刚说出高亮、停顿光标闪烁），提交后波形塌缩、金句收进消息气泡定格；极适合口播核心金句强调、盘面一句话定调、客服/实操问答还原（172f=5.73s）",
+      "use": "语音输入/AI 助手\"正在听你说\"的功能镜头；无 UI 内容可展示但需要持续活性撑画面的段落"
     },
     {
       "key": "dataviz-landscape-open",
@@ -385,7 +671,14 @@
       "is_impact": false,
       "sound_dep": false,
       "asset": "data",
-      "min_images": 0,
+      "min_images": 1,
+      "max_images": 1,
+      "slot_contract": "hero+context",
+      "function": "setup",
+      "reveal_frames": [
+        104,
+        118
+      ],
       "native_frames": 180,
       "native_sec": 6,
       "recommended_seg_sec": [
@@ -394,6 +687,35 @@
       ],
       "hint": "替换数据标签与光带景观，保留推进感",
       "use": "品牌级抽象开场（\"数据宇宙\"隐喻），接亮场产品段或字标；与 glow-flyline-moves 分工：那卡是段落内卡片之间的连线叙事，本卡是开场专用的全画幅地景"
+    },
+    {
+      "key": "magician-card-flourish",
+      "source": "custom-override",
+      "adapted": true,
+      "card": "magician-card-flourish",
+      "role": "opening",
+      "energy_level": "high",
+      "is_impact": false,
+      "sound_dep": false,
+      "asset": "image",
+      "min_images": 1,
+      "max_images": 1,
+      "slot_contract": "hero+context",
+      "function": "setup",
+      "reveal_frames": [
+        9,
+        57,
+        67,
+        86
+      ],
+      "native_frames": 156,
+      "native_sec": 5.2,
+      "recommended_seg_sec": [
+        4.8,
+        8.7
+      ],
+      "hint": "替换 1 张主角卡图片与右侧文案，保留星芒弹射自旋硬定格",
+      "use": "单张卡片/海报/封面的魔术性登场（片头主视觉、产品卡揭晓）；纯黑暗场；需要\"变出来\"仪式感的爆点"
     },
     {
       "key": "orbit-ring-title-open",
@@ -406,6 +728,14 @@
       "sound_dep": false,
       "asset": "image-set",
       "min_images": 8,
+      "max_images": 8,
+      "slot_contract": "hero+context",
+      "function": "setup",
+      "reveal_frames": [
+        8,
+        36,
+        60
+      ],
       "native_frames": 150,
       "native_sec": 5,
       "recommended_seg_sec": [
@@ -416,9 +746,39 @@
       "use": "开场第一镜 = 「这个产品有一整套东西」；素材库/模板库/功能矩阵/案例集的门面拍；需要用真实运动的产品画面托住一句主张，而不是把截图摆成静态九宫格"
     },
     {
+      "key": "spotlight-hero-card",
+      "source": "custom-override",
+      "adapted": true,
+      "card": "spotlight-hero-card",
+      "role": "opening",
+      "energy_level": "high",
+      "is_impact": false,
+      "sound_dep": false,
+      "asset": "image",
+      "min_images": 1,
+      "max_images": 1,
+      "slot_contract": "hero+context",
+      "function": "rule",
+      "reveal_frames": [
+        34,
+        56,
+        70,
+        84,
+        142
+      ],
+      "native_frames": 172,
+      "native_sec": 5.73,
+      "recommended_seg_sec": [
+        5.33,
+        9.23
+      ],
+      "hint": "替换聚光灯锁定的 1 张主角卡图片与左侧 3D 悬浮注记，保留双圈光束",
+      "use": "\"单一主角\"式产品开场；把一个核心对象（卡片/条目/模块）立成全片主角"
+    },
+    {
       "key": "beat-step-list-theme-cycle",
-      "source": "shotcraft",
-      "adapted": false,
+      "source": "custom-override",
+      "adapted": true,
       "card": "beat-step-list-theme-cycle",
       "role": "typography",
       "energy_level": "high",
@@ -426,6 +786,12 @@
       "sound_dep": true,
       "asset": "text",
       "min_images": 0,
+      "max_images": 0,
+      "slot_contract": "none",
+      "function": "cta",
+      "reveal_frames": [
+        4
+      ],
       "native_frames": 140,
       "native_sec": 4.67,
       "recommended_seg_sec": [
@@ -446,6 +812,15 @@
       "sound_dep": false,
       "asset": "image",
       "min_images": 1,
+      "max_images": 1,
+      "slot_contract": "hero+context",
+      "function": "rule",
+      "reveal_frames": [
+        54,
+        70,
+        84,
+        104
+      ],
       "native_frames": 158,
       "native_sec": 5.27,
       "recommended_seg_sec": [
@@ -466,6 +841,12 @@
       "sound_dep": true,
       "asset": "image",
       "min_images": 1,
+      "max_images": 1,
+      "slot_contract": "hero+context",
+      "function": "cta",
+      "reveal_frames": [
+        84
+      ],
       "native_frames": 140,
       "native_sec": 4.67,
       "recommended_seg_sec": [
@@ -486,6 +867,14 @@
       "sound_dep": false,
       "asset": "image-set",
       "min_images": 3,
+      "max_images": 3,
+      "slot_contract": "equal-grid",
+      "function": "contrast",
+      "reveal_frames": [
+        12,
+        48,
+        90
+      ],
       "native_frames": 150,
       "native_sec": 5,
       "recommended_seg_sec": [
@@ -506,6 +895,14 @@
       "sound_dep": false,
       "asset": "image-set",
       "min_images": 3,
+      "max_images": 3,
+      "slot_contract": "hero+context",
+      "function": "risk",
+      "reveal_frames": [
+        12,
+        48,
+        90
+      ],
       "native_frames": 135,
       "native_sec": 4.5,
       "recommended_seg_sec": [
@@ -525,7 +922,18 @@
       "is_impact": false,
       "sound_dep": false,
       "asset": "image",
-      "min_images": 1,
+      "min_images": 2,
+      "max_images": 2,
+      "slot_contract": "equal-grid",
+      "function": "contrast",
+      "reveal_frames": [
+        4,
+        40,
+        54,
+        70,
+        86,
+        108
+      ],
       "native_frames": 165,
       "native_sec": 5.5,
       "recommended_seg_sec": [
@@ -545,7 +953,17 @@
       "is_impact": false,
       "sound_dep": false,
       "asset": "mixed",
-      "min_images": 0,
+      "min_images": 1,
+      "max_images": 1,
+      "slot_contract": "hero+context",
+      "function": "contrast",
+      "reveal_frames": [
+        14,
+        26,
+        76,
+        96,
+        124
+      ],
       "native_frames": 150,
       "native_sec": 5,
       "recommended_seg_sec": [
@@ -565,7 +983,17 @@
       "is_impact": false,
       "sound_dep": false,
       "asset": "image",
-      "min_images": 1,
+      "min_images": 2,
+      "max_images": 2,
+      "slot_contract": "equal-grid",
+      "function": "contrast",
+      "reveal_frames": [
+        4,
+        40,
+        100,
+        134,
+        146
+      ],
       "native_frames": 190,
       "native_sec": 6.33,
       "recommended_seg_sec": [
@@ -577,8 +1005,8 @@
     },
     {
       "key": "flying-words",
-      "source": "shotcraft",
-      "adapted": false,
+      "source": "custom-override",
+      "adapted": true,
       "card": "flying-words",
       "role": "typography",
       "energy_level": "high",
@@ -586,6 +1014,14 @@
       "sound_dep": false,
       "asset": "text",
       "min_images": 0,
+      "max_images": 0,
+      "slot_contract": "none",
+      "function": "cta",
+      "reveal_frames": [
+        12,
+        48,
+        90
+      ],
       "native_frames": 180,
       "native_sec": 6,
       "recommended_seg_sec": [
@@ -596,16 +1032,105 @@
       "use": "关键词云/能力清单的动态背景；片头片尾的\"信息量\"垫底层；需要纵深穿越感的转场"
     },
     {
+      "key": "title-demote-to-label",
+      "source": "custom-override",
+      "adapted": true,
+      "card": "title-demote-to-label",
+      "role": "typography",
+      "energy_level": "low",
+      "is_impact": false,
+      "sound_dep": false,
+      "asset": "unspecified",
+      "min_images": 0,
+      "max_images": 2,
+      "slot_contract": {
+        "anchorTitle": "第1章大标题(2-6字短词)",
+        "subtitle": "导语与第2章高亮核心句(≤18字)",
+        "kicker": "右上角品牌/栏目眉题(≤10字)",
+        "bullets": [
+          "要点卡1标题/脚本句1",
+          "要点卡2引用/脚本句2",
+          "要点卡3主题/脚本句3",
+          "脚本收尾句4"
+        ],
+        "metricValue": "第2章大标题/核心指标值(2-6字)",
+        "metricLabel": "页脚/匹配卡指标标签(≤8字)",
+        "images": "可选0-2张证据图(卡1预览图与第2章匹配卡配图)"
+      },
+      "function": "chapter_editorial_breakdown",
+      "reveal_frames": [
+        0,
+        48,
+        118,
+        178
+      ],
+      "native_frames": 246,
+      "native_sec": 8.2,
+      "recommended_seg_sec": [
+        7.8,
+        11.7
+      ],
+      "hint": "瑞士网格编辑版式两式串播：第1章巨字标题降格为左上节标签并长出三张观点卡，随后退位为上一节，第2章大标题选区高亮再降格引出脚本划重点+连线匹配卡；极适合双段递进复盘、政策解读与逻辑拆解（246f=8.2s）",
+      "use": "章节开场（标题先当主角再让位给内容）；教程/功能演示片的小节交接；B 式给\"文字/编辑\"类产品加身份暗示"
+    },
+    {
+      "key": "word-relay-filmstrip",
+      "source": "custom-override",
+      "adapted": true,
+      "card": "word-relay-filmstrip",
+      "role": "typography",
+      "energy_level": "low",
+      "is_impact": false,
+      "sound_dep": false,
+      "asset": "unspecified",
+      "min_images": 0,
+      "max_images": 6,
+      "slot_contract": {
+        "anchorTitle": "右侧第一行恒定主名词(2-6字)",
+        "subtitle": "第1张证据卡下方注脚(≤18字)",
+        "bullets": [
+          "接力动词1(2-5字)",
+          "接力动词2(2-5字)",
+          "接力动词3(2-5字)"
+        ],
+        "metricValue": "可选替换第3个终局大词(2-5字)",
+        "metricLabel": "第3张证据卡下方注脚(≤18字)",
+        "images": "可选0-6张证据截图/实拍图(默认使用内置出版级数据页面)"
+      },
+      "function": "evidence_word_relay",
+      "reveal_frames": [
+        23,
+        73,
+        121
+      ],
+      "native_frames": 180,
+      "native_sec": 6,
+      "recommended_seg_sec": [
+        5.6,
+        9.5
+      ],
+      "hint": "左侧垂直证据胶片随切词窗口步进对焦，金色引线直指右侧恒定主词+三段斜体大词逐字接力与证据注脚；支持0-6张真实图表/截图替换胶片卡，极适合三段论证据链、涨停逻辑三连证、外贸通关三步实证（180f=6.0s）",
+      "use": "\"一个主体 × 多种能力\"的枚举段（Shotcraft frames/builds/ships…）；作品集/案例流展示；产品多场景巡礼"
+    },
+    {
       "key": "bezier-source-converge-merge",
-      "source": "shotcraft",
-      "adapted": false,
+      "source": "custom-override",
+      "adapted": true,
       "card": "bezier-source-converge-merge",
       "role": "data",
       "energy_level": "high",
       "is_impact": false,
       "sound_dep": false,
       "asset": "icons",
-      "min_images": 0,
+      "min_images": 4,
+      "max_images": 4,
+      "slot_contract": "equal-grid",
+      "function": "evidence",
+      "reveal_frames": [
+        12,
+        48,
+        90
+      ],
       "native_frames": 168,
       "native_sec": 5.6,
       "recommended_seg_sec": [
@@ -626,6 +1151,15 @@
       "sound_dep": false,
       "asset": "image-set",
       "min_images": 9,
+      "max_images": 9,
+      "slot_contract": "hero+context",
+      "function": "evidence",
+      "reveal_frames": [
+        4,
+        64,
+        102,
+        116
+      ],
       "native_frames": 150,
       "native_sec": 5,
       "recommended_seg_sec": [
@@ -646,6 +1180,14 @@
       "sound_dep": false,
       "asset": "image-set",
       "min_images": 8,
+      "max_images": 8,
+      "slot_contract": "equal-grid",
+      "function": "plan",
+      "reveal_frames": [
+        12,
+        48,
+        90
+      ],
       "native_frames": 168,
       "native_sec": 5.6,
       "recommended_seg_sec": [
@@ -666,6 +1208,15 @@
       "sound_dep": false,
       "asset": "image",
       "min_images": 1,
+      "max_images": 1,
+      "slot_contract": "hero+context",
+      "function": "evidence",
+      "reveal_frames": [
+        4,
+        16,
+        40,
+        100
+      ],
       "native_frames": 138,
       "native_sec": 4.6,
       "recommended_seg_sec": [
@@ -685,7 +1236,13 @@
       "is_impact": false,
       "sound_dep": false,
       "asset": "image-set",
-      "min_images": 9,
+      "min_images": 26,
+      "max_images": 26,
+      "slot_contract": "hero+context",
+      "function": "evidence",
+      "reveal_frames": [
+        80
+      ],
       "native_frames": 150,
       "native_sec": 5,
       "recommended_seg_sec": [
@@ -697,15 +1254,23 @@
     },
     {
       "key": "doc-park-left-pill-deal",
-      "source": "shotcraft",
-      "adapted": false,
+      "source": "custom-override",
+      "adapted": true,
       "card": "doc-park-left-pill-deal",
       "role": "ui",
       "energy_level": "low",
       "is_impact": false,
       "sound_dep": false,
       "asset": "page",
-      "min_images": 0,
+      "min_images": 1,
+      "max_images": 1,
+      "slot_contract": "hero+context",
+      "function": "rule",
+      "reveal_frames": [
+        12,
+        48,
+        90
+      ],
       "native_frames": 174,
       "native_sec": 5.8,
       "recommended_seg_sec": [
@@ -717,8 +1282,8 @@
     },
     {
       "key": "draw-svg-trace",
-      "source": "shotcraft",
-      "adapted": false,
+      "source": "custom-override",
+      "adapted": true,
       "card": "draw-svg-trace",
       "role": "entrance",
       "energy_level": "medium",
@@ -726,6 +1291,12 @@
       "sound_dep": false,
       "asset": "icons",
       "min_images": 0,
+      "max_images": 1,
+      "slot_contract": "none",
+      "function": "setup",
+      "reveal_frames": [
+        50
+      ],
       "native_frames": 132,
       "native_sec": 4.4,
       "recommended_seg_sec": [
@@ -737,15 +1308,23 @@
     },
     {
       "key": "integration-hub-map",
-      "source": "shotcraft",
-      "adapted": false,
+      "source": "custom-override",
+      "adapted": true,
       "card": "integration-hub-map",
       "role": "entrance",
       "energy_level": "high",
       "is_impact": false,
       "sound_dep": false,
       "asset": "icons",
-      "min_images": 0,
+      "min_images": 4,
+      "max_images": 6,
+      "slot_contract": "hero+context",
+      "function": "plan",
+      "reveal_frames": [
+        12,
+        48,
+        90
+      ],
       "native_frames": 150,
       "native_sec": 5,
       "recommended_seg_sec": [
@@ -756,16 +1335,56 @@
       "use": "集成/生态能力段（一个产品连一切）；版本翻新叙事（旧页翻成新页）；暗场霓虹调性的功能高潮"
     },
     {
+      "key": "list-reveal",
+      "source": "custom-override",
+      "adapted": true,
+      "card": "list-reveal",
+      "role": "entrance",
+      "energy_level": "low",
+      "is_impact": false,
+      "sound_dep": false,
+      "asset": "text",
+      "min_images": 0,
+      "max_images": 0,
+      "slot_contract": "none",
+      "function": "plan",
+      "reveal_frames": [
+        2,
+        12,
+        22,
+        32,
+        46,
+        66
+      ],
+      "native_frames": 120,
+      "native_sec": 4,
+      "recommended_seg_sec": [
+        3.6,
+        7.5
+      ],
+      "hint": "6 条垂直菜单逐项错峰找位 + 右侧标题副句，适合分点清单/明日计划",
+      "use": "导航/侧边栏/设置面板的入场；任何\"界面自己长出来\"的 UI 段落，也适合做旁白铺垫时的低能量底"
+    },
+    {
       "key": "neon-frame-forerun",
-      "source": "shotcraft",
-      "adapted": false,
+      "source": "custom-override",
+      "adapted": true,
       "card": "neon-frame-forerun",
       "role": "entrance",
       "energy_level": "high",
       "is_impact": false,
       "sound_dep": false,
       "asset": "page",
-      "min_images": 0,
+      "min_images": 1,
+      "max_images": 1,
+      "slot_contract": "hero+context",
+      "function": "setup",
+      "reveal_frames": [
+        16,
+        40,
+        60,
+        90
+      ],
       "native_frames": 140,
       "native_sec": 4.67,
       "recommended_seg_sec": [
@@ -777,15 +1396,23 @@
     },
     {
       "key": "neon-frame-orbit-drop",
-      "source": "shotcraft",
-      "adapted": false,
+      "source": "custom-override",
+      "adapted": true,
       "card": "neon-frame-orbit-drop",
       "role": "entrance",
       "energy_level": "high",
       "is_impact": false,
       "sound_dep": false,
       "asset": "page",
-      "min_images": 0,
+      "min_images": 1,
+      "max_images": 1,
+      "slot_contract": "hero+context",
+      "function": "setup",
+      "reveal_frames": [
+        12,
+        48,
+        90
+      ],
       "native_frames": 140,
       "native_sec": 4.67,
       "recommended_seg_sec": [
@@ -805,7 +1432,13 @@
       "is_impact": false,
       "sound_dep": false,
       "asset": "image-set",
-      "min_images": 3,
+      "min_images": 10,
+      "max_images": 10,
+      "slot_contract": "hero+context",
+      "function": "evidence",
+      "reveal_frames": [
+        8
+      ],
       "native_frames": 150,
       "native_sec": 5,
       "recommended_seg_sec": [
@@ -814,6 +1447,37 @@
       ],
       "hint": "替换多张页面截图，保留瀑布墙滚动",
       "use": "\"多页面/多功能/多模板\"体量感段落；montage 中段铺陈或 intro 后的产品广度镜头"
+    },
+    {
+      "key": "product-card-progressive-assemble",
+      "source": "custom-override",
+      "adapted": true,
+      "card": "product-card-progressive-assemble",
+      "role": "entrance",
+      "energy_level": "medium",
+      "is_impact": false,
+      "sound_dep": false,
+      "asset": "image",
+      "min_images": 1,
+      "max_images": 1,
+      "slot_contract": "hero+context",
+      "function": "evidence",
+      "reveal_frames": [
+        10,
+        22,
+        32,
+        44,
+        62,
+        78
+      ],
+      "native_frames": 172,
+      "native_sec": 5.73,
+      "recommended_seg_sec": [
+        5.33,
+        9.23
+      ],
+      "hint": "替换左侧 1 张主图与右侧结构化要点/数值跃迁，保留自动填充光标",
+      "use": "商品/条目详情页的能力展示；\"结构化抽取\"\"自动填充\"\"数据自己长出来\"类叙事的主镜头"
     }
   ]
 }

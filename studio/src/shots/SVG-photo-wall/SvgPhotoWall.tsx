@@ -568,7 +568,7 @@ const HeroCardContent: React.FC<{
         alignItems: 'center',
         justifyContent: 'center',
         overflow: 'hidden',
-        fontFamily: FONT.display,
+        fontFamily: FONT.sans,
       }}
     >
       {/* 主标题区（最多两行、字号自适应、严格防溢出） */}
@@ -909,7 +909,7 @@ const LiveWallCard: React.FC<{
           <div
             style={{
               marginTop: 2,
-              fontFamily: FONT.display,
+              fontFamily: FONT.sans,
               fontSize: 30,
               fontWeight: 900,
               color: '#0F172A',
@@ -931,7 +931,7 @@ const LiveWallCard: React.FC<{
             alignItems: 'center',
             justifyContent: 'center',
             textAlign: 'center',
-            fontFamily: FONT.display,
+            fontFamily: FONT.sans,
             color: '#111610',
           }}
         >
@@ -999,7 +999,7 @@ const LiveWallCard: React.FC<{
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            fontFamily: FONT.display,
+            fontFamily: FONT.sans,
             fontSize: kineticWord.length > 5 ? 40 : 52,
             fontWeight: 900,
             letterSpacing: '-0.04em',
@@ -1019,7 +1019,7 @@ const LiveWallCard: React.FC<{
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            fontFamily: FONT.display,
+            fontFamily: FONT.sans,
             fontSize: 64,
             fontWeight: 900,
             letterSpacing: '-0.04em',
@@ -1167,7 +1167,7 @@ const PopArtEndCard: React.FC<{
           x="207"
           y="296"
           textAnchor="middle"
-          fontFamily={FONT.display}
+          fontFamily={FONT.sans}
           fontSize={leftText.length > 10 ? 32 : 42}
           fontWeight="900"
           fontStyle="italic"
@@ -1377,7 +1377,7 @@ const PopArtEndCard: React.FC<{
         <text
           x="468"
           y="122"
-          fontFamily={FONT.display}
+          fontFamily={FONT.sans}
           fontSize={bannerText.length > 16 ? 28 : 34}
           fontWeight="900"
           fontStyle="italic"
@@ -1391,7 +1391,7 @@ const PopArtEndCard: React.FC<{
           x="1478"
           y="128"
           textAnchor="end"
-          fontFamily={FONT.display}
+          fontFamily={FONT.sans}
           fontSize={stampFontSize}
           fontWeight="900"
           fontStyle="italic"
@@ -1407,7 +1407,7 @@ const PopArtEndCard: React.FC<{
           x="1474"
           y="174"
           textAnchor="end"
-          fontFamily={FONT.display}
+          fontFamily={FONT.sans}
           fontSize="34"
           fontWeight="900"
           fontStyle="italic"
@@ -1435,7 +1435,7 @@ const PopArtEndCard: React.FC<{
             x="1296"
             y="862"
             textAnchor="middle"
-            fontFamily={FONT.display}
+            fontFamily={FONT.sans}
             fontSize={burstText.length > 6 ? 54 : 78}
             fontWeight="900"
             fontStyle="italic"

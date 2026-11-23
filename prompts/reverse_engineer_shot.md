@@ -30,7 +30,7 @@ export const bezier: (x1: number, y1: number, x2: number, y2: number) => (t: num
 export const ramp: (frame: number, start: number, dur: number, ease?: (t: number) => number) => number;
 export const mix: (a: number, b: number, t: number) => number;
 export const softShadow: (elevation?: number, opts?: { color?: string; strength?: number }) => string;
-export const FONT: { sans: string; display: string; mono: string };
+export const FONT: { sans: string; mono: string }; // ⚠️ 只有 sans 和 mono，没有 display（大字号用 Look.tsx 的 TYPE.display）
 export const Grain: React.FC<{ opacity?: number; blend?: React.CSSProperties['mixBlendMode'] }>;
 
 // 2. import from '../../_fixtures/Look'
@@ -60,7 +60,7 @@ export const stagger: (i: number, n: number, span: number, curve?: (t: number) =
 export const Stage: React.FC<{ look: Look; keyLight?: { x: number; y: number }; fill?: { x: number; y: number } | null; intensity?: number; vignette?: number; grain?: number; breathe?: number; children?: React.ReactNode }>;
 export const Sheen: React.FC<{ progress: number; angle?: number; color?: string; width?: number; strength?: number }>;
 /** ⚠️ TextReveal 的时间属性名为 start 与 each（不是 startFrame / durationFrames） */
-export const TextReveal: React.FC<{ text: string; by?: 'char' | 'word' | 'line'; start?: number; each?: number; gap?: number; variant?: 'rise' | 'blur' | 'clip' | 'fade'; style?: React.CSSProperties }>;
+export const TextReveal: React.FC<{ text: string; by?: 'char' | 'word' | 'line'; start?: number; each?: number; gap?: number; variant?: 'rise' | 'blur' | 'drop' | 'scale' | 'track'; style?: React.CSSProperties }>;
 ```
 
 ### 三、 硬性工程约束

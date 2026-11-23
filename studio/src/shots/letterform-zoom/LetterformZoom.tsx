@@ -32,7 +32,7 @@ import { useShotAdapter } from '../../components/ShotPropsContext';
 
 export const LETTERFORM_ZOOM_DURATION = 150;
 
-const L = LOOKS.ember;
+const DEFAULT_LOOK = LOOKS.ember;
 const WORD = 'EDITS';
 const FS = 560; // 标题字号
 const BASELINE = 712;
@@ -92,6 +92,7 @@ const NextPage: React.FC<{
   imgSrc?: string;
   pickBullet: (index: number, fallback: string) => string;
 }> = ({ frame, hasCustomProps, hasMedia, anchorTitle, subtitle, kicker, metricValue, imgSrc, pickBullet }) => {
+  const { look: L } = useShotAdapter(DEFAULT_LOOK);
   const reveal = ramp(frame, REVEAL0, REVEAL_DUR, EASE.out);
   const defocus = 18 * (1 - reveal);
   const count = Math.round(12 * ramp(frame, 96, 30, EASE.snappy));
@@ -217,6 +218,7 @@ const Plate: React.FC<{
   topKicker?: string;
   bottomCaption?: string;
 }> = ({ scale, id, ghost, blur = 0, intro = 1, topKicker = 'Chapter 02', bottomCaption = 'Your product, in motion.' }) => {
+  const { look: L } = useShotAdapter(DEFAULT_LOOK);
   const k = 1 / scale; // 线宽 / 模糊半径按 scale 补偿，推进中视觉恒定
   return (
     <div style={{
@@ -275,7 +277,7 @@ const Plate: React.FC<{
 export const LetterformZoom: React.FC = () => {
   const frame = useCurrentFrame();
   const id = `lfz${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
-  const { hasCustomProps, hasMedia, anchorTitle, subtitle, kicker, metricValue, pickImage, pickBullet } = useShotAdapter(LOOKS.ember);
+  const { look: L, hasCustomProps, hasMedia, anchorTitle, subtitle, kicker, metricValue, pickImage, pickBullet } = useShotAdapter(DEFAULT_LOOK);
 
   const s = plateScale(frame);
   const u = ramp(frame, PUSH0, PUSH1 - PUSH0, pushCurve);

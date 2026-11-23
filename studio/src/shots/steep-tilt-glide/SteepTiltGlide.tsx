@@ -333,6 +333,7 @@ const PanelLayer: React.FC<{ lx: number; shade: number; opacity: number; t: numb
 export const STEEP_TILT_GLIDE_DURATION = 120; // 4s 单镜（滑移曲线按 0–120f 标定）
 
 export const SteepTiltGlide: React.FC = () => {
+  const { look: L } = useShotAdapter(LOOKS.midnight);
   const frame = useCurrentFrame();
 
   // 页面滑移（物动镜不动）：局部 X 从 +140 → -2680，起步柔和后近匀速，
@@ -358,7 +359,7 @@ export const SteepTiltGlide: React.FC = () => {
   const glow = interpolate(frame, [14, 70], [0.15, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
 
   return (
-    <AbsoluteFill style={{ background: '#060409' }}>
+    <AbsoluteFill style={{ background: L.bg[2] }}>
       {/* 左侧紫晕 */}
       <AbsoluteFill style={{
         opacity: glow,

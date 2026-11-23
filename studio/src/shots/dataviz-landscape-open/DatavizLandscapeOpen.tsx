@@ -33,7 +33,7 @@ import {useShotAdapter} from '../../components/ShotPropsContext';
 const DUR = 180; // 6s @30fps
 export const DATAVIZ_LANDSCAPE_OPEN_DURATION = DUR;
 
-const L = LOOKS.lime;
+const DEFAULT_LOOK = LOOKS.lime;
 const HY = 420; // 地平线（屏幕 y）
 const F = 1100; // 焦距
 const CAM_H = 220; // 相机离地高度
@@ -179,7 +179,7 @@ const LABEL_PTS = LABELS.map((l) => {
 });
 
 const Label: React.FC<{spec: LabelSpec; at: P3; frame: number; cam: {x: number; z: number}}> = ({spec, at, frame, cam}) => {
-  const {hasCustomProps, pickBullet} = useShotAdapter(LOOKS.lime);
+  const { look: L, hasCustomProps, pickBullet } = useShotAdapter(DEFAULT_LOOK);
   const pr = project(at, cam);
   if (pr.zr < 200) return null;
   const k = Math.min(1.7, Math.max(0.7, 1500 / pr.zr)); // 透视缩放（近大远小），钳住可读区间
@@ -226,7 +226,7 @@ const Label: React.FC<{spec: LabelSpec; at: P3; frame: number; cam: {x: number; 
 // ───────────── 组件 ─────────────
 export const DatavizLandscapeOpen: React.FC = () => {
   const frame = useCurrentFrame();
-  const {hasCustomProps, hasMedia, anchorTitle, subtitle, kicker, pickImage} = useShotAdapter(LOOKS.lime);
+  const { look: L, hasCustomProps, hasMedia, anchorTitle, subtitle, kicker, pickImage } = useShotAdapter(DEFAULT_LOOK);
   const cam = camAt(frame);
   const fadeUp = ramp(frame, 0, 12, EASE.out);
 

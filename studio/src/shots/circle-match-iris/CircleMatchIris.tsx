@@ -31,7 +31,7 @@ import { useShotAdapter } from '../../components/ShotPropsContext';
 
 export const CIRCLE_MATCH_IRIS_DURATION = 165;
 
-const L = LOOKS.lime;
+const DEFAULT_LOOK = LOOKS.lime;
 
 // ── 锚点：两景共用的唯一圆心（所有圆——头像、涟漪、光圈、圆环、刻度盘——都引用这一组常量）──
 const CX = 540; // = ROW_X + 行左内边距 36 + 名次列 84 + 头像半径
@@ -70,7 +70,7 @@ const SWEEP_EASE = bezier(0.4, 0, 0.12, 1);
 
 export const CircleMatchIris: React.FC = () => {
   const f = useCurrentFrame();
-  const { hasCustomProps, hasMedia, anchorTitle, subtitle, kicker, metricValue, pickImage, pickBullet } = useShotAdapter(LOOKS.lime);
+  const { look: L, hasCustomProps, hasMedia, anchorTitle, subtitle, kicker, metricValue, pickImage, pickBullet } = useShotAdapter(DEFAULT_LOOK);
 
   // ── 景 A ──
   const rowIn = (i: number) => ramp(f, -6 + stagger(i, 5, 14, EASE.out), 16, EASE.snappy);

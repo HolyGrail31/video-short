@@ -11,7 +11,7 @@
 // · 切片卡加发丝线与顶部受光沿，投影改两层（接触影 + 环境影）
 // 素材路径统一读 textures/live/（与工作台 / 模板 public 一致）。
 import React from 'react';
-import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
+import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame } from 'remotion';
 import { Backdrop, EASE, FONT, Grain, ramp } from '../../_fixtures/Polish';
 import { LOOKS, TextReveal, alpha, type } from '../../_fixtures/Look';
 import { VerticalTicker, TickerColumn } from './VerticalTicker';
@@ -82,15 +82,14 @@ const Wall: React.FC<{ loops: [number, number, number]; zoom: number; resolveSrc
 
 export const PageWaterfallWall: React.FC = () => {
   const frame = useCurrentFrame();
-  const { durationInFrames } = useVideoConfig();
-  const { hasCustomProps, anchorTitle, subtitle, kicker, pickImage } = useShotAdapter(LOOKS.midnight);
+  const { look: L, hasCustomProps, anchorTitle, subtitle, kicker, pickImage } = useShotAdapter(LOOKS.midnight);
   // 镜头缓推寄生在外层，墙自身循环、镜头单向（线性铺满全镜，配方定义）
-  const push = interpolate(frame, [0, durationInFrames], [1, 1 + PUSH], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const push = interpolate(frame, [0, PAGE_WATERFALL_WALL_DURATION], [1, 1 + PUSH], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
   const badgeIn = ramp(frame, 8, 18, EASE.snappy);
 
   return (
-    <AbsoluteFill style={{ backgroundColor: BG, fontFamily: FONT.sans }}>
-      <Backdrop tone="dark" light={{ x: 0.5, y: 0.42 }} accent="#5b63d3" grain={0} vignette={0} />
+    <AbsoluteFill style={{ backgroundColor: L.bg[1], fontFamily: FONT.sans }}>
+      <Backdrop tone={L.dark ? "dark" : "light"} light={{ x: 0.5, y: 0.42 }} accent={L.accent} grain={0} vignette={0} />
       <Wall loops={[12, 9, 14]} zoom={ZOOM * push} resolveSrc={(idx, f) => pickImage(idx, `textures/live/${f}`)} />
       <AbsoluteFill style={{ background: 'radial-gradient(ellipse 75% 70% at 50% 50%, rgba(5,6,10,0) 55%, rgba(5,6,10,0.55) 100%)', pointerEvents: 'none' }} />
       {hasCustomProps && anchorTitle && (

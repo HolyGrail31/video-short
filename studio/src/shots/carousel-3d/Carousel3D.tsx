@@ -23,7 +23,7 @@ import { useShotAdapter } from '../../components/ShotPropsContext';
 
 export const CAROUSEL_3D_DURATION = 168; // 5600ms @30fps
 
-const L = LOOKS.lime;
+const DEFAULT_LOOK = LOOKS.lime;
 const N = 8;
 const RADIUS = 700;
 const CW = 340;
@@ -66,7 +66,7 @@ const turnAt = (f: number) => 0.5 * (f / (N * BEAT)) + 0.5 * stepPart(f);
 
 export const Carousel3D: React.FC = () => {
   const f = useCurrentFrame();
-  const { hasCustomProps, anchorTitle, kicker, pickBullet } = useShotAdapter(LOOKS.lime);
+  const { look: L, hasCustomProps, anchorTitle, kicker, pickBullet } = useShotAdapter(DEFAULT_LOOK);
   const spin = turnAt(f) * 360;
   // 每张卡的世界方位角（0 = 正前方）
   const azimuth = (i: number) => ((((i * 360) / N - spin) % 360) + 540) % 360 - 180;
@@ -194,7 +194,7 @@ export const Carousel3D: React.FC = () => {
 
 // ───────────── 卡面（340×460） ─────────────
 const Face: React.FC<{ i: number; hl: number }> = ({ i, hl }) => {
-  const { hasCustomProps, hasMedia, anchorTitle, metricValue, pickImage, pickBullet } = useShotAdapter(LOOKS.lime);
+  const { look: L, hasCustomProps, hasMedia, anchorTitle, metricValue, pickImage, pickBullet } = useShotAdapter(DEFAULT_LOOK);
   const c = CARDS[i];
   const g = mixHex('#6b7262', L.accent, hl); // 图形主色：石墨灰 → 荧光
   const cardName = hasCustomProps ? (i === 0 && anchorTitle ? anchorTitle : pickBullet(i, c.name).slice(0, 12)) : c.name;
@@ -227,6 +227,7 @@ const Face: React.FC<{ i: number; hl: number }> = ({ i, hl }) => {
 };
 
 const Graphic: React.FC<{ kind: Kind; color: string; seed: number }> = ({ kind, color, seed }) => {
+  const { look: L } = useShotAdapter(DEFAULT_LOOK);
   const W = 280, H = 150;
   const dim = alpha('#ffffff', 0.1);
   switch (kind) {

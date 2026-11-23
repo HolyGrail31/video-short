@@ -32,9 +32,7 @@ import { useShotAdapter } from '../../components/ShotPropsContext';
 
 export const ORBIT_RING_TITLE_OPEN_DURATION = 150; // 5s @30fps
 
-const L = LOOKS.lime;
-const LIME = L.accent;
-
+const DEFAULT_LOOK = LOOKS.lime;
 // ---- 环 ----
 const RX = 720; // 椭圆长半轴
 const RY = 380; // 椭圆短半轴（RY/RX≈0.53 → 读作俯视的环，不是正圆转盘）
@@ -60,39 +58,46 @@ const EXIT_AT = 118;
 
 const SANS = `${FONT.sans.replace('Arial, sans-serif', '')}"PingFang SC", "Hiragino Sans GB", sans-serif`;
 const MONO = FONT.mono;
-const INK = L.ink;
 const DIM = '#8d937f';
 
 // ── 卡内占位内容（暗色产品卡，960×540 作画后整体缩到卡宽）──────────────────
 const F = (frame: number, a: number, b: number, ease = Easing.out(Easing.cubic)) =>
   interpolate(frame, [a, b], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: ease });
 
-const Pad: React.FC<{ children: React.ReactNode; bg?: string }> = ({ children, bg = L.surface }) => (
-  <div style={{ position: 'absolute', inset: 0, background: bg, padding: 60, fontFamily: SANS, boxSizing: 'border-box' }}>{children}</div>
+const Pad: React.FC<{ children: React.ReactNode; bg?: string }> = ({ children, bg }) => {
+  const { look: L } = useShotAdapter(DEFAULT_LOOK);
+  const _bg = bg ?? L.surface;
+  return (
+  <div style={{ position: 'absolute', inset: 0, background: _bg, padding: 60, fontFamily: SANS, boxSizing: 'border-box' }}>{children}</div>
 );
+};
 
 const T: React.FC<{ size: number; color?: string; weight?: number; mono?: boolean; style?: React.CSSProperties; children: React.ReactNode }> = ({
-  size, color = INK, weight = 500, mono, style, children,
-}) => (
+  size, color, weight = 500, mono, style, children,
+}) => {
+  const { look: L } = useShotAdapter(DEFAULT_LOOK);
+  return (
   <div style={{
-    fontSize: size, color, fontWeight: weight, fontFamily: mono ? MONO : SANS,
+    fontSize: size, color: color ?? L.ink, fontWeight: weight, fontFamily: mono ? MONO : SANS,
     letterSpacing: mono ? 0 : size >= 40 ? '-0.035em' : '-0.01em', lineHeight: 1.2, whiteSpace: 'nowrap', ...style,
   }}>{children}</div>
 );
+};
 const Caps: React.FC<{ children: React.ReactNode; color?: string }> = ({ children, color = DIM }) => (
   <div style={{ fontSize: 24, fontWeight: 650, letterSpacing: '0.16em', color }}>{children}</div>
 );
 
 /** 1 荧光笔扫读 */
 const TileSweep: React.FC = () => {
+  const { look: L } = useShotAdapter(DEFAULT_LOOK);
   const f = useCurrentFrame();
   const s = F(f, 14, 32, EASE.snappy);
   return (
     <Pad>
       <Caps>RELEASE NOTES · 4.2</Caps>
       <div style={{ position: 'relative', display: 'inline-block', marginTop: 40 }}>
-        <div style={{ position: 'absolute', left: -12, right: -12, top: 4, bottom: 0, background: LIME, borderRadius: 4, transformOrigin: 'left center', transform: `scaleX(${s})` }} />
-        <T size={58} weight={700} color={s > 0.6 ? L.onAccent : INK} style={{ position: 'relative' }}>Motion, considered.</T>
+        <div style={{ position: 'absolute', left: -12, right: -12, top: 4, bottom: 0, background: L.accent, borderRadius: 4, transformOrigin: 'left center', transform: `scaleX(${s})` }} />
+        <T size={58} weight={700} color={s > 0.6 ? L.onAccent : L.ink} style={{ position: 'relative' }}>Motion, considered.</T>
       </div>
       <T size={30} color={DIM} weight={450} style={{ marginTop: 34 }}>Every card ships with timing, easing</T>
       <T size={30} color={DIM} weight={450} style={{ marginTop: 8 }}>and a validated reference build.</T>
@@ -103,6 +108,7 @@ const TileSweep: React.FC = () => {
 /** 2 指标 + sparkline 描线 */
 const SPARK = 'M8 118 L118 92 L228 104 L338 56 L448 68 L558 20 L632 34';
 const TileMetric: React.FC = () => {
+  const { look: L } = useShotAdapter(DEFAULT_LOOK);
   const f = useCurrentFrame();
   const draw = F(f, 10, 46, EASE.smooth);
   const val = 128 + Math.round(F(f, 8, 40, Easing.out(Easing.quad)) * 84);
@@ -111,19 +117,19 @@ const TileMetric: React.FC = () => {
     <Pad>
       <div style={{ display: 'flex', alignItems: 'center', gap: 18 }}>
         <Caps>RENDERS / DAY</Caps>
-        <div style={{ fontSize: 24, fontWeight: 650, color: L.onAccent, background: LIME, padding: '4px 12px', borderRadius: 999, opacity: chip, transform: `translateY(${(1 - chip) * 8}px)` }}>+18.4%</div>
+        <div style={{ fontSize: 24, fontWeight: 650, color: L.onAccent, background: L.accent, padding: '4px 12px', borderRadius: 999, opacity: chip, transform: `translateY(${(1 - chip) * 8}px)` }}>+18.4%</div>
       </div>
-      <div style={{ fontSize: 140, fontWeight: 700, color: INK, letterSpacing: '-0.045em', fontVariantNumeric: 'tabular-nums', lineHeight: 1.1, fontFamily: SANS }}>{val}</div>
+      <div style={{ fontSize: 140, fontWeight: 700, color: L.ink, letterSpacing: '-0.045em', fontVariantNumeric: 'tabular-nums', lineHeight: 1.1, fontFamily: SANS }}>{val}</div>
       <svg width={640} height={140} viewBox="0 0 640 140" style={{ marginTop: 8, overflow: 'visible' }}>
         <defs>
           <linearGradient id="orto-area" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor={LIME} stopOpacity={0.28} />
-            <stop offset="1" stopColor={LIME} stopOpacity={0} />
+            <stop offset="0" stopColor={L.accent} stopOpacity={0.28} />
+            <stop offset="1" stopColor={L.accent} stopOpacity={0} />
           </linearGradient>
         </defs>
         <path d={`${SPARK} L632 140 L8 140 Z`} fill="url(#orto-area)" opacity={draw} />
         <path d={SPARK} fill="none" stroke="rgba(220,255,170,0.12)" strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" />
-        <path d={SPARK} fill="none" stroke={LIME} strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - draw} />
+        <path d={SPARK} fill="none" stroke={L.accent} strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - draw} />
       </svg>
     </Pad>
   );
@@ -132,6 +138,7 @@ const TileMetric: React.FC = () => {
 /** 3 竖向步骤清单逐条勾选 */
 const STEPS = ['Draft the storyboard', 'Pick shot cards', 'Tune easing curves', 'Render & review'];
 const TileSteps: React.FC = () => {
+  const { look: L } = useShotAdapter(DEFAULT_LOOK);
   const f = useCurrentFrame();
   return (
     <Pad bg={L.surface2}>
@@ -143,14 +150,14 @@ const TileSteps: React.FC = () => {
             <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 26 }}>
               <div style={{
                 width: 46, height: 46, borderRadius: 23, flex: 'none', boxSizing: 'border-box',
-                background: on > 0.6 ? LIME : 'transparent', border: on > 0.6 ? 'none' : '3px solid rgba(220,255,170,0.18)',
+                background: on > 0.6 ? L.accent : 'transparent', border: on > 0.6 ? 'none' : '3px solid rgba(220,255,170,0.18)',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
               }}>
                 <svg width={26} height={26} viewBox="0 0 24 24" style={{ transform: `scale(${tick})` }}>
                   <path d="M5 12.5 L10 17 L19 7.5" fill="none" stroke={L.onAccent} strokeWidth={3.2} strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </div>
-              <T size={38} weight={on > 0.6 ? 600 : 500} color={on > 0.6 ? INK : '#5f6556'}>{label}</T>
+              <T size={38} weight={on > 0.6 ? 600 : 500} color={on > 0.6 ? L.ink : '#5f6556'}>{label}</T>
             </div>
           );
         })}
@@ -162,6 +169,7 @@ const TileSteps: React.FC = () => {
 /** 4 路线描线 + 落点钉针（暗网格地图底） */
 const ROUTE = 'M40 380 C 200 380 190 210 340 200 C 500 190 500 90 700 70';
 const TileRoute: React.FC = () => {
+  const { look: L } = useShotAdapter(DEFAULT_LOOK);
   const f = useCurrentFrame();
   const draw = F(f, 6, 42, EASE.smooth);
   const pin = springAt(f, 36, { damping: 12 });
@@ -171,11 +179,11 @@ const TileRoute: React.FC = () => {
       <div style={{ position: 'absolute', inset: 0, backgroundImage: 'linear-gradient(rgba(220,255,170,0.06) 2px, transparent 2px), linear-gradient(90deg, rgba(220,255,170,0.06) 2px, transparent 2px)', backgroundSize: '80px 80px' }} />
       <svg width={848} height={428} viewBox="0 0 848 428" style={{ position: 'relative', overflow: 'visible' }}>
         <path d={ROUTE} fill="none" stroke="rgba(220,255,170,0.14)" strokeWidth={10} strokeLinecap="round" />
-        <path d={ROUTE} fill="none" stroke={LIME} strokeWidth={10} strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - draw} />
-        <circle cx={40} cy={380} r={14} fill={L.surface2} stroke={LIME} strokeWidth={6} />
+        <path d={ROUTE} fill="none" stroke={L.accent} strokeWidth={10} strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - draw} />
+        <circle cx={40} cy={380} r={14} fill={L.surface2} stroke={L.accent} strokeWidth={6} />
         <g transform={`translate(700 70) scale(${pin})`}>
-          <circle r={36} fill={alpha(LIME, 0.2)} />
-          <circle r={24} fill={LIME} />
+          <circle r={36} fill={alpha(L.accent, 0.2)} />
+          <circle r={24} fill={L.accent} />
           <circle r={9} fill={L.onAccent} />
         </g>
       </svg>
@@ -187,13 +195,14 @@ const TileRoute: React.FC = () => {
 };
 
 /** 5 终端打字（打字是机械匀速语义，逐字线性揭示） */
-const TERM = [
-  { t: '$ npx remotion render Open', c: '#e8ecdf' },
-  { t: '✓ Bundled in 2.1s', c: LIME },
-  { t: '  Rendering frames 0–149', c: '#8d937f' },
-  { t: '✓ Done → out/open.mp4', c: LIME },
-];
 const TileTerminal: React.FC = () => {
+  const { look: L } = useShotAdapter(DEFAULT_LOOK);
+  const TERM = [
+    { t: '$ npx remotion render Open', c: '#e8ecdf' },
+    { t: '✓ Bundled in 2.1s', c: L.accent },
+    { t: '  Rendering frames 0–149', c: '#8d937f' },
+    { t: '✓ Done → out/open.mp4', c: L.accent },
+  ];
   const f = useCurrentFrame();
   return (
     <Pad bg="#0b0c09">
@@ -201,7 +210,7 @@ const TileTerminal: React.FC = () => {
         {[0.5, 0.3, 0.2].map((o, i) => <div key={i} style={{ width: 20, height: 20, borderRadius: 10, background: `rgba(220,255,170,${o})` }} />)}
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
-        <T size={30} mono color={LIME}>~/shotcraft</T>
+        <T size={30} mono color={L.accent}>~/shotcraft</T>
         {TERM.map((row, i) => {
           const p = F(f, 8 + i * 11, 20 + i * 11, Easing.linear);
           const n = Math.round(row.t.length * p);
@@ -215,6 +224,7 @@ const TileTerminal: React.FC = () => {
 /** 6 线稿描画（点阵纸底） */
 const SKETCH = ['M80 380 L768 380', 'M140 380 L200 90 L648 90 L708 380', 'M280 90 L280 380', 'M500 90 L500 380'];
 const TileSketch: React.FC = () => {
+  const { look: L } = useShotAdapter(DEFAULT_LOOK);
   const f = useCurrentFrame();
   return (
     <Pad>
@@ -223,7 +233,7 @@ const TileSketch: React.FC = () => {
         {SKETCH.map((d, i) => <path key={`g${i}`} d={d} fill="none" stroke="rgba(220,255,170,0.12)" strokeWidth={7} strokeLinecap="round" />)}
         {SKETCH.map((d, i) => {
           const p = F(f, 6 + i * 10, 24 + i * 10, EASE.smooth);
-          return <path key={i} d={d} fill="none" stroke={i === 1 ? LIME : INK} strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - p} />;
+          return <path key={i} d={d} fill="none" stroke={i === 1 ? L.accent : L.ink} strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - p} />;
         })}
       </svg>
     </Pad>
@@ -232,6 +242,7 @@ const TileSketch: React.FC = () => {
 
 /** 7 卡片缩成胶囊（主体让位） */
 const TileShrink: React.FC = () => {
+  const { look: L } = useShotAdapter(DEFAULT_LOOK);
   const f = useCurrentFrame();
   const p = F(f, 16, 44, EASE.smooth);
   const cont = F(f, 28, 50);
@@ -250,7 +261,7 @@ const TileShrink: React.FC = () => {
             <T size={28} color={DIM} weight={450} style={{ marginTop: 10 }}>3 pending review · 1 re-render</T>
           </div>
         ) : (
-          <T size={30} weight={600} color={LIME} style={{ opacity: (p - 0.6) / 0.4 }}>Summary</T>
+          <T size={30} weight={600} color={L.accent} style={{ opacity: (p - 0.6) / 0.4 }}>Summary</T>
         )}
       </div>
       <div style={{ position: 'absolute', left: 260, top: 150, opacity: cont, transform: `translateX(${(1 - cont) * 24}px)` }}>
@@ -264,13 +275,14 @@ const TileShrink: React.FC = () => {
 
 /** 8 冲击字卡 */
 const TileImpact: React.FC = () => {
+  const { look: L } = useShotAdapter(DEFAULT_LOOK);
   const f = useCurrentFrame();
   const p = springAt(f, 8, { damping: 13, mass: 0.7 });
   return (
     <Pad bg="#0f110c">
       <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 22 }}>
-        <div style={{ fontSize: 30, fontWeight: 650, color: LIME, letterSpacing: '0.4em', fontFamily: SANS }}>2026 · Q3</div>
-        <div style={{ fontSize: 150, fontWeight: 850, letterSpacing: '-0.05em', color: INK, fontFamily: SANS, transform: `scale(${0.72 + p * 0.28})`, opacity: Math.min(1, p) }}>GO LIVE</div>
+        <div style={{ fontSize: 30, fontWeight: 650, color: L.accent, letterSpacing: '0.4em', fontFamily: SANS }}>2026 · Q3</div>
+        <div style={{ fontSize: 150, fontWeight: 850, letterSpacing: '-0.05em', color: L.ink, fontFamily: SANS, transform: `scale(${0.72 + p * 0.28})`, opacity: Math.min(1, p) }}>GO LIVE</div>
       </div>
     </Pad>
   );
@@ -293,7 +305,7 @@ const charStyle = (frame: number, at: number, size: number, dur: number): React.
 export const OrbitRingTitleOpen: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const { hasCustomProps, hasMedia, anchorTitle, subtitle, kicker, pickImage, pickBullet } = useShotAdapter(LOOKS.lime);
+  const { look: L, hasCustomProps, hasMedia, anchorTitle, subtitle, kicker, pickImage, pickBullet } = useShotAdapter(DEFAULT_LOOK);
   const t = frame / fps;
 
   const ringIn = ramp(frame, 0, RING_IN, EASE.snappy);
@@ -330,7 +342,7 @@ export const OrbitRingTitleOpen: React.FC = () => {
       <AbsoluteFill style={{ transform: `scale(${push})` }}>
         {/* 椭圆轨道发丝线：入场时描出来，给环一个看得见的几何 */}
         <svg width={1920} height={1080} style={{ position: 'absolute', inset: 0 }}>
-          <ellipse cx={960} cy={540} rx={RX * ringScale} ry={RY * ringScale} fill="none" stroke={alpha(LIME, 0.16)} strokeWidth={1.5}
+          <ellipse cx={960} cy={540} rx={RX * ringScale} ry={RY * ringScale} fill="none" stroke={alpha(L.accent, 0.16)} strokeWidth={1.5}
             pathLength={1} strokeDasharray="1" strokeDashoffset={1 - track} />
         </svg>
 
@@ -361,8 +373,8 @@ export const OrbitRingTitleOpen: React.FC = () => {
                       background: 'linear-gradient(180deg, rgba(11,12,9,0) 0%, rgba(11,12,9,0.85) 100%)',
                       display: 'flex', alignItems: 'center', gap: 16,
                     }}>
-                      <span style={{ width: 14, height: 14, borderRadius: 7, background: LIME }} />
-                      <span style={{ fontSize: 32, fontWeight: 650, color: INK, fontFamily: SANS }}>{pickBullet(i, anchorTitle || BRAND.name).slice(0, 14)}</span>
+                      <span style={{ width: 14, height: 14, borderRadius: 7, background: L.accent }} />
+                      <span style={{ fontSize: 32, fontWeight: 650, color: L.ink, fontFamily: SANS }}>{pickBullet(i, anchorTitle || BRAND.name).slice(0, 14)}</span>
                     </div>
                   </div>
                 ) : (
@@ -388,11 +400,11 @@ export const OrbitRingTitleOpen: React.FC = () => {
           <div style={{ marginTop: 34, display: 'inline-block', position: 'relative', fontSize: s2Size, fontWeight: 600, letterSpacing: '0.01em', lineHeight: 1.12, whiteSpace: 'nowrap' }}>
             {/* 马克块：自左横扫铺满（垫在字下） */}
             <span aria-hidden style={{
-              position: 'absolute', left: '-0.14em', right: '-0.14em', top: '0.1em', bottom: '0.04em', background: LIME, borderRadius: 8,
-              transformOrigin: 'left center', transform: `scaleX(${marker.toFixed(4)})`, boxShadow: marker > 0.02 ? `0 0 60px ${alpha(LIME, 0.28)}` : undefined,
+              position: 'absolute', left: '-0.14em', right: '-0.14em', top: '0.1em', bottom: '0.04em', background: L.accent, borderRadius: 8,
+              transformOrigin: 'left center', transform: `scaleX(${marker.toFixed(4)})`, boxShadow: marker > 0.02 ? `0 0 60px ${alpha(L.accent, 0.28)}` : undefined,
             }} />
             {/* 两层字：块的前沿左边是墨色、右边是白色——扫过即反白 */}
-            <span style={{ position: 'relative', display: 'inline-block', clipPath: `inset(-20% 0 -20% ${clipL}%)`, color: INK }}>{line2(INK)}</span>
+            <span style={{ position: 'relative', display: 'inline-block', clipPath: `inset(-20% 0 -20% ${clipL}%)`, color: L.ink }}>{line2(L.ink)}</span>
             <span aria-hidden style={{ position: 'absolute', left: 0, top: 0, display: 'inline-block', clipPath: `inset(-20% ${clipR}% -20% 0)` }}>{line2(L.onAccent)}</span>
           </div>
           <div style={{
@@ -400,7 +412,7 @@ export const OrbitRingTitleOpen: React.FC = () => {
             opacity: kickerIn, transform: `translateY(${((1 - kickerIn) * 12).toFixed(2)}px)`,
           }}>
             <ShotcraftMark size={44} tone="dark" />
-            <span style={{ fontFamily: BRAND.font, fontSize: 30, fontWeight: 700, letterSpacing: '0.03em', color: INK, lineHeight: 1 }}>{BRAND.name}</span>
+            <span style={{ fontFamily: BRAND.font, fontSize: 30, fontWeight: 700, letterSpacing: '0.03em', color: L.ink, lineHeight: 1 }}>{BRAND.name}</span>
             <span style={{ fontFamily: MONO, fontSize: 26, fontWeight: 600, color: DIM, lineHeight: 1 }}>·</span>
             <span style={{ fontFamily: MONO, fontSize: 26, fontWeight: 600, letterSpacing: '0.2em', marginRight: '-0.2em', color: DIM, lineHeight: 1 }}>{kickerStr}</span>
           </div>

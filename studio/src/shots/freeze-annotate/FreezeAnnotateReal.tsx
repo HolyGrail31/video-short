@@ -32,8 +32,7 @@ import { useShotAdapter } from '../../components/ShotPropsContext';
 
 export const FREEZEANNOTATE_DUR = 158;
 
-const L = LOOKS.porcelain;
-const INK = L.accent; // 钴蓝马克笔
+const DEFAULT_LOOK = LOOKS.porcelain;
 
 const CARD_W = 600;
 const GAP = 52;
@@ -99,7 +98,9 @@ const timecode = (f: number) => {
 };
 
 // 取景框四角
-const Bracket: React.FC<{ x: number; y: number; sx: 1 | -1; sy: 1 | -1; s: number }> = ({ x, y, sx, sy, s }) => (
+const Bracket: React.FC<{ x: number; y: number; sx: 1 | -1; sy: 1 | -1; s: number }> = ({ x, y, sx, sy, s }) => {
+  const { look: L } = useShotAdapter(DEFAULT_LOOK);
+  return (
   <div
     style={{
       position: 'absolute',
@@ -107,20 +108,21 @@ const Bracket: React.FC<{ x: number; y: number; sx: 1 | -1; sy: 1 | -1; s: numbe
       top: sy === 1 ? y : y - 64,
       width: 64,
       height: 64,
-      borderLeft: sx === 1 ? `4px solid ${INK}` : undefined,
-      borderRight: sx === -1 ? `4px solid ${INK}` : undefined,
-      borderTop: sy === 1 ? `4px solid ${INK}` : undefined,
-      borderBottom: sy === -1 ? `4px solid ${INK}` : undefined,
+      borderLeft: sx === 1 ? `4px solid ${L.accent}` : undefined,
+      borderRight: sx === -1 ? `4px solid ${L.accent}` : undefined,
+      borderTop: sy === 1 ? `4px solid ${L.accent}` : undefined,
+      borderBottom: sy === -1 ? `4px solid ${L.accent}` : undefined,
       transform: `translate(${(-sx * (1 - s) * 40).toFixed(1)}px, ${(-sy * (1 - s) * 40).toFixed(1)}px)`,
       opacity: Math.min(1, s * 1.5),
     }}
   />
 );
+};
 
 export const FreezeAnnotateReal: React.FC = () => {
   const frame = useCurrentFrame();
   const roughId = `rough-${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
-  const { hasCustomProps, anchorTitle, subtitle, kicker, pickImage } = useShotAdapter(LOOKS.porcelain);
+  const { look: L, hasCustomProps, anchorTitle, subtitle, kicker, pickImage } = useShotAdapter(DEFAULT_LOOK);
 
   const x0 = railX(frame);
   const v = velocity(railX, frame);
@@ -200,14 +202,14 @@ export const FreezeAnnotateReal: React.FC = () => {
               width: 52,
               height: 52,
               borderRadius: '26px 26px 26px 6px',
-              background: INK,
+              background: L.accent,
               color: '#fff',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               transform: `scale(${pin.toFixed(4)})`,
               transformOrigin: '0% 100%',
-              boxShadow: `0 8px 20px -6px ${alpha(INK, 0.6)}`,
+              boxShadow: `0 8px 20px -6px ${alpha(L.accent, 0.6)}`,
               ...type(26, 750),
             }}
           >
@@ -247,7 +249,7 @@ export const FreezeAnnotateReal: React.FC = () => {
             gap: 12,
             padding: '10px 18px',
             borderRadius: 12,
-            background: frozen ? INK : alpha(L.ink, 0.06),
+            background: frozen ? L.accent : alpha(L.ink, 0.06),
             color: frozen ? '#fff' : L.ink2,
             ...type(24, 750, { mono: true }),
             letterSpacing: '0.12em',
@@ -263,7 +265,7 @@ export const FreezeAnnotateReal: React.FC = () => {
           )}
           {frozen ? 'PAUSED' : 'LIVE'}
         </div>
-        <span style={{ ...type(30, 600, { mono: true }), color: frozen ? INK : L.ink2 }}>{timecode(frame)}</span>
+        <span style={{ ...type(30, 600, { mono: true }), color: frozen ? L.accent : L.ink2 }}>{timecode(frame)}</span>
       </div>
       {/* 右上：video-shotcraft 字标 + 评审场次（定格时退场，让位给批注） */}
       <div style={{ position: 'absolute', right: 96, top: 96, display: 'flex', alignItems: 'center', gap: 16, opacity: 1 - focus }}>
@@ -281,7 +283,7 @@ export const FreezeAnnotateReal: React.FC = () => {
               <feDisplacementMap in="SourceGraphic" in2="n" scale="6" />
             </filter>
           </defs>
-          <g filter={`url(#${roughId})`} fill="none" stroke={INK} strokeLinecap="round" strokeLinejoin="round" opacity={0.92}>
+          <g filter={`url(#${roughId})`} fill="none" stroke={L.accent} strokeLinecap="round" strokeLinejoin="round" opacity={0.92}>
             <path d={circlePath} strokeWidth={11} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - draw} transform={`rotate(-3 ${CX} ${CY})`} />
             {shaft > 0 && <path d={arrowD} strokeWidth={8} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - shaft} />}
             {head > 0 && (
@@ -306,7 +308,7 @@ export const FreezeAnnotateReal: React.FC = () => {
       {/* 批注：粗体钴蓝，从线下升起；署名一行 */}
       {showInk && frame >= 66 && (
         <div style={{ position: 'absolute', left: 1318, top: 112, opacity: fade, transform: 'rotate(-2deg)', transformOrigin: '0% 100%' }}>
-          <div style={{ ...type(hasCustomProps && anchorTitle && anchorTitle.length > 6 ? 56 : 68, 820), color: INK, whiteSpace: 'nowrap' }}>
+          <div style={{ ...type(hasCustomProps && anchorTitle && anchorTitle.length > 6 ? 56 : 68, 820), color: L.accent, whiteSpace: 'nowrap' }}>
             <TextReveal text={hasCustomProps && anchorTitle ? anchorTitle : 'Ship this first.'} by="word" variant="rise" start={66} each={14} gap={3} />
           </div>
         </div>
@@ -326,7 +328,7 @@ export const FreezeAnnotateReal: React.FC = () => {
             color: L.ink2,
           }}
         >
-          <span style={{ width: 34, height: 34, borderRadius: 17, background: `linear-gradient(135deg, #8aa4ff, ${INK})`, color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', ...type(18, 750), flexShrink: 0 }}>
+          <span style={{ width: 34, height: 34, borderRadius: 17, background: `linear-gradient(135deg, #8aa4ff, ${L.accent})`, color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', ...type(18, 750), flexShrink: 0 }}>
             M
           </span>
           <span style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: 480 }}>
@@ -352,7 +354,7 @@ export const FreezeAnnotateReal: React.FC = () => {
               opacity: bracket,
               ...type(22, 700, { mono: true }),
               letterSpacing: '0.24em',
-              color: alpha(INK, 0.8),
+              color: alpha(L.accent, 0.8),
             }}
           >
             FRAME HELD · 0 FPS

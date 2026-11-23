@@ -2,187 +2,708 @@
   "basic-3d-scene": {
     "role": "camera",
     "asset": "image-set",
-    "hint": "把 3D 空间里的卡片换成你的图片/页面，保留相机飞行"
+    "hint": "把 3D 空间里的卡片换成你的图片/页面，保留相机飞行",
+    "min_images": 3,
+    "max_images": 3,
+    "slot_contract": "equal-grid",
+    "function": "plan",
+    "reveal_frames": [
+      176,
+      196
+    ]
   },
   "beat-step-list-theme-cycle": {
     "role": "typography",
     "asset": "text",
-    "hint": "替换逐个上浮的词条与主题色，保留节拍步进"
+    "hint": "替换逐个上浮的词条与主题色，保留节拍步进",
+    "min_images": 0,
+    "max_images": 0,
+    "slot_contract": "none",
+    "function": "cta",
+    "reveal_frames": [
+      4
+    ]
   },
   "bezier-source-converge-merge": {
     "role": "data",
     "asset": "icons",
-    "hint": "替换四个来源节点/图标与汇聚标签"
+    "hint": "替换四个来源节点/图标与汇聚标签",
+    "min_images": 4,
+    "max_images": 4,
+    "slot_contract": "equal-grid",
+    "function": "evidence",
+    "reveal_frames": [
+      12,
+      48,
+      90
+    ]
   },
   "bullet-time-freeze-orbit": {
     "role": "data",
     "asset": "data",
-    "hint": "替换数据面板/图表与数字，保留冻结环绕"
+    "hint": "替换数据面板/图表与数字，保留冻结环绕",
+    "min_images": 1,
+    "max_images": 1,
+    "slot_contract": "hero+context",
+    "function": "evidence",
+    "reveal_frames": [
+      4,
+      40,
+      72,
+      84,
+      98
+    ]
   },
   "card-flip-reveal": {
     "role": "transition",
     "asset": "image-set",
-    "hint": "替换正反面图片/功能卡，保留 Y 轴翻面"
+    "hint": "替换正反面图片/功能卡，保留 Y 轴翻面",
+    "min_images": 3,
+    "max_images": 3,
+    "slot_contract": "equal-grid",
+    "function": "contrast",
+    "reveal_frames": [
+      12,
+      48,
+      90
+    ]
   },
   "card-flock-tumble": {
     "role": "transition",
     "asset": "image-set",
-    "hint": "替换卡面图片与结尾大字"
+    "hint": "替换卡面图片与结尾大字",
+    "min_images": 3,
+    "max_images": 3,
+    "slot_contract": "hero+context",
+    "function": "risk",
+    "reveal_frames": [
+      12,
+      48,
+      90
+    ]
   },
   "card-stack": {
     "role": "entrance",
     "asset": "image-set",
-    "hint": "替换一摞卡片图片，保留叠放与扇形展开"
+    "hint": "替换一摞卡片图片，保留叠放与扇形展开",
+    "min_images": 9,
+    "max_images": 9,
+    "slot_contract": "hero+context",
+    "function": "evidence",
+    "reveal_frames": [
+      4,
+      64,
+      102,
+      116
+    ]
   },
   "carousel-3d": {
     "role": "entrance",
     "asset": "image-set",
-    "hint": "替换环形卡片图片，保留整圈旋转"
+    "hint": "替换环形卡片图片，保留整圈旋转",
+    "min_images": 8,
+    "max_images": 8,
+    "slot_contract": "equal-grid",
+    "function": "plan",
+    "reveal_frames": [
+      12,
+      48,
+      90
+    ]
   },
   "circle-match-iris": {
     "role": "transition",
     "asset": "image",
-    "hint": "替换前后两张图/两个场景，保留圆形虹膜对位"
+    "hint": "替换前后两张图/两个场景，保留圆形虹膜对位",
+    "min_images": 2,
+    "max_images": 2,
+    "slot_contract": "equal-grid",
+    "function": "contrast",
+    "reveal_frames": [
+      4,
+      40,
+      54,
+      70,
+      86,
+      108
+    ]
   },
   "cloner-depth-echo": {
     "role": "entrance",
     "asset": "image",
-    "hint": "替换单张主图，保留克隆纵深残影"
+    "hint": "替换单张主图，保留克隆纵深残影",
+    "min_images": 1,
+    "max_images": 1,
+    "slot_contract": "hero+context",
+    "function": "evidence",
+    "reveal_frames": [
+      4,
+      16,
+      40,
+      100
+    ]
   },
   "crash-zoom-punch": {
     "role": "camera",
     "asset": "image",
     "hint": "替换目标图片/页面，保留急推与落点",
-    "tsx": "demos/camera/crash-zoom-punch/CrashZoomReal.tsx"
+    "tsx": "demos/camera/crash-zoom-punch/CrashZoomReal.tsx",
+    "min_images": 1,
+    "max_images": 1,
+    "slot_contract": "hero+context",
+    "function": "rule",
+    "reveal_frames": [
+      14,
+      34,
+      58,
+      76,
+      96
+    ]
   },
   "cursor-flyover": {
     "role": "ui",
     "asset": "page",
-    "hint": "替换页面截图与四角重点区域，保留光标飞行"
+    "hint": "替换页面截图与四角重点区域，保留光标飞行",
+    "min_images": 1,
+    "max_images": 4,
+    "slot_contract": "hero+context",
+    "function": "evidence",
+    "reveal_frames": [
+      222
+    ]
   },
   "dataviz-landscape-open": {
     "role": "opening",
     "asset": "data",
-    "hint": "替换数据标签与光带景观，保留推进感"
+    "hint": "替换数据标签与光带景观，保留推进感",
+    "min_images": 1,
+    "max_images": 1,
+    "slot_contract": "hero+context",
+    "function": "setup",
+    "reveal_frames": [
+      104,
+      118
+    ]
   },
   "deck-deal-flyin": {
     "role": "entrance",
     "asset": "image-set",
-    "hint": "替换 26 张卡面图片/页面切片，保留发牌加速"
+    "hint": "替换 26 张卡面图片/页面切片，保留发牌加速",
+    "min_images": 26,
+    "max_images": 26,
+    "slot_contract": "hero+context",
+    "function": "evidence",
+    "reveal_frames": [
+      80
+    ]
   },
   "doc-park-left-pill-deal": {
     "role": "ui",
     "asset": "page",
-    "hint": "替换文档截图、三枚 pill 与逐词字幕"
+    "hint": "替换文档截图、三枚 pill 与逐词字幕",
+    "min_images": 1,
+    "max_images": 1,
+    "slot_contract": "hero+context",
+    "function": "rule",
+    "reveal_frames": [
+      12,
+      48,
+      90
+    ]
   },
   "draw-svg-trace": {
     "role": "entrance",
     "asset": "icons",
-    "hint": "替换描线图标/轮廓与揭示内容"
+    "hint": "替换描线图标/轮廓与揭示内容",
+    "min_images": 0,
+    "max_images": 1,
+    "slot_contract": "none",
+    "function": "setup",
+    "reveal_frames": [
+      50
+    ]
   },
   "exploded-view": {
     "role": "camera",
     "asset": "page",
-    "hint": "替换页面与拆解元素，保留爆炸拆解"
+    "hint": "替换页面与拆解元素，保留爆炸拆解",
+    "min_images": 1,
+    "max_images": 1,
+    "slot_contract": "hero+context",
+    "function": "risk",
+    "reveal_frames": [
+      18,
+      30,
+      104,
+      132,
+      156
+    ]
   },
   "flying-words": {
     "role": "typography",
     "asset": "text",
-    "hint": "替换关键词，保留透视隧道飞行"
+    "hint": "替换关键词，保留透视隧道飞行",
+    "min_images": 0,
+    "max_images": 0,
+    "slot_contract": "none",
+    "function": "cta",
+    "reveal_frames": [
+      12,
+      48,
+      90
+    ]
   },
   "freeze-annotate": {
     "role": "emphasis",
     "asset": "image",
     "hint": "替换定格图片与标注文字/箭头",
-    "tsx": "demos/rhythm/speed-ramp-freeze/FreezeAnnotateReal.tsx"
+    "tsx": "demos/rhythm/speed-ramp-freeze/FreezeAnnotateReal.tsx",
+    "min_images": 1,
+    "max_images": 1,
+    "slot_contract": "hero+context",
+    "function": "rule",
+    "reveal_frames": [
+      54,
+      70,
+      84,
+      104
+    ]
   },
   "glow-orb-ambient": {
     "role": "ambient",
     "asset": "ambient",
-    "hint": "替换环境色/光球颜色，不需要具体素材"
+    "hint": "替换环境色/光球颜色，不需要具体素材",
+    "min_images": 0,
+    "max_images": 0,
+    "slot_contract": "none",
+    "function": "ambient",
+    "reveal_frames": [
+      8,
+      36
+    ]
   },
   "graze-face-tour": {
     "role": "camera",
     "asset": "page",
-    "hint": "替换页面截图与悬浮文字，保留贴面巡游"
+    "hint": "替换页面截图与悬浮文字，保留贴面巡游",
+    "min_images": 3,
+    "max_images": 3,
+    "slot_contract": "hero+context",
+    "function": "evidence",
+    "reveal_frames": [
+      12,
+      48,
+      90
+    ]
   },
   "hit-counter": {
     "role": "emphasis",
     "asset": "text",
-    "hint": "替换连击数字/反馈文字与颜色"
+    "hint": "替换连击数字/反馈文字与颜色",
+    "min_images": 3,
+    "max_images": 3,
+    "slot_contract": "equal-grid",
+    "function": "evidence",
+    "reveal_frames": [
+      30,
+      58,
+      86
+    ]
   },
   "integration-hub-map": {
     "role": "entrance",
     "asset": "icons",
-    "hint": "替换应用图标/logo 与连接光管"
+    "hint": "替换应用图标/logo 与连接光管",
+    "min_images": 4,
+    "max_images": 6,
+    "slot_contract": "hero+context",
+    "function": "plan",
+    "reveal_frames": [
+      12,
+      48,
+      90
+    ]
   },
   "letterform-zoom": {
     "role": "transition",
     "asset": "mixed",
-    "hint": "替换巨型字母与下一场景，保留字腔穿越"
+    "hint": "替换巨型字母与下一场景，保留字腔穿越",
+    "min_images": 1,
+    "max_images": 1,
+    "slot_contract": "hero+context",
+    "function": "contrast",
+    "reveal_frames": [
+      14,
+      26,
+      76,
+      96,
+      124
+    ]
   },
   "line-carry-transition": {
     "role": "transition",
     "asset": "image",
-    "hint": "替换前后两个场景，保留线条引导换场"
+    "hint": "替换前后两个场景，保留线条引导换场",
+    "min_images": 2,
+    "max_images": 2,
+    "slot_contract": "equal-grid",
+    "function": "contrast",
+    "reveal_frames": [
+      4,
+      40,
+      100,
+      134,
+      146
+    ]
   },
   "multiplane": {
     "role": "camera",
     "asset": "image-set",
     "hint": "替换多层图片，保留三档视差",
-    "tsx": "demos/camera/depth-layer-moves/MultiplaneReal.tsx"
+    "tsx": "demos/camera/depth-layer-moves/MultiplaneReal.tsx",
+    "min_images": 3,
+    "max_images": 3,
+    "slot_contract": "equal-grid",
+    "function": "plan",
+    "reveal_frames": [
+      4,
+      26,
+      122,
+      136
+    ]
   },
   "neon-frame-forerun": {
     "role": "entrance",
     "asset": "page",
-    "hint": "替换页面/卡片与霓虹框颜色"
+    "hint": "替换页面/卡片与霓虹框颜色",
+    "min_images": 1,
+    "max_images": 1,
+    "slot_contract": "hero+context",
+    "function": "setup",
+    "reveal_frames": [
+      16,
+      40,
+      60,
+      90
+    ]
   },
   "neon-frame-orbit-drop": {
     "role": "entrance",
     "asset": "page",
     "hint": "替换页面组件与霓虹框，保留环绕落位",
-    "tsx": "demos/ui-entrance/neon-frame-orbit-drop/NeonFrameForerunOrbit.tsx"
+    "tsx": "demos/ui-entrance/neon-frame-orbit-drop/NeonFrameForerunOrbit.tsx",
+    "min_images": 1,
+    "max_images": 1,
+    "slot_contract": "hero+context",
+    "function": "setup",
+    "reveal_frames": [
+      12,
+      48,
+      90
+    ]
   },
   "orbit-ring-title-open": {
     "role": "opening",
     "asset": "image-set",
-    "hint": "替换 8 张 16:9 图片与标题"
+    "hint": "替换 8 张 16:9 图片与标题",
+    "min_images": 8,
+    "max_images": 8,
+    "slot_contract": "hero+context",
+    "function": "setup",
+    "reveal_frames": [
+      8,
+      36,
+      60
+    ]
   },
   "oscilloscope-stream": {
     "role": "data",
     "asset": "data",
     "hint": "替换波形/数据轨迹与标签",
-    "tsx": "demos/data/chart-live-moves/OscilloscopeStreamV2.tsx"
+    "tsx": "demos/data/chart-live-moves/OscilloscopeStreamV2.tsx",
+    "min_images": 1,
+    "max_images": 1,
+    "slot_contract": "hero+context",
+    "function": "evidence",
+    "reveal_frames": [
+      4
+    ]
   },
   "page-waterfall-wall": {
     "role": "entrance",
     "asset": "image-set",
-    "hint": "替换多张页面截图，保留瀑布墙滚动"
+    "hint": "替换多张页面截图，保留瀑布墙滚动",
+    "min_images": 10,
+    "max_images": 10,
+    "slot_contract": "hero+context",
+    "function": "evidence",
+    "reveal_frames": [
+      8
+    ]
   },
   "panel-to-canvas": {
     "role": "ui",
     "asset": "mixed",
     "hint": "替换面板/卡片与画布内容，保留材质化变形",
-    "tsx": "demos/interaction/canvas-materialize-moves/PanelToCanvasMaterialize.tsx"
+    "tsx": "demos/interaction/canvas-materialize-moves/PanelToCanvasMaterialize.tsx",
+    "min_images": 3,
+    "max_images": 4,
+    "slot_contract": "hero+context",
+    "function": "plan",
+    "reveal_frames": [
+      6
+    ]
   },
   "paparazzi-flash": {
     "role": "emphasis",
     "asset": "image",
-    "hint": "替换同一主体的不同裁切与关键数字"
+    "hint": "替换同一主体的不同裁切与关键数字",
+    "min_images": 1,
+    "max_images": 1,
+    "slot_contract": "hero+context",
+    "function": "cta",
+    "reveal_frames": [
+      84
+    ]
   },
   "steep-tilt-glide": {
     "role": "camera",
     "asset": "page",
-    "hint": "替换长页面截图，保留 60° 侧掠"
+    "hint": "替换长页面截图，保留 60° 侧掠",
+    "min_images": 1,
+    "max_images": 1,
+    "slot_contract": "hero+context",
+    "function": "evidence",
+    "reveal_frames": [
+      12,
+      48,
+      90
+    ]
   },
   "tilt-reveal": {
     "role": "camera",
     "asset": "page",
-    "hint": "替换页面/卡片，保留倾斜转正"
+    "hint": "替换页面/卡片，保留倾斜转正",
+    "min_images": 1,
+    "max_images": 1,
+    "slot_contract": "hero+context",
+    "function": "setup",
+    "reveal_frames": [
+      30,
+      70
+    ]
   },
   "type-and-filter": {
     "role": "ui",
     "asset": "page",
-    "hint": "替换搜索/筛选页面与结果卡"
+    "hint": "替换搜索/筛选页面与结果卡",
+    "min_images": 2,
+    "max_images": 3,
+    "slot_contract": "hero+context",
+    "function": "evidence",
+    "reveal_frames": [
+      12,
+      48,
+      90
+    ]
+  },
+  "misregistration-hit": {
+    "role": "emphasis",
+    "asset": "text",
+    "min_images": 0,
+    "max_images": 0,
+    "slot_contract": "none",
+    "function": "risk",
+    "reveal_frames": [
+      28,
+      72
+    ],
+    "hint": "套印错位冲击大字（母库卡片名 riso-print-hits），适合重磅结论/风险警示盖章",
+    "tsx": "demos/effects/riso-print-hits/RisoMisregistrationHit.tsx"
+  },
+  "product-card-progressive-assemble": {
+    "role": "entrance",
+    "asset": "image",
+    "min_images": 1,
+    "max_images": 1,
+    "slot_contract": "hero+context",
+    "function": "evidence",
+    "reveal_frames": [
+      10,
+      22,
+      32,
+      44,
+      62,
+      78
+    ],
+    "hint": "替换左侧 1 张主图与右侧结构化要点/数值跃迁，保留自动填充光标"
+  },
+  "magician-card-flourish": {
+    "role": "opening",
+    "asset": "image",
+    "min_images": 1,
+    "max_images": 1,
+    "slot_contract": "hero+context",
+    "function": "setup",
+    "reveal_frames": [
+      9,
+      57,
+      67,
+      86
+    ],
+    "hint": "替换 1 张主角卡图片与右侧文案，保留星芒弹射自旋硬定格"
+  },
+  "list-reveal": {
+    "role": "entrance",
+    "asset": "text",
+    "min_images": 0,
+    "max_images": 0,
+    "slot_contract": "none",
+    "function": "plan",
+    "reveal_frames": [
+      2,
+      12,
+      22,
+      32,
+      46,
+      66
+    ],
+    "hint": "6 条垂直菜单逐项错峰找位 + 右侧标题副句，适合分点清单/明日计划"
+  },
+  "scanline-assemble-flyin": {
+    "role": "entrance",
+    "asset": "image",
+    "min_images": 1,
+    "max_images": 1,
+    "slot_contract": "hero+context",
+    "function": "setup",
+    "reveal_frames": [
+      19,
+      29,
+      54,
+      66,
+      75,
+      87
+    ],
+    "hint": "替换右侧 1 张主图 + 蓝图扫描装配 7 模块，适合体系拆解/总览开场"
+  },
+  "spotlight-hero-card": {
+    "role": "opening",
+    "asset": "image",
+    "min_images": 1,
+    "max_images": 1,
+    "slot_contract": "hero+context",
+    "function": "rule",
+    "reveal_frames": [
+      34,
+      56,
+      70,
+      84,
+      142
+    ],
+    "hint": "替换聚光灯锁定的 1 张主角卡图片与左侧 3D 悬浮注记，保留双圈光束"
+  },
+  "terminal-3d": {
+    "zh": "3D空间三终端飞行",
+    "kind": "text",
+    "density": "medium",
+    "min_images": 0,
+    "max_images": 0,
+    "function": "process_pipeline_steps",
+    "reveal_frames": [
+      8,
+      94,
+      184
+    ],
+    "slot_contract": {
+      "anchorTitle": "终端步骤1主目标(≤12字)",
+      "subtitle": "终端步骤3总结摘要(≤14字)",
+      "kicker": "终端标题栏路径标签(≤10字)",
+      "bullets": [
+        "步骤1/2信号要点1",
+        "步骤1/2信号要点2",
+        "步骤2节点要点3",
+        "步骤3核验状态"
+      ],
+      "metricValue": "尾帧READY泛光成片/结论标签(≤10字)",
+      "metricLabel": "步骤2汇总指标标签(≤8字)"
+    },
+    "hint": "三个3D终端窗沿弧线排布，相机拉远飞行切换，每窗依次打字敲命令、吐出日志、进度格计数并以READY泛光收尾；极适合量化回测流水线、三步实操流程、系统执行链路演示（246f=8.2s）"
+  },
+  "title-demote-to-label": {
+    "zh": "双章节大标题降格",
+    "kind": "mixed",
+    "density": "high",
+    "min_images": 0,
+    "max_images": 2,
+    "function": "chapter_editorial_breakdown",
+    "reveal_frames": [
+      0,
+      48,
+      118,
+      178
+    ],
+    "slot_contract": {
+      "anchorTitle": "第1章大标题(2-6字短词)",
+      "subtitle": "导语与第2章高亮核心句(≤18字)",
+      "kicker": "右上角品牌/栏目眉题(≤10字)",
+      "bullets": [
+        "要点卡1标题/脚本句1",
+        "要点卡2引用/脚本句2",
+        "要点卡3主题/脚本句3",
+        "脚本收尾句4"
+      ],
+      "metricValue": "第2章大标题/核心指标值(2-6字)",
+      "metricLabel": "页脚/匹配卡指标标签(≤8字)",
+      "images": "可选0-2张证据图(卡1预览图与第2章匹配卡配图)"
+    },
+    "hint": "瑞士网格编辑版式两式串播：第1章巨字标题降格为左上节标签并长出三张观点卡，随后退位为上一节，第2章大标题选区高亮再降格引出脚本划重点+连线匹配卡；极适合双段递进复盘、政策解读与逻辑拆解（246f=8.2s）"
+  },
+  "voice-waveform-live": {
+    "zh": "实时声纹语音转写",
+    "kind": "text",
+    "density": "low",
+    "min_images": 0,
+    "max_images": 0,
+    "function": "voice_quote_capture",
+    "reveal_frames": [
+      17,
+      82,
+      126
+    ],
+    "slot_contract": {
+      "anchorTitle": "第一句核心观点/口述金句(≤14字)",
+      "subtitle": "第二句补充结论/反转金句(≤14字)",
+      "kicker": "胶囊上方监听状态/提示语标签(≤8字)",
+      "metricValue": "提交后Sent行收录标签(≤8字)",
+      "metricLabel": "备用指标前缀"
+    },
+    "hint": "录音胶囊实时滚动64条声纹，上方同步按中英语义块逐词转写（刚说出高亮、停顿光标闪烁），提交后波形塌缩、金句收进消息气泡定格；极适合口播核心金句强调、盘面一句话定调、客服/实操问答还原（172f=5.73s）"
+  },
+  "word-relay-filmstrip": {
+    "zh": "左证据胶片右大词接力",
+    "kind": "mixed",
+    "density": "medium",
+    "min_images": 0,
+    "max_images": 6,
+    "function": "evidence_word_relay",
+    "reveal_frames": [
+      23,
+      73,
+      121
+    ],
+    "slot_contract": {
+      "anchorTitle": "右侧第一行恒定主名词(2-6字)",
+      "subtitle": "第1张证据卡下方注脚(≤18字)",
+      "bullets": [
+        "接力动词1(2-5字)",
+        "接力动词2(2-5字)",
+        "接力动词3(2-5字)"
+      ],
+      "metricValue": "可选替换第3个终局大词(2-5字)",
+      "metricLabel": "第3张证据卡下方注脚(≤18字)",
+      "images": "可选0-6张证据截图/实拍图(默认使用内置出版级数据页面)"
+    },
+    "hint": "左侧垂直证据胶片随切词窗口步进对焦，金色引线直指右侧恒定主词+三段斜体大词逐字接力与证据注脚；支持0-6张真实图表/截图替换胶片卡，极适合三段论证据链、涨停逻辑三连证、外贸通关三步实证（180f=6.0s）"
   }
 }
