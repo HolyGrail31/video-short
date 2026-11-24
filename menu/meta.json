@@ -10,19 +10,8 @@
     "reveal_frames": [
       176,
       196
-    ]
-  },
-  "beat-step-list-theme-cycle": {
-    "role": "typography",
-    "asset": "text",
-    "hint": "替换逐个上浮的词条与主题色，保留节拍步进",
-    "min_images": 0,
-    "max_images": 0,
-    "slot_contract": "none",
-    "function": "cta",
-    "reveal_frames": [
-      4
-    ]
+    ],
+    "image_readability": "side-card"
   },
   "bezier-source-converge-merge": {
     "role": "data",
@@ -36,7 +25,8 @@
       12,
       48,
       90
-    ]
+    ],
+    "image_readability": "multi-decor"
   },
   "bullet-time-freeze-orbit": {
     "role": "data",
@@ -52,7 +42,8 @@
       72,
       84,
       98
-    ]
+    ],
+    "image_readability": "hero-clear"
   },
   "card-flip-reveal": {
     "role": "transition",
@@ -66,7 +57,8 @@
       12,
       48,
       90
-    ]
+    ],
+    "image_readability": "multi-decor"
   },
   "card-flock-tumble": {
     "role": "transition",
@@ -80,7 +72,8 @@
       12,
       48,
       90
-    ]
+    ],
+    "image_readability": "multi-decor"
   },
   "card-stack": {
     "role": "entrance",
@@ -95,7 +88,8 @@
       64,
       102,
       116
-    ]
+    ],
+    "image_readability": "multi-decor"
   },
   "carousel-3d": {
     "role": "entrance",
@@ -109,7 +103,8 @@
       12,
       48,
       90
-    ]
+    ],
+    "image_readability": "multi-decor"
   },
   "circle-match-iris": {
     "role": "transition",
@@ -126,7 +121,8 @@
       70,
       86,
       108
-    ]
+    ],
+    "image_readability": "side-card"
   },
   "cloner-depth-echo": {
     "role": "entrance",
@@ -141,7 +137,8 @@
       16,
       40,
       100
-    ]
+    ],
+    "image_readability": "hero-clear"
   },
   "crash-zoom-punch": {
     "role": "camera",
@@ -158,7 +155,8 @@
       58,
       76,
       96
-    ]
+    ],
+    "image_readability": "side-card"
   },
   "cursor-flyover": {
     "role": "ui",
@@ -170,7 +168,8 @@
     "function": "evidence",
     "reveal_frames": [
       222
-    ]
+    ],
+    "image_readability": "side-card"
   },
   "dataviz-landscape-open": {
     "role": "opening",
@@ -183,19 +182,21 @@
     "reveal_frames": [
       104,
       118
-    ]
+    ],
+    "image_readability": "side-card"
   },
   "deck-deal-flyin": {
     "role": "entrance",
     "asset": "image-set",
-    "hint": "替换 26 张卡面图片/页面切片，保留发牌加速",
-    "min_images": 26,
+    "hint": "多卡飞入铺牌阵，6-26张图均可驱动（少于26张时自动均匀循环铺满，不再因素材不足被跳过）",
+    "min_images": 6,
     "max_images": 26,
     "slot_contract": "hero+context",
     "function": "evidence",
     "reveal_frames": [
       80
-    ]
+    ],
+    "image_readability": "multi-decor"
   },
   "doc-park-left-pill-deal": {
     "role": "ui",
@@ -209,7 +210,8 @@
       12,
       48,
       90
-    ]
+    ],
+    "image_readability": "hero-clear"
   },
   "draw-svg-trace": {
     "role": "entrance",
@@ -221,7 +223,8 @@
     "function": "setup",
     "reveal_frames": [
       50
-    ]
+    ],
+    "image_readability": "side-card"
   },
   "exploded-view": {
     "role": "camera",
@@ -237,7 +240,8 @@
       104,
       132,
       156
-    ]
+    ],
+    "image_readability": "hero-clear"
   },
   "flying-words": {
     "role": "typography",
@@ -251,15 +255,16 @@
       12,
       48,
       90
-    ]
+    ],
+    "image_readability": "text-only"
   },
   "freeze-annotate": {
     "role": "emphasis",
     "asset": "image",
-    "hint": "替换定格图片与标注文字/箭头",
+    "hint": "高速划过3-5张不同图片并急停圈中第0张主角图（手绘圈+标注箭头），务必传入3-5张不重复素材避免左右撞图",
     "tsx": "demos/rhythm/speed-ramp-freeze/FreezeAnnotateReal.tsx",
-    "min_images": 1,
-    "max_images": 1,
+    "min_images": 3,
+    "max_images": 5,
     "slot_contract": "hero+context",
     "function": "rule",
     "reveal_frames": [
@@ -267,7 +272,8 @@
       70,
       84,
       104
-    ]
+    ],
+    "image_readability": "hero-clear"
   },
   "glow-orb-ambient": {
     "role": "ambient",
@@ -280,7 +286,8 @@
     "reveal_frames": [
       8,
       36
-    ]
+    ],
+    "image_readability": "text-only"
   },
   "graze-face-tour": {
     "role": "camera",
@@ -294,7 +301,8 @@
       12,
       48,
       90
-    ]
+    ],
+    "image_readability": "side-card"
   },
   "hit-counter": {
     "role": "emphasis",
@@ -308,7 +316,8 @@
       30,
       58,
       86
-    ]
+    ],
+    "image_readability": "side-card"
   },
   "integration-hub-map": {
     "role": "entrance",
@@ -322,7 +331,8 @@
       12,
       48,
       90
-    ]
+    ],
+    "image_readability": "multi-decor"
   },
   "letterform-zoom": {
     "role": "transition",
@@ -338,7 +348,8 @@
       76,
       96,
       124
-    ]
+    ],
+    "image_readability": "text-only"
   },
   "line-carry-transition": {
     "role": "transition",
@@ -354,7 +365,8 @@
       100,
       134,
       146
-    ]
+    ],
+    "image_readability": "side-card"
   },
   "multiplane": {
     "role": "camera",
@@ -370,7 +382,8 @@
       26,
       122,
       136
-    ]
+    ],
+    "image_readability": "multi-decor"
   },
   "neon-frame-forerun": {
     "role": "entrance",
@@ -385,7 +398,8 @@
       40,
       60,
       90
-    ]
+    ],
+    "image_readability": "hero-clear"
   },
   "neon-frame-orbit-drop": {
     "role": "entrance",
@@ -400,7 +414,8 @@
       12,
       48,
       90
-    ]
+    ],
+    "image_readability": "hero-clear"
   },
   "orbit-ring-title-open": {
     "role": "opening",
@@ -414,7 +429,8 @@
       8,
       36,
       60
-    ]
+    ],
+    "image_readability": "multi-decor"
   },
   "oscilloscope-stream": {
     "role": "data",
@@ -427,7 +443,8 @@
     "function": "evidence",
     "reveal_frames": [
       4
-    ]
+    ],
+    "image_readability": "side-card"
   },
   "page-waterfall-wall": {
     "role": "entrance",
@@ -439,7 +456,8 @@
     "function": "evidence",
     "reveal_frames": [
       8
-    ]
+    ],
+    "image_readability": "multi-decor"
   },
   "panel-to-canvas": {
     "role": "ui",
@@ -452,7 +470,8 @@
     "function": "plan",
     "reveal_frames": [
       6
-    ]
+    ],
+    "image_readability": "hero-clear"
   },
   "paparazzi-flash": {
     "role": "emphasis",
@@ -464,7 +483,8 @@
     "function": "cta",
     "reveal_frames": [
       84
-    ]
+    ],
+    "image_readability": "hero-clear"
   },
   "steep-tilt-glide": {
     "role": "camera",
@@ -478,7 +498,8 @@
       12,
       48,
       90
-    ]
+    ],
+    "image_readability": "side-card"
   },
   "tilt-reveal": {
     "role": "camera",
@@ -491,7 +512,8 @@
     "reveal_frames": [
       30,
       70
-    ]
+    ],
+    "image_readability": "hero-clear"
   },
   "type-and-filter": {
     "role": "ui",
@@ -505,7 +527,8 @@
       12,
       48,
       90
-    ]
+    ],
+    "image_readability": "side-card"
   },
   "misregistration-hit": {
     "role": "emphasis",
@@ -519,7 +542,8 @@
       72
     ],
     "hint": "套印错位冲击大字（母库卡片名 riso-print-hits），适合重磅结论/风险警示盖章",
-    "tsx": "demos/effects/riso-print-hits/RisoMisregistrationHit.tsx"
+    "tsx": "demos/effects/riso-print-hits/RisoMisregistrationHit.tsx",
+    "image_readability": "text-only"
   },
   "product-card-progressive-assemble": {
     "role": "entrance",
@@ -536,7 +560,8 @@
       62,
       78
     ],
-    "hint": "替换左侧 1 张主图与右侧结构化要点/数值跃迁，保留自动填充光标"
+    "hint": "替换左侧 1 张主图与右侧结构化要点/数值跃迁，保留自动填充光标",
+    "image_readability": "hero-clear"
   },
   "magician-card-flourish": {
     "role": "opening",
@@ -551,7 +576,8 @@
       67,
       86
     ],
-    "hint": "替换 1 张主角卡图片与右侧文案，保留星芒弹射自旋硬定格"
+    "hint": "替换 1 张主角卡图片与右侧文案，保留星芒弹射自旋硬定格",
+    "image_readability": "side-card"
   },
   "list-reveal": {
     "role": "entrance",
@@ -568,7 +594,8 @@
       46,
       66
     ],
-    "hint": "6 条垂直菜单逐项错峰找位 + 右侧标题副句，适合分点清单/明日计划"
+    "hint": "6 条垂直菜单逐项错峰找位 + 右侧标题副句，适合分点清单/明日计划",
+    "image_readability": "text-only"
   },
   "scanline-assemble-flyin": {
     "role": "entrance",
@@ -585,7 +612,8 @@
       75,
       87
     ],
-    "hint": "替换右侧 1 张主图 + 蓝图扫描装配 7 模块，适合体系拆解/总览开场"
+    "hint": "替换右侧 1 张主图 + 蓝图扫描装配 7 模块，适合体系拆解/总览开场",
+    "image_readability": "hero-clear"
   },
   "spotlight-hero-card": {
     "role": "opening",
@@ -601,7 +629,8 @@
       84,
       142
     ],
-    "hint": "替换聚光灯锁定的 1 张主角卡图片与左侧 3D 悬浮注记，保留双圈光束"
+    "hint": "替换聚光灯锁定的 1 张主角卡图片与左侧 3D 悬浮注记，保留双圈光束",
+    "image_readability": "hero-clear"
   },
   "terminal-3d": {
     "zh": "3D空间三终端飞行",
@@ -628,7 +657,8 @@
       "metricValue": "尾帧READY泛光成片/结论标签(≤10字)",
       "metricLabel": "步骤2汇总指标标签(≤8字)"
     },
-    "hint": "三个3D终端窗沿弧线排布，相机拉远飞行切换，每窗依次打字敲命令、吐出日志、进度格计数并以READY泛光收尾；极适合量化回测流水线、三步实操流程、系统执行链路演示（246f=8.2s）"
+    "hint": "三个3D终端窗沿弧线排布，相机拉远飞行切换，每窗依次打字敲命令、吐出日志、进度格计数并以READY泛光收尾；极适合量化回测流水线、三步实操流程、系统执行链路演示（246f=8.2s）",
+    "image_readability": "text-only"
   },
   "title-demote-to-label": {
     "zh": "双章节大标题降格",
@@ -657,7 +687,8 @@
       "metricLabel": "页脚/匹配卡指标标签(≤8字)",
       "images": "可选0-2张证据图(卡1预览图与第2章匹配卡配图)"
     },
-    "hint": "瑞士网格编辑版式两式串播：第1章巨字标题降格为左上节标签并长出三张观点卡，随后退位为上一节，第2章大标题选区高亮再降格引出脚本划重点+连线匹配卡；极适合双段递进复盘、政策解读与逻辑拆解（246f=8.2s）"
+    "hint": "瑞士网格编辑版式两式串播：第1章巨字标题降格为左上节标签并长出三张观点卡，随后退位为上一节，第2章大标题选区高亮再降格引出脚本划重点+连线匹配卡；极适合双段递进复盘、政策解读与逻辑拆解（246f=8.2s）",
+    "image_readability": "side-card"
   },
   "voice-waveform-live": {
     "zh": "实时声纹语音转写",
@@ -678,7 +709,8 @@
       "metricValue": "提交后Sent行收录标签(≤8字)",
       "metricLabel": "备用指标前缀"
     },
-    "hint": "录音胶囊实时滚动64条声纹，上方同步按中英语义块逐词转写（刚说出高亮、停顿光标闪烁），提交后波形塌缩、金句收进消息气泡定格；极适合口播核心金句强调、盘面一句话定调、客服/实操问答还原（172f=5.73s）"
+    "hint": "录音胶囊实时滚动64条声纹，上方同步按中英语义块逐词转写（刚说出高亮、停顿光标闪烁），提交后波形塌缩、金句收进消息气泡定格；极适合口播核心金句强调、盘面一句话定调、客服/实操问答还原（172f=5.73s）",
+    "image_readability": "text-only"
   },
   "word-relay-filmstrip": {
     "zh": "左证据胶片右大词接力",
@@ -704,6 +736,7 @@
       "metricLabel": "第3张证据卡下方注脚(≤18字)",
       "images": "可选0-6张证据截图/实拍图(默认使用内置出版级数据页面)"
     },
-    "hint": "左侧垂直证据胶片随切词窗口步进对焦，金色引线直指右侧恒定主词+三段斜体大词逐字接力与证据注脚；支持0-6张真实图表/截图替换胶片卡，极适合三段论证据链、涨停逻辑三连证、外贸通关三步实证（180f=6.0s）"
+    "hint": "左侧垂直证据胶片随切词窗口步进对焦，金色引线直指右侧恒定主词+三段斜体大词逐字接力与证据注脚；支持0-6张真实图表/截图替换胶片卡，极适合三段论证据链、涨停逻辑三连证、外贸通关三步实证（180f=6.0s）",
+    "image_readability": "hero-clear"
   }
 }

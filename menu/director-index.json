@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-24T11:33:54.967Z",
+  "generatedAt": "2026-11-24T19:22:37.725Z",
   "libraryRevision": "bdd94be16d60fa8f",
   "fps": 30,
   "resolution": "1920x1080",
@@ -13,7 +13,7 @@
       3.5
     ]
   },
-  "count": 50,
+  "count": 49,
   "shots": [
     {
       "key": "SVG-photo-wall",
@@ -37,6 +37,7 @@
         96,
         122
       ],
+      "image_readability": "multi-decor",
       "native_frames": 225,
       "native_sec": 7.5,
       "recommended_seg_sec": [
@@ -68,6 +69,7 @@
         96,
         125
       ],
+      "image_readability": "multi-decor",
       "native_frames": 250,
       "native_sec": 8.33,
       "recommended_seg_sec": [
@@ -99,6 +101,7 @@
         148,
         165
       ],
+      "image_readability": "multi-decor",
       "native_frames": 300,
       "native_sec": 10,
       "recommended_seg_sec": [
@@ -130,6 +133,7 @@
         108,
         122
       ],
+      "image_readability": "multi-decor",
       "native_frames": 336,
       "native_sec": 11.2,
       "recommended_seg_sec": [
@@ -157,6 +161,7 @@
         176,
         196
       ],
+      "image_readability": "side-card",
       "native_frames": 225,
       "native_sec": 7.5,
       "recommended_seg_sec": [
@@ -187,6 +192,7 @@
         84,
         98
       ],
+      "image_readability": "hero-clear",
       "native_frames": 170,
       "native_sec": 5.67,
       "recommended_seg_sec": [
@@ -217,6 +223,7 @@
         76,
         96
       ],
+      "image_readability": "side-card",
       "native_frames": 132,
       "native_sec": 4.4,
       "recommended_seg_sec": [
@@ -243,6 +250,7 @@
       "reveal_frames": [
         222
       ],
+      "image_readability": "side-card",
       "native_frames": 240,
       "native_sec": 8,
       "recommended_seg_sec": [
@@ -273,6 +281,7 @@
         132,
         156
       ],
+      "image_readability": "hero-clear",
       "native_frames": 170,
       "native_sec": 5.67,
       "recommended_seg_sec": [
@@ -301,6 +310,7 @@
         48,
         90
       ],
+      "image_readability": "side-card",
       "native_frames": 150,
       "native_sec": 5,
       "recommended_seg_sec": [
@@ -330,6 +340,7 @@
         122,
         136
       ],
+      "image_readability": "multi-decor",
       "native_frames": 165,
       "native_sec": 5.5,
       "recommended_seg_sec": [
@@ -358,6 +369,7 @@
         48,
         90
       ],
+      "image_readability": "side-card",
       "native_frames": 120,
       "native_sec": 4,
       "recommended_seg_sec": [
@@ -398,6 +410,7 @@
         94,
         184
       ],
+      "image_readability": "text-only",
       "native_frames": 246,
       "native_sec": 8.2,
       "recommended_seg_sec": [
@@ -425,6 +438,7 @@
         30,
         70
       ],
+      "image_readability": "hero-clear",
       "native_frames": 120,
       "native_sec": 4,
       "recommended_seg_sec": [
@@ -451,6 +465,7 @@
       "reveal_frames": [
         4
       ],
+      "image_readability": "side-card",
       "native_frames": 165,
       "native_sec": 5.5,
       "recommended_seg_sec": [
@@ -478,6 +493,7 @@
         8,
         36
       ],
+      "image_readability": "text-only",
       "native_frames": 170,
       "native_sec": 5.67,
       "recommended_seg_sec": [
@@ -506,6 +522,7 @@
         58,
         86
       ],
+      "image_readability": "side-card",
       "native_frames": 176,
       "native_sec": 5.87,
       "recommended_seg_sec": [
@@ -533,6 +550,7 @@
         28,
         72
       ],
+      "image_readability": "text-only",
       "native_frames": 120,
       "native_sec": 4,
       "recommended_seg_sec": [
@@ -564,6 +582,7 @@
         75,
         87
       ],
+      "image_readability": "hero-clear",
       "native_frames": 156,
       "native_sec": 5.2,
       "recommended_seg_sec": [
@@ -590,6 +609,7 @@
       "reveal_frames": [
         6
       ],
+      "image_readability": "hero-clear",
       "native_frames": 150,
       "native_sec": 5,
       "recommended_seg_sec": [
@@ -618,6 +638,7 @@
         48,
         90
       ],
+      "image_readability": "side-card",
       "native_frames": 73,
       "native_sec": 2.43,
       "recommended_seg_sec": [
@@ -652,6 +673,7 @@
         82,
         126
       ],
+      "image_readability": "text-only",
       "native_frames": 172,
       "native_sec": 5.73,
       "recommended_seg_sec": [
@@ -679,6 +701,7 @@
         104,
         118
       ],
+      "image_readability": "side-card",
       "native_frames": 180,
       "native_sec": 6,
       "recommended_seg_sec": [
@@ -708,6 +731,7 @@
         67,
         86
       ],
+      "image_readability": "side-card",
       "native_frames": 156,
       "native_sec": 5.2,
       "recommended_seg_sec": [
@@ -736,6 +760,7 @@
         36,
         60
       ],
+      "image_readability": "multi-decor",
       "native_frames": 150,
       "native_sec": 5,
       "recommended_seg_sec": [
@@ -766,6 +791,7 @@
         84,
         142
       ],
+      "image_readability": "hero-clear",
       "native_frames": 172,
       "native_sec": 5.73,
       "recommended_seg_sec": [
@@ -774,32 +800,6 @@
       ],
       "hint": "替换聚光灯锁定的 1 张主角卡图片与左侧 3D 悬浮注记，保留双圈光束",
       "use": "\"单一主角\"式产品开场；把一个核心对象（卡片/条目/模块）立成全片主角"
-    },
-    {
-      "key": "beat-step-list-theme-cycle",
-      "source": "custom-override",
-      "adapted": true,
-      "card": "beat-step-list-theme-cycle",
-      "role": "typography",
-      "energy_level": "high",
-      "is_impact": false,
-      "sound_dep": true,
-      "asset": "text",
-      "min_images": 0,
-      "max_images": 0,
-      "slot_contract": "none",
-      "function": "cta",
-      "reveal_frames": [
-        4
-      ],
-      "native_frames": 140,
-      "native_sec": 4.67,
-      "recommended_seg_sec": [
-        4.27,
-        8.17
-      ],
-      "hint": "替换逐个上浮的词条与主题色，保留节拍步进",
-      "use": "\"同一产品多种气质/多主题展示\"段落（modern/playful/expressive 式形容词连打）；全片节奏最密的一段；音乐段对拍"
     },
     {
       "key": "freeze-annotate",
@@ -811,8 +811,8 @@
       "is_impact": false,
       "sound_dep": false,
       "asset": "image",
-      "min_images": 1,
-      "max_images": 1,
+      "min_images": 3,
+      "max_images": 5,
       "slot_contract": "hero+context",
       "function": "rule",
       "reveal_frames": [
@@ -821,13 +821,14 @@
         84,
         104
       ],
+      "image_readability": "hero-clear",
       "native_frames": 158,
       "native_sec": 5.27,
       "recommended_seg_sec": [
         4.87,
         8.77
       ],
-      "hint": "替换定格图片与标注文字/箭头",
+      "hint": "高速划过3-5张不同图片并急停圈中第0张主角图（手绘圈+标注箭头），务必传入3-5张不重复素材避免左右撞图",
       "use": "卡片流/长横移中把一个重点\"停下给人看\"；教学解说、评审语境"
     },
     {
@@ -847,6 +848,7 @@
       "reveal_frames": [
         84
       ],
+      "image_readability": "hero-clear",
       "native_frames": 140,
       "native_sec": 4.67,
       "recommended_seg_sec": [
@@ -875,6 +877,7 @@
         48,
         90
       ],
+      "image_readability": "multi-decor",
       "native_frames": 150,
       "native_sec": 5,
       "recommended_seg_sec": [
@@ -903,6 +906,7 @@
         48,
         90
       ],
+      "image_readability": "multi-decor",
       "native_frames": 135,
       "native_sec": 4.5,
       "recommended_seg_sec": [
@@ -934,6 +938,7 @@
         86,
         108
       ],
+      "image_readability": "side-card",
       "native_frames": 165,
       "native_sec": 5.5,
       "recommended_seg_sec": [
@@ -964,6 +969,7 @@
         96,
         124
       ],
+      "image_readability": "text-only",
       "native_frames": 150,
       "native_sec": 5,
       "recommended_seg_sec": [
@@ -994,6 +1000,7 @@
         134,
         146
       ],
+      "image_readability": "side-card",
       "native_frames": 190,
       "native_sec": 6.33,
       "recommended_seg_sec": [
@@ -1022,6 +1029,7 @@
         48,
         90
       ],
+      "image_readability": "text-only",
       "native_frames": 180,
       "native_sec": 6,
       "recommended_seg_sec": [
@@ -1064,6 +1072,7 @@
         118,
         178
       ],
+      "image_readability": "side-card",
       "native_frames": 246,
       "native_sec": 8.2,
       "recommended_seg_sec": [
@@ -1103,6 +1112,7 @@
         73,
         121
       ],
+      "image_readability": "hero-clear",
       "native_frames": 180,
       "native_sec": 6,
       "recommended_seg_sec": [
@@ -1131,6 +1141,7 @@
         48,
         90
       ],
+      "image_readability": "multi-decor",
       "native_frames": 168,
       "native_sec": 5.6,
       "recommended_seg_sec": [
@@ -1160,6 +1171,7 @@
         102,
         116
       ],
+      "image_readability": "multi-decor",
       "native_frames": 150,
       "native_sec": 5,
       "recommended_seg_sec": [
@@ -1188,6 +1200,7 @@
         48,
         90
       ],
+      "image_readability": "multi-decor",
       "native_frames": 168,
       "native_sec": 5.6,
       "recommended_seg_sec": [
@@ -1217,6 +1230,7 @@
         40,
         100
       ],
+      "image_readability": "hero-clear",
       "native_frames": 138,
       "native_sec": 4.6,
       "recommended_seg_sec": [
@@ -1236,20 +1250,21 @@
       "is_impact": false,
       "sound_dep": false,
       "asset": "image-set",
-      "min_images": 26,
+      "min_images": 6,
       "max_images": 26,
       "slot_contract": "hero+context",
       "function": "evidence",
       "reveal_frames": [
         80
       ],
+      "image_readability": "multi-decor",
       "native_frames": 150,
       "native_sec": 5,
       "recommended_seg_sec": [
         4.6,
         8.5
       ],
-      "hint": "替换 26 张卡面图片/页面切片，保留发牌加速",
+      "hint": "多卡飞入铺牌阵，6-26张图均可驱动（少于26张时自动均匀循环铺满，不再因素材不足被跳过）",
       "use": "展示\"内容量大/源源不断汇入\"的列表页与卡片墙；建立信息密度的第一印象"
     },
     {
@@ -1271,6 +1286,7 @@
         48,
         90
       ],
+      "image_readability": "hero-clear",
       "native_frames": 174,
       "native_sec": 5.8,
       "recommended_seg_sec": [
@@ -1297,6 +1313,7 @@
       "reveal_frames": [
         50
       ],
+      "image_readability": "side-card",
       "native_frames": 132,
       "native_sec": 4.4,
       "recommended_seg_sec": [
@@ -1325,6 +1342,7 @@
         48,
         90
       ],
+      "image_readability": "multi-decor",
       "native_frames": 150,
       "native_sec": 5,
       "recommended_seg_sec": [
@@ -1356,6 +1374,7 @@
         46,
         66
       ],
+      "image_readability": "text-only",
       "native_frames": 120,
       "native_sec": 4,
       "recommended_seg_sec": [
@@ -1385,6 +1404,7 @@
         60,
         90
       ],
+      "image_readability": "hero-clear",
       "native_frames": 140,
       "native_sec": 4.67,
       "recommended_seg_sec": [
@@ -1413,6 +1433,7 @@
         48,
         90
       ],
+      "image_readability": "hero-clear",
       "native_frames": 140,
       "native_sec": 4.67,
       "recommended_seg_sec": [
@@ -1439,6 +1460,7 @@
       "reveal_frames": [
         8
       ],
+      "image_readability": "multi-decor",
       "native_frames": 150,
       "native_sec": 5,
       "recommended_seg_sec": [
@@ -1470,6 +1492,7 @@
         62,
         78
       ],
+      "image_readability": "hero-clear",
       "native_frames": 172,
       "native_sec": 5.73,
       "recommended_seg_sec": [

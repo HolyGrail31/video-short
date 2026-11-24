@@ -190,7 +190,7 @@ export const FreezeAnnotateReal: React.FC = () => {
           }}
         />
         <Img
-          src={pickImage(isT ? 0 : k, `textures/live/${file}`)}
+          src={pickImage(isT ? 0 : ((k % 4) + 1), `textures/live/${file}`)}
           style={{ position: 'relative', width: '100%', height: '100%', objectFit: 'contain', display: 'block', borderRadius: 16 }}
         />
         {isT && pin > 0.001 && (

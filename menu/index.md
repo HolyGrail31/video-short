@@ -1,4 +1,4 @@
-# Shot menu (50 local shots)
+# Shot menu (49 local shots)
 
 Source library revision: `bdd94be16d60fa8f` · generated 2026-11-24
 
@@ -33,8 +33,7 @@ Never re-time or re-ease a shot: swap images/text/colors inside the tsx copy, ke
 | `magician-card-flourish` | yes | opening | high | image | 1 | 5.2s | 156 | magician-card-flourish | `MagicianCardFlourish.tsx` |
 | `orbit-ring-title-open` | yes | opening | medium | image-set | 8 | 5s | 150 | orbit-ring-title-open | `OrbitRingTitleOpen.tsx` |
 | `spotlight-hero-card` | yes | opening | high | image | 1 | 5.73s | 172 | spotlight-hero-card | `SpotlightHeroCard.tsx` |
-| `beat-step-list-theme-cycle` | yes | typography | high | text | 0 | 4.67s | 140 | beat-step-list-theme-cycle | `BeatStepListThemeCycle.tsx` |
-| `freeze-annotate` | yes | emphasis | high | image | 1 | 5.27s | 158 | speed-ramp-freeze | `FreezeAnnotateReal.tsx` |
+| `freeze-annotate` | yes | emphasis | high | image | 3 | 5.27s | 158 | speed-ramp-freeze | `FreezeAnnotateReal.tsx` |
 | `paparazzi-flash` | yes | emphasis | high | image | 1 | 4.67s | 140 | beat-cut-moves | `PaparazziFlash.tsx` |
 | `card-flip-reveal` | yes | transition | high | image-set | 3 | 5s | 150 | card-flip-reveal | `CardFlipReveal.tsx` |
 | `card-flock-tumble` | yes | transition | peak | image-set | 3 | 4.5s | 135 | card-flock-tumble | `CardFlockTumble.tsx` |
@@ -48,7 +47,7 @@ Never re-time or re-ease a shot: swap images/text/colors inside the tsx copy, ke
 | `card-stack` | yes | entrance | high | image-set | 9 | 5s | 150 | card-stack | `CardStack.tsx` |
 | `carousel-3d` | yes | entrance | medium | image-set | 8 | 5.6s | 168 | carousel-3d | `Carousel3D.tsx` |
 | `cloner-depth-echo` | yes | entrance | medium | image | 1 | 4.6s | 138 | cloner-depth-echo | `ClonerDepthEcho.tsx` |
-| `deck-deal-flyin` | yes | entrance | high | image-set | 26 | 5s | 150 | deck-deal-flyin | `DeckDealFlyin.tsx` |
+| `deck-deal-flyin` | yes | entrance | high | image-set | 6 | 5s | 150 | deck-deal-flyin | `DeckDealFlyin.tsx` |
 | `doc-park-left-pill-deal` | yes | ui | low | page | 1 | 5.8s | 174 | doc-park-left-pill-deal | `DocParkLeftPillDeal.tsx` |
 | `draw-svg-trace` | yes | entrance | medium | icons | 0 | 4.4s | 132 | draw-svg-trace | `DrawSvgTrace.tsx` |
 | `integration-hub-map` | yes | entrance | high | icons | 4 | 5s | 150 | integration-hub-map | `IntegrationHubMap.tsx` |

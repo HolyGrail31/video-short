@@ -26,30 +26,29 @@ import { DatavizLandscapeOpen as Shot_22_DatavizLandscapeOpen } from './dataviz-
 import { MagicianCardFlourish as Shot_23_MagicianCardFlourish } from './magician-card-flourish/MagicianCardFlourish';
 import { OrbitRingTitleOpen as Shot_24_OrbitRingTitleOpen } from './orbit-ring-title-open/OrbitRingTitleOpen';
 import { SpotlightHeroCard as Shot_25_SpotlightHeroCard } from './spotlight-hero-card/SpotlightHeroCard';
-import { BeatStepListThemeCycle as Shot_26_BeatStepListThemeCycle } from './beat-step-list-theme-cycle/BeatStepListThemeCycle';
-import { FreezeAnnotateReal as Shot_27_FreezeAnnotateReal } from './freeze-annotate/FreezeAnnotateReal';
-import { PaparazziFlash as Shot_28_PaparazziFlash } from './paparazzi-flash/PaparazziFlash';
-import { CardFlipReveal as Shot_29_CardFlipReveal } from './card-flip-reveal/CardFlipReveal';
-import { CardFlockTumble as Shot_30_CardFlockTumble } from './card-flock-tumble/CardFlockTumble';
-import { CircleMatchIris as Shot_31_CircleMatchIris } from './circle-match-iris/CircleMatchIris';
-import { LetterformZoom as Shot_32_LetterformZoom } from './letterform-zoom/LetterformZoom';
-import { LineCarryTransition as Shot_33_LineCarryTransition } from './line-carry-transition/LineCarryTransition';
-import { FlyingWords as Shot_34_FlyingWords } from './flying-words/FlyingWords';
-import { TitleDemoteToLabel as Shot_35_TitleDemoteToLabel } from './title-demote-to-label/TitleDemoteToLabel';
-import { WordRelayFilmstrip as Shot_36_WordRelayFilmstrip } from './word-relay-filmstrip/WordRelayFilmstrip';
-import { BezierSourceConvergeMerge as Shot_37_BezierSourceConvergeMerge } from './bezier-source-converge-merge/BezierSourceConvergeMerge';
-import { CardStack as Shot_38_CardStack } from './card-stack/CardStack';
-import { Carousel3D as Shot_39_Carousel3D } from './carousel-3d/Carousel3D';
-import { ClonerDepthEcho as Shot_40_ClonerDepthEcho } from './cloner-depth-echo/ClonerDepthEcho';
-import { DeckDealFlyin as Shot_41_DeckDealFlyin } from './deck-deal-flyin/DeckDealFlyin';
-import { DocParkLeftPillDeal as Shot_42_DocParkLeftPillDeal } from './doc-park-left-pill-deal/DocParkLeftPillDeal';
-import { DrawSvgTrace as Shot_43_DrawSvgTrace } from './draw-svg-trace/DrawSvgTrace';
-import { IntegrationHubMap as Shot_44_IntegrationHubMap } from './integration-hub-map/IntegrationHubMap';
-import { ListReveal as Shot_45_ListReveal } from './list-reveal/ListReveal';
-import { NeonFrameForerun as Shot_46_NeonFrameForerun } from './neon-frame-forerun/NeonFrameForerun';
-import { NeonFrameForerunOrbit as Shot_47_NeonFrameForerunOrbit } from './neon-frame-orbit-drop/NeonFrameForerunOrbit';
-import { PageWaterfallWall as Shot_48_PageWaterfallWall } from './page-waterfall-wall/PageWaterfallWall';
-import { ProductCardProgressiveAssemble as Shot_49_ProductCardProgressiveAssemble } from './product-card-progressive-assemble/ProductCardProgressiveAssemble';
+import { FreezeAnnotateReal as Shot_26_FreezeAnnotateReal } from './freeze-annotate/FreezeAnnotateReal';
+import { PaparazziFlash as Shot_27_PaparazziFlash } from './paparazzi-flash/PaparazziFlash';
+import { CardFlipReveal as Shot_28_CardFlipReveal } from './card-flip-reveal/CardFlipReveal';
+import { CardFlockTumble as Shot_29_CardFlockTumble } from './card-flock-tumble/CardFlockTumble';
+import { CircleMatchIris as Shot_30_CircleMatchIris } from './circle-match-iris/CircleMatchIris';
+import { LetterformZoom as Shot_31_LetterformZoom } from './letterform-zoom/LetterformZoom';
+import { LineCarryTransition as Shot_32_LineCarryTransition } from './line-carry-transition/LineCarryTransition';
+import { FlyingWords as Shot_33_FlyingWords } from './flying-words/FlyingWords';
+import { TitleDemoteToLabel as Shot_34_TitleDemoteToLabel } from './title-demote-to-label/TitleDemoteToLabel';
+import { WordRelayFilmstrip as Shot_35_WordRelayFilmstrip } from './word-relay-filmstrip/WordRelayFilmstrip';
+import { BezierSourceConvergeMerge as Shot_36_BezierSourceConvergeMerge } from './bezier-source-converge-merge/BezierSourceConvergeMerge';
+import { CardStack as Shot_37_CardStack } from './card-stack/CardStack';
+import { Carousel3D as Shot_38_Carousel3D } from './carousel-3d/Carousel3D';
+import { ClonerDepthEcho as Shot_39_ClonerDepthEcho } from './cloner-depth-echo/ClonerDepthEcho';
+import { DeckDealFlyin as Shot_40_DeckDealFlyin } from './deck-deal-flyin/DeckDealFlyin';
+import { DocParkLeftPillDeal as Shot_41_DocParkLeftPillDeal } from './doc-park-left-pill-deal/DocParkLeftPillDeal';
+import { DrawSvgTrace as Shot_42_DrawSvgTrace } from './draw-svg-trace/DrawSvgTrace';
+import { IntegrationHubMap as Shot_43_IntegrationHubMap } from './integration-hub-map/IntegrationHubMap';
+import { ListReveal as Shot_44_ListReveal } from './list-reveal/ListReveal';
+import { NeonFrameForerun as Shot_45_NeonFrameForerun } from './neon-frame-forerun/NeonFrameForerun';
+import { NeonFrameForerunOrbit as Shot_46_NeonFrameForerunOrbit } from './neon-frame-orbit-drop/NeonFrameForerunOrbit';
+import { PageWaterfallWall as Shot_47_PageWaterfallWall } from './page-waterfall-wall/PageWaterfallWall';
+import { ProductCardProgressiveAssemble as Shot_48_ProductCardProgressiveAssemble } from './product-card-progressive-assemble/ProductCardProgressiveAssemble';
 
 export interface RegisteredShot {
   key: string;
@@ -86,28 +85,27 @@ export const SHOT_REGISTRY: Record<string, RegisteredShot> = {
   "magician-card-flourish": { key: "magician-card-flourish", component: Shot_23_MagicianCardFlourish, nativeFrames: 156, role: "opening", asset: "image" },
   "orbit-ring-title-open": { key: "orbit-ring-title-open", component: Shot_24_OrbitRingTitleOpen, nativeFrames: 150, role: "opening", asset: "image-set" },
   "spotlight-hero-card": { key: "spotlight-hero-card", component: Shot_25_SpotlightHeroCard, nativeFrames: 172, role: "opening", asset: "image" },
-  "beat-step-list-theme-cycle": { key: "beat-step-list-theme-cycle", component: Shot_26_BeatStepListThemeCycle, nativeFrames: 140, role: "typography", asset: "text" },
-  "freeze-annotate": { key: "freeze-annotate", component: Shot_27_FreezeAnnotateReal, nativeFrames: 158, role: "emphasis", asset: "image" },
-  "paparazzi-flash": { key: "paparazzi-flash", component: Shot_28_PaparazziFlash, nativeFrames: 140, role: "emphasis", asset: "image" },
-  "card-flip-reveal": { key: "card-flip-reveal", component: Shot_29_CardFlipReveal, nativeFrames: 150, role: "transition", asset: "image-set" },
-  "card-flock-tumble": { key: "card-flock-tumble", component: Shot_30_CardFlockTumble, nativeFrames: 135, role: "transition", asset: "image-set" },
-  "circle-match-iris": { key: "circle-match-iris", component: Shot_31_CircleMatchIris, nativeFrames: 165, role: "transition", asset: "image" },
-  "letterform-zoom": { key: "letterform-zoom", component: Shot_32_LetterformZoom, nativeFrames: 150, role: "transition", asset: "mixed" },
-  "line-carry-transition": { key: "line-carry-transition", component: Shot_33_LineCarryTransition, nativeFrames: 190, role: "transition", asset: "image" },
-  "flying-words": { key: "flying-words", component: Shot_34_FlyingWords, nativeFrames: 180, role: "typography", asset: "text" },
-  "title-demote-to-label": { key: "title-demote-to-label", component: Shot_35_TitleDemoteToLabel, nativeFrames: 246, role: "typography", asset: "unspecified" },
-  "word-relay-filmstrip": { key: "word-relay-filmstrip", component: Shot_36_WordRelayFilmstrip, nativeFrames: 180, role: "typography", asset: "unspecified" },
-  "bezier-source-converge-merge": { key: "bezier-source-converge-merge", component: Shot_37_BezierSourceConvergeMerge, nativeFrames: 168, role: "data", asset: "icons" },
-  "card-stack": { key: "card-stack", component: Shot_38_CardStack, nativeFrames: 150, role: "entrance", asset: "image-set" },
-  "carousel-3d": { key: "carousel-3d", component: Shot_39_Carousel3D, nativeFrames: 168, role: "entrance", asset: "image-set" },
-  "cloner-depth-echo": { key: "cloner-depth-echo", component: Shot_40_ClonerDepthEcho, nativeFrames: 138, role: "entrance", asset: "image" },
-  "deck-deal-flyin": { key: "deck-deal-flyin", component: Shot_41_DeckDealFlyin, nativeFrames: 150, role: "entrance", asset: "image-set" },
-  "doc-park-left-pill-deal": { key: "doc-park-left-pill-deal", component: Shot_42_DocParkLeftPillDeal, nativeFrames: 174, role: "ui", asset: "page" },
-  "draw-svg-trace": { key: "draw-svg-trace", component: Shot_43_DrawSvgTrace, nativeFrames: 132, role: "entrance", asset: "icons" },
-  "integration-hub-map": { key: "integration-hub-map", component: Shot_44_IntegrationHubMap, nativeFrames: 150, role: "entrance", asset: "icons" },
-  "list-reveal": { key: "list-reveal", component: Shot_45_ListReveal, nativeFrames: 120, role: "entrance", asset: "text" },
-  "neon-frame-forerun": { key: "neon-frame-forerun", component: Shot_46_NeonFrameForerun, nativeFrames: 140, role: "entrance", asset: "page" },
-  "neon-frame-orbit-drop": { key: "neon-frame-orbit-drop", component: Shot_47_NeonFrameForerunOrbit, nativeFrames: 140, role: "entrance", asset: "page" },
-  "page-waterfall-wall": { key: "page-waterfall-wall", component: Shot_48_PageWaterfallWall, nativeFrames: 150, role: "entrance", asset: "image-set" },
-  "product-card-progressive-assemble": { key: "product-card-progressive-assemble", component: Shot_49_ProductCardProgressiveAssemble, nativeFrames: 172, role: "entrance", asset: "image" },
+  "freeze-annotate": { key: "freeze-annotate", component: Shot_26_FreezeAnnotateReal, nativeFrames: 158, role: "emphasis", asset: "image" },
+  "paparazzi-flash": { key: "paparazzi-flash", component: Shot_27_PaparazziFlash, nativeFrames: 140, role: "emphasis", asset: "image" },
+  "card-flip-reveal": { key: "card-flip-reveal", component: Shot_28_CardFlipReveal, nativeFrames: 150, role: "transition", asset: "image-set" },
+  "card-flock-tumble": { key: "card-flock-tumble", component: Shot_29_CardFlockTumble, nativeFrames: 135, role: "transition", asset: "image-set" },
+  "circle-match-iris": { key: "circle-match-iris", component: Shot_30_CircleMatchIris, nativeFrames: 165, role: "transition", asset: "image" },
+  "letterform-zoom": { key: "letterform-zoom", component: Shot_31_LetterformZoom, nativeFrames: 150, role: "transition", asset: "mixed" },
+  "line-carry-transition": { key: "line-carry-transition", component: Shot_32_LineCarryTransition, nativeFrames: 190, role: "transition", asset: "image" },
+  "flying-words": { key: "flying-words", component: Shot_33_FlyingWords, nativeFrames: 180, role: "typography", asset: "text" },
+  "title-demote-to-label": { key: "title-demote-to-label", component: Shot_34_TitleDemoteToLabel, nativeFrames: 246, role: "typography", asset: "unspecified" },
+  "word-relay-filmstrip": { key: "word-relay-filmstrip", component: Shot_35_WordRelayFilmstrip, nativeFrames: 180, role: "typography", asset: "unspecified" },
+  "bezier-source-converge-merge": { key: "bezier-source-converge-merge", component: Shot_36_BezierSourceConvergeMerge, nativeFrames: 168, role: "data", asset: "icons" },
+  "card-stack": { key: "card-stack", component: Shot_37_CardStack, nativeFrames: 150, role: "entrance", asset: "image-set" },
+  "carousel-3d": { key: "carousel-3d", component: Shot_38_Carousel3D, nativeFrames: 168, role: "entrance", asset: "image-set" },
+  "cloner-depth-echo": { key: "cloner-depth-echo", component: Shot_39_ClonerDepthEcho, nativeFrames: 138, role: "entrance", asset: "image" },
+  "deck-deal-flyin": { key: "deck-deal-flyin", component: Shot_40_DeckDealFlyin, nativeFrames: 150, role: "entrance", asset: "image-set" },
+  "doc-park-left-pill-deal": { key: "doc-park-left-pill-deal", component: Shot_41_DocParkLeftPillDeal, nativeFrames: 174, role: "ui", asset: "page" },
+  "draw-svg-trace": { key: "draw-svg-trace", component: Shot_42_DrawSvgTrace, nativeFrames: 132, role: "entrance", asset: "icons" },
+  "integration-hub-map": { key: "integration-hub-map", component: Shot_43_IntegrationHubMap, nativeFrames: 150, role: "entrance", asset: "icons" },
+  "list-reveal": { key: "list-reveal", component: Shot_44_ListReveal, nativeFrames: 120, role: "entrance", asset: "text" },
+  "neon-frame-forerun": { key: "neon-frame-forerun", component: Shot_45_NeonFrameForerun, nativeFrames: 140, role: "entrance", asset: "page" },
+  "neon-frame-orbit-drop": { key: "neon-frame-orbit-drop", component: Shot_46_NeonFrameForerunOrbit, nativeFrames: 140, role: "entrance", asset: "page" },
+  "page-waterfall-wall": { key: "page-waterfall-wall", component: Shot_47_PageWaterfallWall, nativeFrames: 150, role: "entrance", asset: "image-set" },
+  "product-card-progressive-assemble": { key: "product-card-progressive-assemble", component: Shot_48_ProductCardProgressiveAssemble, nativeFrames: 172, role: "entrance", asset: "image" },
 };

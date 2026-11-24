@@ -171,7 +171,7 @@ export const DrawSvgTrace: React.FC = () => {
             >
               <Img
                 src={pickImage(0, 'textures/live/card1.png')}
-                style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                style={{ width: '100%', height: '100%', objectFit: 'contain', background: L.dark ? '#0b0d12' : L.surface2, display: 'block' }}
               />
             </div>
           ) : (

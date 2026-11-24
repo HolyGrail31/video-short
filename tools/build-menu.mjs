@@ -247,6 +247,7 @@ for (const key of videoKeys) {
       slot_contract: entry.slot_contract || null,
       function: entry.function || null,
       reveal_frames: Array.isArray(entry.reveal_frames) ? entry.reveal_frames : null,
+      image_readability: entry.image_readability || null,
       hint: entry.hint || summary,
       summary,
       use,
@@ -302,6 +303,7 @@ for (const key of videoKeys) {
       slot_contract: entry.slot_contract || null,
       function: entry.function || null,
       reveal_frames: Array.isArray(entry.reveal_frames) ? entry.reveal_frames : null,
+      image_readability: entry.image_readability || null,
       hint: hintText,
       summary: summaryText,
       use: entry.use || "",
@@ -385,6 +387,7 @@ const directorIndex = {
       slot_contract: s.slot_contract || null,
       function: s.function || null,
       reveal_frames: s.reveal_frames || null,
+      image_readability: s.image_readability || null,
       native_frames: s.frames || 150,
       native_sec: nativeSec,
       recommended_seg_sec: [
