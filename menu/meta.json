@@ -359,10 +359,10 @@
   "multiplane": {
     "role": "camera",
     "asset": "image-set",
-    "hint": "替换多层图片，保留三档视差",
+    "hint": "三档视差画廊，需传入4-6张不重复图片避免中景卡片撞图；所有卡片等比完整显示不裁切",
     "tsx": "demos/camera/depth-layer-moves/MultiplaneReal.tsx",
-    "min_images": 3,
-    "max_images": 3,
+    "min_images": 4,
+    "max_images": 6,
     "slot_contract": "equal-grid",
     "function": "plan",
     "reveal_frames": [

@@ -84,7 +84,7 @@ const DashboardPage: React.FC<{
       boxShadow: `inset 0 0 0 1.5px ${L.line}, inset 0 1.5px 0 rgba(200,215,255,0.16)`,
     }}>
       {heroImg && (
-        <Img src={heroImg} style={{ position: 'absolute', right: 80, top: 140, width: 620, height: 260, objectFit: 'cover', borderRadius: 18, opacity: 0.85, border: `1.5px solid ${L.line}` }} />
+        <Img src={heroImg} style={{ position: 'absolute', right: 80, top: 140, width: 620, height: 260, objectFit: 'contain', borderRadius: 18, opacity: 0.85, border: `1.5px solid ${L.line}` }} />
       )}
       <div style={{
         position: 'absolute', left: 0, right: 0, top: 0, height: 104, display: 'flex', alignItems: 'center',

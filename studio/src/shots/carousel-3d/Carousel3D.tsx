@@ -210,7 +210,7 @@ const Face: React.FC<{ i: number; hl: number }> = ({ i, hl }) => {
       <div style={{ position: 'relative', marginTop: 22, height: 150 }}>
         {hasMedia ? (
           <div style={{ width: '100%', height: '100%', borderRadius: 12, overflow: 'hidden', border: `1px solid ${hl > 0.3 ? alpha(L.accent, 0.55) : alpha('#ffffff', 0.12)}` }}>
-            <Img src={pickImage(i, `textures/desk/0${(i % 5) + 1}.jpg`)} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+            <Img src={pickImage(i, `textures/desk/0${(i % 5) + 1}.jpg`)} style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
           </div>
         ) : (
           <Graphic kind={c.kind} color={g} seed={i} />

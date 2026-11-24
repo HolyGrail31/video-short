@@ -99,7 +99,7 @@ const Laurel: React.FC<{ s?: number }> = ({ s = 70 }) => {
 const Scene: React.FC<{ f: number; live: boolean }> = ({ f, live }) => {
   const { look: L, hasCustomProps, hasMedia, anchorTitle, subtitle, kicker, metricValue, pickImage } = useShotAdapter(DEFAULT_LOOK);
   return (
-  <div style={{ position: 'absolute', inset: 0, fontFamily: FONT.sans, color: L.ink }}>
+  <div style={{ position: 'absolute', inset: 0, fontFamily: FONT.sans, color: '#f4f6fa' }}>
     <Wall />
     {/* 舞台顶光 */}
     <div style={{ position: 'absolute', inset: 0, background: `radial-gradient(ellipse 34% 60% at 50% 40%, rgba(255,250,240,0.12) 0%, rgba(255,250,240,0) 70%)` }} />
@@ -137,19 +137,19 @@ const Scene: React.FC<{ f: number; live: boolean }> = ({ f, live }) => {
           position: 'absolute', left: 60, top: 268, width: 330, height: 320, borderRadius: 24, overflow: 'hidden',
           border: `1.5px solid ${alpha(L.accent2, 0.45)}`, boxShadow: '0 20px 50px -15px rgba(0,0,0,0.85)',
         }}>
-          <Img src={pickImage(0, 'textures/desk/01.jpg')} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+          <Img src={pickImage(0, 'textures/desk/01.jpg')} style={{ width: '100%', height: '100%', objectFit: 'contain', background: '#0b0c10' }} />
         </div>
       ) : (
         <div style={{ position: 'absolute', left: 52, top: 262, display: 'flex', alignItems: 'flex-start', lineHeight: 0.86 }}>
-          <span style={{ ...type(110, 700), letterSpacing: '-0.04em', color: L.ink2, marginTop: 22, marginRight: 14 }}>Take</span>
+          <span style={{ ...type(110, 700), letterSpacing: '-0.04em', color: '#c2c9d4', marginTop: 22, marginRight: 14 }}>Take</span>
           <span style={{ ...type(280, 820), letterSpacing: '-0.06em', lineHeight: 0.86 }}>1</span>
         </div>
       )}
-      <div style={{ position: 'absolute', left: 420, right: 44, top: 300, ...type(40, 580), color: L.ink2, lineHeight: 1.22 }}>
+      <div style={{ position: 'absolute', left: 420, right: 44, top: 300, ...type(40, 580), color: '#c2c9d4', lineHeight: 1.22 }}>
         {hasCustomProps && (metricValue || subtitle) ? (
           <>
             {metricValue && <div style={{ ...type(68, 820), color: L.accent2, marginBottom: 12 }}>{metricValue}</div>}
-            <div style={{ color: L.ink }}>{subtitle || anchorTitle}</div>
+            <div style={{ color: '#f4f6fa' }}>{subtitle || anchorTitle}</div>
           </>
         ) : (
           <>first<br />prompt,<br /><span style={{ color: L.accent2 }}>final cut.</span></>
@@ -163,7 +163,7 @@ const Scene: React.FC<{ f: number; live: boolean }> = ({ f, live }) => {
         </div>
         <div style={{ minWidth: 0 }}>
           <div style={{ fontFamily: BRAND.font, fontSize: 44, fontWeight: 700, letterSpacing: '0.01em', lineHeight: 1.3 }}>{BRAND.name}</div>
-          <div style={{ ...type(28, 450), color: L.ink3, marginTop: 4, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+          <div style={{ ...type(28, 450), color: '#8a93a3', marginTop: 4, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
             {hasCustomProps && subtitle ? subtitle : PITCH.en.motto}
           </div>
         </div>

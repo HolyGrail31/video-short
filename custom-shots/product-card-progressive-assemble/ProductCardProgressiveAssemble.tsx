@@ -187,7 +187,7 @@ export const ProductCardProgressiveAssemble: React.FC = () => {
               transform: `scale(${mix(1.08, 1, ramp(frame, 10, 40, EASE.out)).toFixed(4)})`,
               filter: img < 0.98 ? `blur(${((1 - img) * 10).toFixed(2)}px)` : undefined,
             }}>
-              <Img src={pickImage(0, 'textures/live/card1.png')} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+              <Img src={pickImage(0, 'textures/live/card1.png')} style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }} />
             </div>
           ) : (
             <>

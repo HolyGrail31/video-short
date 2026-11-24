@@ -178,7 +178,7 @@ export const SpotlightHeroCard: React.FC = () => {
           }}>
             <div style={{ position: 'absolute', inset: 0, borderRadius: RADIUS, overflow: 'hidden', boxShadow: landed ? 'none' : shadow, background: L.surface }}>
               {hasMedia ? (
-                <Img src={pickImage(0, 'textures/live/card4-hires.png')} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+                <Img src={pickImage(0, 'textures/live/card4-hires.png')} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'contain', display: 'block' }} />
               ) : (
                 <>
                   <Img src={staticFile(`textures/live/${CARD.file}`)} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', display: 'block' }} />

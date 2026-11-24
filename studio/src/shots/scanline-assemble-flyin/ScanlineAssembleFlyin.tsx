@@ -149,7 +149,7 @@ const Media: React.FC<{ lit: number }> = ({ lit }) => {
   if (hasMedia) {
     return (
       <div style={{ position: 'absolute', inset: 0, borderRadius: 26, overflow: 'hidden', background: L.surface, boxShadow: `inset 0 0 0 1px ${alpha('#b4c6ff', 0.18)}` }}>
-        <Img src={pickImage(0, 'textures/live/card1.png')} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+        <Img src={pickImage(0, 'textures/live/card1.png')} style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }} />
         <div style={{ position: 'absolute', left: 24, bottom: 22, padding: '8px 16px', borderRadius: 10, background: alpha('#0b1226', 0.78), border: `1px solid ${L.line}`, font: `600 22px ${MONO}`, color: '#ffffff' }}>
           {metricLabel || anchorTitle || 'SIGNAL CAPTURE'}
         </div>

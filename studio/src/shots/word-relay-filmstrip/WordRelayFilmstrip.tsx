@@ -362,7 +362,7 @@ export const WordRelayFilmstrip: React.FC = () => {
           {hasMedia ? (
             <Img
               src={pickImage(i, FALLBACK_IMGS[i % FALLBACK_IMGS.length])}
-              style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+              style={{ width: '100%', height: '100%', objectFit: 'contain' }}
             />
           ) : (
             <C />

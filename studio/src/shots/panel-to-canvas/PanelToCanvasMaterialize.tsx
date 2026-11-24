@@ -159,7 +159,7 @@ const CardContent: React.FC<{ item: Item; slotIdx?: number; hue: string }> = ({ 
       <div style={{ marginTop: 14, fontFamily: SERIF, fontSize: 34, fontWeight: 600, lineHeight: 1.08, letterSpacing: '-0.02em', color: L.ink, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{titleText}</div>
       {hasMedia ? (
         <div style={{ marginTop: 12, width: '100%', height: 108, borderRadius: 12, overflow: 'hidden', border: `1px solid ${L.line}` }}>
-          <Img src={pickImage(slotIdx, `textures/desk/0${(slotIdx % 5) + 1}.jpg`)} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+          <Img src={pickImage(slotIdx, `textures/desk/0${(slotIdx % 5) + 1}.jpg`)} style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
         </div>
       ) : (
         <div style={{ marginTop: 12, ...type(24, 450), lineHeight: 1.3, color: L.ink2 }}>{quoteText}</div>

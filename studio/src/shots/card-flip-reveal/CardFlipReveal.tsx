@@ -169,7 +169,7 @@ const FlipCard: React.FC<{
           <div style={{ position: 'absolute', left: 40, right: 40, top: 100 }}>
             {imgSrc ? (
               <div style={{ width: '100%', height: 296, borderRadius: 20, overflow: 'hidden', border: `1px solid ${alpha(L.ink, 0.14)}` }}>
-                <Img src={imgSrc} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                <Img src={imgSrc} style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
               </div>
             ) : (
               <FrontUI i={i} frame={frame} L={L} />

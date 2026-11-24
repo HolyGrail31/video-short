@@ -66,9 +66,10 @@ export const MultiplaneReal: React.FC = () => {
           const h = (MID_W * c.h) / c.w;
           const e = hero ? mix(6, 26, lift) : 6;
           // 确保 hero 主卡使用第 0 张主配图，其余卡轮换使用当期图片池
+          const slotIdx = hero ? 0 : (k < HERO ? k + 1 : k);
           const imgSrc = hero
             ? pickImage(0, 'textures/live/card4-hires.png')
-            : pickImage(k + 1, `textures/live/${c.file}`);
+            : pickImage(slotIdx, `textures/live/${c.file}`);
           return (
             <div key={c.file} style={{
               position: 'absolute', left: ROW_X + k * GAP, top: (312 - c.h) * (MID_W / c.w) * 0.5, width: MID_W, height: h, borderRadius: 12, overflow: 'hidden',
@@ -76,7 +77,7 @@ export const MultiplaneReal: React.FC = () => {
               transform: hero ? `translateY(${(-14 * lift).toFixed(2)}px) scale(${(1 + 0.035 * lift).toFixed(4)})` : undefined,
               boxShadow: `0 0 0 ${hero ? (2.5 * ring).toFixed(2) : 0}px ${alpha(L.accent, 0.9)}, ${softShadow(e, { color: L.shadow, strength: 1.2 })}`,
             }}>
-              <Img src={imgSrc} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+              <Img src={imgSrc} style={{ width: '100%', height: '100%', objectFit: 'contain', background: L.surface }} />
             </div>
           );
         })}
@@ -114,7 +115,7 @@ export const MultiplaneReal: React.FC = () => {
       <div style={{ position: 'absolute', left: 120, top: 96 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 14, ...type(22, 700, { caps: true }), letterSpacing: `${mix(0.5, 0.18, kick).toFixed(3)}em`, color: L.accent, opacity: kick }}>
           <ShotcraftMark size={34} tone={L.dark ? 'dark' : 'light'} />
-          <span style={{ textTransform: 'none', fontFamily: BRAND.font, fontSize: 26, fontWeight: 700, letterSpacing: '0.03em', color: L.ink }}>{BRAND.name}</span>
+          <span style={{ textTransform: 'none', fontFamily: BRAND.font, fontSize: 26, fontWeight: 700, letterSpacing: '0.03em', color: L.ink }}>{kicker || BRAND.name}</span>
           <span style={{ width: 28, height: 2, background: L.accent }} />
           {displayKicker}
         </div>

@@ -212,7 +212,7 @@ export const BulletTimeFreezeOrbit: React.FC = () => {
                 position: 'absolute', left: 500, top: 38, width: 240, height: 136, borderRadius: 16, overflow: 'hidden',
                 border: `1.5px solid ${alpha(L.accent, 0.45)}`, boxShadow: `0 14px 36px -10px ${alpha('#000000', 0.65)}`,
               }}>
-                <Img src={pickImage(0, 'textures/desk/01.jpg')} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                <Img src={pickImage(0, 'textures/desk/01.jpg')} style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
               </div>
             )}
             <div style={{ position: 'absolute', right: 64, top: 46 }}><Odometer e={e} /></div>

@@ -135,7 +135,7 @@ export const TypeAndFilter: React.FC = () => {
                 boxShadow: '0 1px 2px rgba(60,45,30,.06), 0 4px 12px -4px rgba(60,45,30,.08)',
               }}
             >
-              <Img src={pickImage(i + 1, `textures/live/${c.file}`)} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+              <Img src={pickImage(i + 1, `textures/live/${c.file}`)} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'contain', display: 'block' }} />
             </div>
           );
         })}
@@ -159,7 +159,7 @@ export const TypeAndFilter: React.FC = () => {
                   borderRadius: 16, overflow: 'hidden', background: '#ffffff',
                 }}
               >
-                <Img src={pickImage(0, `textures/live/${nano.file}`)} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+                <Img src={pickImage(0, `textures/live/${nano.file}`)} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'contain', display: 'block' }} />
               </div>
             </SpeedBlur>
           );

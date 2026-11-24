@@ -93,7 +93,7 @@ const HubPanel: React.FC<{ glow: number }> = ({ glow }) => {
                 </div>
               )}
               {anchorTitle && (
-                <div style={{ fontSize: 24, fontWeight: 750, color: '#ffffff', marginTop: 4, lineHeight: 1.15 }}>
+                <div style={{ fontSize: 24, fontWeight: 750, color: L.ink, marginTop: 4, lineHeight: 1.15 }}>
                   {anchorTitle}
                 </div>
               )}
@@ -236,7 +236,7 @@ const FrontPanel: React.FC<{ glow: number }> = ({ glow }) => {
         <div style={{ position: 'absolute', inset: 0, background: `linear-gradient(180deg, ${alpha(L.shadow, 0.55)} 0%, transparent 40%, ${alpha(L.shadow, 0.65)} 100%)` }} />
         <div style={{ position: 'absolute', left: 30, right: 30, top: 26 }}>
           {kicker && <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: '0.16em', color: L.accent }}>{kicker}</div>}
-          {anchorTitle && <div style={{ fontSize: 30, fontWeight: 750, color: '#ffffff', marginTop: 6 }}>{anchorTitle}</div>}
+          {anchorTitle && <div style={{ fontSize: 30, fontWeight: 750, color: L.ink, marginTop: 6 }}>{anchorTitle}</div>}
         </div>
       </div>
     );

@@ -110,7 +110,7 @@ const FeatureCard: React.FC<{
         </div>
         {imgSrc && (
           <div style={{ width: 120, height: 54, borderRadius: 12, overflow: 'hidden', border: `1px solid ${alpha(C.ink, 0.12)}` }}>
-            <Img src={imgSrc} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+            <Img src={imgSrc} style={{ width: '100%', height: '100%', objectFit: 'contain', background: '#0d1016' }} />
           </div>
         )}
         <div style={{ marginLeft: 'auto', ...type(26, 600, { mono: true }), color: C.ink3 }}>0{i + 1}</div>
@@ -205,9 +205,9 @@ export const HitCounter: React.FC = () => {
 
       {/* 眉题 */}
       <div style={{ position: 'absolute', left: 120, top: 104, display: 'flex', alignItems: 'center', gap: 18, opacity: ramp(frame, 0, 14, EASE.out) }}>
-        <ShotcraftMark size={52} tone="dark" />
-        <div style={{ ...type(34, 760), color: '#fff', letterSpacing: '-0.02em' }}>{hasCustomProps && anchorTitle ? anchorTitle : BRAND.name}</div>
-        <div style={{ ...type(24, 650, { caps: true }), color: alpha('#ffffff', 0.62), letterSpacing: '0.24em', marginLeft: 8 }}>{hasCustomProps && kicker ? kicker : 'What’s new'}</div>
+        <ShotcraftMark size={52} tone={L.dark ? "dark" : "light"} />
+        <div style={{ ...type(34, 760), color: L.ink, letterSpacing: '-0.02em' }}>{hasCustomProps && anchorTitle ? anchorTitle : BRAND.name}</div>
+        <div style={{ ...type(24, 650, { caps: true }), color: L.ink2, letterSpacing: '0.24em', marginLeft: 8 }}>{hasCustomProps && kicker ? kicker : 'What’s new'}</div>
       </div>
 
       {/* 槽位：虚线 + 大号序号，建立期就立预期 */}
@@ -220,9 +220,9 @@ export const HitCounter: React.FC = () => {
             <div
               style={{
                 position: 'absolute', left: x, top: SLOT_Y, width: SLOT_W, height: SLOT_H, borderRadius: 26, boxSizing: 'border-box',
-                border: `2px dashed ${alpha('#ffffff', 0.28)}`, background: alpha(C.deep, 0.16),
+                border: `2px dashed ${alpha(L.ink, 0.22)}`, background: alpha(C.deep, 0.16),
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
-                ...type(120, 800), color: alpha('#ffffff', 0.1), letterSpacing: '-0.04em',
+                ...type(120, 800), color: alpha(L.ink, 0.09), letterSpacing: '-0.04em',
               }}
             >
               0{i + 1}
@@ -351,11 +351,11 @@ export const HitCounter: React.FC = () => {
           display: 'flex', flexDirection: 'column', alignItems: 'flex-end',
         }}
       >
-        <div style={{ ...type(26, 800, { caps: true }), letterSpacing: '0.3em', color: count ? '#ffffff' : alpha('#ffffff', 0.4), fontStyle: 'italic' }}>Combo</div>
+        <div style={{ ...type(26, 800, { caps: true }), letterSpacing: '0.3em', color: count ? L.ink : alpha(L.ink, 0.42), fontStyle: 'italic' }}>Combo</div>
         <div
           style={{
             ...type(cSize, 900), fontStyle: 'italic', letterSpacing: '-0.05em', lineHeight: 0.9, whiteSpace: 'nowrap',
-            color: count ? C.hit : alpha('#ffffff', 0.22), textShadow: count ? `7px 7px 0 ${C.deep}` : 'none',
+            color: count ? C.hit : alpha(L.ink, 0.22), textShadow: count ? `7px 7px 0 ${C.deep}` : 'none',
             transform: `translateY(${(-stamp * 0.14 * cSize).toFixed(1)}px) skewX(-6deg)`, marginTop: 6,
           }}
         >
@@ -363,7 +363,7 @@ export const HitCounter: React.FC = () => {
         </div>
         <div style={{ display: 'flex', gap: 8, marginTop: 14 }}>
           {[0, 1, 2].map((k) => (
-            <div key={k} style={{ width: 56, height: 10, borderRadius: 5, background: k < count ? C.hit : alpha('#ffffff', 0.18), boxShadow: k < count ? `3px 3px 0 ${C.deep}` : 'none' }} />
+            <div key={k} style={{ width: 56, height: 10, borderRadius: 5, background: k < count ? C.hit : alpha(L.ink, 0.18), boxShadow: k < count ? `3px 3px 0 ${C.deep}` : 'none' }} />
           ))}
         </div>
       </div>
@@ -377,7 +377,7 @@ export const HitCounter: React.FC = () => {
           start={HITS_REAL[2] + 14}
           each={18}
           gap={3}
-          style={{ ...type(54, 760), letterSpacing: '-0.03em', color: '#ffffff' }}
+          style={{ ...type(54, 760), letterSpacing: '-0.03em', color: L.ink }}
           unitStyle={(k) => (k === 1 || k === 2 ? { color: C.hit } : {})}
         />
       </div>

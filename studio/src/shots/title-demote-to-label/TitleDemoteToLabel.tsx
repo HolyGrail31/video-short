@@ -114,7 +114,7 @@ const ContentA: React.FC<{
             {hasMedia ? (
               <>
                 <div style={{ marginTop: 20, width: '100%', height: 196, borderRadius: 12, overflow: 'hidden', border: `1px solid ${L.line}` }}>
-                  <Img src={pickImage(0, 'textures/live/card1.png')} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                  <Img src={pickImage(0, 'textures/live/card1.png')} style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
                 </div>
                 <div style={{ ...type(30, 700), color: L.ink, marginTop: 18, lineHeight: 1.2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                   {c1Title}
@@ -247,7 +247,7 @@ const ContentB: React.FC<{
               </div>
               {hasMedia && (
                 <div style={{ marginTop: 18, width: '100%', height: 150, borderRadius: 12, overflow: 'hidden', border: `1px solid ${L.line}` }}>
-                  <Img src={pickImage(1, 'textures/live/card2.png')} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                  <Img src={pickImage(1, 'textures/live/card2.png')} style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
                 </div>
               )}
               <div style={{ display: 'flex', flexDirection: 'column', gap: 12, marginTop: 24 }}>

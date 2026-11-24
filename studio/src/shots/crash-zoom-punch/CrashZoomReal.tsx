@@ -90,7 +90,7 @@ const World: React.FC<{
             </div>
             <div style={{ position: 'absolute', left: 0, top: CHROME, width: WIN.w, height: WIN.h, overflow: 'hidden' }}>
               <div style={{ position: 'absolute', left: -WIN.x, top: -WIN.y, width: 1920, height: layout.projects.pageH }}>
-                <Img src={bgImg} style={{ position: 'absolute', width: 1920, height: layout.projects.pageH, objectFit: 'cover' }} />
+                <Img src={bgImg} style={{ position: 'absolute', width: 1920, height: layout.projects.pageH, objectFit: 'contain' }} />
                 {lift > 0.001 && (
                   <div
                     style={{
@@ -99,7 +99,7 @@ const World: React.FC<{
                     }}
                   />
                 )}
-                <Img src={heroImg} style={{ position: 'absolute', left: CARD.x, top: CARD.y, width: CARD.w, height: CARD.h, borderRadius: CARD_R, objectFit: 'cover' }} />
+                <Img src={heroImg} style={{ position: 'absolute', left: CARD.x, top: CARD.y, width: CARD.w, height: CARD.h, borderRadius: CARD_R, objectFit: 'contain' }} />
                 {lift > 0.001 && (
                   <div
                     style={{

@@ -187,7 +187,7 @@ const CardFace: React.FC<{
     <div style={{ position: 'absolute', inset: 0 }}>
       <div style={{ position: 'absolute', left: 12, right: 12, top: 12, height: COVER_H, borderRadius: 14, overflow: 'hidden', background: hero ? L.accent : c.tint }}>
         {imgSrc ? (
-          <Img src={imgSrc} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+          <Img src={imgSrc} style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
         ) : (
           <Cover kind={c.kind} seed={i} L={L} />
         )}

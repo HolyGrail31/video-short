@@ -422,10 +422,15 @@ def group_subtitles_into_shot_segments(
                 group_start = cur_end
 
     if cur_group:
-        if groups and (float(cur_group[-1]["end"]) - float(cur_group[0]["start"]) < 2.6):
-            groups[-1].extend(cur_group)
-        else:
-            groups.append(cur_group)
+        groups.append(cur_group)
+
+    if len(groups) >= 2:
+        last_span = max(
+            float(groups[-1][-1]["end"]) - float(groups[-1][0]["start"]),
+            total_duration - float(groups[-2][-1]["end"]),
+        )
+        if last_span < 2.6:
+            groups[-2].extend(groups.pop())
 
     segments: List[Dict[str, Any]] = []
     cursor_sec = 0.0

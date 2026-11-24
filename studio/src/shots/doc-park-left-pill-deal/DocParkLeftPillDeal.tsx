@@ -248,7 +248,7 @@ export const DocParkLeftPillDeal: React.FC = () => {
                       style={{
                         width: '100%',
                         height: '122%',
-                        objectFit: 'cover',
+                        objectFit: 'contain',
                         objectPosition: 'center top',
                         transform: `translateY(${(scrollY * 0.28).toFixed(2)}px)`,
                       }}

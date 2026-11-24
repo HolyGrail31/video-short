@@ -1,6 +1,6 @@
 # Shot menu (50 local shots)
 
-Source library revision: `bdd94be16d60fa8f` · generated 2026-11-23
+Source library revision: `bdd94be16d60fa8f` · generated 2026-11-24
 
 Pick shots by `key`. For AI auto-matching, read `menu/director-index.json` first, then run `node menu/pick.mjs <keys...>`.
 Never re-time or re-ease a shot: swap images/text/colors inside the tsx copy, keep duration, easing, stagger, hold.
@@ -17,7 +17,7 @@ Never re-time or re-ease a shot: swap images/text/colors inside the tsx copy, ke
 | `cursor-flyover` | yes | ui | medium | page | 1 | 8s | 240 | cursor-flyover | `CursorFlyover.tsx` |
 | `exploded-view` | yes | camera | high | page | 1 | 5.67s | 170 | space-camera-moves | `ExplodedView.tsx` |
 | `graze-face-tour` | yes | camera | high | page | 3 | 5s | 150 | graze-face-tour | `GrazeFaceTour.tsx` |
-| `multiplane` | yes | camera | medium | image-set | 3 | 5.5s | 165 | depth-layer-moves | `MultiplaneReal.tsx` |
+| `multiplane` | yes | camera | medium | image-set | 4 | 5.5s | 165 | depth-layer-moves | `MultiplaneReal.tsx` |
 | `steep-tilt-glide` | yes | camera | high | page | 1 | 4s | 120 | steep-tilt-glide | `SteepTiltGlide.tsx` |
 | `terminal-3d` | yes | camera | medium | unspecified | 0 | 8.2s | 246 | terminal-3d | `Terminal3D.tsx` |
 | `tilt-reveal` | yes | camera | high | page | 1 | 4s | 120 | overhead-camera-moves | `TiltReveal.tsx` |

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-23T21:51:06.066Z",
+  "generatedAt": "2026-11-24T11:33:54.967Z",
   "libraryRevision": "bdd94be16d60fa8f",
   "fps": 30,
   "resolution": "1920x1080",
@@ -141,7 +141,7 @@
     },
     {
       "key": "basic-3d-scene",
-      "source": "shotcraft",
+      "source": "custom-override",
       "adapted": true,
       "card": "basic-3d-scene",
       "role": "camera",
@@ -168,7 +168,7 @@
     },
     {
       "key": "bullet-time-freeze-orbit",
-      "source": "shotcraft",
+      "source": "custom-override",
       "adapted": true,
       "card": "tension-camera-moves",
       "role": "data",
@@ -198,7 +198,7 @@
     },
     {
       "key": "crash-zoom-punch",
-      "source": "shotcraft",
+      "source": "custom-override",
       "adapted": true,
       "card": "crash-zoom-punch",
       "role": "camera",
@@ -312,7 +312,7 @@
     },
     {
       "key": "multiplane",
-      "source": "shotcraft",
+      "source": "custom-override",
       "adapted": true,
       "card": "depth-layer-moves",
       "role": "camera",
@@ -320,8 +320,8 @@
       "is_impact": false,
       "sound_dep": false,
       "asset": "image-set",
-      "min_images": 3,
-      "max_images": 3,
+      "min_images": 4,
+      "max_images": 6,
       "slot_contract": "equal-grid",
       "function": "plan",
       "reveal_frames": [
@@ -336,7 +336,7 @@
         5.1,
         9
       ],
-      "hint": "替换多层图片，保留三档视差",
+      "hint": "三档视差画廊，需传入4-6张不重复图片避免中景卡片撞图；所有卡片等比完整显示不裁切",
       "use": "平面截图要\"有厚度\"的段落：卡组 / 列表 / 整页的横向巡览"
     },
     {
@@ -409,7 +409,7 @@
     },
     {
       "key": "tilt-reveal",
-      "source": "shotcraft",
+      "source": "custom-override",
       "adapted": true,
       "card": "overhead-camera-moves",
       "role": "camera",
@@ -489,7 +489,7 @@
     },
     {
       "key": "hit-counter",
-      "source": "shotcraft",
+      "source": "custom-override",
       "adapted": true,
       "card": "impact-feedback",
       "role": "emphasis",
@@ -575,7 +575,7 @@
     },
     {
       "key": "panel-to-canvas",
-      "source": "shotcraft",
+      "source": "custom-override",
       "adapted": true,
       "card": "canvas-materialize-moves",
       "role": "ui",
@@ -601,7 +601,7 @@
     },
     {
       "key": "type-and-filter",
-      "source": "shotcraft",
+      "source": "custom-override",
       "adapted": true,
       "card": "type-and-filter",
       "role": "ui",
@@ -803,7 +803,7 @@
     },
     {
       "key": "freeze-annotate",
-      "source": "shotcraft",
+      "source": "custom-override",
       "adapted": true,
       "card": "speed-ramp-freeze",
       "role": "emphasis",
@@ -832,7 +832,7 @@
     },
     {
       "key": "paparazzi-flash",
-      "source": "shotcraft",
+      "source": "custom-override",
       "adapted": true,
       "card": "beat-cut-moves",
       "role": "emphasis",
@@ -858,7 +858,7 @@
     },
     {
       "key": "card-flip-reveal",
-      "source": "shotcraft",
+      "source": "custom-override",
       "adapted": true,
       "card": "card-flip-reveal",
       "role": "transition",
@@ -886,7 +886,7 @@
     },
     {
       "key": "card-flock-tumble",
-      "source": "shotcraft",
+      "source": "custom-override",
       "adapted": true,
       "card": "card-flock-tumble",
       "role": "transition",
@@ -914,7 +914,7 @@
     },
     {
       "key": "circle-match-iris",
-      "source": "shotcraft",
+      "source": "custom-override",
       "adapted": true,
       "card": "circle-match-iris",
       "role": "transition",
@@ -1142,7 +1142,7 @@
     },
     {
       "key": "card-stack",
-      "source": "shotcraft",
+      "source": "custom-override",
       "adapted": true,
       "card": "card-stack",
       "role": "entrance",
@@ -1171,7 +1171,7 @@
     },
     {
       "key": "carousel-3d",
-      "source": "shotcraft",
+      "source": "custom-override",
       "adapted": true,
       "card": "carousel-3d",
       "role": "entrance",
@@ -1228,7 +1228,7 @@
     },
     {
       "key": "deck-deal-flyin",
-      "source": "shotcraft",
+      "source": "custom-override",
       "adapted": true,
       "card": "deck-deal-flyin",
       "role": "entrance",

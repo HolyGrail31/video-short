@@ -137,7 +137,7 @@ const ChapterCard: React.FC<{
         <span style={{ width: 44, height: 1, background: alpha(GOLD, 0.6) }} />
         <span>Chapter · {kickerText}</span>
         <span style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 12, textTransform: 'none', fontFamily: BRAND.font, fontSize: 28, fontWeight: 700, letterSpacing: '0.03em', color: L.ink2 }}>
-          <ShotcraftMark size={32} tone={L.dark ? 'dark' : 'light'} />{BRAND.name}
+          <ShotcraftMark size={32} tone={L.dark ? 'dark' : 'light'} />{kickerText || BRAND.name}
         </span>
       </div>
       {/* 右侧配图窗（有配图时展示在卡片右侧） */}
@@ -148,17 +148,25 @@ const ChapterCard: React.FC<{
           boxShadow: `0 22px 54px -12px rgba(0,0,0,0.48)`,
           opacity: bodyIn, transform: `translateY(${((1 - bodyIn) * 18).toFixed(1)}px)`,
         }}>
-          <Img src={imgSrc} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+          <Img src={imgSrc} style={{ width: '100%', height: '100%', objectFit: 'contain', background: L.dark ? '#0b0d12' : L.surface2 }} />
         </div>
       )}
       {/* 标题：逐词从线下升起 */}
-      <div style={{ marginTop: 120, maxWidth: imgSrc ? 620 : 1040, ...type(titleText.length > 6 ? 88 : 132, 760), color: L.ink }}>
+      <div style={{
+        marginTop: 112,
+        maxWidth: imgSrc ? 580 : 1040,
+        ...type(imgSrc ? (titleText.length > 8 ? 54 : titleText.length > 6 ? 68 : titleText.length > 4 ? 86 : 112) : (titleText.length > 6 ? 88 : 132), 760),
+        lineHeight: 1.14,
+        whiteSpace: 'normal',
+        wordBreak: 'break-word',
+        color: L.ink,
+      }}>
         <TextReveal text={titleText} by="char" variant="rise" start={reveal} each={20} gap={1.8} />
       </div>
       <div style={{
         marginTop: 30, maxWidth: imgSrc ? 600 : 820, ...type(40, 420), lineHeight: 1.32, color: L.ink2, textWrap: 'balance',
         opacity: bodyIn, transform: `translateY(${((1 - bodyIn) * 18).toFixed(1)}px)`,
-      }}>{bodyText}</div>
+      }}>{bodyText && bodyText !== titleText ? bodyText : ''}</div>
       {/* 底部：三段章节进度，当前段金色走满 */}
       <div style={{ position: 'absolute', left: 84, right: 84, bottom: 70, display: 'flex', gap: 14 }}>
         {[0, 1, 2].map((k) => (

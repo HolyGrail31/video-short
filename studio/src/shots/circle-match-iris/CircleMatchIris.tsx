@@ -70,7 +70,10 @@ const SWEEP_EASE = bezier(0.4, 0, 0.12, 1);
 
 export const CircleMatchIris: React.FC = () => {
   const f = useCurrentFrame();
-  const { look: L, hasCustomProps, hasMedia, anchorTitle, subtitle, kicker, metricValue, pickImage, pickBullet } = useShotAdapter(DEFAULT_LOOK);
+  const IRIS_INK = "#f3f5f8";
+  const IRIS_INK2 = "#b8c0cc";
+  const IRIS_INK3 = "#848e9e";
+  const { look: L, hasCustomProps, hasMedia, anchorTitle, subtitle, kicker, metricValue, metricLabel, pickImage, pickBullet } = useShotAdapter(DEFAULT_LOOK);
 
   // ── 景 A ──
   const rowIn = (i: number) => ramp(f, -6 + stagger(i, 5, 14, EASE.out), 16, EASE.snappy);
@@ -116,7 +119,7 @@ export const CircleMatchIris: React.FC = () => {
           <div>
             {/* 品牌眉题：标志 + 小写字标（字标不做全大写）+ caps 小标签 */}
             <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-              <ShotcraftMark size={34} tone="dark" />
+              <ShotcraftMark size={34} tone={L.dark ? "dark" : "light"} />
               <span style={{ ...type(TYPE.label + 4, 700), fontFamily: BRAND.font, letterSpacing: '0.03em', color: L.ink }}>{BRAND.name}</span>
               <span style={{ ...type(TYPE.label, 700, { caps: true }), letterSpacing: '0.22em', color: L.accent }}>· {hasCustomProps && kicker ? kicker : 'Berlin Studio'}</span>
             </div>
@@ -239,21 +242,21 @@ export const CircleMatchIris: React.FC = () => {
               position: 'absolute', left: CX - 240, top: CY - 130, width: 480, height: 260, display: 'flex', flexDirection: 'column',
               alignItems: 'center', justifyContent: 'center', opacity: numIn, transform: `scale(${mix(0.86, 1, ramp(f, 58, 22, EASE.snappy)).toFixed(4)})`,
             }}>
-              <div style={{ ...type(200, 760), color: L.ink, display: 'flex', alignItems: 'baseline' }}>
+              <div style={{ ...type(200, 760), color: IRIS_INK, display: 'flex', alignItems: 'baseline' }}>
                 {Math.round(sweep * 100)}
                 <span style={{ ...type(TYPE.h3, 650), color: L.accent, marginLeft: -2 }}>%</span>
               </div>
-              <div style={{ ...type(TYPE.small, 500), color: L.ink2, marginTop: 8 }}>of 54-shot goal</div>
+              <div style={{ ...type(TYPE.small, 500), color: IRIS_INK2, marginTop: 8 }}>{hasCustomProps ? (metricLabel || kicker || '核心进度') : 'of 54-shot goal'}</div>
             </div>
             {/* 右侧：标题 + 数据 */}
             <div style={{ position: 'absolute', left: 1010, top: 220, width: 820 }}>
               <div style={{ ...type(TYPE.label, 700, { caps: true }), letterSpacing: '0.22em', color: L.accent, opacity: ramp(f, 72, 14, EASE.out) }}>
                 {hasCustomProps && kicker ? kicker : 'Your week · Mara K.'}
               </div>
-              <div style={{ ...type(hasCustomProps && anchorTitle && anchorTitle.length > 6 ? 76 : TYPE.h1, 780), color: L.ink, marginTop: 22 }}>
+              <div style={{ ...type(hasCustomProps && anchorTitle && anchorTitle.length > 6 ? 76 : TYPE.h1, 780), color: IRIS_INK, marginTop: 22 }}>
                 <TextReveal text={hasCustomProps && anchorTitle ? anchorTitle : 'Almost there.'} by="word" variant="rise" start={76} each={20} gap={5} />
               </div>
-              <div style={{ ...type(TYPE.body, 450), color: L.ink2, marginTop: 22, opacity: ramp(f, 86, 18, EASE.out), transform: `translateY(${((1 - ramp(f, 86, 18, EASE.snappy)) * 14).toFixed(2)}px)` }}>
+              <div style={{ ...type(TYPE.body, 450), color: IRIS_INK2, marginTop: 22, opacity: ramp(f, 86, 18, EASE.out), transform: `translateY(${((1 - ramp(f, 86, 18, EASE.snappy)) * 14).toFixed(2)}px)` }}>
                 {hasCustomProps && subtitle ? subtitle : '7 shots left — one more render.'}
               </div>
               {hasMedia && (
@@ -262,7 +265,7 @@ export const CircleMatchIris: React.FC = () => {
                   border: `1.5px solid ${alpha(L.accent, 0.35)}`, boxShadow: '0 20px 50px -15px rgba(0,0,0,0.65)',
                   opacity: ramp(f, 88, 16, EASE.out),
                 }}>
-                  <Img src={pickImage(0, 'textures/desk/01.jpg')} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                  <Img src={pickImage(0, 'textures/desk/01.jpg')} style={{ width: '100%', height: '100%', objectFit: 'contain', background: '#0b0d12' }} />
                 </div>
               )}
               <div style={{ display: 'flex', gap: 56, marginTop: hasMedia ? 34 : 64 }}>
@@ -273,11 +276,11 @@ export const CircleMatchIris: React.FC = () => {
                   return (
                     <div key={s.k} style={{ opacity: p, transform: `translateY(${((1 - p) * 22).toFixed(2)}px)` }}>
                       <div style={{ display: 'flex', alignItems: 'baseline', gap: 8 }}>
-                        <span style={{ ...type(TYPE.h3, 720), color: L.ink }}>{statVal}</span>
-                        <span style={{ ...type(28, 500), color: L.ink3 }}>{s.u}</span>
+                        <span style={{ ...type(TYPE.h3, 720), color: IRIS_INK }}>{statVal}</span>
+                        <span style={{ ...type(28, 500), color: IRIS_INK3 }}>{s.u}</span>
                       </div>
-                      <div style={{ height: 1, background: L.line, margin: '14px 0 12px', width: '100%' }} />
-                      <div style={{ ...type(26, 500), color: L.ink2 }}>{statLabel}</div>
+                      <div style={{ height: 1, background: alpha(IRIS_INK, 0.16), margin: '14px 0 12px', width: '100%' }} />
+                      <div style={{ ...type(26, 500), color: IRIS_INK2 }}>{statLabel}</div>
                     </div>
                   );
                 })}
@@ -289,7 +292,7 @@ export const CircleMatchIris: React.FC = () => {
                 opacity: ramp(f, 108, 16, EASE.out), transform: `translateY(${((1 - ramp(f, 108, 16, EASE.snappy)) * 16).toFixed(2)}px)`,
               }}>
                 <svg width={22} height={22} viewBox="0 0 22 22"><path d="M11 3 19 15H3z" fill={L.accent} /></svg>
-                <span style={{ ...type(TYPE.small, 600), color: L.ink }}>6 shots to pass Aiko for <span style={{ color: L.accent }}>#2</span></span>
+                <span style={{ ...type(TYPE.small, 600), color: IRIS_INK }}>{hasCustomProps ? pickBullet(2, subtitle || anchorTitle || '核心信号持续验证') : <>6 shots to pass Aiko for <span style={{ color: L.accent }}>#2</span></>}</span>
               </div>
             </div>
           </div>

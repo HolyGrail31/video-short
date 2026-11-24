@@ -43,7 +43,7 @@ const CardFace: React.FC<{ theta: number }> = ({ theta }) => {
         background: L.bg[1],
         boxShadow: 'inset 0 0 0 1px rgba(170,200,255,0.22), inset 0 1px 0 rgba(255,255,255,0.28)',
       }}>
-        <Img src={pickImage(0, 'textures/live/card1.png')} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+        <Img src={pickImage(0, 'textures/live/card1.png')} style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }} />
         <div style={{
           position: 'absolute', inset: 0, mixBlendMode: 'screen', opacity: 0.22,
           background: `conic-gradient(from ${holo}deg at 50% 40%, rgba(91,140,255,0), rgba(62,230,208,0.45), rgba(91,140,255,0), rgba(167,139,250,0.4), rgba(91,140,255,0))`,

@@ -255,7 +255,7 @@ export const DeckDealFlyin: React.FC = () => {
                         opacity: 0.28 * (1 - diveT), filter: 'blur(7px)', borderRadius: 16, overflow: 'hidden',
                       }}
                     >
-                      <Img src={cardSrc} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
+                      <Img src={cardSrc} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'contain' }} />
                     </div>
                   ) : null}
                   <div
@@ -264,7 +264,7 @@ export const DeckDealFlyin: React.FC = () => {
                       transform, boxShadow: shadow, borderRadius: 16, overflow: 'hidden', background: '#ffffff',
                     }}
                   >
-                    <Img src={cardSrc} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
+                    <Img src={cardSrc} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'contain' }} />
                     {pileShade > 0.005 && <div style={{ position: 'absolute', inset: 0, background: `rgba(10,10,12,${pileShade.toFixed(3)})` }} />}
                   </div>
                 </div>

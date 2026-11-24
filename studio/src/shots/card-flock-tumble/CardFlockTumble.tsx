@@ -240,7 +240,7 @@ const UiCard: React.FC<{ seed: number; title: string }> = ({ seed, title }) => {
       </div>
       {hasMedia ? (
         <div style={{ flex: 1, borderRadius: 10, overflow: 'hidden', border: `1px solid ${UI.line}` }}>
-          <Img src={pickImage(seed, `textures/desk/0${seed + 1}.jpg`)} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+          <Img src={pickImage(seed, `textures/desk/0${seed + 1}.jpg`)} style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
         </div>
       ) : (
         <PageBody seed={seed} />
