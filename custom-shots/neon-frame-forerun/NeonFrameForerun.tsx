@@ -5,7 +5,7 @@ import React from 'react';
 import { AbsoluteFill, Img, useCurrentFrame } from 'remotion';
 import { EASE, FONT, bezier, mix, ramp } from '../../_fixtures/Polish';
 import { LOOKS, Stage, alpha } from '../../_fixtures/Look';
-import { BRAND, ShotcraftMark } from '../../_fixtures/Brand';
+import { BRAND, ShotcraftMark, decorList } from '../../_fixtures/Brand';
 import { useShotAdapter } from '../../components/ShotPropsContext';
 
 export const NEON_FRAME_FORERUN_DURATION = 140;
@@ -50,14 +50,14 @@ const Icon: React.FC<{ k: number; c: string; s?: number }> = ({ k, c, s = 30 }) 
   );
 };
 
-const NAV = ['Home', 'Inbox', 'My shots', 'Renders'];
-const STATS: [string, string, string][] = [['Shots today', '6', '2 to tune'], ['Rendering', '3', 'Avg. 4m'], ['Films this week', '24', '+38%']];
-const TASKS: [string, string, string, string][] = [
+const NAV = decorList(['Home', 'Inbox', 'My shots', 'Renders']);
+const STATS: [string, string, string][] = decorList<[string, string, string][]>([['Shots today', '6', '2 to tune'], ['Rendering', '3', 'Avg. 4m'], ['Films this week', '24', '+38%']], [0, 2]);
+const TASKS: [string, string, string, string][] = decorList<[string, string, string, string][]>([
   ['Add shot: crash zoom', '#e5484d', 'Today', 'DW'],
   ['Sync cuts to the beat', '#f5a524', 'In progress', 'MK'],
   ['Capture the pricing page', '#e5484d', 'Blocked', 'JS'],
   ['Render launch film', '#7c5cf0', 'Fri', 'AL'],
-];
+], [0]);
 
 type Part = { key: string; x: number; y: number; w: number; land: number; H: number; node: React.ReactNode };
 

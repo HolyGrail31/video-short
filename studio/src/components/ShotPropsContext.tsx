@@ -17,6 +17,32 @@ export interface ShotcraftClipProps {
   mediaUrls?: string[];
   videoUrl?: string;
   clipIndex?: number;
+  // ── V5 语义分级（pipeline/semantic_pass.py 写入；缺省时行为与 V4 完全一致）──
+  /** S 必须看清 / A 重要论点 / B 叙述过渡 / C 氛围 */
+  tier?: 'S' | 'A' | 'B' | 'C';
+  /** S 级主图在 mediaUrls 中的序号（默认 0） */
+  heroIndex?: number;
+  /** S 级阅读舱标题（2~6 字） */
+  heroTitle?: string;
+  /** S 级阅读舱标签胶囊（≤8 字） */
+  heroLabel?: string;
+  /** S 级阅读舱接管帧（= 动效登场时长） */
+  bayStartFrame?: number;
+  /** 跟读要点：相对本段起点的帧号 + 文本 */
+  beats?: { f: number; text: string; kind?: 'metric' | 'keyword' }[];
+  // ── V5.1 ──
+  /** S 级阅读舱主图（独立于 mediaUrls：装饰/图标槽不再承载高密度信息图） */
+  heroUrl?: string;
+  /** 题材 profile：stock / quant / customs */
+  profile?: string;
+  /** 频道品牌（profiles/brand_profiles.json → semantic_pass 注入） */
+  brand?: import('../_fixtures/Brand').BrandRuntime;
+  // ── V5.2 ──
+  /** S 级逐个点名卡：按口播点名时刻登场（semantic_pass 计算） */
+  rollcall?: { f: number; name: string; label?: string; images: string[] }[];
+  // ── V5.3 ──
+  /** 活静帧 + 首尾顺势衔接（缺省值见 ShotHoldShell.MOTION_DEFAULTS；bridge.in / out 由 semantic_pass 按段落位置写入） */
+  motion?: import('./ShotHoldShell').MotionInput;
 }
 
 export const THEME_TO_LOOK: Record<string, LookName> = {

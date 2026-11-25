@@ -69,3 +69,41 @@
   node tools/build-menu.mjs
   cd studio && npx tsc --noEmit
   ```
+
+
+---
+
+## 四、 V5 语义分级（2026-11-25 起，日常成片以本节为准，优先级高于第二节第 3 步）
+
+**核心机制**：按口播轻重分配画面主导权——S 必须看清 / A 重要论点 / B 叙述过渡 / C 氛围。
+不重要时动效尽情表演；说到重点时信息唱主角，动效只负责把它"送上场"。49 个动效的帧数、缓动、时间轴一帧不改。
+
+- **分工**：智能体 = 编剧（只写 `work/<期号>/narrative.json`，规范见 `prompts/narrative_spec.md`）；
+  `pipeline/semantic_pass.py` = 排片（0 Token：分级兜底、S 级同主图合并、防重复冷却、阅读舱/跟读参数）；
+  `validate_plan.mjs --strict` = 门禁（S 级阅读 ≥ 60f、冷却期 4 段内不复用、单期同款 ≤ 2 次（>30 段为 3 次））。
+- **日常 Prompt**：`prompts/produce_episode_v5.md`（取代 `produce_episode.md` 的第 3 步手改 plan）。
+- **规则可调不改代码**：`profiles/semantic_tiers.json`（各题材关键词、阅读时长、冷却、S 占比上限）。
+- **渲染层**：`studio/src/components/ReadingBay.tsx`（S 级阅读舱）、`SemanticOverlay.tsx`（A 级左下跟读胶囊），
+  由 `ParameterizedStage.tsx` 按 `props.tier` 自动挂载；无 `tier` 的旧 plan 渲染结果与 V4 完全一致。
+- **点菜单**：V5 中 `selection*.json` 仅代表"口味"（替补换镜时优先），不再要求全部上齐。
+- **开关**：`build_capcut_draft.py` 默认自动执行 semantic_pass；`--no-semantic` 回退 V4；`--profile stock|customs|quant` 指定题材。
+- **不重跑视频的静帧验货**：`cd studio && npx remotion still src/index.ts ShotcraftClip out/v5_S.png --props=v5-samples/S_tier_sample.json --frame=120`
+
+### V5.1 补丁（2026-11-25）：文字完整性 / 信息图槽位 / 多频道品牌
+- **文字**：叙事稿每段必填 `short_title`，由 semantic_pass 统一回写 `props.anchorTitle`；无叙事稿时只取完整分句 / 数字要点，绝不按字数硬截；门禁：2~8 字、不以「的了到超和与在是第」结尾、数字不被截断、不与副标题复读。
+- **信息图**：按 `clips/` 文件名关键词判定高密度信息图（`profiles/semantic_tiers.json` → `density`）；`asset=icons` / `multi-decor` 槽只收 logo / 实拍；高密度图只进 `hero-clear` 或 S 级阅读舱（`props.heroUrl`）。`decor_wallpaper_tiers` 可放开氛围段（如 `["C"]`）把信息图当墙纸用。
+- **品牌**：`profiles/brand_profiles.json` 按 `stock / quant / customs` 配置频道名、装饰语料、宣传语；logo 放 `assets/brand/<profile>/logo.svg|png` 或 `assets/brand/logo.svg|png` 自动加载，否则几何徽标兜底。`.tsx` 源码不写任何频道词。
+- **动效改动铁律不变**：只改文案 / 装饰 / 遮罩，帧数与缓动一帧不动；任何 `studio/src/shots/<key>/` 改动必须同步到 `custom-shots/<key>/`（`build-menu.mjs` 以 custom-shots 为权威源回写 studio）。
+
+### V5.2 补丁（2026-11-25 夜）：实体级图文绑定 / 逐个点名 / 容量匹配
+- **实体绑定**（`pipeline/entity_bind.py`）：严格级别（`semantic_tiers.json → entity.strict_tiers`，默认 S/A/B；C 级氛围段豁免）只放【本段口播点名】的实体图，禁止预告 / 借相邻品牌图；出场时刻按逐字时间轴计算。
+- **实体来源**：`customs` 从 `clips/` 文件名自动归并（`地中海航运Logo` + `地中海航运货轮实拍` → 地中海航运）；`stock / quant` 只认叙事稿 `entities`，未声明时行为与 V5.1 完全一致。
+- **逐个点名**（`studio/src/components/RollCallBay.tsx`）：S 级多实体 / 成对图实体按点名时刻逐张落座，上一张归位左侧累计清单；图片一律 contain，配色全走动态 look。
+- **容量匹配 + 放宽重复**：本段点名 N 个实体，镜头至少能放 N 张；多实体段冷却 2 段、单期最多 3 次。
+- **切段修补**：品牌名被段落边界劈开、或下一段以「是…」开头时，把那一行字幕挪回上一段（全片时长闭合不变）。
+- **门禁**：只对叙事稿声明的实体报错（张冠李戴 / 说到未出现 / 点名卡偏离 >±1s）；自动识别实体只给 WARN；素材缺口只提示、不阻断。
+
+### V5.3 补丁（2026-11-25 夜）：活静帧 + 首尾顺势衔接（只改公共外壳）
+- 阅读舱 / 逐个点名卡落定后"活静帧"：线性微推 1→1.035、perspective 1400、rotateY −1.8°→+1.8°、rotateX +0.8°→−0.5° 单调漂移 + Look.Sheen 极淡扫光；角速度封顶，手机端锐利。
+- `MotionBridge`（ShotHoldShell.tsx）：非首段前 6 帧收焦入场、非尾段后 6 帧微推收尾，剪点两侧同向上移；不改任何时长，剪映主轨照旧硬拼。
+- 开关：`profiles/semantic_tiers.json → motion.living_still.enabled / motion.bridge.enabled`。

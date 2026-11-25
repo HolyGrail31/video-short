@@ -1,5 +1,5 @@
 window.SHOT_MENU = {
-  "generatedAt": "2026-11-24T19:22:37.768Z",
+  "generatedAt": "2026-11-25T10:43:13.659Z",
   "libraryRevision": "bdd94be16d60fa8f",
   "libraryStats": {
     "cardCount": 124,
@@ -210,7 +210,7 @@ window.SHOT_MENU = {
     },
     {
       "key": "cursor-flyover",
-      "source": "shotcraft",
+      "source": "custom-override",
       "adapted": true,
       "card": "cursor-flyover",
       "role": "ui",
@@ -228,10 +228,10 @@ window.SHOT_MENU = {
       "energy": "中（等距巡航，节奏靠点击涟漪打点）",
       "video": "../../video/cursor-flyover.mp4",
       "card_md": "../../video-shotcraft-main/references/shots/camera/cursor-flyover.md",
-      "tsx": "../../video-shotcraft-main/demos/camera/cursor-flyover/CursorFlyover.tsx",
+      "tsx": "../../custom-shots/cursor-flyover/CursorFlyover.tsx",
       "repo_video": "video/cursor-flyover.mp4",
       "repo_card_md": "video-shotcraft-main/references/shots/camera/cursor-flyover.md",
-      "repo_tsx": "video-shotcraft-main/demos/camera/cursor-flyover/CursorFlyover.tsx",
+      "repo_tsx": "custom-shots/cursor-flyover/CursorFlyover.tsx",
       "tsx_name": "CursorFlyover.tsx",
       "imports_fixtures": true,
       "deps": []
@@ -930,7 +930,7 @@ window.SHOT_MENU = {
     },
     {
       "key": "line-carry-transition",
-      "source": "shotcraft",
+      "source": "custom-override",
       "adapted": true,
       "card": "line-carry-transition",
       "role": "transition",
@@ -948,10 +948,10 @@ window.SHOT_MENU = {
       "energy": "中",
       "video": "../../video/line-carry-transition.mp4",
       "card_md": "../../video-shotcraft-main/references/shots/transition/line-carry-transition.md",
-      "tsx": "../../video-shotcraft-main/demos/transition/line-carry-transition/LineCarryTransition.tsx",
+      "tsx": "../../custom-shots/line-carry-transition/LineCarryTransition.tsx",
       "repo_video": "video/line-carry-transition.mp4",
       "repo_card_md": "video-shotcraft-main/references/shots/transition/line-carry-transition.md",
-      "repo_tsx": "video-shotcraft-main/demos/transition/line-carry-transition/LineCarryTransition.tsx",
+      "repo_tsx": "custom-shots/line-carry-transition/LineCarryTransition.tsx",
       "tsx_name": "LineCarryTransition.tsx",
       "imports_fixtures": true,
       "deps": []

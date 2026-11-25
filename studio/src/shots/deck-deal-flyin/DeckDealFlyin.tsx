@@ -31,6 +31,7 @@ import { LOOKS, Stage, TextReveal, alpha, type } from '../../_fixtures/Look';
 import layout from '../../_textures/live-layout.json';
 import { ShotcraftMark } from '../../_fixtures/Brand';
 import { useShotAdapter } from '../../components/ShotPropsContext';
+import { PageChromeMask } from '../../components/PageChromeMask';
 
 export const DECK_DEAL_FLYIN_DURATION = 150;
 
@@ -191,6 +192,7 @@ export const DeckDealFlyin: React.FC = () => {
               }}
             >
               <Img src={staticFile('textures/live/projects-empty.png')} style={{ position: 'absolute', left: -BOARD.x, top: 0, width: 1920, height: PAGE_H }} />
+              <PageChromeMask offsetX={-BOARD.x} />
               {/* 纸面延长段的分区小标（与截图同款排版：大写字距 + 计数） */}
               <div style={{ position: 'absolute', left: 408 - BOARD.x, top: PAGE_H + 6, width: 1104, height: 1, background: 'rgba(60,45,30,0.08)' }} />
               {/* 板面暗层：开场整块板在暗处，灯从牌堆处亮开（柔边光圈） */}

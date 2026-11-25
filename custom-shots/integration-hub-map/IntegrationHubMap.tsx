@@ -5,7 +5,7 @@ import React, { useId } from 'react';
 import { AbsoluteFill, Img, useCurrentFrame, interpolate, Easing } from 'remotion';
 import { Grain, Vignette, bezier } from '../../_fixtures/Polish';
 import { LOOKS, alpha } from '../../_fixtures/Look';
-import { ShotcraftWordmark } from '../../_fixtures/Brand';
+import { ShotcraftWordmark, decorList } from '../../_fixtures/Brand';
 import { useShotAdapter } from '../../components/ShotPropsContext';
 
 export const INTEGRATION_HUB_MAP_DURATION = 150; // 前摇 0.5s + 快翻 1.2s + 两拍接入 0.7s + 输送呼吸 ~2.6s
@@ -220,10 +220,10 @@ const HubPanel: React.FC<{ glow: number }> = ({ glow }) => {
 };
 
 // ---------- 翻转前的旧页面（正面）：另一张页面，翻面后才得到中枢页 ----------
-const PARAS = [
+const PARAS = decorList([
   'A 45-second launch film for the new pricing page, cut from real page captures. video-shotcraft drafted the storyboard from twelve shot recipe cards; the beat grid is locked to the soundtrack.',
   'Camera moves are 2.5D push-ins with a crash zoom on the hero. Sound design lands a whoosh on every cut, and the first full render is already queued for review in the workbench.',
-];
+]);
 const FrontPanel: React.FC<{ glow: number }> = ({ glow }) => {
   const { look: L, hasCustomProps, hasMedia, anchorTitle, subtitle, kicker, pickImage, pickBullet } = useShotAdapter(DEFAULT_LOOK);
   if (hasMedia) {

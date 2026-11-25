@@ -8,6 +8,7 @@ import { EASE, FONT, Grain, ramp } from '../../_fixtures/Polish';
 import { Dust, LOOKS, alpha } from '../../_fixtures/Look';
 import layout from '../../_textures/live-layout.json';
 import { useShotAdapter } from '../../components/ShotPropsContext';
+import { PageChromeMask } from '../../components/PageChromeMask';
 
 export const SPOTLIGHT_HERO_CARD_DURATION = 172;
 
@@ -143,6 +144,7 @@ export const SpotlightHeroCard: React.FC = () => {
   return (
     <AbsoluteFill style={{ backgroundColor: L.bg[2] }}>
       <PageCam2D src="textures/live/projects-full.png" pageH={PAGE_H} keys={CAM_KEYS} ease={PUSH_EASE} bg={L.bg[1]}>
+        <PageChromeMask />
         <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: 8, background: 'rgba(255,240,220,0.8)', filter: 'blur(6px)', opacity: rimOn, pointerEvents: 'none' }} />
 
         {cardLight > 0.001 ? (

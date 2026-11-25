@@ -3,6 +3,7 @@ import { Composition } from 'remotion';
 import { ParameterizedStage, ShotcraftClipProps } from './components/ParameterizedStage';
 import { SHOT_REGISTRY } from './shots/registry';
 import { ShotHoldShell } from './components/ShotHoldShell';
+import { setBrandRuntime } from './_fixtures/Brand';
 
 export const RemotionRoot: React.FC = () => {
   const defaultProps: ShotcraftClipProps = {
@@ -51,11 +52,14 @@ export const RemotionRoot: React.FC = () => {
       {Object.values(SHOT_REGISTRY).map((shot) => {
         const Comp = shot.component;
         const safeId = shot.key.replace(/[^a-zA-Z0-9\u4e00-\u9fff-]/g, '-');
-        const Wrapped: React.FC = () => (
-          <ShotHoldShell nativeFrames={shot.nativeFrames}>
-            <Comp />
-          </ShotHoldShell>
-        );
+        const Wrapped: React.FC = () => {
+          setBrandRuntime(null); // 单镜预览始终显示上游原版
+          return (
+            <ShotHoldShell nativeFrames={shot.nativeFrames}>
+              <Comp />
+            </ShotHoldShell>
+          );
+        };
         return (
           <Composition
             key={shot.key}

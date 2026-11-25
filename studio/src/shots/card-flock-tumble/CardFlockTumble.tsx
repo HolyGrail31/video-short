@@ -28,7 +28,7 @@ import React, { useId } from 'react';
 import { AbsoluteFill, Img, useCurrentFrame, interpolate, Easing } from 'remotion';
 import { EASE, Grain, Vignette, ramp, mix } from '../../_fixtures/Polish';
 import { LOOKS, TextReveal, alpha, type } from '../../_fixtures/Look';
-import { BRAND, PITCH, ShotcraftMark } from '../../_fixtures/Brand';
+import { BRAND, PITCH, ShotcraftMark, brandRuntimeActive, decorList, dz } from '../../_fixtures/Brand';
 import { useShotAdapter } from '../../components/ShotPropsContext';
 
 const DEFAULT_LOOK = LOOKS.aurora;
@@ -66,7 +66,7 @@ const Backdrop: React.FC<{ frame: number }> = ({ frame }) => {
               transform: `translateX(${((row === 0 ? -1 : 1) * drift - (row === 0 ? 300 : 1400)).toFixed(1)}px)`,
               color: 'transparent', WebkitTextStroke: `2.5px ${alpha('#d9c8ff', row === 0 ? 0.18 : 0.12)}`,
             }}>
-              {'CRAFT THE SHOT  ·  CRAFT THE SHOT  ·  CRAFT THE SHOT  ·  '}
+              {brandRuntimeActive() ? `${BRAND.name}  ·  `.repeat(BRAND.name ? 4 : 0) : 'CRAFT THE SHOT  ·  CRAFT THE SHOT  ·  CRAFT THE SHOT  ·  '}
             </div>
           ))}
         </AbsoluteFill>
@@ -105,21 +105,21 @@ const Chip: React.FC<{ c: string; children: React.ReactNode }> = ({ c, children 
     <div style={{ width: 5, height: 5, borderRadius: 3, background: c }} />{children}
   </div>
 );
-const NAV = ['Home', 'Inbox', 'Shots', 'Renders', 'Gallery'];
-const INBOX = [
+const NAV = decorList(['Home', 'Inbox', 'Shots', 'Renders', 'Gallery']);
+const INBOX = decorList([
   ['AK', 'Ana Kim', 'Approved shot 04 · crash zoom', '2m'],
   ['MR', 'Marco Ruiz', 'Can we render the launch film today?', '9m'],
   ['JL', 'Jamie Lee', 'Assigned you “Cursor flyover”', '24m'],
   ['SO', 'Sam Ortiz', 'Left a note on the storyboard', '1h'],
   ['TN', 'Tara Nair', 'Approved the sound design pass', '2h'],
-];
-const TASKS: [string, string, string][] = [
+], [1, 2]);
+const TASKS: [string, string, string][] = decorList<[string, string, string][]>([
   ['Crash zoom punch', 'Done', UI.mint],
   ['Cursor flyover', 'Rendering', UI.violet],
   ['Logo sting', 'Rendering', UI.violet],
   ['Beat-synced cuts', 'To do', UI.amber],
   ['Sound design pass', 'To do', UI.amber],
-];
+], [0]);
 const PageBody: React.FC<{ seed: number }> = ({ seed }) => {
   if (seed === 0) {
     return (
@@ -236,7 +236,7 @@ const UiCard: React.FC<{ seed: number; title: string }> = ({ seed, title }) => {
         }}>+ New</div>
       </div>
       <div style={{ fontSize: 11, color: UI.ink3, marginTop: -6 }}>
-        {seed === 0 ? '5 unread · Today' : seed === 1 ? 'Launch film · 5 shots' : 'Good morning, Jamie'}
+        {seed === 0 ? dz('5 unread · Today', 0) : seed === 1 ? dz('Launch film · 5 shots', 1) : dz('Good morning, Jamie', 2)}
       </div>
       {hasMedia ? (
         <div style={{ flex: 1, borderRadius: 10, overflow: 'hidden', border: `1px solid ${UI.line}` }}>

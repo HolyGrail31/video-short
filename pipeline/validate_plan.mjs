@@ -103,6 +103,163 @@ for (let i = 0; i < clips.length; i++) {
   }
 }
 
+// ───── V5 语义分级门禁（仅对经过 pipeline/semantic_pass.py 的 plan 生效；旧 plan 行为不变） ─────
+if (plan.semantic_pass_version) {
+  const rules = plan.semantic_rules || {};
+  const COOLDOWN = Number(rules.cooldown ?? 4);
+  const MAX_USES = Number(rules.max_uses ?? (clips.length > 30 ? 3 : 2));
+  const MIN_READ = Number(rules.min_read_frames ?? 60);
+  const lastSeen = new Map();
+  const uses = new Map();
+  let sCount = 0;
+  clips.forEach((c, i) => {
+    const label = c.clip_id || `clip_${i + 1}`;
+    const k = c.shot_key;
+    if (lastSeen.has(k) && i - lastSeen.get(k) < COOLDOWN) {
+      (strict ? errors : warnings).push(`${label}: shot_key "${k}" reused within cooldown (${i - lastSeen.get(k)} < ${COOLDOWN} clips)`);
+    }
+    lastSeen.set(k, i);
+    uses.set(k, (uses.get(k) || 0) + 1);
+    const tier = c.props?.tier || c.tier;
+    if (!["S", "A", "B", "C"].includes(tier)) {
+      warnings.push(`${label}: missing/invalid semantic tier "${tier}"`);
+    }
+    if (tier === "S") {
+      sCount++;
+      const tf = Number(c.total_frames || c.props?.durationInFrames || 0);
+      const bay = Number(c.props?.bayStartFrame);
+      if (!Number.isFinite(bay)) {
+        errors.push(`${label}: S tier without props.bayStartFrame`);
+      } else if (tf - bay < MIN_READ) {
+        errors.push(`${label}: S tier reading time ${(tf - bay)}f < ${MIN_READ}f (${(MIN_READ / 30).toFixed(1)}s) — 观众看不清`);
+      }
+      if (!(c.props?.mediaUrls || []).length) {
+        errors.push(`${label}: S tier without hero image (props.mediaUrls empty)`);
+      }
+      if (c.is_impact) {
+        warnings.push(`${label}: S tier uses a peak impact shot (wasted under reading bay)`);
+      }
+    }
+  });
+  for (const [k, n] of uses) {
+    if (n > MAX_USES) (strict ? errors : warnings).push(`shot_key "${k}" used ${n} times (> ${MAX_USES} per episode)`);
+  }
+  if (clips.length && sCount / clips.length > 0.5) {
+    warnings.push(`S tier share ${(100 * sCount / clips.length).toFixed(0)}% > 50% — 画面会偏"幻灯片"，建议在 narrative.json 降级部分 S`);
+  }
+  console.log(`[validate_plan] V5 semantic: S${sCount} · cooldown ${COOLDOWN} · max_uses ${MAX_USES} · min_read ${MIN_READ}f`);
+}
+
+// ───── V5.1 文字完整性 / 图片槽位 / 品牌安全门禁（仅对 semantic_pass v5.1+ 的 plan 生效） ─────
+if (plan.semantic_pass_version && plan.semantic_pass_version !== "v5.0") {
+  const rules = plan.semantic_rules || {};
+  const BAD_END = String(rules.bad_end_chars ?? "的了到超和与在是第");
+  const TITLE_MAX = Number(rules.title_max ?? 8);
+  const WALL = new Set(rules.decor_wallpaper_tiers || []);
+  const UNSAFE = new Set(rules.brand_unsafe_shots || []);
+  let director = {};
+  try {
+    const di = JSON.parse(readFileSync(join(root, "menu", "director-index.json"), "utf8"));
+    for (const s of di.shots || []) director[s.key] = s;
+  } catch (e) {
+    warnings.push(`cannot read menu/director-index.json for slot checks (${e.message})`);
+  }
+  const cutNumber = (title, text) => {
+    if (!title || !/\d$/.test(title)) return false;
+    const t = String(text || "").replace(/\s+/g, "");
+    let at = t.indexOf(title);
+    while (at >= 0) {
+      const nx = t.charAt(at + title.length);
+      if (nx && /[\d.．]/.test(nx)) return true;
+      at = t.indexOf(title, at + 1);
+    }
+    return false;
+  };
+  const titleProblem = (title, subtitle, text) => {
+    if (!title || title.length < 2 || title.length > TITLE_MAX) return `length ${title ? title.length : 0} not in 2~${TITLE_MAX}`;
+    if (BAD_END.includes(title.charAt(title.length - 1))) return `ends with dangling char "${title.charAt(title.length - 1)}"`;
+    if (cutNumber(title, text)) return "number cut off";
+    if (subtitle && (subtitle === title || subtitle.startsWith(title))) return "repeats subtitle";
+    return "";
+  };
+  let titleBad = 0, denseBad = 0;
+  clips.forEach((c, i) => {
+    const label = c.clip_id || `clip_${i + 1}`;
+    const p = c.props || {};
+    const tp = titleProblem(String(p.anchorTitle || ""), String(p.subtitle || ""), c.text);
+    if (tp) { titleBad++; errors.push(`${label}: anchorTitle "${p.anchorTitle}" ${tp}`); }
+    if (!p.subtitle) warnings.push(`${label}: empty subtitle (shot may fall back to upstream demo text)`);
+    const tier = p.tier || c.tier;
+    if (tier === "S") {
+      const hp = titleProblem(String(p.heroTitle || ""), "", c.text);
+      if (hp) { titleBad++; errors.push(`${label}: heroTitle "${p.heroTitle}" ${hp}`); }
+    }
+    const shot = director[c.shot_key] || {};
+    const decorLike = shot.asset === "icons" || shot.image_readability === "multi-decor";
+    const dens = c.media_density || {};
+    const media = p.mediaUrls || [];
+    if (decorLike && !WALL.has(tier) && media.some((m) => dens[m] === "dense")) {
+      denseBad++;
+      errors.push(`${label}: dense infographic placed into ${shot.asset === "icons" ? "icon" : "multi-decor"} slots of "${c.shot_key}"`);
+    }
+    if (!decorLike && tier !== "S" && c.hero_density === "dense" && media.length && dens[media[0]] === "dense"
+        && !["hero-clear", "text-only"].includes(shot.image_readability)) {
+      denseBad++;
+      errors.push(`${label}: dense hero image in "${shot.image_readability}" shot "${c.shot_key}" (only hero-clear or S reading bay)`);
+    }
+    if (UNSAFE.has(c.shot_key)) errors.push(`${label}: shot "${c.shot_key}" is listed in brand_unsafe_shots`);
+  });
+  console.log(`[validate_plan] V5.1 text/slot/brand: title issues ${titleBad} · dense-in-decor ${denseBad} · unsafe ${clips.filter((c) => UNSAFE.has(c.shot_key)).length}`);
+}
+
+// ───── V5.2 实体级图文门禁（仅对含 entity_catalog 的 plan 生效） ─────
+// 报错（ERROR）只针对 narrative.json 明确声明的实体（declared）；自动识别的实体只给 WARN。素材缺口不阻断渲染。
+if (plan.entity_catalog) {
+  const cat = plan.entity_catalog;
+  const rules = plan.semantic_rules || {};
+  const STRICT = new Set(rules.entity_strict_tiers || ["S", "A", "B"]);
+  const TOL = Number(rules.card_sync_tol_frames ?? 30);
+  const img2ent = {};
+  for (const [name, v] of Object.entries(cat)) for (const im of v.images || []) img2ent[im] = name;
+  let miscast = 0, missing = 0, offsync = 0;
+  clips.forEach((c, i) => {
+    const label = c.clip_id || `clip_${i + 1}`;
+    const p = c.props || {};
+    const tier = p.tier || c.tier;
+    if (!STRICT.has(tier)) return;
+    const ents = Array.isArray(c.entities) ? c.entities : [];
+    const names = new Set(ents.map((e) => e.name));
+    const rc = Array.isArray(p.rollcall) ? p.rollcall : [];
+    const shown = [...(p.mediaUrls || []), ...(p.heroUrl ? [p.heroUrl] : []), ...rc.flatMap((x) => x.images || [])];
+    for (const m of new Set(shown)) {
+      const e = img2ent[m];
+      if (e && !names.has(e)) {
+        miscast++;
+        (cat[e]?.declared ? errors : warnings).push(`${label}: image of "${e}" shown but "${e}" is not mentioned in this clip (张冠李戴 / 预告)`);
+      }
+    }
+    const bay = Number(p.bayStartFrame ?? -1);
+    for (const e of ents) {
+      const imgs = e.images || [];
+      if (!imgs.length) continue;
+      const declared = Boolean(e.declared || cat[e.name]?.declared);
+      if (!imgs.some((m) => shown.includes(m))) {
+        missing++;
+        (declared ? errors : warnings).push(`${label}: "${e.name}" is mentioned but none of its images is on screen (说到未出现)`);
+        continue;
+      }
+      if (rc.length && Number(e.f) >= bay) {
+        const card = rc.find((x) => (x.images || []).some((m) => imgs.includes(m)));
+        if (card && Math.abs(Number(card.f) - Number(e.f)) > TOL) {
+          offsync++;
+          (declared ? errors : warnings).push(`${label}: roll-call card "${e.name}" at ${card.f}f vs spoken at ${e.f}f (> ±${TOL}f)`);
+        }
+      }
+    }
+  });
+  console.log(`[validate_plan] V5.2 entity: miscast ${miscast} · missing ${missing} · off-sync ${offsync} (errors only for narrative-declared entities)`);
+}
+
 if (peakCount > 4) {
   errors.push(`too many peak impact shots (${peakCount} > 4 max allowed)`);
 }

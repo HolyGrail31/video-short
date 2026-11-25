@@ -1,0 +1,37 @@
+{
+  "shotKey": "hit-counter",
+  "durationInFrames": 198,
+  "nativeFrames": 176,
+  "theme": "tech_dark",
+  "renderMode": "parameterized",
+  "anchorTitle": "外围点火埋雷",
+  "subtitle": "英伟达暴涨点火 内资借回购暗里埋雷",
+  "kicker": "ALERT // 外围暴涨",
+  "bullets": [
+    "英伟达暴涨超31%",
+    "巨头密集大额回购",
+    "外围点火内资埋雷"
+  ],
+  "metricValue": "+31%",
+  "metricLabel": "英伟达涨幅",
+  "mediaUrls": [
+    "_episode_media/1124____-/img_1e959b9b.png",
+    "_episode_media/1124____-/img_bd8e1f7c.png",
+    "_episode_media/1124____-/img_d54cd355.png"
+  ],
+  "videoUrl": "",
+  "clipIndex": 1,
+  "tier": "A",
+  "beats": [
+    {
+      "f": 24,
+      "text": "暴涨超31个点",
+      "kind": "metric"
+    },
+    {
+      "f": 96,
+      "text": "内资暗里埋雷",
+      "kind": "keyword"
+    }
+  ]
+}

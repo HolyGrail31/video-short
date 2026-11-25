@@ -4,7 +4,7 @@ import React from 'react';
 import { AbsoluteFill, Img, useCurrentFrame } from 'remotion';
 import { EASE, FONT, SpeedBlur, bezier, mix, ramp, softShadow } from '../../_fixtures/Polish';
 import { LOOKS, Look, Stage, alpha, springAt, type } from '../../_fixtures/Look';
-import { BRAND, ShotcraftMark } from '../../_fixtures/Brand';
+import { BRAND, ShotcraftMark, dz } from '../../_fixtures/Brand';
 import { useShotAdapter } from '../../components/ShotPropsContext';
 
 export const CURSOR_FLYOVER_DURATION = 240; // 8s @30fps
@@ -219,7 +219,7 @@ const Flags: React.FC<{ f: number; look: Look; bullets: string[] }> = ({ f, look
     { n: bullets[2] || 'CapCut export', d: bullets[0] || 'Open the edit as a CapCut draft' },
   ];
   return (
-    <Module look={L} m={MOD.flags} title="Rule Engine" meta="Automated execution" active={resp(f, 2)}>
+    <Module look={L} m={MOD.flags} title={dz('Rule Engine', 0)} meta={dz('Automated execution', 1)} active={resp(f, 2)}>
       {rows.map((fl, i) => {
         const first = i === 0;
         const v = first ? on : i === 1 ? 1 : 0;
@@ -336,7 +336,7 @@ export const CursorFlyover: React.FC = () => {
             <ShotcraftMark size={60} tone={L.dark ? 'dark' : 'light'} />
             <div style={{ marginLeft: 18, fontFamily: BRAND.font, fontSize: 38, fontWeight: 700, letterSpacing: '0.03em', lineHeight: 1, color: L.ink }}>{anchorTitle || BRAND.name}</div>
             <div style={{ marginLeft: 72, display: 'flex', gap: 14 }}>
-              {[kicker || 'Overview', 'Signals', 'Rules', 'Execution'].map((t, i) => (
+              {[kicker || dz('Overview', 2), dz('Signals', 3), dz('Rules', 4), dz('Execution', 5)].map((t, i) => (
                 <div key={i} style={{ height: 56, padding: '0 26px', borderRadius: 16, display: 'flex', alignItems: 'center', ...type(28, i ? 520 : 650), color: i ? L.ink3 : L.ink, background: i ? 'transparent' : L.surface, boxShadow: i ? undefined : softShadow(3, { color: L.shadow }) }}>{t}</div>
               ))}
             </div>

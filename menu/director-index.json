@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-24T19:22:37.725Z",
+  "generatedAt": "2026-11-25T10:43:13.601Z",
   "libraryRevision": "bdd94be16d60fa8f",
   "fps": 30,
   "resolution": "1920x1080",
@@ -235,7 +235,7 @@
     },
     {
       "key": "cursor-flyover",
-      "source": "shotcraft",
+      "source": "custom-override",
       "adapted": true,
       "card": "cursor-flyover",
       "role": "ui",
@@ -981,7 +981,7 @@
     },
     {
       "key": "line-carry-transition",
-      "source": "shotcraft",
+      "source": "custom-override",
       "adapted": true,
       "card": "line-carry-transition",
       "role": "transition",

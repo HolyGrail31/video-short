@@ -7,7 +7,7 @@
 // 全部内容由 seed 确定性生成（无随机源）。可选 tone="dark" 出同布局深色版（换肤类 demo 用）。
 // 依赖 react + ./Brand（侧栏/顶栏的 video-shotcraft 标志与名字）；copy demo 时一并带上这两个文件并改 import 路径。
 import React from 'react';
-import { ShotcraftMark } from './Brand';
+import { BRAND, ShotcraftMark } from './Brand';
 
 const SANS = '-apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Inter, Arial, sans-serif';
 const MONO = '"SF Mono", "JetBrains Mono", Menlo, monospace';
@@ -546,7 +546,7 @@ export const FakeDashboard: React.FC<{ variant?: 'A' | 'B'; tone?: Tone }> = ({ 
             <ShotcraftMark size={26} tone="dark" />
           </div>
           <div style={{ minWidth: 0 }}>
-            <div style={{ fontSize: 15, fontWeight: 650, color: p.sideInk, letterSpacing: '0.01em' }}>video-shotcraft</div>
+            <div style={{ fontSize: 15, fontWeight: 650, color: p.sideInk, letterSpacing: '0.01em' }}>{BRAND.name}</div>
             <div style={{ fontSize: 12, color: p.sideInk3, marginTop: 2 }}>Pro plan</div>
           </div>
         </div>
@@ -584,7 +584,7 @@ export const FakeDashboard: React.FC<{ variant?: 'A' | 'B'; tone?: Tone }> = ({ 
           padding: '0 32px', gap: 20, boxSizing: 'border-box', flex: 'none',
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 15, whiteSpace: 'nowrap' }}>
-            <span style={{ color: p.ink3 }}>video-shotcraft</span>
+            <span style={{ color: p.ink3 }}>{BRAND.name}</span>
             <Ic name="chevron" size={14} color={p.ink3} />
             <span style={{ color: p.ink, fontWeight: 600, letterSpacing: '-0.01em' }}>{variant === 'A' ? 'Overview' : 'Projects'}</span>
           </div>

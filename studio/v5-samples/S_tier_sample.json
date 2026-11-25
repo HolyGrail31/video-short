@@ -1,0 +1,39 @@
+{
+  "shotKey": "product-card-progressive-assemble",
+  "durationInFrames": 184,
+  "nativeFrames": 172,
+  "theme": "tech_dark",
+  "renderMode": "parameterized",
+  "anchorTitle": "工业富联中军",
+  "subtitle": "逆势收涨近7个点 主力抢筹全场最硬",
+  "kicker": "HERO // 核心总中军",
+  "bullets": [
+    "收盘大涨近7%",
+    "主力净流入21.41亿",
+    "全场最硬总中军"
+  ],
+  "metricValue": "+21.41亿",
+  "metricLabel": "主力净流入",
+  "mediaUrls": [
+    "_episode_media/1124____-/img_895e8f05.png"
+  ],
+  "videoUrl": "",
+  "clipIndex": 4,
+  "tier": "S",
+  "heroIndex": 0,
+  "heroTitle": "工业富联中军",
+  "heroLabel": "主力净流入",
+  "bayStartFrame": 55,
+  "beats": [
+    {
+      "f": 71,
+      "text": "收涨近7个点",
+      "kind": "metric"
+    },
+    {
+      "f": 83,
+      "text": "净流入21.41亿",
+      "kind": "metric"
+    }
+  ]
+}

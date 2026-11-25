@@ -42,6 +42,7 @@ if str(PIPELINE_DIR) not in sys.path:
 
 from prepare_episode import get_audio_duration, prepare_episode
 from auto_match import auto_match_episode
+from semantic_pass import run_semantic_pass
 
 DEFAULT_CAPCUT_PLATFORM = {
     "os": "windows",
@@ -154,6 +155,41 @@ def stage_episode_media_to_studio(
                 shutil.copy2(cand, dst)
             resolved_urls.append(f"_episode_media/{ep_slug}/{safe_name}")
     updated["mediaUrls"] = resolved_urls
+
+    # V5.1：S 级阅读舱主图独立于 mediaUrls（装饰/图标槽不承载高密度信息图），同样需要暂存
+    raw_hero = updated.get("heroUrl") or ""
+    if isinstance(raw_hero, str) and raw_hero and not raw_hero.startswith(("http://", "https://", "data:", "_episode_media/")):
+        cand_h = Path(raw_hero) if Path(raw_hero).is_absolute() else (episode_dir / raw_hero)
+        if cand_h.is_file():
+            pub_dir.mkdir(parents=True, exist_ok=True)
+            h8h = hashlib.md5(str(cand_h.resolve()).encode("utf-8")).hexdigest()[:8]
+            safe_h = f"img_{h8h}{cand_h.suffix.lower()}"
+            dst_h = pub_dir / safe_h
+            if not dst_h.is_file() or dst_h.stat().st_size != cand_h.stat().st_size:
+                shutil.copy2(cand_h, dst_h)
+            updated["heroUrl"] = f"_episode_media/{ep_slug}/{safe_h}"
+        else:
+            updated.pop("heroUrl", None)
+
+    # V5.2：逐个点名卡的图片同样需要暂存
+    for card in updated.get("rollcall") or []:
+        staged = []
+        for rel_c in card.get("images") or []:
+            if not isinstance(rel_c, str) or not rel_c:
+                continue
+            if rel_c.startswith(("http://", "https://", "data:", "_episode_media/")):
+                staged.append(rel_c)
+                continue
+            cand_c = Path(rel_c) if Path(rel_c).is_absolute() else (episode_dir / rel_c)
+            if cand_c.is_file():
+                pub_dir.mkdir(parents=True, exist_ok=True)
+                h8c = hashlib.md5(str(cand_c.resolve()).encode("utf-8")).hexdigest()[:8]
+                safe_c = f"img_{h8c}{cand_c.suffix.lower()}"
+                dst_c = pub_dir / safe_c
+                if not dst_c.is_file() or dst_c.stat().st_size != cand_c.stat().st_size:
+                    shutil.copy2(cand_c, dst_c)
+                staged.append(f"_episode_media/{ep_slug}/{safe_c}")
+        card["images"] = staged
 
     raw_vid = updated.get("videoUrl") or ""
     if isinstance(raw_vid, str) and raw_vid and not raw_vid.startswith(("http://", "https://", "_episode_media/")):
@@ -805,6 +841,8 @@ def run_full_pipeline(
     pick_file: Optional[Path] = None,
     force_render: bool = False,
     max_render_clips: Optional[int] = None,
+    profile: Optional[str] = None,
+    semantic: bool = True,
 ) -> Dict[str, Any]:
     episode_dir = episode_dir.resolve()
     draft_name = draft_name or episode_dir.name
@@ -819,6 +857,10 @@ def run_full_pipeline(
         plan = auto_match_episode(episode_dir, theme=theme, render_mode=render_mode, pick_file=pick_file)
     else:
         plan = json.loads(plan_path.read_text(encoding="utf-8"))
+
+    # 2.5 V5 语义分级后处理（0 Token 确定性：S 级阅读舱 / A 级跟读标注 / 防重复冷却；幂等，可反复运行）
+    if semantic:
+        plan = run_semantic_pass(episode_dir, profile=profile)
 
     # 3. 执行 --strict 门禁校验
     subprocess.run(
@@ -864,6 +906,8 @@ def main() -> None:
     parser.add_argument("--mode", default="parameterized", choices=["parameterized", "raw_demo", "hybrid_overlay"], help="渲染模式")
     parser.add_argument("--pick", default=None, help="可选：指定点菜单 selection.json 或 selection.txt")
     parser.add_argument("--force-render", action="store_true", help="忽略缓存强制重新配菜与渲染")
+    parser.add_argument("--profile", default=None, help="V5 语义分级题材预设: stock / customs / quant（默认按期号目录名自动识别）")
+    parser.add_argument("--no-semantic", action="store_true", help="关闭 V5 语义分级（回退 V4 纯动效行为）")
     parser.add_argument("--max-render-clips", type=int, default=None, help="可选：限制真实 Remotion 渲染的切片数（其余段使用本地样片快速合成草稿）")
     args = parser.parse_args()
 
@@ -875,6 +919,8 @@ def main() -> None:
         pick_file=Path(args.pick) if args.pick else None,
         force_render=args.force_render,
         max_render_clips=args.max_render_clips,
+        profile=args.profile,
+        semantic=not args.no_semantic,
     )
 
 

@@ -1,33 +1,99 @@
 import React from 'react';
 import { SHOT_REGISTRY } from '../shots/registry';
-import { ShotHoldShell } from './ShotHoldShell';
+import { MotionBridge, ShotHoldShell, resolveMotion } from './ShotHoldShell';
 import { ShotPropsProvider, ShotcraftClipProps, resolveLook } from './ShotPropsContext';
+import { ReadingBay, resolveMediaSrc } from './ReadingBay';
+import { SemanticOverlay } from './SemanticOverlay';
+import { RollCallBay } from './RollCallBay';
+import { setBrandRuntime } from '../_fixtures/Brand';
 
 export type { ShotcraftClipProps };
 export { resolveLook };
 
 /**
  * 真源码直通舞台（True Source Direct Stage）：
- * 彻底废除之前的“4合1左字右图通用假模板”！
  * 每一个 shotKey 100% 直接调用 studio/src/shots/<shotKey>/ 下的真实原版 TSX 动效组件，
  * 外层仅包裹 ShotPropsProvider（注入当期图片、中文口播锚点与全局统一 Look 色板）
  * 与 ShotHoldShell（三层时间模型：原版 nativeFrames 缓动一帧不改 + 尾部 Hold 2.2% 线性呼吸）。
+ *
+ * V5 语义分级（由 pipeline/semantic_pass.py 写入 props.tier，旧 plan 无 tier 时渲染结果与 V4 完全一致）：
+ *   S 必须看清 → <ReadingBay>：动效登场 bayStartFrame 帧后，景深虚化退后，主图玻璃卡落座 + 要点跟读点亮
+ *   A 重要论点 → <SemanticOverlay>：动效完整表演 + 关键数字按口播时间弹出下三分之一胶囊
+ *   B / C      → 动效原样完整表演
+ * V5.3 动感与衔接（props.motion，semantic_pass 写入；可在 semantic_tiers.json → motion 一键关闭）：
+ *   阅读舱 / 逐个点名卡落定后"活静帧"微 3D 运镜；整段外包 <MotionBridge> 首尾 6 帧顺势衔接（不改时长）
  */
 export const ParameterizedStage: React.FC<ShotcraftClipProps> = (props) => {
   const shotKey = props.shotKey || 'card-stack';
   const reg = SHOT_REGISTRY[shotKey] || SHOT_REGISTRY['card-stack'];
   const nativeFrames = props.nativeFrames || reg?.nativeFrames || 150;
   const TrueShotComponent = reg?.component;
+  // V5.1 多频道品牌：在渲染任何动效之前注入当期题材品牌（无 brand 时回到上游原版行为）
+  setBrandRuntime(props.brand ?? null);
 
   if (!TrueShotComponent) {
     return null;
   }
 
+  const shot = (
+    <ShotHoldShell nativeFrames={nativeFrames} freezeAtEnd={true}>
+      <TrueShotComponent />
+    </ShotHoldShell>
+  );
+
+  const motion = resolveMotion(props.motion);
+  const dir: 1 | -1 = (props.clipIndex ?? 0) % 2 === 0 ? 1 : -1;
+  const media = (props.mediaUrls || []).filter(Boolean);
+  const beats = (props.beats || []).filter((b) => b && b.text);
+  let body: React.ReactNode = shot;
+
+  const heroSrc = props.heroUrl || media[Math.min(Math.max(0, props.heroIndex ?? 0), Math.max(0, media.length - 1))];
+  const rollcall = (props.rollcall || []).filter((c) => c && c.images && c.images.length);
+  if (props.tier === 'S' && rollcall.length > 0 && typeof props.bayStartFrame === 'number') {
+    // V5.2 逐个点名：多实体 / 成对图实体，按口播点名时刻逐张落座 + 累计清单
+    const look = resolveLook(props.theme);
+    body = (
+      <RollCallBay
+        look={look}
+        start={props.bayStartFrame}
+        title={props.heroTitle}
+        label={props.heroLabel}
+        cards={rollcall}
+        living={motion.livingStill}
+        dir={dir}
+      >
+        {shot}
+      </RollCallBay>
+    );
+  } else if (props.tier === 'S' && heroSrc && typeof props.bayStartFrame === 'number') {
+    const look = resolveLook(props.theme);
+    body = (
+      <ReadingBay
+        look={look}
+        start={props.bayStartFrame}
+        src={resolveMediaSrc(heroSrc)}
+        title={props.heroTitle}
+        label={props.heroLabel}
+        beats={beats}
+        living={motion.livingStill}
+        dir={dir}
+      >
+        {shot}
+      </ReadingBay>
+    );
+  } else if (props.tier === 'A' && beats.length > 0) {
+    const look = resolveLook(props.theme);
+    body = (
+      <>
+        {shot}
+        <SemanticOverlay look={look} beats={beats} />
+      </>
+    );
+  }
+
   return (
     <ShotPropsProvider value={props}>
-      <ShotHoldShell nativeFrames={nativeFrames} freezeAtEnd={true}>
-        <TrueShotComponent />
-      </ShotHoldShell>
+      <MotionBridge cfg={motion.bridge}>{body}</MotionBridge>
     </ShotPropsProvider>
   );
 };

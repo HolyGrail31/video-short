@@ -5,7 +5,7 @@ import { AbsoluteFill, Img, useCurrentFrame } from 'remotion';
 import layout from '../../_textures/live-layout.json';
 import { EASE, SpeedBlur, bezier, mix, ramp, softShadow, velocity } from '../../_fixtures/Polish';
 import { LOOKS, Stage, TextReveal, alpha, type } from '../../_fixtures/Look';
-import { BRAND, ShotcraftMark } from '../../_fixtures/Brand';
+import { BRAND, ShotcraftMark, decorList, dz } from '../../_fixtures/Brand';
 import { useShotAdapter } from '../../components/ShotPropsContext';
 
 export const MULTIPLANE_DUR = 165;
@@ -22,13 +22,13 @@ const MID_END = 960 - (ROW_X + HERO * GAP + MID_W / 2);
 const DRIVE = -MID_END / 0.7;
 const driveAt = (f: number) => DRIVE * ramp(f, 6, 130, DRIVE_EASE) + 4 * ramp(f, 136, 29, EASE.smooth);
 
-const PILLS = [
+const PILLS = decorList([
   { t: 'Calibration', x: 1200, y: 880, tone: 'accent' },
   { t: 'Routing', x: 1640, y: 296, tone: 'ink' },
   { t: 'EdgeAI', x: 2600, y: 905, tone: 'paper' },
   { t: 'Benchmark', x: 4300, y: 300, tone: 'ink' },
   { t: 'ASR', x: 3720, y: 860, tone: 'accent' },
-] as const;
+] as const, ['t']);
 
 export const MultiplaneReal: React.FC = () => {
   const frame = useCurrentFrame();
@@ -44,7 +44,7 @@ export const MultiplaneReal: React.FC = () => {
   const displayTitle = anchorTitle || 'Your page, in depth.';
   const displaySub = subtitle || 'Screenshots, split into layers and flown in 2.5D.';
   const displayKicker = kicker || '2.5D camera moves';
-  const badgeText = metricValue || 'In focus';
+  const badgeText = metricValue || dz('In focus');
 
   return (
     <AbsoluteFill style={{ background: L.bg[1], overflow: 'hidden' }}>

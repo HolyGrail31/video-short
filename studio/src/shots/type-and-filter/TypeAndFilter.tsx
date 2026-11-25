@@ -18,6 +18,7 @@ import { SpeedBlur, velocity } from '../../_fixtures/Polish';
 import { LOOKS } from '../../_fixtures/Look';
 import layout from '../../_textures/live-layout.json';
 import { useShotAdapter } from '../../components/ShotPropsContext';
+import { PageChromeMask } from '../../components/PageChromeMask';
 
 export const TYPE_AND_FILTER_DURATION = 73; // 118–190f 落在 shot 内 offset 0
 
@@ -116,6 +117,7 @@ export const TypeAndFilter: React.FC = () => {
   return (
     <AbsoluteFill style={{ backgroundColor: L.bg[1] }}>
       <PageCam2D src="textures/live/projects-empty.png" pageH={PAGE_H} keys={CAM_KEYS} bg={PAPER}>
+        <PageChromeMask />
         {/* ---- 25 non-target cards: staggered fade+sink on filter ---- */}
         {cards.map((c, i) => {
           if (i === nanoIdx) return null;

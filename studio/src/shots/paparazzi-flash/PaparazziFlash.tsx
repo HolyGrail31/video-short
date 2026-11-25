@@ -22,7 +22,7 @@ import React from 'react';
 import { AbsoluteFill, Img, useCurrentFrame } from 'remotion';
 import { EASE, FONT, Grain, Vignette, mix, ramp } from '../../_fixtures/Polish';
 import { LOOKS, alpha, type } from '../../_fixtures/Look';
-import { BRAND, PITCH, ShotcraftMark } from '../../_fixtures/Brand';
+import { BRAND, PITCH, ShotcraftMark, brandRuntimeActive } from '../../_fixtures/Brand';
 import { useShotAdapter } from '../../components/ShotPropsContext';
 
 export const PAPARAZZI_FLASH_DURATION = 140; // 活素材 30f + 三闪 40f + hold 70f
@@ -277,6 +277,7 @@ export const PaparazziFlash: React.FC = () => {
         <Brackets x={96} y={84} w={1728} h={912} color="#ffffff" opacity={0.5} arm={70} width={3} />
         {af}
       </svg>
+      {!brandRuntimeActive() && (<>{/* V5.1 品牌运行时：隐藏无意义相机假参数（RAW/ISO/闪光充电） */}
       <div style={{ position: 'absolute', left: 130, top: 112, display: 'flex', alignItems: 'center', gap: 12, fontFamily: FONT.mono, fontSize: 24, fontWeight: 700, color: alpha('#ffffff', 0.7), letterSpacing: '0.08em' }}>
         <div style={{ width: 12, height: 12, borderRadius: 6, background: '#ff453a' }} />RAW · 45MP
       </div>
@@ -290,6 +291,7 @@ export const PaparazziFlash: React.FC = () => {
       <div style={{ position: 'absolute', left: 130, bottom: 108, display: 'flex', gap: 40, fontFamily: FONT.mono, fontSize: 28, fontWeight: 600, color: alpha('#ffffff', 0.75), letterSpacing: '0.04em' }}>
         <span>1/250</span><span>F2.8</span><span>ISO 1600</span><span style={{ color: alpha('#ffffff', 0.45) }}>±0.0</span>
       </div>
+      </>)}
       <div style={{ position: 'absolute', right: 130, bottom: 102, display: 'flex', alignItems: 'baseline', gap: 22, fontFamily: FONT.mono, color: alpha('#ffffff', 0.8) }}>
         <span style={{ fontSize: 24, fontWeight: 700, letterSpacing: '0.1em', color: L.accent2, opacity: saved }}>✓ SAVED</span>
         <span style={{ fontSize: 40, fontWeight: 700, fontVariantNumeric: 'tabular-nums' }}>{String(shots).padStart(3, '0')}</span>

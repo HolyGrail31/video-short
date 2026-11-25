@@ -4,7 +4,7 @@ import React, { useId } from 'react';
 import { AbsoluteFill, Img, useCurrentFrame, interpolate, Easing } from 'remotion';
 import { FONT, Grain, Vignette } from '../../_fixtures/Polish';
 import { LOOKS, alpha } from '../../_fixtures/Look';
-import { BRAND, ShotcraftMark } from '../../_fixtures/Brand';
+import { BRAND, ShotcraftMark, decorList, dz } from '../../_fixtures/Brand';
 import { useShotAdapter } from '../../components/ShotPropsContext';
 
 export const NEON_FRAME_FORERUN_ORBIT_DURATION = 140; // 描框 0.5s + 旋转&同时贴落 3.8s + 落定
@@ -64,20 +64,20 @@ const Glyph: React.FC<{ k: number; c?: string }> = ({ k, c = INK2 }) => {
   );
 };
 
-const NAV = ['Home', 'Inbox', 'My Shots', 'Recipes', 'Renders', 'Goals'];
-const SPACES: [string, string][] = [['Launch film', '#8b7cf0'], ['Promo reel', '#e48aa8'], ['Explainers', '#5aa5e6'], ['Sound design', '#e8a35c'], ['Page captures', '#5bbf95']];
-const RECENTS: [string, string, number][] = [
+const NAV = decorList(['Home', 'Inbox', 'My Shots', 'Recipes', 'Renders', 'Goals']);
+const SPACES: [string, string][] = decorList<[string, string][]>([['Launch film', '#8b7cf0'], ['Promo reel', '#e48aa8'], ['Explainers', '#5aa5e6'], ['Sound design', '#e8a35c'], ['Page captures', '#5bbf95']], [0]);
+const RECENTS: [string, string, number][] = decorList<[string, string, number][]>([
   ['Launch film v3', 'Storyboard · 2h ago', 3], ['Shot list', 'List · 4h ago', 2], ['Render queue', 'Dashboard · Yesterday', 4],
   ['Crash zoom recipe', 'Doc · Yesterday', 3], ['Beat grid', 'Board · Mon', 2], ['Hero frames', 'Whiteboard · Mon', 5], ['Ship the promo', 'Goal · Last week', 5],
-];
-const TASKS: [string, string, string, string][] = [
+], [0, 1]);
+const TASKS: [string, string, string, string][] = decorList<[string, string, string, string][]>([
   ['Add shot: crash zoom on pricing', '#e05c5c', 'In review', 'Today'],
   ['Sync cuts to the soundtrack beat', '#e8a23c', 'In progress', 'Tomorrow'],
   ['Capture checkout page at 2x', '#e05c5c', 'Blocked', 'Today'],
   ['Tune the 2.5D camera move', '#5aa5e6', 'In progress', 'Fri'],
   ['Render launch film at 1080p', '#5aa5e6', 'To do', 'Mon'],
   ['Export JianYing project', '#9a9ca4', 'To do', 'Next week'],
-];
+], [0]);
 const AV = ['#e4e1da', '#dde0e8', '#e8e2e8', '#dce6e1'];
 
 const Chip: React.FC<{ w: number; i: number; customTitle?: string; accentHex?: string }> = ({ w, i, customTitle, accentHex = ACC }) => {
@@ -148,7 +148,7 @@ const HomePage: React.FC<{ t?: number }> = ({ t = 1 }) => {
           </FloatWrap>
         ))}
         <FloatWrap h={L(0.56, 62)}>
-          <div style={{ fontSize: 11.5, fontWeight: 650, letterSpacing: '0.09em', color: INK3, margin: '26px 10px 10px' }}>SPACES</div>
+          <div style={{ fontSize: 11.5, fontWeight: 650, letterSpacing: '0.09em', color: INK3, margin: '26px 10px 10px' }}>{dz('SPACES')}</div>
         </FloatWrap>
         {SPACES.map(([n, c], i) => (
           <FloatWrap key={n} h={L(0.62 + i * 0.05, 66)}>

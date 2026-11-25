@@ -29,7 +29,7 @@ import React from 'react';
 import { AbsoluteFill, Img, useCurrentFrame } from 'remotion';
 import { EASE, FONT, SpeedBlur, mix, ramp, softShadow, velocity } from '../../_fixtures/Polish';
 import { LOOKS, Look, Stage, TYPE, alpha, springAt, stagger, type } from '../../_fixtures/Look';
-import { BRAND } from '../../_fixtures/Brand';
+import { BRAND, dz } from '../../_fixtures/Brand';
 import { useShotAdapter } from '../../components/ShotPropsContext';
 
 export const LINE_CARRY_TRANSITION_DURATION = 190;
@@ -132,7 +132,7 @@ const Poster: React.FC<{
       )}
       {!mini && (
         <div style={{ position: 'absolute', left: 44, bottom: 16, ...type(22, 600, { mono: true }), color: CREAM, opacity: txt, letterSpacing: '0.08em' }}>
-          {posterSub || 'CRAFT THE SHOT.'}
+          {posterSub || dz('CRAFT THE SHOT.')}
         </div>
       )}
     </div>
@@ -176,7 +176,7 @@ const ExportCard: React.FC<{
                 <path d="M8.5 15.5 13 20l8.5-9" stroke="#fff" strokeWidth={3.2} fill="none" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             )}
-            {done ? statusDone : 'Rendering…'}
+            {done ? statusDone : dz('Rendering…')}
           </div>
           <div style={{ ...type(170, 780), color: L.ink, marginTop: 4 }}>
             {Math.round(pct)}<span style={{ ...type(TYPE.h3, 650), color: L.ink3, marginLeft: 6 }}>%</span>

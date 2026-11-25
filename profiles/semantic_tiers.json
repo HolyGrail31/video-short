@@ -1,0 +1,429 @@
+{
+  "version": "v5.3",
+  "_doc": "V5 语义分级规则（pipeline/semantic_pass.py 读取）。S=必须看清 A=重要论点 B=叙述过渡 C=氛围。改关键词即可调优，无需改代码。",
+  "timing": {
+    "fps": 30,
+    "entry_min_frames": 30,
+    "entry_max_frames": 60,
+    "read_ratio": 0.7,
+    "min_read_frames": 60,
+    "min_s_clip_frames": 78,
+    "chip_lead_frames": 3,
+    "header_read_cps": 5.0
+  },
+  "variety": {
+    "cooldown_clips": 4,
+    "max_uses_short": 2,
+    "max_uses_long": 3,
+    "long_episode_clips": 30
+  },
+  "tier_caps": {
+    "s_share_max": 0.45,
+    "s_merge_max_sec": 13.5
+  },
+  "profiles": {
+    "stock": {
+      "default_label": "重点",
+      "entity_weight": 5,
+      "S_keywords": [
+        "盯紧",
+        "盯死",
+        "重点看",
+        "重点关注",
+        "明早",
+        "明天",
+        "综合评分",
+        "评分",
+        "分时",
+        "承接",
+        "风向标",
+        "红线",
+        "防守",
+        "止损",
+        "止盈",
+        "落袋",
+        "高开",
+        "低开",
+        "平开",
+        "竞价",
+        "回封",
+        "核按钮",
+        "第1只",
+        "第2只",
+        "第一只",
+        "第二只",
+        "中军",
+        "先锋",
+        "黑榜",
+        "红榜"
+      ],
+      "A_keywords": [
+        "净流入",
+        "净流出",
+        "主力",
+        "成交额",
+        "涨停",
+        "跌停",
+        "连板",
+        "断板",
+        "炸板",
+        "翻绿",
+        "翻红",
+        "收涨",
+        "收跌",
+        "龙头",
+        "兑现",
+        "抢筹",
+        "回购",
+        "天量",
+        "缩量",
+        "放量",
+        "方向",
+        "估值"
+      ],
+      "C_keywords": [
+        "兄弟们好",
+        "大家好",
+        "我是",
+        "点赞",
+        "关注加收藏",
+        "收藏",
+        "评论区",
+        "666",
+        "盘中见",
+        "下期见",
+        "有风险",
+        "需谨慎",
+        "仅为",
+        "不作为",
+        "投资依据",
+        "讲得透彻"
+      ]
+    },
+    "customs": {
+      "default_label": "要点",
+      "entity_weight": 5,
+      "S_keywords": [
+        "定义",
+        "是指",
+        "指的是",
+        "流程",
+        "第一步",
+        "第二步",
+        "第三步",
+        "第四步",
+        "步骤",
+        "单证",
+        "报关单",
+        "提单",
+        "箱单",
+        "发票",
+        "原产地证",
+        "HS编码",
+        "税号",
+        "退税",
+        "监管方式",
+        "贸易方式",
+        "红线",
+        "严禁",
+        "必须",
+        "切记",
+        "罚款",
+        "查验",
+        "扣货",
+        "1039",
+        "9610",
+        "9710",
+        "9810",
+        "0110",
+        "FOB",
+        "CIF",
+        "EXW",
+        "DDP",
+        "申报",
+        "核销",
+        "结汇"
+      ],
+      "A_keywords": [
+        "关税",
+        "税率",
+        "汇率",
+        "收汇",
+        "海关",
+        "货代",
+        "船公司",
+        "集装箱",
+        "港口",
+        "舱位",
+        "运费",
+        "订舱",
+        "清关",
+        "风险",
+        "成本"
+      ],
+      "C_keywords": [
+        "大家好",
+        "我是",
+        "点赞",
+        "关注",
+        "收藏",
+        "评论区",
+        "下期见",
+        "转发",
+        "私信",
+        "仅供参考"
+      ]
+    },
+    "quant": {
+      "default_label": "要点",
+      "entity_weight": 3,
+      "S_keywords": [
+        "公式",
+        "参数",
+        "因子",
+        "阈值",
+        "信号",
+        "买点",
+        "卖点",
+        "止损",
+        "止盈",
+        "仓位",
+        "回测",
+        "年化",
+        "夏普",
+        "最大回撤",
+        "胜率",
+        "盈亏比",
+        "第一步",
+        "第二步",
+        "第三步",
+        "步骤",
+        "条件",
+        "规则",
+        "代码",
+        "金叉",
+        "死叉",
+        "定义"
+      ],
+      "A_keywords": [
+        "收益",
+        "策略",
+        "模型",
+        "数据",
+        "指标",
+        "波动",
+        "趋势",
+        "成交量",
+        "换手",
+        "均线",
+        "回撤"
+      ],
+      "C_keywords": [
+        "兄弟们好",
+        "大家好",
+        "我是",
+        "点赞",
+        "关注",
+        "收藏",
+        "评论区",
+        "下期见",
+        "有风险",
+        "仅为",
+        "不作为"
+      ]
+    }
+  },
+  "profile_detect": {
+    "customs": [
+      "报关",
+      "外贸",
+      "集装箱",
+      "出口",
+      "海运",
+      "跨境",
+      "清关"
+    ],
+    "quant": [
+      "量化教学",
+      "教学",
+      "因子",
+      "策略",
+      "回测"
+    ]
+  },
+  "text_fit": {
+    "_doc": "文字完整性门禁（validate_plan.mjs 同规则）：标题 2~title_max 字、不以残缺字结尾、数字不被截断、不与副标题复读；副标题/要点只取完整分句，超长不截而是换说法",
+    "title_max": 8,
+    "subtitle_max": 14,
+    "bullet_max": 12,
+    "bad_end_chars": "的了到超和与在是第"
+  },
+  "title_caps": {
+    "_doc": "个别动效源码对标题有更短的硬截断（扫描 anchorTitle.slice），选标题时按此容量挑放得下的完整说法；放不下就换镜",
+    "crash-zoom-punch": 4,
+    "hit-counter": 7
+  },
+  "density": {
+    "_doc": "按 clips/ 文件名判定图片密度。light 关键词优先；命中 dense 关键词为高密度信息图；都不命中按题材默认。icons / multi-decor 槽只收 light 图；dense 图只进 hero-clear 或 S 级阅读舱",
+    "light_keywords": [
+      "Logo",
+      "logo",
+      "LOGO",
+      "实拍",
+      "照片",
+      "人像",
+      "头像",
+      "实景",
+      "产品图",
+      "标志",
+      "徽标"
+    ],
+    "dense_keywords": [
+      "K线",
+      "k线",
+      "评分",
+      "总览",
+      "榜",
+      "表",
+      "风控",
+      "决断线",
+      "亿",
+      "家",
+      "指数",
+      "成交",
+      "涨停",
+      "跌停",
+      "连板",
+      "断板",
+      "资金",
+      "净流",
+      "ETF",
+      "走势",
+      "分时",
+      "排行",
+      "TOP",
+      "星",
+      "雷达",
+      "沙盘",
+      "战报",
+      "晋级",
+      "撕裂",
+      "核按钮",
+      "风向标",
+      "%",
+      "个点",
+      "市值",
+      "均线",
+      "对照",
+      "清单",
+      "流程",
+      "数据",
+      "统计",
+      "对比"
+    ],
+    "default_by_profile": {
+      "stock": "dense",
+      "quant": "dense",
+      "customs": "light"
+    },
+    "decor_wallpaper_tiers": [
+      "C"
+    ]
+  },
+  "brand_unsafe_shots": [],
+  "_brand_unsafe_doc": "仍含未清理的外部品牌文案的动效 key，列入后排片永不选用（当前已知外部品牌残留均已清理，列表为空）",
+  "entity": {
+    "_doc": "V5.2 实体级图文绑定。strict_tiers 内的段落只放【本段口播点名】的实体图（禁止预告/借相邻品牌图）；不在其中的级别（默认 C）沿用墙纸规则。auto_infer=true 的题材从 clips/ 文件名自动归并实体；其余题材只认 narrative.json 声明的 entities。gap_policy：text=无实体段不放实体图、降级文字/列表类；keep=未标注实体的图照旧可用",
+    "strict_tiers": [
+      "S",
+      "A",
+      "B"
+    ],
+    "generic_words": [
+      "Logo",
+      "logo",
+      "LOGO",
+      "实拍",
+      "货轮",
+      "集装箱",
+      "照片",
+      "截图",
+      "图片",
+      "配图",
+      "示意图",
+      "标志",
+      "徽标",
+      "总览"
+    ],
+    "strip_suffixes": [
+      "航运",
+      "海运",
+      "船务",
+      "国际",
+      "快船",
+      "集团",
+      "股份",
+      "公司"
+    ],
+    "ignore_after": [
+      "旗下"
+    ],
+    "dangling_lead_words": [
+      "是"
+    ],
+    "min_clip_sec_after_repair": 2.2,
+    "fill_ratio": 0.5,
+    "multi_entity_cooldown": 2,
+    "multi_entity_max_uses": 3,
+    "card_sync_tol_frames": 30,
+    "rollcall_min_gap_frames": 14,
+    "profiles": {
+      "customs": {
+        "auto_infer": true,
+        "gap_policy": "text"
+      },
+      "stock": {
+        "auto_infer": false,
+        "gap_policy": "keep"
+      },
+      "quant": {
+        "auto_infer": false,
+        "gap_policy": "keep"
+      }
+    },
+    "alias_stop_words": [
+      "太平洋",
+      "中远期",
+      "万海里"
+    ],
+    "_alias_stop_doc": "短别名的误命中词：命中位置落在这些词内部时不算提及（如 太平船务 的别名「太平」不匹配「跨太平洋」）"
+  },
+  "motion": {
+    "_doc": "V5.3 动感与衔接（只作用于公共外壳组件）。living_still：S 级阅读舱 / 逐个点名卡落定后的活静帧；bridge：每段首尾顺势衔接（首段无入场、尾段无收尾，帧数与 SRT 网格不变）。任一 enabled=false 即关闭",
+    "living_still": {
+      "enabled": true,
+      "push_to": 1.035,
+      "perspective": 1400,
+      "rot_y": [
+        -1.8,
+        1.8
+      ],
+      "rot_x": [
+        0.8,
+        -0.5
+      ],
+      "full_drift_frames": 150,
+      "sheen_strength": 0.14,
+      "sheen_frames": 54,
+      "sheen_every": 180,
+      "sheen_max": 2
+    },
+    "bridge": {
+      "enabled": true,
+      "frames": 6,
+      "scale": 1.03,
+      "shift": 6,
+      "blur": 2.5
+    }
+  }
+}

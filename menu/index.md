@@ -1,6 +1,6 @@
 # Shot menu (49 local shots)
 
-Source library revision: `bdd94be16d60fa8f` · generated 2026-11-24
+Source library revision: `bdd94be16d60fa8f` · generated 2026-11-25
 
 Pick shots by `key`. For AI auto-matching, read `menu/director-index.json` first, then run `node menu/pick.mjs <keys...>`.
 Never re-time or re-ease a shot: swap images/text/colors inside the tsx copy, keep duration, easing, stagger, hold.

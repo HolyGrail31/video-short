@@ -10,6 +10,7 @@ import { DesignStage, E, lerp, seg, useT } from '../../_fixtures/Motion';
 import { Backdrop, EASE, FONT, softShadow } from '../../_fixtures/Polish';
 import { LOOKS, alpha } from '../../_fixtures/Look';
 import { useShotAdapter } from '../../components/ShotPropsContext';
+import { decorList } from '../../_fixtures/Brand';
 
 export const DOC_PARK_LEFT_PILL_DEAL_DURATION = 174; // 5800ms @30fps
 
@@ -111,7 +112,7 @@ const Caption: React.FC<{
 // ---- 文档：出版级客户档案（内容坐标，宽 DW；只露右侧约 35%，行尾要铺满） ----
 const DW = 250, DH = 190;
 type Line = { y: number; kind: 'title' | 'meta' | 'h' | 'p'; text: string; mark?: number };
-const DOC: Line[] = [
+const DOC: Line[] = decorList<Line[]>([
   { y: 17, kind: 'title', text: 'Launch film brief · video-shotcraft' },
   { y: 30, kind: 'meta', text: 'Prepared by the Shotcraft agent  ·  Oct 2  ·  12 captures' },
   { y: 53, kind: 'h', text: 'PRODUCT' },
@@ -138,7 +139,7 @@ const DOC: Line[] = [
   { y: 283, kind: 'p', text: 'Render the crash zoom, deck deal and logo sting as a first cut.' },
   { y: 293, kind: 'p', text: 'Open the workbench to tune timing and swap shots beat by beat.' },
   { y: 303, kind: 'p', text: 'Export a JianYing draft for the final pass with the team.' },
-];
+], ['text']);
 const SCROLL = 120;
 const DOC_LEFT = 34, DOC_TOP = (240 - DH) / 2;
 
