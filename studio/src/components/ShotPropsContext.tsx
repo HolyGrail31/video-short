@@ -43,6 +43,9 @@ export interface ShotcraftClipProps {
   // ── V5.3 ──
   /** 活静帧 + 首尾顺势衔接（缺省值见 ShotHoldShell.MOTION_DEFAULTS；bridge.in / out 由 semantic_pass 按段落位置写入） */
   motion?: import('./ShotHoldShell').MotionInput;
+  // ── V5.5 ──
+  /** S 级公式推演板：每行在口播说到时开始手写（semantic_pass 计算 f） */
+  formula?: { title?: string; label?: string; fontUrl?: string; lines: { f: number; text: string; result?: boolean }[] };
 }
 
 export const THEME_TO_LOOK: Record<string, LookName> = {

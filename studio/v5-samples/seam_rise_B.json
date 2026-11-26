@@ -1,0 +1,85 @@
+{
+  "shotKey": "neon-frame-forerun",
+  "durationInFrames": 150,
+  "nativeFrames": 140,
+  "theme": "porcelain",
+  "renderMode": "parameterized",
+  "tier": "S",
+  "profile": "customs",
+  "brand": {
+    "profile": "customs",
+    "name": "",
+    "short": "",
+    "decor": [
+      "报关单",
+      "提单",
+      "箱单",
+      "订舱",
+      "船期",
+      "清关"
+    ],
+    "decorLong": [
+      "出口报关单证清单",
+      "订舱与船期确认"
+    ],
+    "pitch": {}
+  },
+  "anchorTitle": "达飞航运",
+  "subtitle": "深海蓝法国达飞",
+  "kicker": "外贸实操 · 11.22",
+  "bullets": [
+    "黄箱瑞士地中海",
+    "全球运力第一",
+    "亮蓝丹麦马士基"
+  ],
+  "mediaUrls": [
+    "_v5_samples/cma_ship.jpg"
+  ],
+  "heroUrl": "_v5_samples/cma_ship.jpg",
+  "heroIndex": 0,
+  "heroTitle": "达飞航运",
+  "heroLabel": "远洋四大金刚",
+  "bayStartFrame": 45,
+  "beats": [
+    {
+      "f": 70,
+      "text": "深海蓝法国达飞",
+      "kind": "keyword"
+    }
+  ],
+  "rollcall": [],
+  "clipIndex": 1,
+  "motion": {
+    "livingStill": {
+      "enabled": true,
+      "pushTo": 1.035,
+      "perspective": 1400,
+      "rotY": [
+        -1.8,
+        1.8
+      ],
+      "rotX": [
+        0.8,
+        -0.5
+      ],
+      "fullDriftFrames": 150,
+      "sheenStrength": 0.14,
+      "sheenFrames": 54,
+      "sheenEvery": 180,
+      "sheenMax": 2,
+      "pattern": "yaw",
+      "dir": 1
+    },
+    "bridge": {
+      "enabled": true,
+      "frames": 6,
+      "scale": 1.03,
+      "shift": 6,
+      "blur": 2.5,
+      "in": true,
+      "out": false,
+      "inStyle": "rise",
+      "inDir": 1
+    }
+  }
+}

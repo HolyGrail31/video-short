@@ -1,0 +1,105 @@
+{
+  "shotKey": "cloner-depth-echo",
+  "durationInFrames": 231,
+  "nativeFrames": 138,
+  "theme": "porcelain",
+  "renderMode": "parameterized",
+  "tier": "S",
+  "profile": "customs",
+  "brand": {
+    "profile": "customs",
+    "name": "",
+    "short": "",
+    "decor": [
+      "报关单",
+      "提单",
+      "箱单",
+      "订舱",
+      "船期",
+      "清关"
+    ],
+    "decorLong": [
+      "出口报关单证清单",
+      "订舱与船期确认"
+    ],
+    "pitch": {}
+  },
+  "anchorTitle": "远洋巨头",
+  "subtitle": "跑欧美长线的全球顶级船司",
+  "kicker": "外贸实操 · 11.22",
+  "bullets": [
+    "黄箱瑞士地中海",
+    "全球运力第一",
+    "亮蓝丹麦马士基"
+  ],
+  "mediaUrls": [
+    "_v5_samples/msc_ship.jpg"
+  ],
+  "heroUrl": "_v5_samples/msc_ship.jpg",
+  "heroIndex": 0,
+  "heroTitle": "地中海马士基",
+  "heroLabel": "远洋巨头",
+  "bayStartFrame": 60,
+  "beats": [],
+  "rollcall": [
+    {
+      "f": 103,
+      "name": "地中海航运",
+      "images": [
+        "_v5_samples/msc_logo.jpg",
+        "_v5_samples/msc_ship.jpg"
+      ]
+    },
+    {
+      "f": 160,
+      "name": "马士基",
+      "images": [
+        "_v5_samples/maersk_logo.png",
+        "_v5_samples/maersk_box.jpg"
+      ]
+    },
+    {
+      "f": 200,
+      "name": "达飞航运",
+      "images": [
+        "_v5_samples/cma_ship.jpg"
+      ]
+    }
+  ],
+  "clipIndex": 0,
+  "motion": {
+    "livingStill": {
+      "enabled": true,
+      "pushTo": 1.035,
+      "perspective": 1400,
+      "rotY": [
+        -1.8,
+        1.8
+      ],
+      "rotX": [
+        0.8,
+        -0.5
+      ],
+      "fullDriftFrames": 150,
+      "sheenStrength": 0.14,
+      "sheenFrames": 54,
+      "sheenEvery": 180,
+      "sheenMax": 2,
+      "pattern": "yaw",
+      "dir": 1
+    },
+    "bridge": {
+      "enabled": true,
+      "frames": 6,
+      "scale": 1.03,
+      "shift": 6,
+      "blur": 2.5,
+      "in": false,
+      "out": true,
+      "inStyle": "push",
+      "outStyle": "push",
+      "outDir": 1,
+      "cardExit": 12
+    }
+  }
+}

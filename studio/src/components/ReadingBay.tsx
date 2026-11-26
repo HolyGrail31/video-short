@@ -12,7 +12,7 @@ import React from 'react';
 import { AbsoluteFill, Img, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { EASE, Grain, mix, ramp, softShadow } from '../_fixtures/Polish';
 import { alpha, Look, Sheen } from '../_fixtures/Look';
-import { LivingStillCfg, MOTION_DEFAULTS, livingStill } from './ShotHoldShell';
+import { BridgeCfg, LivingStillCfg, MOTION_DEFAULTS, cardExit, handoffBg, handoffCard, livingStill } from './ShotHoldShell';
 
 export interface SemanticBeat {
   /** 相对本段起点的帧号（semantic_pass 按 SRT 计算，已提前 3 帧） */
@@ -46,10 +46,12 @@ export interface ReadingBayProps {
   living?: LivingStillCfg;
   /** 漂移方向（按段落序号交替） */
   dir?: 1 | -1;
+  /** V5.4 段尾顺势出场（outStyle / cardExit） */
+  bridge?: BridgeCfg;
   children: React.ReactNode;
 }
 
-export const ReadingBay: React.FC<ReadingBayProps> = ({ look, start, src, title, label, beats = [], living, dir = 1, children }) => {
+export const ReadingBay: React.FC<ReadingBayProps> = ({ look, start, src, title, label, beats = [], living, dir = 1, bridge, children }) => {
   const frame = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
   const s = Math.max(0, Math.min(Math.round(start), durationInFrames - 1));
@@ -64,20 +66,28 @@ export const ReadingBay: React.FC<ReadingBayProps> = ({ look, start, src, title,
   const settle = s + 24;
   const lcfg = living || MOTION_DEFAULTS.livingStill;
   const pose = livingStill(frame, settle, durationInFrames, lcfg, dir);
+  // V5.4 段尾顺势出场：卡片按下一镜入场方向离场（叠加在活静帧之上）
+  const bcfg = bridge || MOTION_DEFAULTS.bridge;
+  const ex = cardExit(frame, durationInFrames, bcfg);
+  // V5.5 正推接力：卡片带着底层动效自己的运动方向飞入；handoff=false 时与 V5.4 一致
+  const hstyle = bcfg.handoff === false ? undefined : bcfg.entryStyle;
+  const hc = handoffCard(hstyle, enter, dir);
 
   const dim = look.dark ? 0.5 : 0.74;
   const bgStyle: React.CSSProperties = active
     ? {
         filter: `blur(${(pull * 16).toFixed(2)}px) saturate(${mix(1, 0.8, pull).toFixed(3)}) brightness(${mix(1, dim, pull).toFixed(3)})`,
-        transform: `scale(${mix(1, 1.06, pull).toFixed(4)})`,
+        transform: hstyle ? handoffBg(hstyle, pull, dir) : `scale(${mix(1, 1.06, pull).toFixed(4)})`,
         transformOrigin: '50% 50%',
       }
     : {};
 
-  const cardScale = mix(0.9, 1, enter) * pose.scale;
-  const cardY = mix(54, 0, enter);
-  const cardTilt = mix(9, pose.rx, enter);
-  const cardYaw = pose.ry * enter;
+  const cardScale = hc.s * pose.scale * ex.s;
+  const cardX = hc.tx + pose.tx * enter + ex.tx;
+  const cardY = hc.ty + pose.ty * enter + ex.ty;
+  const cardTilt = mix(hc.rx0, pose.rx, enter);
+  const cardYaw = hc.ry + pose.ry * enter + ex.ry;
+  const cardBright = hc.bright * ex.bright;
   const chips = beats.filter((b) => b && b.text).slice(0, 3);
 
   return (
@@ -103,8 +113,8 @@ export const ReadingBay: React.FC<ReadingBayProps> = ({ look, start, src, title,
                 display: 'flex',
                 alignItems: 'center',
                 gap: 18,
-                opacity: headIn,
-                transform: `translateX(${mix(-26, 0, headIn).toFixed(2)}px)`,
+                opacity: headIn * ex.opacity,
+                transform: `translateX(${(mix(-26, 0, headIn) + ex.tx * 0.5).toFixed(2)}px) translateY(${(ex.ty * 0.5).toFixed(2)}px)`,
               }}
             >
               {label ? (
@@ -171,8 +181,12 @@ export const ReadingBay: React.FC<ReadingBayProps> = ({ look, start, src, title,
                 background: look.surface,
                 border: `1px solid ${look.line}`,
                 boxShadow: softShadow(60, { color: look.shadow, strength: 1.25 }),
-                opacity: fade,
-                transform: `translateY(${cardY.toFixed(2)}px) rotateX(${cardTilt.toFixed(3)}deg) rotateY(${cardYaw.toFixed(3)}deg) scale(${cardScale.toFixed(4)})`,
+                opacity: fade * ex.opacity,
+                filter:
+                  [hc.blur > 0.05 ? `blur(${hc.blur.toFixed(2)}px)` : '', cardBright > 1.001 ? `brightness(${cardBright.toFixed(3)})` : '']
+                    .filter(Boolean)
+                    .join(' ') || undefined,
+                transform: `translate(${cardX.toFixed(2)}px, ${cardY.toFixed(2)}px) rotateX(${cardTilt.toFixed(3)}deg) rotateY(${cardYaw.toFixed(3)}deg) scale(${cardScale.toFixed(4)})`,
                 transformOrigin: '50% 60%',
               }}
             >
@@ -216,6 +230,8 @@ export const ReadingBay: React.FC<ReadingBayProps> = ({ look, start, src, title,
               display: 'flex',
               justifyContent: 'center',
               gap: 18,
+              opacity: ex.opacity,
+              transform: `translate(${((cardX - hc.tx) * 0.7).toFixed(2)}px, ${((cardY - hc.ty) * 0.7).toFixed(2)}px)`,
             }}
           >
             {chips.map((b, i) => {

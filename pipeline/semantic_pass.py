@@ -46,7 +46,8 @@ from entity_bind import (  # noqa: E402
     bind_clip, char_timeline, find_mentions, infer_catalog, list_clip_images, merge_declared, norm, order_images,
     repair_boundaries,
 )
-VERSION = "v5.3"
+from shot_assign import assign_with_coverage  # noqa: E402
+VERSION = "v5.5"
 TIERS = ("S", "A", "B", "C")
 
 METRIC_REGEX = re.compile(
@@ -448,11 +449,11 @@ def fit_bullets(c: Dict[str, Any], chips: List[str], title: str, cap: int, n: in
     return [items[i % len(items)] for i in range(max(n, len(items)))][: max(n, min(len(items), 6))]
 
 
-def _fill(pool: List[str], mn: int, fill: bool, ratio: float) -> Optional[List[str]]:
-    """素材数不足 min_images 时：实体段允许循环复用本段实体图补位（唯一图数 ≥ 2 且 ≥ ceil(min×ratio)）"""
+def _fill(pool: List[str], mn: int, fill: bool, ratio: float, min_unique: int = 2) -> Optional[List[str]]:
+    """素材数不足 min_images 时：允许循环复用补位（唯一图数 ≥ min_unique 且 ≥ ceil(min×ratio)）"""
     if len(pool) >= mn:
         return list(pool)
-    if fill and len(pool) >= 2 and len(pool) >= math.ceil(mn * ratio):
+    if fill and len(pool) >= min_unique and len(pool) >= math.ceil(mn * ratio):
         return [pool[k % len(pool)] for k in range(mn)]
     return None
 
@@ -471,12 +472,17 @@ def slot_check(
         return False, [], f"容量不足：本段点名 {n_ent} 个实体，镜头最多放 {mx} 张"
     decor_like = asset == "icons" or ro == "multi-decor"
     if decor_like:
-        pool = list(media_all) if tier in wallpaper_tiers else [m for m in media_all if dens.get(m) == "light"]
-        got = _fill(pool, mn, fill, fill_ratio)
+        wall = tier in wallpaper_tiers
+        pool = list(media_all) if wall else [m for m in media_all if dens.get(m) == "light"]
+        # 墙纸级别（C 氛围段 / S 阅读舱背景）：装饰槽可循环复用本段图铺满（V5.4）
+        got = _fill(pool, mn, True, 0.2, 1) if wall else _fill(pool, mn, fill, fill_ratio)
         if got is None:
             return False, [], f"高密度信息图不进图标/装饰槽（可用低密度图 {len(pool)} < 需要 {mn}）"
-        return True, got[:mx] if mx > 0 else got, ""
-    if hero and dens.get(hero) == "dense" and tier != "S" and ro not in ("hero-clear", "text-only"):
+        res = got[:mx] if mx > 0 else got
+        if tier == "S" and not res:
+            return False, [], "S 级段不可落入空图槽图标/装饰镜（可用低密度图 0）"
+        return True, res, ""
+    if hero and dens.get(hero) == "dense" and tier != "S" and tier not in wallpaper_tiers and ro not in ("hero-clear", "text-only"):
         return False, [], f"高密度信息图只能进 hero-clear 或 S 级阅读舱（当前 {ro or '未标注'}）"
     got = _fill(list(media_all), mn, fill, fill_ratio)
     if got is None:
@@ -486,6 +492,155 @@ def slot_check(
 
 # ───────────────────────── 换镜 ─────────────────────────
 
+# ───────────────────────── V5.5：公式推演 ─────────────────────────
+
+FORMULA_WORD_OPS = [("乘以", "×"), ("除以", "÷"), ("再加上", "+"), ("加上", "+"), ("再加", "+"), ("减去", "−"),
+                    ("大于", ">"), ("小于", "<"), ("等于", "=")]
+FORMULA_CHAR_OPS = [("乘", "×"), ("加", "+"), ("减", "−")]
+FORMULA_FILLERS = ("直接用", "然后", "那么", "也就是", "所以", "它", "用")
+FORMULA_TAILS = ("就行", "就可以", "即可", "就够了")
+OPS_RE = re.compile(r"[=×÷+−><]")
+
+
+def to_formula_line(clause: str) -> str:
+    """口播分句 → 公式行（只做运算词替换，不改数字与单位）；不是公式返回空串"""
+    t = (clause or "").strip()
+    for w in FORMULA_TAILS:
+        if t.endswith(w):
+            t = t[: -len(w)]
+    for a, b in FORMULA_WORD_OPS:
+        t = t.replace(a, f" {b} ")
+    for a, b in FORMULA_CHAR_OPS:
+        # 单字运算词只在"数字/单位 乘 数字"这种紧邻数字的位置替换（避免"增加""参加"误伤）
+        t = re.sub(rf"(?<=[0-9A-Za-z米方克斤吨箱件])\s*{a}\s*(?=[0-9])", f" {b} ", t)
+    t = re.sub(r"\s+", " ", t).strip()
+    for f in FORMULA_FILLERS:
+        if t.startswith(f) and len(t) > len(f) + 2:
+            t = t[len(f):].strip()
+    if not (re.search(r"\d", t) and OPS_RE.search(t)):
+        return ""
+    return t
+
+
+def auto_formula(text: str) -> List[Dict[str, Any]]:
+    """从本段口播自动提取推演行：'X，等于Y' 并入上一行；只保留含数字与运算符的行"""
+    lines: List[Dict[str, Any]] = []
+    prev_plain = ""
+    prev_cl = ""
+    for cl in clauses_of(text):
+        fl = to_formula_line(cl)
+        if fl and fl.startswith("=") and lines and not lines[-1]["text"].rstrip().endswith(("=",)) and "=" not in lines[-1]["text"]:
+            lines[-1]["text"] = f"{lines[-1]['text']} {fl}"
+        elif fl and fl.startswith("=") and prev_plain and len(prev_plain) <= 8 and not re.search(r"\d", prev_plain):
+            lines.append({"text": f"{prev_plain} {fl}", "cue": cl})
+        elif fl and fl[0] in "><" and prev_plain and len(prev_plain) <= 10:
+            # "它实重2000，大于体积重167" → "实重2000 > 体积重167"
+            left = prev_plain
+            for f_ in FORMULA_FILLERS:
+                if left.startswith(f_) and len(left) > len(f_) + 1:
+                    left = left[len(f_):]
+            lines.append({"text": f"{left} {fl}", "cue": prev_cl or cl})
+        elif fl:
+            lines.append({"text": fl, "cue": cl})
+        prev_plain = "" if fl else cl
+        prev_cl = cl
+    return lines
+
+
+def formula_of(unit: Dict[str, Any], text: str, prof_name: str, tier: str, fcfg: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """叙事稿 formula 优先（权威）；否则按题材 / 级别自动提取。返回 [{text, cue?, result?}]"""
+    f = unit.get("formula")
+    if isinstance(f, dict):
+        f = f.get("lines")
+    if isinstance(f, list) and f:
+        out = []
+        for x in f:
+            if isinstance(x, str) and x.strip():
+                out.append({"text": x.strip()})
+            elif isinstance(x, dict) and str(x.get("text") or "").strip():
+                out.append({"text": str(x["text"]).strip(), "cue": x.get("cue"), "result": x.get("result")})
+        return out[: int(fcfg.get("max_lines", 5))]
+    if not fcfg.get("auto", True) or prof_name not in fcfg.get("auto_profiles", []) or tier not in fcfg.get("auto_tiers", []):
+        return []
+    lines = auto_formula(text)
+    strong = [l for l in lines if "=" in l["text"]]
+    if len(lines) >= 2 or (strong and len(OPS_RE.findall(strong[0]["text"])) >= 2):
+        return lines[: int(fcfg.get("max_lines", 5))]
+    return []
+
+
+def formula_font() -> Optional[str]:
+    """V5.5.1：用户下载的中文公式字体放在 studio/public/fonts/formula.(woff2|ttf|otf) 即自动启用；未放置回落微软雅黑"""
+    for ext in (".woff2", ".ttf", ".otf"):
+        if (ROOT_DIR / "studio" / "public" / "fonts" / f"formula{ext}").is_file():
+            return f"fonts/formula{ext}"
+    return None
+
+
+def cue_frame(line: Dict[str, Any], c: Dict[str, Any], subs: List[Dict[str, Any]], fps: int, lead: int) -> Optional[int]:
+    """公式行开始书写的帧：叙事稿 cue → 行内数字（长数字优先）在本段字幕中首次出现的时刻"""
+    if line.get("cue"):
+        f = find_beat_frame(str(line["cue"]), c, subs, fps, lead)
+        if f is not None:
+            return f
+    nums = sorted(re.findall(r"\d+(?:\.\d+)?", line.get("text", "")), key=lambda x: -len(x))
+    for n_ in nums:
+        f = find_beat_frame(n_, c, subs, fps, lead)
+        if f is not None:
+            return f
+    return None
+
+
+def snap_bay(target: int, lo: int, hi: int, reveal: List[int], back: int = 12, ahead: int = 8) -> int:
+    """V5.5 正推：把阅读舱接管帧吸附到镜头自己的"揭示帧"（翻牌落定 / 卡片到位）——重点卡顺着动作出来，不半路硬弹。
+    优先 target 之后最近的揭示帧（≤ ahead），其次 target 之前最近的（≤ back）；都没有就用 target。"""
+    t = max(lo, min(hi, target))
+    rs = [r for r in reveal or [] if lo <= r <= hi]
+    after = [r for r in rs if t <= r <= t + ahead]
+    if after:
+        return min(after)
+    before = [r for r in rs if t - back <= r < t]
+    if before:
+        return max(before)
+    return t
+
+
+def load_shot_motion() -> Dict[str, Any]:
+    p = ROOT_DIR / "profiles" / "shot_motion.json"
+    if p.is_file():
+        try:
+            return _read_json(p)
+        except Exception as e:  # noqa: BLE001
+            print(f"[semantic_pass] WARN: profiles/shot_motion.json 解析失败：{e}")
+    return {}
+
+
+BRIDGE_STYLES = ("push", "pull", "slide-left", "slide-right", "slide-up", "slide-down", "spin", "flash", "rise", "focus")
+
+
+def shot_style(key: str, director: Dict[str, Dict[str, Any]], sm: Dict[str, Any]) -> str:
+    """镜头入场运动方向：shot_motion.json 显式标注 → 按 role 默认 → focus"""
+    v = (sm.get("shots") or {}).get(key)
+    if v in BRIDGE_STYLES:
+        return v
+    v = (sm.get("default_by_role") or {}).get((director.get(key) or {}).get("role"))
+    return v if v in BRIDGE_STYLES else "focus"
+
+
+def living_pattern(next_style: Optional[str], i: int) -> Tuple[str, int]:
+    """活静帧形态顺势对齐段尾出场方向：横移 → truck，上升 → tilt，后拉 → pull，其余 → yaw"""
+    alt = 1 if i % 2 == 0 else -1
+    return {
+        "slide-left": ("truck", -1),
+        "slide-right": ("truck", 1),
+        "slide-up": ("tilt", -1),
+        "rise": ("tilt", -1),
+        "slide-down": ("tilt", 1),
+        "pull": ("pull", alt),
+        "spin": ("yaw", alt),
+    }.get(next_style or "", ("yaw", alt))
+
+
 def load_motion(rules: Dict[str, Any]) -> Dict[str, Any]:
     """semantic_tiers.json → motion（snake_case）转为渲染层 props.motion（camelCase）；缺省返回空 = 渲染层用内置默认"""
     m = rules.get("motion") or {}
@@ -494,6 +649,7 @@ def load_motion(rules: Dict[str, Any]) -> Dict[str, Any]:
         "enabled": "enabled", "push_to": "pushTo", "perspective": "perspective", "rot_y": "rotY", "rot_x": "rotX",
         "full_drift_frames": "fullDriftFrames", "sheen_strength": "sheenStrength", "sheen_frames": "sheenFrames",
         "sheen_every": "sheenEvery", "sheen_max": "sheenMax", "frames": "frames", "scale": "scale", "shift": "shift", "blur": "blur",
+        "travel": "travel",
     }
     conv = lambda d: {keymap[k]: v for k, v in d.items() if k in keymap}
     out: Dict[str, Any] = {}
@@ -507,6 +663,9 @@ def load_motion(rules: Dict[str, Any]) -> Dict[str, Any]:
         if need > cover:
             b["scale"] = round(1.0 + need / 540.0 + 0.002, 4)
         out["bridge"] = b
+    if out:
+        out["adaptive"] = bool(m.get("adaptive", True))
+        out["card_exit_frames"] = int(m.get("card_exit_frames", 12))
     return out
 
 
@@ -601,6 +760,7 @@ def run_semantic_pass(
 
     rules = load_rules()
     tm, vr, caps = rules["timing"], rules["variety"], rules["tier_caps"]
+    fcfg = rules.get("formula") or {}
     tf_rules = rules.get("text_fit", {})
     bad_end = str(tf_rules.get("bad_end_chars", BAD_END_DEFAULT))
     title_max = int(tf_rules.get("title_max", 8))
@@ -608,6 +768,9 @@ def run_semantic_pass(
     bullet_cap = int(tf_rules.get("bullet_max", 12))
     title_caps = {k: int(v) for k, v in (rules.get("title_caps") or {}).items() if not str(k).startswith("_")}
     wallpaper_tiers = list((rules.get("density") or {}).get("decor_wallpaper_tiers", []))
+    if (rules.get("density") or {}).get("decor_under_bay", False) and "S" not in wallpaper_tiers:
+        # V5.4：S 级段由阅读舱 / 逐个点名卡保证主图可读，装饰类动效只在登场 1~2s 当背景墙纸
+        wallpaper_tiers.append("S")
     unsafe = set(rules.get("brand_unsafe_shots", []) or [])
     fps = int(tm.get("fps", 30))
     narrative = load_narrative(episode_dir)
@@ -666,9 +829,16 @@ def run_semantic_pass(
                 log.append(f"WARN {c.get('clip_id')}: narrative hero 文件不存在 {rel}，沿用原主图")
         c["_hero"] = hero
         c["_media_all"] = ([hero] if hero else []) + [m for m in media if m != hero]
+        # V5.5 公式推演：叙事稿 formula 或自动提取；有推演行的段落升为 S（必须看清）
+        fl = formula_of(u, c.get("text", ""), prof_name, c["tier"], fcfg)
+        if fl and int(c.get("total_frames", 0)) >= int(tm["min_s_clip_frames"]):
+            if c["tier"] != "S":
+                log.append(f"{c.get('clip_id')}: 检测到公式推演 {len(fl)} 行，{c['tier']} → S")
+                c["tier"], c["_src"] = "S", c.get("_src", "rule")
+            c["_formula"] = fl
 
     # 2. S 占比封顶（只降级规则判定的 S，不动智能体 narrative 指定的 S）
-    s_rule = [c for c in clips if c["tier"] == "S" and c["_src"] == "rule"]
+    s_rule = [c for c in clips if c["tier"] == "S" and c["_src"] == "rule" and not c.get("_formula")]
     s_all = sum(1 for c in clips if c["tier"] == "S")
     cap = int(caps.get("s_share_max", 0.45) * len(clips))
     if s_all > cap:
@@ -697,6 +867,8 @@ def run_semantic_pass(
                 pu["entities"] = (pu.get("entities") or []) + (cu.get("entities") or [])
                 p["_unit"] = pu
                 p["_media_all"] = list(dict.fromkeys(p["_media_all"] + c["_media_all"]))
+                if c.get("_formula"):
+                    p["_formula"] = (p.get("_formula") or []) + c["_formula"]
                 continue
         merged.append(c)
     clips = merged
@@ -724,31 +896,39 @@ def run_semantic_pass(
             c["_n_ent"] = len(with_img) if c["tier"] != "S" else 0
             c["_gap_notes"] = [f"点名「{e['display']}」但 clips/ 无对应素材" for e in b["ents"] if not e["images"]]
             untagged = [m for m in c["_media_all"] if m not in tagged]
+            # V5.4 修复：此处原用变量名 pool，覆盖了点菜口味池（导致报告"口味池 1 款"、点菜全部失效）
             if with_img:
-                pool = b["pool"] + (untagged if gap_policy == "keep" else [])
+                epool = b["pool"] + (untagged if gap_policy == "keep" else [])
             elif gap_policy == "keep":
-                pool = untagged
+                epool = untagged
             else:
-                pool = []
+                epool = []
                 c["_gap"] = True
                 c["_gap_notes"].append(f"{c['tier']} 级：本段未点名任何有素材的实体 → 不放品牌图，降级文字 / 列表类动效")
             old_hero = c.get("_hero")
             if with_img:
                 # 主图 = 最先被点名实体的图（叙事稿 hero 只在属于该实体时保留），保证"先说先出"
                 first_imgs = set(with_img[0]["images"])
-                hero = old_hero if old_hero in first_imgs else pool[0]
+                hero = old_hero if old_hero in first_imgs else epool[0]
             else:
-                hero = old_hero if old_hero in pool else (pool[0] if pool else None)
+                hero = old_hero if old_hero in epool else (epool[0] if epool else None)
             if old_hero and old_hero != hero:
-                why = "不属于本段点名实体" if old_hero not in pool else "不是本段最先点名的实体"
+                why = "不属于本段点名实体" if old_hero not in epool else "不是本段最先点名的实体"
                 log.append(f"{c.get('clip_id')}: 主图 {Path(old_hero).name} {why} → {Path(hero).name if hero else '无图'}")
             c["_hero"] = hero
-            c["_media_all"] = ([hero] if hero else []) + [m for m in pool if m != hero]
+            c["_media_all"] = ([hero] if hero else []) + [m for m in epool if m != hero]
+
+    # 3.6 V5.4：C 级氛围段可借用全片素材铺墙纸（本段图在前）
+    if "C" in wallpaper_tiers:
+        all_imgs_c = list_clip_images(episode_dir)
+        for c in clips:
+            if c["tier"] == "C":
+                c["_media_all"] = list(dict.fromkeys(list(c["_media_all"]) + all_imgs_c))
 
     # 4. S 级前置条件（时长 / 主图），在槽位判定前确定最终级别
     min_s_clip = int(tm["min_s_clip_frames"])
     for c in clips:
-        if c["tier"] == "S" and (int(c["total_frames"]) < min_s_clip or not c.get("_hero")):
+        if c["tier"] == "S" and (int(c["total_frames"]) < min_s_clip or (not c.get("_hero") and not c.get("_formula"))):
             log.append(f"{c.get('clip_id')}: S 级但{'无主图' if not c.get('_hero') else '时长不足 ' + str(c['total_frames']) + 'f'}，降为 A")
             c["tier"] = "A"
 
@@ -765,57 +945,112 @@ def run_semantic_pass(
     uses: Dict[str, int] = {}
     last: Dict[str, int] = {}
     prev_role = ""
+    sel_cfg = rules.get("selection") or {}
+    picks = sorted(pool)
+    coverage: Dict[str, Any] = {}
     for i, c in enumerate(clips):
         u = c.get("_unit") or {}
         chips0 = [x for x in (u.get("focus") or []) if isinstance(x, str)] or metric_chips(c.get("text", ""))
         ep_title = str(narrative.get("episode_title") or "").strip() if i == 0 else ""
         c["_title_cands"] = title_candidates(c, u, chips0, default_label, ep_title)
+        c["_orig_key"] = c["shot_key"]
+        c["_has_metric"] = bool(METRIC_REGEX.search(c.get("text", "") or ""))
 
-        n_ent_i = int(c.get("_n_ent") or 0)
-        fill_i = bool(c.get("_ents"))
-        cd_i = min(cooldown, int(ecfg.get("multi_entity_cooldown", 2))) if n_ent_i >= 2 else cooldown
-        mu_i = max(max_uses, int(ecfg.get("multi_entity_max_uses", 3))) if n_ent_i >= 2 else max_uses
+    def feasible(s_: Dict[str, Any], c: Dict[str, Any]) -> Tuple[bool, str]:
+        """V5.4 合规判定（与逐段换镜同一套硬规则，不含冷却 / 次数）"""
+        if s_["key"] in unsafe:
+            return False, "外部品牌残留镜头"
+        if c["tier"] == "S" and (s_.get("is_impact") or s_.get("energy_level") == "peak"):
+            return False, "S 级段不压峰值冲击镜"
+        ok_, got_, why_ = slot_check(s_, c["tier"], c.get("_hero"), c["_media_all"], dens, wallpaper_tiers,
+                                     int(c.get("_n_ent") or 0), bool(c.get("_ents")), fill_ratio)
+        if not ok_:
+            return False, why_
+        if c["tier"] in strict_tiers and c["tier"] != "S":
+            # 本段点名且有素材的实体，必须真的出现在该镜头的槽位里（防"说到未出现"）
+            for e_ in c.get("_ents") or []:
+                if e_.get("images") and not set(e_["images"]) & set(got_):
+                    return False, f"镜头放不下本段点名实体「{e_.get('display') or e_['name']}」的图"
+        capk = min(title_max, title_caps.get(s_["key"], title_max))
+        if pick_title(c["_title_cands"], capk, c.get("text", ""), bad_end) is None:
+            return False, f"标题最多 {capk} 字放不下完整说法"
+        return True, ""
 
-        def valid(s: Dict[str, Any], c=c, n_ent_i=n_ent_i, fill_i=fill_i) -> bool:
-            if s["key"] in unsafe:
-                return False
-            if not slot_check(s, c["tier"], c.get("_hero"), c["_media_all"], dens, wallpaper_tiers, n_ent_i, fill_i, fill_ratio)[0]:
-                return False
-            capk = min(title_max, title_caps.get(s["key"], title_max))
-            return pick_title(c["_title_cands"], capk, c.get("text", ""), bad_end) is not None
+    if picks and sel_cfg.get("guarantee", True):
+        # V5.4 点菜覆盖模式：全局指派保证每款合规点菜至少上片一次，补位只在池内
+        res = assign_with_coverage(
+            clips, director, picks, feasible,
+            cooldown=int(sel_cfg.get("cooldown_clips", cooldown)),
+            max_uses=int(sel_cfg.get("max_uses", 2)),
+            peak_max=int(sel_cfg.get("peak_max", 3)),
+            peak_gap_sec=float(sel_cfg.get("peak_gap_sec", 25.0)),
+        )
+        log.extend(res["log"])
+        for i, c in enumerate(clips):
+            k_new = res["assign"].get(i)
+            if k_new and k_new != c["shot_key"]:
+                why_c = "点菜覆盖" if k_new in pool else "池外借用（点菜池内无合规动效）"
+                log.append(f"{c.get('clip_id')}: {c['shot_key']} → {k_new}（{why_c}）")
+                apply_shot(c, director[k_new], why_c)
+        coverage = {
+            "picked": len(picks),
+            "covered": len(res["covered"]),
+            "uncovered": res["uncovered"],
+            "borrowed": res["borrowed"],
+            "uses": {k: v for k, v in sorted(res["uses"].items())},
+        }
+    else:
+        for i, c in enumerate(clips):
+            u = c.get("_unit") or {}
+            chips0 = [x for x in (u.get("focus") or []) if isinstance(x, str)] or metric_chips(c.get("text", ""))
+            ep_title = str(narrative.get("episode_title") or "").strip() if i == 0 else ""
+            c["_title_cands"] = title_candidates(c, u, chips0, default_label, ep_title)
 
-        k = c["shot_key"]
-        cur = director.get(k, {"key": k})
-        reason = ""
-        if k in last and i - last[k] < cd_i:
-            reason = f"冷却期内复用（距上次 {i - last[k]} 段 < {cd_i}）"
-        elif uses.get(k, 0) >= mu_i:
-            reason = f"单期使用超 {mu_i} 次"
-        elif c["tier"] == "S" and (c.get("is_impact") or c.get("energy_level") == "peak"):
-            reason = "S 级段不压峰值冲击镜（峰值留给 A/C 情绪点）"
-        elif k in unsafe:
-            reason = "外部品牌残留镜头（待清理批次）"
-        else:
-            ok, _, why = slot_check(cur, c["tier"], c.get("_hero"), c["_media_all"], dens, wallpaper_tiers, n_ent_i, fill_i, fill_ratio)
-            if not ok:
-                reason = why
-            elif pick_title(c["_title_cands"], min(title_max, title_caps.get(k, title_max)), c.get("text", ""), bad_end) is None:
-                reason = f"标题放不下（该镜头最多 {title_caps.get(k)} 字）"
-        if reason:
-            alt = pick_alternative(c, i, director, pool, uses, last, cd_i, mu_i, prev_role, valid)
-            if not alt:
-                alt = pick_alternative(c, i, director, pool, uses, last, cd_i, mu_i, prev_role, valid, relaxed=True)
-                if alt:
-                    log.append(f"WARN {c.get('clip_id')}: 合规替补只能放宽冷却/次数取得")
-            if alt:
-                log.append(f"{c.get('clip_id')}: {k} → {alt['key']}（{reason}）")
-                apply_shot(c, alt, reason)
+            n_ent_i = int(c.get("_n_ent") or 0)
+            fill_i = bool(c.get("_ents"))
+            cd_i = min(cooldown, int(ecfg.get("multi_entity_cooldown", 2))) if n_ent_i >= 2 else cooldown
+            mu_i = max(max_uses, int(ecfg.get("multi_entity_max_uses", 3))) if n_ent_i >= 2 else max_uses
+
+            def valid(s: Dict[str, Any], c=c, n_ent_i=n_ent_i, fill_i=fill_i) -> bool:
+                if s["key"] in unsafe:
+                    return False
+                if not slot_check(s, c["tier"], c.get("_hero"), c["_media_all"], dens, wallpaper_tiers, n_ent_i, fill_i, fill_ratio)[0]:
+                    return False
+                capk = min(title_max, title_caps.get(s["key"], title_max))
+                return pick_title(c["_title_cands"], capk, c.get("text", ""), bad_end) is not None
+
+            k = c["shot_key"]
+            cur = director.get(k, {"key": k})
+            reason = ""
+            if k in last and i - last[k] < cd_i:
+                reason = f"冷却期内复用（距上次 {i - last[k]} 段 < {cd_i}）"
+            elif uses.get(k, 0) >= mu_i:
+                reason = f"单期使用超 {mu_i} 次"
+            elif c["tier"] == "S" and (c.get("is_impact") or c.get("energy_level") == "peak"):
+                reason = "S 级段不压峰值冲击镜（峰值留给 A/C 情绪点）"
+            elif k in unsafe:
+                reason = "外部品牌残留镜头（待清理批次）"
             else:
-                log.append(f"ERROR {c.get('clip_id')}: {reason}，且无任何合规替补，保留 {k}（门禁将拦截）")
-        k = c["shot_key"]
-        uses[k] = uses.get(k, 0) + 1
-        last[k] = i
-        prev_role = c.get("role", "")
+                ok, _, why = slot_check(cur, c["tier"], c.get("_hero"), c["_media_all"], dens, wallpaper_tiers, n_ent_i, fill_i, fill_ratio)
+                if not ok:
+                    reason = why
+                elif pick_title(c["_title_cands"], min(title_max, title_caps.get(k, title_max)), c.get("text", ""), bad_end) is None:
+                    reason = f"标题放不下（该镜头最多 {title_caps.get(k)} 字）"
+            if reason:
+                alt = pick_alternative(c, i, director, pool, uses, last, cd_i, mu_i, prev_role, valid)
+                if not alt:
+                    alt = pick_alternative(c, i, director, pool, uses, last, cd_i, mu_i, prev_role, valid, relaxed=True)
+                    if alt:
+                        log.append(f"WARN {c.get('clip_id')}: 合规替补只能放宽冷却/次数取得")
+                if alt:
+                    log.append(f"{c.get('clip_id')}: {k} → {alt['key']}（{reason}）")
+                    apply_shot(c, alt, reason)
+                else:
+                    log.append(f"ERROR {c.get('clip_id')}: {reason}，且无任何合规替补，保留 {k}（门禁将拦截）")
+            k = c["shot_key"]
+            uses[k] = uses.get(k, 0) + 1
+            last[k] = i
+            prev_role = c.get("role", "")
 
     # 7. 文案完整性 + 槽位素材 + 阅读舱 / 跟读参数
     entry_min, entry_max = int(tm["entry_min_frames"]), int(tm["entry_max_frames"])
@@ -825,8 +1060,10 @@ def run_semantic_pass(
     kicker = (brand or {}).get("_kicker") or default_label
     brand_props = {k: v for k, v in (brand or {}).items() if not k.startswith("_")}
     rows: List[str] = []
-    counters = {"title_bad": 0, "dense_in_decor": 0, "miscast": 0, "missing": 0, "rollcall": 0}
+    counters = {"title_bad": 0, "dense_in_decor": 0, "miscast": 0, "missing": 0, "rollcall": 0, "formula": 0}
+    hcfg = (rules.get("motion") or {}).get("handoff") or {}
     motion_cfg = load_motion(rules)
+    smotion = load_shot_motion()
     img2ent = {im: n for n, v in cat.items() for im in v.get("images", [])}
     sync_tol = int(ecfg.get("card_sync_tol_frames", 30))
     card_gap = int(ecfg.get("rollcall_min_gap_frames", 14))
@@ -839,7 +1076,7 @@ def run_semantic_pass(
         props["durationInFrames"] = int(c["total_frames"])
         props["nativeFrames"] = int(c["native_frames"])
         props["shotKey"] = k
-        for stale in ("bayStartFrame", "beats", "heroIndex", "heroTitle", "heroLabel", "heroUrl", "rollcall", "motion"):
+        for stale in ("bayStartFrame", "beats", "heroIndex", "heroTitle", "heroLabel", "heroUrl", "rollcall", "motion", "formula"):
             props.pop(stale, None)
         tf = int(c["total_frames"])
         u = c.get("_unit") or {}
@@ -875,13 +1112,6 @@ def run_semantic_pass(
             props["brand"] = brand_props
         props["profile"] = prof_name
         props["tier"] = tier
-        # V5.3 动感与衔接：活静帧参数 + 首尾顺势桥接（首段不做入场、尾段不做收尾；不改任何时长）
-        if motion_cfg:
-            br = dict(motion_cfg.get("bridge") or {})
-            if br:
-                br["in"] = bool(br.get("enabled", True)) and i > 0
-                br["out"] = bool(br.get("enabled", True)) and i < len(clips) - 1
-            props["motion"] = {k: v for k, v in (("livingStill", motion_cfg.get("livingStill")), ("bridge", br)) if v}
 
         read_sec = 0.0
         shown: List[str] = []
@@ -890,6 +1120,26 @@ def run_semantic_pass(
             bay = max(entry_min, min(entry_max, bay))
             if tf - bay < min_read:
                 bay = max(18, tf - min_read)
+            # V5.5 正推接力：接管帧对齐"重点被说出的那一刻"，并吸附到镜头自己的揭示帧（不在动作半路硬弹）
+            flines = c.get("_formula") or []
+            ents_pre = [e for e in (c.get("_ents") or []) if e.get("images")] if tier in strict_tiers else []
+            key_f: Optional[int] = None
+            if flines:
+                key_f = cue_frame(flines[0], c, subs, fps, lead)
+            elif len(ents_pre) >= 2 or (len(ents_pre) == 1 and len(ents_pre[0]["images"]) >= 2):
+                key_f = int(ents_pre[0]["f"]) - lead
+            else:
+                for ch0 in [x for x in chips if len(x) <= 12][:1]:
+                    key_f = find_beat_frame(ch0, c, subs, fps, lead)
+            if hcfg.get("enabled", True):
+                hi = min(int(hcfg.get("max_frames", 75)), tf - max(min_read, int(round(tf * float(hcfg.get("min_read_share", 0.55))))))
+                hi = max(entry_min, hi)
+                # 只会更晚、不会更早：让底层动效多走一段，在它自己的揭示帧上把重点"递"出来
+                target = max(bay, (key_f - int(hcfg.get("lead_frames", 10))) if key_f is not None else bay)
+                bay = snap_bay(target, max(entry_min, bay - int(hcfg.get("snap_back", 12))), max(hi, bay),
+                               list(shot.get("reveal_frames") or []), back=int(hcfg.get("snap_back", 12)), ahead=int(hcfg.get("snap_ahead", 8)))
+                if tf - bay < min_read:
+                    bay = max(18, tf - min_read)
             htitle = next((t for t in [u.get("title"), u.get("short_title"), title] if isinstance(t, str) and t.strip()
                            and not title_problem(t.strip(), "", c.get("text", ""), bad_end, 2, title_max)), title).strip()
             label = next((x for x in [u.get("label"), props.get("metricLabel")] if isinstance(x, str) and 1 <= len(x.strip()) <= 8), default_label)
@@ -905,8 +1155,29 @@ def run_semantic_pass(
                     f = min(beats[-1]["f"] + 12, tf - 12)
                 beats.append({"f": int(f), "text": ch, "kind": "metric" if re.search(r"\d", ch) else "keyword"})
             props.update({"heroIndex": 0, "heroUrl": hero, "heroTitle": htitle, "heroLabel": label.strip(), "bayStartFrame": int(bay), "beats": beats})
-            ents_img = [e for e in (c.get("_ents") or []) if e.get("images")] if tier in strict_tiers else []
-            if len(ents_img) >= 2 or (len(ents_img) == 1 and len(ents_img[0]["images"]) >= 2):
+            ents_img = ents_pre
+            if flines:
+                # V5.5 公式推演板：每行按口播开始手写；顺序书写不重叠；最后一个含"="的行默认为结果行
+                fl_out, lastf, lastw = [], -10 ** 6, 0
+                res_idx = max([fi for fi, l in enumerate(flines) if "=" in l["text"]] or [len(flines) - 1])
+                for fi, ln in enumerate(flines):
+                    w = max(10, min(40, len(ln["text"].replace(" ", "")) * 2))
+                    f0 = cue_frame(ln, c, subs, fps, lead)
+                    f0 = int(bay) + 16 + fi * 30 if f0 is None else f0
+                    f0 = max(int(bay) + 14, f0, lastf + lastw + 4)
+                    f0 = min(f0, tf - w - 8)
+                    res = bool(ln.get("result")) if ln.get("result") is not None else (fi == res_idx)
+                    fl_out.append({"f": int(max(int(bay) + 14, f0)), "text": ln["text"], "result": res})
+                    lastf, lastw = f0, w
+                props["formula"] = {"title": htitle, "label": (u.get("formula") or {}).get("label") if isinstance(u.get("formula"), dict) else label.strip(), "lines": fl_out}
+                if not props["formula"]["label"]:
+                    props["formula"]["label"] = label.strip()
+                ffont = formula_font()
+                if ffont:
+                    props["formula"]["fontUrl"] = ffont
+                props.pop("beats", None)
+                counters["formula"] += 1
+            elif len(ents_img) >= 2 or (len(ents_img) == 1 and len(ents_img[0]["images"]) >= 2):
                 cards, lastf = [], -10 ** 6
                 for e in ents_img:
                     f = max(int(bay), int(e["f"]) - lead, lastf + card_gap)
@@ -931,6 +1202,37 @@ def run_semantic_pass(
                     beats.append({"f": int(f), "text": ch, "kind": "metric" if re.search(r"\d", ch) else "keyword"})
             if beats:
                 props["beats"] = beats
+        # V5.3/V5.4 动感与衔接：段尾按【下一镜入场方向】顺势出场、段首按本镜方向接住；活静帧形态顺势对齐段尾方向
+        if motion_cfg:
+            br = dict(motion_cfg.get("bridge") or {})
+            ls = dict(motion_cfg.get("livingStill") or {})
+            last_i = len(clips) - 1
+            own_style = shot_style(k, director, smotion)
+            next_style = shot_style(clips[i + 1]["shot_key"], director, smotion) if i < last_i else None
+            if br:
+                on = bool(br.get("enabled", True))
+                br["entryStyle"] = own_style
+                br["handoff"] = bool(hcfg.get("enabled", True))
+                br["in"] = on and i > 0
+                br["out"] = on and i < last_i
+                if motion_cfg.get("adaptive", True):
+                    br["inStyle"] = own_style
+                    br["inDir"] = 1 if (i - 1) % 2 == 0 else -1
+                    if next_style:
+                        br["outStyle"] = next_style
+                        br["outDir"] = 1 if i % 2 == 0 else -1
+                ce = int(motion_cfg.get("card_exit_frames", 12))
+                if tier == "S" and br["out"] and ce > 0 and props.get("bayStartFrame") is not None:
+                    room = int(c["total_frames"]) - int(props["bayStartFrame"]) - min_read
+                    ce = min(ce, room)
+                    if ce >= 6:
+                        br["cardExit"] = ce
+            if ls and motion_cfg.get("adaptive", True):
+                pat, pdir = living_pattern(next_style, i)
+                ls["pattern"], ls["dir"] = pat, pdir
+            props["motion"] = {kk: v for kk, v in (("livingStill", ls), ("bridge", br)) if v}
+            c["motion_note"] = f"{own_style}→{next_style or '片尾'}"
+
         ent_note = "—"
         for g in c.get("_gap_notes") or []:
             gaps.append(f"{c['clip_id']}（{c.get('text', '')[:16]}…）：{g}")
@@ -957,9 +1259,9 @@ def run_semantic_pass(
             f"{'·叙事稿' if c.get('_src') == 'narrative' else ''} | `{k}` | {shot.get('image_readability') or '—'} | "
             f"{title} | {subtitle} | {len(props['mediaUrls'])}（密 {n_dense}） | "
             f"{(str(read_sec) + 's') if tier == 'S' else '—'}{'·点名' + str(len(props['rollcall'])) if props.get('rollcall') else ''} | "
-            f"{' / '.join(shown) if shown else '—'} | {ent_note} |"
+            f"{' / '.join(shown) if shown else '—'} | {ent_note} | {c.get('motion_note', '—')} |"
         )
-        for tmp in ("_src", "_score", "_unit", "_hero", "_media_all", "_title_cands", "_ents", "_n_ent", "_gap", "_gap_notes"):
+        for tmp in ("_src", "_score", "_unit", "_hero", "_media_all", "_title_cands", "_ents", "_n_ent", "_gap", "_gap_notes", "_orig_key", "_has_metric", "_formula"):
             c.pop(tmp, None)
 
     # 8. 汇总
@@ -973,6 +1275,10 @@ def run_semantic_pass(
         "decor_wallpaper_tiers": wallpaper_tiers, "brand_unsafe_shots": sorted(unsafe),
         "entity_strict_tiers": sorted(strict_tiers), "card_sync_tol_frames": sync_tol,
     }
+    if coverage:
+        plan["selection_coverage"] = coverage
+    else:
+        plan.pop("selection_coverage", None)
     if entity_mode:
         plan["entity_catalog"] = {n: {"images": v.get("images", []), "declared": bool(v.get("declared")), "source": v.get("source")} for n, v in cat.items()}
     else:
@@ -984,7 +1290,7 @@ def run_semantic_pass(
 
     report = "\n".join(
         [
-            f"# V5.2 语义分级报告 · `{episode_dir.name}`",
+            f"# V5.5 语义分级报告 · `{episode_dir.name}`",
             "",
             f"- 题材预设：`{prof_name}` · 频道品牌：`{(brand or {}).get('name') or '（未命名，几何徽标）'}` · "
             f"logo：{'`' + brand['logoUrl'] + '`' if brand and brand.get('logoUrl') else '未放置，几何徽标兜底'}",
@@ -993,15 +1299,20 @@ def run_semantic_pass(
             f"- 分级分布：S {stats['S']} · A {stats['A']} · B {stats['B']} · C {stats['C']}",
             f"- 防重复：冷却 {cooldown} 段 · 单期上限 {max_uses} 次 · 独立动效 {plan['unique_shots_used']} 款 · 峰值镜 {plan['peak_impact_count']} 处",
             f"- **验收三项**：标题不合格 {counters['title_bad']} 处 · 信息图进图标/装饰槽 {counters['dense_in_decor']} 处 · 外部品牌残留镜头 {len(used_unsafe)} 个",
-            f"- 装饰槽墙纸豁免级别：{wallpaper_tiers or '无（严格模式）'} · 口味池（点菜单，仅加权）：{len(pool)} 款",
+            f"- 装饰槽墙纸豁免级别：{wallpaper_tiers or '无（严格模式）'} · 点菜池：{len(pool)} 款 · 公式推演段：{counters['formula']} 个",
+            (f"- **点菜覆盖（V5.4）**：点菜 {coverage['picked']} 款 · 上片 {coverage['covered']} 款 · "
+             f"未上片 {len(coverage['uncovered'])} 款 · 池外借用 {len(coverage['borrowed'])} 段 · "
+             f"使用次数 {', '.join(f'{k}×{v}' for k, v in coverage['uses'].items() if v > 1) or '无重复'}"
+             if coverage else "- 点菜覆盖（V5.4）：本期无点菜单，按自动排片"),
             (f"- **实体绑定（V5.2）**：目录 {len(cat)} 个实体 · 严格级别 {sorted(strict_tiers)} · 张冠李戴 {counters['miscast']} 处 · "
              f"说到未出现 {counters['missing']} 处 · 逐个点名段 {counters['rollcall']} 个 · 切段修补 {repaired} 处 · 素材缺口 {len(gaps)} 条"
              if entity_mode else "- 实体绑定（V5.2）：未开启（题材未开自动识别，叙事稿也未声明 entities），行为同 V5.1"),
             "",
-            "| clip | 时间(s) | 级别 | shot_key | 可读性 | 标题 | 副标题 | 槽位图数 | S 阅读 | 点亮要点 | 实体@出场 |",
-            "|---|---|---|---|---|---|---|---|---|---|---|",
+            "| clip | 时间(s) | 级别 | shot_key | 可读性 | 标题 | 副标题 | 槽位图数 | S 阅读 | 点亮要点 | 实体@出场 | 衔接（本镜入场→段尾出场） |",
+            "|---|---|---|---|---|---|---|---|---|---|---|---|",
             *rows,
             "",
+            *(["## 点菜未上片原因", *[f"- `{x['key']}`：{x['reason']}" for x in coverage.get("uncovered", [])], ""] if coverage.get("uncovered") else []),
             *(["## 素材缺口提示（不阻断渲染）", *[f"- {g}" for g in gaps], ""] if gaps else []),
             "## 处理日志",
             *([f"- {x}" for x in log] or ["- 无"]),

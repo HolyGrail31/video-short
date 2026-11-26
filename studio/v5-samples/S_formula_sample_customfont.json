@@ -1,0 +1,104 @@
+{
+  "shotKey": "product-card-progressive-assemble",
+  "durationInFrames": 235,
+  "nativeFrames": 172,
+  "theme": "porcelain",
+  "renderMode": "parameterized",
+  "tier": "S",
+  "profile": "customs",
+  "brand": {
+    "profile": "customs",
+    "name": "",
+    "short": "",
+    "decor": [
+      "报关单",
+      "提单",
+      "箱单",
+      "订舱",
+      "船期",
+      "清关"
+    ],
+    "decorLong": [
+      "出口报关单证清单"
+    ],
+    "pitch": {}
+  },
+  "anchorTitle": "重货计费",
+  "subtitle": "实重大于体积重按实重",
+  "kicker": "外贸实操 · 11.26",
+  "bullets": [
+    "2000除以1",
+    "实重2000",
+    "重货单价"
+  ],
+  "mediaUrls": [
+    "_v5_samples/maersk_box.jpg"
+  ],
+  "heroUrl": "_v5_samples/maersk_box.jpg",
+  "heroIndex": 0,
+  "heroTitle": "体积重计费",
+  "heroLabel": "算账公式",
+  "bayStartFrame": 62,
+  "formula": {
+    "title": "体积重计费",
+    "label": "算账公式",
+    "lines": [
+      {
+        "f": 76,
+        "text": "体积重 = 1方 × 167 = 167kg",
+        "result": false
+      },
+      {
+        "f": 110,
+        "text": "167kg > 实重80kg",
+        "result": false
+      },
+      {
+        "f": 140,
+        "text": "运费 = 25 × 167 = 4175元",
+        "result": false
+      },
+      {
+        "f": 176,
+        "text": "总价 = 4175 + 450 = 4625元",
+        "result": true
+      }
+    ],
+    "fontUrl": "fonts/formula.ttf"
+  },
+  "motion": {
+    "livingStill": {
+      "enabled": true,
+      "pushTo": 1.035,
+      "perspective": 1400,
+      "rotY": [
+        -1.8,
+        1.8
+      ],
+      "rotX": [
+        0.8,
+        -0.5
+      ],
+      "fullDriftFrames": 150,
+      "sheenStrength": 0.14,
+      "sheenFrames": 54,
+      "sheenEvery": 180,
+      "sheenMax": 2,
+      "pattern": "yaw",
+      "dir": 1,
+      "travel": 14
+    },
+    "bridge": {
+      "enabled": true,
+      "frames": 6,
+      "scale": 1.03,
+      "shift": 6,
+      "blur": 2.5,
+      "in": false,
+      "out": false,
+      "handoff": true,
+      "entryStyle": "rise"
+    }
+  },
+  "clipIndex": 21
+}

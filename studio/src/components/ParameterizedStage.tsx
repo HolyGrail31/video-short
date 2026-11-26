@@ -5,6 +5,7 @@ import { ShotPropsProvider, ShotcraftClipProps, resolveLook } from './ShotPropsC
 import { ReadingBay, resolveMediaSrc } from './ReadingBay';
 import { SemanticOverlay } from './SemanticOverlay';
 import { RollCallBay } from './RollCallBay';
+import { FormulaBoard } from './FormulaBoard';
 import { setBrandRuntime } from '../_fixtures/Brand';
 
 export type { ShotcraftClipProps };
@@ -42,14 +43,38 @@ export const ParameterizedStage: React.FC<ShotcraftClipProps> = (props) => {
   );
 
   const motion = resolveMotion(props.motion);
-  const dir: 1 | -1 = (props.clipIndex ?? 0) % 2 === 0 ? 1 : -1;
+  const stageLook = resolveLook(props.theme);
+  // V5.4：后拉（pull）衔接缩小时露出的底色 = 当期主题最深底色（8 套主题自适应）
+  const bridgeCfg = { ...motion.bridge, backdrop: motion.bridge.backdrop || stageLook.bg[2] };
+  const ldir = motion.livingStill.dir;
+  const dir: 1 | -1 = ldir === 1 || ldir === -1 ? ldir : (props.clipIndex ?? 0) % 2 === 0 ? 1 : -1;
   const media = (props.mediaUrls || []).filter(Boolean);
   const beats = (props.beats || []).filter((b) => b && b.text);
   let body: React.ReactNode = shot;
 
   const heroSrc = props.heroUrl || media[Math.min(Math.max(0, props.heroIndex ?? 0), Math.max(0, media.length - 1))];
   const rollcall = (props.rollcall || []).filter((c) => c && c.images && c.images.length);
-  if (props.tier === 'S' && rollcall.length > 0 && typeof props.bayStartFrame === 'number') {
+  const formulaLines = (props.formula?.lines || []).filter((l) => l && l.text);
+  if (props.tier === 'S' && formulaLines.length > 0 && typeof props.bayStartFrame === 'number') {
+    // V5.5 公式推演板：一行一行按口播手写推演；有主图时作为板内暗化背景
+    const look = resolveLook(props.theme);
+    body = (
+      <FormulaBoard
+        look={look}
+        start={props.bayStartFrame}
+        title={props.formula?.title || props.heroTitle}
+        label={props.formula?.label || props.heroLabel}
+        lines={formulaLines}
+        src={heroSrc ? resolveMediaSrc(heroSrc) : undefined}
+        fontUrl={props.formula?.fontUrl}
+        living={motion.livingStill}
+        dir={dir}
+        bridge={bridgeCfg}
+      >
+        {shot}
+      </FormulaBoard>
+    );
+  } else if (props.tier === 'S' && rollcall.length > 0 && typeof props.bayStartFrame === 'number') {
     // V5.2 逐个点名：多实体 / 成对图实体，按口播点名时刻逐张落座 + 累计清单
     const look = resolveLook(props.theme);
     body = (
@@ -61,6 +86,7 @@ export const ParameterizedStage: React.FC<ShotcraftClipProps> = (props) => {
         cards={rollcall}
         living={motion.livingStill}
         dir={dir}
+        bridge={bridgeCfg}
       >
         {shot}
       </RollCallBay>
@@ -77,6 +103,7 @@ export const ParameterizedStage: React.FC<ShotcraftClipProps> = (props) => {
         beats={beats}
         living={motion.livingStill}
         dir={dir}
+        bridge={bridgeCfg}
       >
         {shot}
       </ReadingBay>
@@ -93,7 +120,7 @@ export const ParameterizedStage: React.FC<ShotcraftClipProps> = (props) => {
 
   return (
     <ShotPropsProvider value={props}>
-      <MotionBridge cfg={motion.bridge}>{body}</MotionBridge>
+      <MotionBridge cfg={bridgeCfg}>{body}</MotionBridge>
     </ShotPropsProvider>
   );
 };

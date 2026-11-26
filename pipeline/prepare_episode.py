@@ -39,6 +39,13 @@ TRANSITION_KEYWORDS = (
     "再看", "接下来", "第二", "第三", "第四", "此外", "更关键的是", "但尾盘", "与此同时", "反观", "换句话说", "那么问题来了"
 )
 
+KEEP_SPACE = "\ue000"  # 拉丁记号间保留的空格占位（非空白字符，不会被 strip_display_punctuation 吃掉）
+
+
+def _is_ascii_token(ch: str) -> bool:
+    return ch.isascii() and (ch.isalnum() or ch in "-/.%+")
+
+
 PUNCT_SPLIT_RE = re.compile(r"[，。！？；：、,!\?;:\r\n]+")
 CLAUSE_CONJ_RE = re.compile(r"(但是|但|而且|同时|其中|比如|尤其是|直接|导致|结果|甚至|哪怕|只要|如果|因为|所以|比昨天)")
 
@@ -190,7 +197,9 @@ def build_srt_char_timeline(srt_entries: List[Dict[str, Any]]) -> Tuple[str, Lis
     times: List[Tuple[float, float, bool]] = []
 
     for idx, entry in enumerate(srt_entries):
-        raw_txt = entry["text"].strip()
+        # V5.5：剪映 / 部分 ASR 导出的 SRT 逐字带空格（"物 权 凭 证"）。空格不是发声字符，必须剔除，
+        # 否则与口播稿逐字对齐时整段错位，多行字幕被挤进 0.2s（1126 货代报关期 18 处重叠的根因）
+        raw_txt = "".join(entry["text"].split())
         if not raw_txt:
             continue
         st = float(entry["start"])
@@ -240,9 +249,15 @@ def build_clean_subtitles_from_script_and_srt(
 
     # 建立 source_text 中每个非空白字符到 srt_times 的时间映射
     src_pure_chars: List[str] = []
+    space_before: List[bool] = []
+    pending_space = False
     for ch in source_text:
-        if not ch.isspace():
-            src_pure_chars.append(ch)
+        if ch.isspace():
+            pending_space = True
+            continue
+        space_before.append(pending_space)
+        pending_space = False
+        src_pure_chars.append(ch)
     src_joined = "".join(src_pure_chars)
 
     if use_script and src_joined != srt_full:
@@ -255,6 +270,12 @@ def build_clean_subtitles_from_script_and_srt(
             elif tag in ("replace", "delete"):
                 t_start = srt_times[min(j1, len(srt_times) - 1)][0]
                 t_end = srt_times[min(max(j1, j2 - 1), len(srt_times) - 1)][1]
+                if tag == "delete" or j2 - j1 < max(1, (i2 - i1) // 3):
+                    # 口播稿有、SRT 识别漏掉（或严重压缩）的字：在前后两个可靠字之间按字数摊开，不挤成一点
+                    t_start = srt_times[j1 - 1][1] if j1 > 0 else t_start
+                    t_end = srt_times[j2][0] if j2 < len(srt_times) else t_end
+                    if t_end - t_start < 0.12 * (i2 - i1):
+                        t_end = t_start + 0.12 * (i2 - i1)
                 span = max(0.02, t_end - t_start)
                 count = max(1, i2 - i1)
                 for k in range(i2 - i1):
@@ -272,6 +293,9 @@ def build_clean_subtitles_from_script_and_srt(
     else:
         src_joined = srt_full
         char_times = srt_times
+        space_before = [False] * len(src_joined)
+    if len(space_before) != len(src_joined):
+        space_before = [False] * len(src_joined)
 
     # 按自然标点（，。！？；：、换行）把 src_joined 切成一个个语义完整的半句/整句（连同其字符起止下标）
     raw_clauses: List[Tuple[str, int, int, bool]] = []
@@ -288,6 +312,9 @@ def build_clean_subtitles_from_script_and_srt(
         else:
             if cur_start_idx < 0:
                 cur_start_idx = idx
+            # 只在两个拉丁 / 数字记号之间保留原稿空格（"CA PVG-LAX Q100"），中文之间不加
+            if cur_chars and space_before[idx] and _is_ascii_token(cur_chars[-1]) and _is_ascii_token(ch):
+                cur_chars.append(KEEP_SPACE)
             cur_chars.append(ch)
 
     if cur_chars and cur_start_idx >= 0:
@@ -318,12 +345,77 @@ def build_clean_subtitles_from_script_and_srt(
                 "start": round(cursor_sec, 3),
                 "end": part_end,
                 "duration": round(part_end - cursor_sec, 3),
-                "text": part,
+                "text": part.replace(KEEP_SPACE, " ").strip(),
                 "ends_sentence": bool(is_sent_end and is_last_part),
             })
             cursor_sec = part_end
 
-    return clean_subtitles
+    return repair_subtitle_timing(clean_subtitles, max_chars=max_chars_per_line)
+
+
+def repair_subtitle_timing(
+    subs: List[Dict[str, Any]],
+    max_chars: int = 16,
+    min_dur: float = 0.8,
+    max_cps: float = 7.5,
+    join_gap: float = 0.3,
+) -> List[Dict[str, Any]]:
+    """
+    V5.5 字幕上屏可读性修复（不动音频、不改总时长）：
+    1. 单调化：后一条不早于前一条结束（消除重叠，重叠会导致剪映里前一条被后一条立刻顶掉 = "没上屏"）；
+    2. 合并：过短（< min_dur）或过快（> max_cps 字/秒）的一条，与同一句内紧邻的下一条合并为一行（≤ max_chars 字）；
+    3. 延长：仍然过短的，向后方静音间隙借时长（不越过下一条起点）。
+    """
+    if not subs:
+        return subs
+    out: List[Dict[str, Any]] = []
+    for s in subs:
+        s = dict(s)
+        if out and float(s["start"]) < float(out[-1]["end"]):
+            s["start"] = float(out[-1]["end"])
+        if float(s["end"]) <= float(s["start"]):
+            s["end"] = float(s["start"]) + 0.22
+        out.append(s)
+
+    def too_fast(s: Dict[str, Any]) -> bool:
+        d = float(s["end"]) - float(s["start"])
+        n = len(s["text"].replace(" ", ""))
+        return d < min_dur or n / max(0.01, d) > max_cps
+
+    merged: List[Dict[str, Any]] = []
+    i = 0
+    while i < len(out):
+        cur = out[i]
+        while i + 1 < len(out):
+            nxt = out[i + 1]
+            joined_len = len(cur["text"].replace(" ", "")) + len(nxt["text"].replace(" ", ""))
+            if (
+                (too_fast(cur) or too_fast(nxt))
+                and not cur.get("ends_sentence")
+                and joined_len <= max_chars
+                and float(nxt["start"]) - float(cur["end"]) <= join_gap
+            ):
+                cur = {
+                    **cur,
+                    "end": nxt["end"],
+                    "text": f"{cur['text']} {nxt['text']}",
+                    "ends_sentence": nxt.get("ends_sentence", False),
+                }
+                i += 1
+            else:
+                break
+        merged.append(cur)
+        i += 1
+
+    for k, s in enumerate(merged):
+        nxt_start = float(merged[k + 1]["start"]) if k + 1 < len(merged) else float(s["end"]) + min_dur
+        if float(s["end"]) - float(s["start"]) < min_dur:
+            s["end"] = min(nxt_start, float(s["start"]) + min_dur)
+        s["start"] = round(float(s["start"]), 3)
+        s["end"] = round(max(float(s["end"]), float(s["start"]) + 0.2), 3)
+        s["duration"] = round(s["end"] - s["start"], 3)
+        s["index"] = k + 1
+    return merged
 
 
 def extract_anchor_and_bullets(clauses: List[str], seg_idx: int) -> Dict[str, Any]:
@@ -552,7 +644,33 @@ def scan_episode_assets(episode_dir: Path) -> Dict[str, Any]:
     }
 
 
-def prepare_episode(episode_dir: Path) -> Tuple[Dict[str, Any], Dict[str, Any]]:
+def _locked_segments(episode_dir: Path, total_duration: float, subs: List[Dict[str, Any]]) -> Optional[List[Dict[str, Any]]]:
+    """
+    V5.5 分段锁：本期已有 narrative.json / episode_plan.json（叙事稿按 seg_xx 写、分镜按旧分段渲染）时，
+    重跑预处理只更新字幕、不重新分段 —— 否则字幕修复会移动段落边界，叙事稿与分镜错位。
+    """
+    grid_path = episode_dir / "timeline_grid.json"
+    if not grid_path.is_file():
+        return None
+    if not ((episode_dir / "narrative.json").is_file() or (episode_dir / "episode_plan.json").is_file()):
+        return None
+    try:
+        old = json.loads(read_text_auto_encoding(grid_path))
+    except Exception:  # noqa: BLE001
+        return None
+    segs = old.get("segments") or []
+    if not segs or abs(float(old.get("total_duration", 0)) - float(total_duration)) > 0.5:
+        return None
+    out = []
+    for sg in segs:
+        sg = dict(sg)
+        st, ed = float(sg["start_sec"]), float(sg["end_sec"])
+        sg["subtitle_indices"] = [x["index"] for x in subs if st <= (float(x["start"]) + float(x["end"])) / 2 < ed]
+        out.append(sg)
+    return out
+
+
+def prepare_episode(episode_dir: Path, regroup: bool = False) -> Tuple[Dict[str, Any], Dict[str, Any]]:
     episode_dir = episode_dir.resolve()
     if not episode_dir.is_dir():
         raise FileNotFoundError(f"未找到当期工作目录: {episode_dir}")
@@ -597,7 +715,8 @@ def prepare_episode(episode_dir: Path) -> Tuple[Dict[str, Any], Dict[str, Any]]:
     srt_end_sec = float(clean_subtitles[-1]["end"]) if clean_subtitles else 15.0
     total_duration = round(max(srt_end_sec, audio_dur or 0.0), 3)
 
-    segments = group_subtitles_into_shot_segments(clean_subtitles, total_duration=total_duration)
+    locked = None if regroup else _locked_segments(episode_dir, total_duration, clean_subtitles)
+    segments = locked or group_subtitles_into_shot_segments(clean_subtitles, total_duration=total_duration)
     inventory = scan_episode_assets(episode_dir)
 
     grid_data = {
@@ -613,6 +732,7 @@ def prepare_episode(episode_dir: Path) -> Tuple[Dict[str, Any], Dict[str, Any]]:
         "subtitle_count": len(clean_subtitles),
         "segments": segments,
         "subtitles": clean_subtitles,
+        "segments_locked": bool(locked),
     }
 
     (episode_dir / "timeline_grid.json").write_text(
@@ -626,6 +746,7 @@ def prepare_episode(episode_dir: Path) -> Tuple[Dict[str, Any], Dict[str, Any]]:
         f"[prepare_episode] {episode_dir.name}: 总时长 {total_duration:.2f}s ({grid_data['total_frames']}f) · "
         f"聚合为 {len(segments)} 个语义镜头段 · 零标点完整单行字幕 {len(clean_subtitles)} 条 · "
         f"素材 {inventory['image_count']} 图 / {inventory['video_count']} 视频"
+        + ("（分段锁：沿用已有分段，仅更新字幕；需要重新分段请加 --regroup）" if locked else "")
     )
     return grid_data, inventory
 
@@ -633,8 +754,9 @@ def prepare_episode(episode_dir: Path) -> Tuple[Dict[str, Any], Dict[str, Any]]:
 def main() -> None:
     parser = argparse.ArgumentParser(description="解析 script.txt + .srt 与素材，生成零劈词无逗号字幕与语音节拍网格")
     parser.add_argument("--episode", required=True, help="当期工作目录路径，如 work/20261122_复盘")
+    parser.add_argument("--regroup", action="store_true", help="忽略分段锁，按字幕重新分段（会使已写的 narrative.json 段号失效）")
     args = parser.parse_args()
-    prepare_episode(Path(args.episode))
+    prepare_episode(Path(args.episode), regroup=args.regroup)
 
 
 if __name__ == "__main__":

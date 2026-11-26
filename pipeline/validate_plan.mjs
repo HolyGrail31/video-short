@@ -133,8 +133,17 @@ if (plan.semantic_pass_version) {
       } else if (tf - bay < MIN_READ) {
         errors.push(`${label}: S tier reading time ${(tf - bay)}f < ${MIN_READ}f (${(MIN_READ / 30).toFixed(1)}s) — 观众看不清`);
       }
-      if (!(c.props?.mediaUrls || []).length) {
+      const hasFormula = Array.isArray(c.props?.formula?.lines) && c.props.formula.lines.length > 0;
+      if (!(c.props?.mediaUrls || []).length && !c.props?.heroUrl && !hasFormula) {
         errors.push(`${label}: S tier without hero image (props.mediaUrls empty)`);
+      }
+      if (hasFormula) {
+        const fl = c.props.formula.lines;
+        const tf2 = Number(c.total_frames || c.props?.durationInFrames || 0);
+        fl.forEach((ln, k) => {
+          if (!ln.text || !Number.isFinite(Number(ln.f))) errors.push(`${label}: formula line ${k + 1} invalid`);
+          else if (Number(ln.f) >= tf2 - 8) errors.push(`${label}: formula line ${k + 1} starts at ${ln.f}f, too late to be written (clip ${tf2}f)`);
+        });
       }
       if (c.is_impact) {
         warnings.push(`${label}: S tier uses a peak impact shot (wasted under reading bay)`);
@@ -202,7 +211,7 @@ if (plan.semantic_pass_version && plan.semantic_pass_version !== "v5.0") {
       denseBad++;
       errors.push(`${label}: dense infographic placed into ${shot.asset === "icons" ? "icon" : "multi-decor"} slots of "${c.shot_key}"`);
     }
-    if (!decorLike && tier !== "S" && c.hero_density === "dense" && media.length && dens[media[0]] === "dense"
+    if (!decorLike && tier !== "S" && !WALL.has(tier) && c.hero_density === "dense" && media.length && dens[media[0]] === "dense"
         && !["hero-clear", "text-only"].includes(shot.image_readability)) {
       denseBad++;
       errors.push(`${label}: dense hero image in "${shot.image_readability}" shot "${c.shot_key}" (only hero-clear or S reading bay)`);
@@ -258,6 +267,23 @@ if (plan.entity_catalog) {
     }
   });
   console.log(`[validate_plan] V5.2 entity: miscast ${miscast} · missing ${missing} · off-sync ${offsync} (errors only for narrative-declared entities)`);
+}
+
+// ───── V5.4 点菜覆盖门禁（仅含 selection_coverage 的 plan） ─────
+if (plan.selection_coverage) {
+  const cov = plan.selection_coverage;
+  const used = new Set(clips.map((c) => c.shot_key));
+  const listed = new Set((cov.uncovered || []).map((x) => x.key));
+  for (const x of cov.uncovered || []) {
+    if (!x.reason) errors.push(`selection: picked shot "${x.key}" not used and no reason given`);
+    else warnings.push(`selection: picked shot "${x.key}" not used — ${x.reason}`);
+  }
+  if (Number(cov.covered) + listed.size !== Number(cov.picked)) {
+    errors.push(`selection: coverage bookkeeping mismatch (${cov.covered} + ${listed.size} != ${cov.picked})`);
+  }
+  for (const b of cov.borrowed || []) warnings.push(`selection: ${b.clip} borrowed non-picked shot "${b.key}"`);
+  const usedPicked = Object.keys(cov.uses || {}).filter((k) => used.has(k)).length;
+  console.log(`[validate_plan] V5.4 selection: picked ${cov.picked} · on screen ${cov.covered} · not used ${listed.size} · borrowed ${(cov.borrowed || []).length} · distinct used ${usedPicked}`);
 }
 
 if (peakCount > 4) {

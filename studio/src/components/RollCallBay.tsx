@@ -12,7 +12,7 @@ import React from 'react';
 import { AbsoluteFill, Img, useCurrentFrame, useVideoConfig } from 'remotion';
 import { EASE, Grain, mix, ramp, softShadow } from '../_fixtures/Polish';
 import { alpha, Look, Sheen } from '../_fixtures/Look';
-import { LivingStillCfg, MOTION_DEFAULTS, livingStill } from './ShotHoldShell';
+import { BridgeCfg, LivingStillCfg, MOTION_DEFAULTS, cardExit, handoffBg, handoffCard, livingStill } from './ShotHoldShell';
 import { CJK_STACK, resolveMediaSrc } from './ReadingBay';
 
 export interface RollCallCard {
@@ -71,13 +71,15 @@ export interface RollCallBayProps {
   living?: LivingStillCfg;
   /** 漂移方向基准（按段落序号交替；卡片之间再交替） */
   dir?: 1 | -1;
+  /** V5.4 段尾顺势出场（outStyle / cardExit） */
+  bridge?: BridgeCfg;
   children: React.ReactNode;
 }
 
 // V5.3：第一张卡登场前最多只留这么多帧给"焦点转移"，其余时间让底层动效继续表演（避免空舞台）
 const LEAD_IN = 14;
 
-export const RollCallBay: React.FC<RollCallBayProps> = ({ look, start, title, label, cards, living, dir = 1, children }) => {
+export const RollCallBay: React.FC<RollCallBayProps> = ({ look, start, title, label, cards, living, dir = 1, bridge, children }) => {
   const frame = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
   const lcfg = living || MOTION_DEFAULTS.livingStill;
@@ -86,6 +88,11 @@ export const RollCallBay: React.FC<RollCallBayProps> = ({ look, start, title, la
   const s = Math.max(0, Math.min(Math.max(Math.round(start), firstF - LEAD_IN), durationInFrames - 1));
   const active = frame >= s;
   const list = valid.map((c) => ({ ...c, f: Math.max(s, Math.round(c.f)) }));
+  // V5.4 段尾顺势出场：在台大卡按下一镜入场方向离场，清单栏同步淡出
+  const bcfg = bridge || MOTION_DEFAULTS.bridge;
+  const ex = cardExit(frame, durationInFrames, bcfg);
+  // V5.5 正推接力：第一张卡带着底层动效自己的运动方向飞入（后续卡沿用逐张落座）
+  const hstyle = bcfg.handoff === false ? undefined : bcfg.entryStyle;
 
   const pull = ramp(frame, s, 16, EASE.smooth);
   const headIn = ramp(frame, s + 4, 18, EASE.snappy);
@@ -93,7 +100,7 @@ export const RollCallBay: React.FC<RollCallBayProps> = ({ look, start, title, la
   const bgStyle: React.CSSProperties = active
     ? {
         filter: `blur(${(pull * 16).toFixed(2)}px) saturate(${mix(1, 0.8, pull).toFixed(3)}) brightness(${mix(1, dim, pull).toFixed(3)})`,
-        transform: `scale(${mix(1, 1.06, pull).toFixed(4)})`,
+        transform: hstyle ? handoffBg(hstyle, pull, dir) : `scale(${mix(1, 1.06, pull).toFixed(4)})`,
         transformOrigin: '50% 50%',
       }
     : {};
@@ -175,14 +182,21 @@ export const RollCallBay: React.FC<RollCallBayProps> = ({ look, start, title, la
             const dockRect: Rect = { x: DOCK_X, y: DOCK_Y + Math.max(0, slot) * (DOCK_H + DOCK_GAP), w: DOCK_W, h: DOCK_H };
             const dockOut = slot < 0 && dock > 0.5 ? 1 : 0;
             const r = lerpRect(STAGE, dockRect, dock);
-            const ty = mix(56, 0, enter) * (1 - dock);
+            // 第一张卡：正推接力姿态；其余卡：原逐张落座（上浮 56px）
+            const hc = i === 0 && hstyle ? handoffCard(hstyle, enter, dir) : null;
+            const ty = (hc ? hc.ty : mix(56, 0, enter)) * (1 - dock);
             // V5.3 活静帧：在台期 [落定, 下一张登场) 线性微推 + 低频 3D 漂移；归位清单时平滑回到正姿态
-            const cdir = (i % 2 === 0 ? dir : -dir) as 1 | -1;
+            // 最后一张卡的漂移方向 = 段尾出场方向（顺势），之前的卡交替
+            const cdir = ((list.length - 1 - i) % 2 === 0 ? dir : -dir) as 1 | -1;
             const pose = livingStill(frame, c.f + 20, next ? next.f : durationInFrames, lcfg, cdir);
-            const tilt = mix(8, pose.rx, enter) * (1 - dock);
-            const yaw = pose.ry * enter * (1 - dock);
-            const sc = mix(0.92, 1, enter);
+            const tilt = mix(hc ? hc.rx0 : 8, pose.rx, enter) * (1 - dock);
+            const live = !next; // 在台大卡（最后一张）才吃段尾出场
+            const yaw = (pose.ry * enter + (hc ? hc.ry : 0)) * (1 - dock) + (live ? ex.ry : 0);
+            const sc = (hc ? hc.s : mix(0.92, 1, enter)) * (live ? ex.s : 1);
             const breathe = mix(pose.scale, 1, dock);
+            const drift = 1 - dock;
+            const exTx = (pose.tx * enter + (hc ? hc.tx : 0)) * drift + (live ? ex.tx : 0);
+            const exTy = (pose.ty * enter) * drift + (live ? ex.ty : 0);
             const big = 1 - dock;
             const radius = mix(26, 16, dock);
             const pair = c.images.slice(0, 2);
@@ -197,7 +211,7 @@ export const RollCallBay: React.FC<RollCallBayProps> = ({ look, start, title, la
                   width: r.w,
                   height: r.h,
                   perspective: lcfg.enabled ? lcfg.perspective : 1800,
-                  opacity: fadeIn * (1 - dockOut),
+                  opacity: fadeIn * (1 - dockOut) * (live ? ex.opacity : 1),
                 }}
               >
                 <div
@@ -209,7 +223,16 @@ export const RollCallBay: React.FC<RollCallBayProps> = ({ look, start, title, la
                     background: look.surface,
                     border: `1px solid ${dock > 0.5 ? look.line : alpha(look.accent, 0.35 + 0.4 * hot)}`,
                     boxShadow: `${softShadow(mix(56, 14, dock), { color: look.shadow, strength: 1.2 })}, 0 0 0 ${(4 * hot).toFixed(2)}px ${alpha(look.accent, 0.28 * hot)}`,
-                    transform: `translateY(${ty.toFixed(2)}px) rotateX(${tilt.toFixed(3)}deg) rotateY(${yaw.toFixed(3)}deg) scale(${(sc * breathe).toFixed(4)})`,
+                    filter:
+                      [
+                        hc && hc.blur > 0.05 ? `blur(${hc.blur.toFixed(2)}px)` : '',
+                        (live ? ex.bright : 1) * (hc ? hc.bright : 1) > 1.001
+                          ? `brightness(${((live ? ex.bright : 1) * (hc ? hc.bright : 1)).toFixed(3)})`
+                          : '',
+                      ]
+                        .filter(Boolean)
+                        .join(' ') || undefined,
+                    transform: `translate(${exTx.toFixed(2)}px, ${(ty + exTy).toFixed(2)}px) rotateX(${tilt.toFixed(3)}deg) rotateY(${yaw.toFixed(3)}deg) scale(${(sc * breathe).toFixed(4)})`,
                     transformOrigin: '50% 60%',
                     overflow: 'hidden',
                   }}

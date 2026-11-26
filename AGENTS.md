@@ -107,3 +107,14 @@
 - 阅读舱 / 逐个点名卡落定后"活静帧"：线性微推 1→1.035、perspective 1400、rotateY −1.8°→+1.8°、rotateX +0.8°→−0.5° 单调漂移 + Look.Sheen 极淡扫光；角速度封顶，手机端锐利。
 - `MotionBridge`（ShotHoldShell.tsx）：非首段前 6 帧收焦入场、非尾段后 6 帧微推收尾，剪点两侧同向上移；不改任何时长，剪映主轨照旧硬拼。
 - 开关：`profiles/semantic_tiers.json → motion.living_still.enabled / motion.bridge.enabled`。
+
+### V5.4 补丁（2026-11-26）：点菜覆盖 + 随镜衔接
+- **点菜保证上片**：有 `selection*.json` 时，semantic_pass 用全局指派保证每款合规点菜至少出现一次（不按顺序），补位只在点菜池内；上不了片的写明原因。开关 `semantic_tiers.json → selection.guarantee`。
+- **S 级装饰墙纸**：`density.decor_under_bay=true`，S 级段可用照片墙 / 瀑布墙 / 轮播等当登场背景（主图由阅读舱保证可读）。
+- **随镜衔接**：`profiles/shot_motion.json` 标注 49 款入场方向；段尾按下一镜方向出场、段首按本镜方向接住，S 级卡片顺势离场，活静帧形态顺势对齐。开关 `motion.adaptive` / `motion.card_exit_frames`。
+
+### V5.5 补丁（2026-11-26 夜）：字幕对齐修复 / 正推接力 / 公式推演板
+- **字幕**：`prepare_episode.py` 剔除逐字带空格 SRT 的空格后再与口播稿对齐（此前整段错位，多行字幕挤进 0.2s）；漏识别字按前后可靠时刻摊开；上屏前单调化 + 过短过快行合并 / 延长；拉丁记号之间保留空格（CA PVG-LAX）。
+- **分段锁**：已有 narrative.json / episode_plan.json 的期数重跑预处理时沿用原分段、只更新字幕；需要重新分段加 `--regroup`。
+- **正推接力**：S 级接管帧对齐重点被说出的时刻并吸附到镜头自己的揭示帧，卡片 / 公式板沿底层动效自己的运动方向飞入（`motion.handoff`）。
+- **公式推演板**（`studio/src/components/FormulaBoard.tsx`）：叙事稿 `formula` 或自动提取；深色板 + 粉笔白，逐行按口播手写，运算符强调色，结果行手绘下划线（`semantic_tiers.json → formula`）。

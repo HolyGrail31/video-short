@@ -1,5 +1,5 @@
 {
-  "version": "v5.3",
+  "version": "v5.5",
   "_doc": "V5 语义分级规则（pipeline/semantic_pass.py 读取）。S=必须看清 A=重要论点 B=叙述过渡 C=氛围。改关键词即可调优，无需改代码。",
   "timing": {
     "fps": 30,
@@ -328,7 +328,9 @@
     },
     "decor_wallpaper_tiers": [
       "C"
-    ]
+    ],
+    "decor_under_bay": true,
+    "_decor_under_bay_doc": "V5.4：S 级段由阅读舱 / 逐个点名卡保证主图可读，装饰 / 图标类动效（照片墙、瀑布墙、轮播…）可在 S 级登场 1~2s 当背景墙纸；false = 回到 V5.3 严格模式"
   },
   "brand_unsafe_shots": [],
   "_brand_unsafe_doc": "仍含未清理的外部品牌文案的动效 key，列入后排片永不选用（当前已知外部品牌残留均已清理，列表为空）",
@@ -399,7 +401,7 @@
     "_alias_stop_doc": "短别名的误命中词：命中位置落在这些词内部时不算提及（如 太平船务 的别名「太平」不匹配「跨太平洋」）"
   },
   "motion": {
-    "_doc": "V5.3 动感与衔接（只作用于公共外壳组件）。living_still：S 级阅读舱 / 逐个点名卡落定后的活静帧；bridge：每段首尾顺势衔接（首段无入场、尾段无收尾，帧数与 SRT 网格不变）。任一 enabled=false 即关闭",
+    "_doc": "V5.3 动感与衔接（只作用于公共外壳组件）。living_still：S 级阅读舱 / 逐个点名卡落定后的活静帧；bridge：每段首尾顺势衔接（首段无入场、尾段无收尾，帧数与 SRT 网格不变）。任一 enabled=false 即关闭。V5.4：adaptive=true 时段尾按下一镜入场方向（profiles/shot_motion.json）顺势出场、活静帧形态对齐该方向；card_exit_frames = S 级卡片顺势离场帧数（0 关闭，不占用最低阅读时长）；adaptive=false 回到 V5.3 统一轻推",
     "living_still": {
       "enabled": true,
       "push_to": 1.035,
@@ -416,7 +418,8 @@
       "sheen_strength": 0.14,
       "sheen_frames": 54,
       "sheen_every": 180,
-      "sheen_max": 2
+      "sheen_max": 2,
+      "travel": 14
     },
     "bridge": {
       "enabled": true,
@@ -424,6 +427,38 @@
       "scale": 1.03,
       "shift": 6,
       "blur": 2.5
+    },
+    "adaptive": true,
+    "card_exit_frames": 12,
+    "handoff": {
+      "_doc": "V5.5 正推接力：S 级阅读舱 / 点名卡 / 公式板的接管帧只会比 V5.4 更晚（让底层动效多走一段），对齐重点被说出的时刻，并吸附到镜头自己的揭示帧（director-index.reveal_frames，优先其后 ≤snap_ahead 帧，其次其前 ≤snap_back 帧）；卡片沿底层动效自己的运动方向飞入。enabled=false 回到 V5.4",
+      "enabled": true,
+      "max_frames": 75,
+      "min_read_share": 0.55,
+      "lead_frames": 10,
+      "snap_back": 12,
+      "snap_ahead": 8
     }
+  },
+  "selection": {
+    "_doc": "V5.4 点菜覆盖：guarantee=true 时每款合规点菜至少上片一次（全局最优指派，不按点菜顺序）；补位只在点菜池内（最少使用优先），池内无合规动效才池外借用并在报告列出",
+    "guarantee": true,
+    "cooldown_clips": 4,
+    "max_uses": 2,
+    "peak_max": 3,
+    "peak_gap_sec": 25.0
+  },
+  "formula": {
+    "_doc": "V5.5 公式推演板：叙事稿 units[].formula 优先（权威）；auto=true 时对 auto_profiles 题材、auto_tiers 级别的段落从口播自动提取'乘以/除以/加上/等于/大于'推演行。有推演行的段落升为 S，用深色推演板按口播一行一行手写",
+    "auto": true,
+    "auto_profiles": [
+      "customs",
+      "quant"
+    ],
+    "auto_tiers": [
+      "S",
+      "A"
+    ],
+    "max_lines": 5
   }
 }
