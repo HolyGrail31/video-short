@@ -1,0 +1,14 @@
+{
+  "role": "data",
+  "category": "data",
+  "asset": "mixed",
+  "energy": "高",
+  "min_images": 1,
+  "max_images": 4,
+  "slot_contract": "hero+context",
+  "image_readability": "multi-decor",
+  "function": "evidence",
+  "reveal_frames": [38, 126, 162, 192],
+  "hint": "可替换 1~4 张斜向卡片墙展示图与 1 组双色主副标题及 3 组核心指标文案，保留斜向多卡展开、推进转场、纵移聚焦与纵轴数字滚轮动作",
+  "use": "适合多产品/多维度成果总览后紧接 3 组核心数据跳动揭晓的总结、战报或硬核数据佐证口播段落"
+}

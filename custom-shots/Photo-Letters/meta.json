@@ -1,0 +1,14 @@
+{
+  "role": "opening",
+  "category": "opening",
+  "asset": "image-set",
+  "energy": "中高",
+  "min_images": 1,
+  "max_images": 9,
+  "slot_contract": "hero+context",
+  "image_readability": "hero-clear",
+  "function": "setup",
+  "reveal_frames": [27, 86, 134, 204],
+  "hint": "替换 1~9 张图片（第 1 张为主证据图，第 2~9 张为字母拼图墙）及主标题/副标题/指标文案，保留 8 宫格渐显→照片镂空字母变形→取景框锁定推近全屏→退回画框落版核心动作",
+  "use": "适用于开篇定调、章节引入或主题案例总览口播，先以多图阵列建立信息密度，再经文字化变形聚焦至核心证据大图并落版点题"
+}

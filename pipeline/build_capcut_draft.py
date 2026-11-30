@@ -191,6 +191,30 @@ def stage_episode_media_to_studio(
                 staged.append(f"_episode_media/{ep_slug}/{safe_c}")
         card["images"] = staged
 
+    # V8.3（2026-11-30 补漏）：A 级实体轻量展示（entityChips[].images）同样引用 clips/ 下的原始文件，
+    # 需暂存至 studio/public/_episode_media/<ep_slug>/ 防止 Remotion staticFile() 404。
+    # 这是本字段新增时遗漏的一步，与 rollcall 卡片图走的是完全同一套转存逻辑。
+    for chip in updated.get("entityChips") or []:
+        if not isinstance(chip, dict):
+            continue
+        staged_e = []
+        for rel_e in chip.get("images") or []:
+            if not isinstance(rel_e, str) or not rel_e:
+                continue
+            if rel_e.startswith(("http://", "https://", "data:", "_episode_media/")):
+                staged_e.append(rel_e)
+                continue
+            cand_e = Path(rel_e) if Path(rel_e).is_absolute() else (episode_dir / rel_e)
+            if cand_e.is_file():
+                pub_dir.mkdir(parents=True, exist_ok=True)
+                h8e = hashlib.md5(str(cand_e.resolve()).encode("utf-8")).hexdigest()[:8]
+                safe_e = f"img_{h8e}{cand_e.suffix.lower()}"
+                dst_e = pub_dir / safe_e
+                if not dst_e.is_file() or dst_e.stat().st_size != cand_e.stat().st_size:
+                    shutil.copy2(cand_e, dst_e)
+                staged_e.append(f"_episode_media/{ep_slug}/{safe_e}")
+        chip["images"] = staged_e
+
     raw_vid = updated.get("videoUrl") or ""
     if isinstance(raw_vid, str) and raw_vid and not raw_vid.startswith(("http://", "https://", "_episode_media/")):
         cand_v = Path(raw_vid) if Path(raw_vid).is_absolute() else (episode_dir / raw_vid)
@@ -202,6 +226,50 @@ def stage_episode_media_to_studio(
             if not dst_v.is_file() or dst_v.stat().st_size != cand_v.stat().st_size:
                 shutil.copy2(cand_v, dst_v)
             updated["videoUrl"] = f"_episode_media/{ep_slug}/{safe_vname}"
+
+    # V7（2026-11-29 补漏）：下一棒预告（nextGhost）kind=image 时同样引用 clips/ 下的原始文件，
+    # 之前遗漏了暂存这一步，导致 Remotion staticFile() 在 studio/public/ 下找不到该文件、404。
+    # 这是本轮新增字段漏接的真实 bug，不是环境或网络问题。
+    ghost = updated.get("nextGhost")
+    if isinstance(ghost, dict) and ghost.get("kind") == "image":
+        raw_g = ghost.get("src") or ""
+        if isinstance(raw_g, str) and raw_g and not raw_g.startswith(("http://", "https://", "data:", "_episode_media/")):
+            cand_g = Path(raw_g) if Path(raw_g).is_absolute() else (episode_dir / raw_g)
+            if cand_g.is_file():
+                pub_dir.mkdir(parents=True, exist_ok=True)
+                h8g = hashlib.md5(str(cand_g.resolve()).encode("utf-8")).hexdigest()[:8]
+                safe_g = f"img_{h8g}{cand_g.suffix.lower()}"
+                dst_g = pub_dir / safe_g
+                if not dst_g.is_file() or dst_g.stat().st_size != cand_g.stat().st_size:
+                    shutil.copy2(cand_g, dst_g)
+                ghost["src"] = f"_episode_media/{ep_slug}/{safe_g}"
+            else:
+                updated.pop("nextGhost", None)
+
+    # V8.2（2026-11-30 补漏）：关系网（flows.nodes[].images）同样引用 clips/ 下的原始文件，
+    # 需暂存至 studio/public/_episode_media/<ep_slug>/ 防止 Remotion staticFile() 404。
+    flows = updated.get("flows")
+    if isinstance(flows, dict):
+        for node in flows.get("nodes") or []:
+            if not isinstance(node, dict):
+                continue
+            staged_f = []
+            for rel_f in node.get("images") or []:
+                if not isinstance(rel_f, str) or not rel_f:
+                    continue
+                if rel_f.startswith(("http://", "https://", "data:", "_episode_media/")):
+                    staged_f.append(rel_f)
+                    continue
+                cand_f = Path(rel_f) if Path(rel_f).is_absolute() else (episode_dir / rel_f)
+                if cand_f.is_file():
+                    pub_dir.mkdir(parents=True, exist_ok=True)
+                    h8f = hashlib.md5(str(cand_f.resolve()).encode("utf-8")).hexdigest()[:8]
+                    safe_f = f"img_{h8f}{cand_f.suffix.lower()}"
+                    dst_f = pub_dir / safe_f
+                    if not dst_f.is_file() or dst_f.stat().st_size != cand_f.stat().st_size:
+                        shutil.copy2(cand_f, dst_f)
+                    staged_f.append(f"_episode_media/{ep_slug}/{safe_f}")
+            node["images"] = staged_f
 
     return updated
 

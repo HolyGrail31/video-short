@@ -1,0 +1,14 @@
+{
+  "role": "ui",
+  "category": "interaction",
+  "asset": "image-set",
+  "energy": "中高",
+  "min_images": 1,
+  "max_images": 5,
+  "slot_contract": "hero+context",
+  "image_readability": "side-card",
+  "function": "evidence",
+  "reveal_frames": [40, 128, 160, 198],
+  "hint": "替换 5 张图片（1 张主图位于右侧生成结果框，4 张辅图位于选图网格与左侧参考列）及主标题、参考标签与指标胶囊文案，保留光标点选、聚叠发牌、贝塞尔连线与横扫揭晓核心动效",
+  "use": "适用于展示『多素材/多依据汇总推导最终结论』『AI工作流或方案合成』『从备选池筛选关键要素并生成成果』等口播段落"
+}

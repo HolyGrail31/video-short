@@ -1,0 +1,14 @@
+{
+  "role": "entrance",
+  "category": "ui-entrance",
+  "asset": "image-set",
+  "energy": "中高",
+  "min_images": 3,
+  "max_images": 12,
+  "slot_contract": "equal-grid",
+  "image_readability": "multi-decor",
+  "function": "plan",
+  "reveal_frames": [54, 104, 158, 204],
+  "hint": "可替换 3~12 张图片素材与 3 个分类文件夹名称、开场主标题及结尾总结文案，保留散落入场、顶部聚拢与分批落入毛玻璃文件夹的归档动效",
+  "use": "适合多板块分类盘点、三大核心方向归档、多只个股或外贸单证分类整理的开场总览与结构梳理段落"
+}

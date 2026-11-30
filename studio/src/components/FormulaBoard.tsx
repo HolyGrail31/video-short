@@ -15,7 +15,7 @@ import { AbsoluteFill, Img, continueRender, delayRender, staticFile, useCurrentF
 import { EASE, Grain, mix, ramp, softShadow } from '../_fixtures/Polish';
 import { alpha, Look, Sheen } from '../_fixtures/Look';
 import { CJK_STACK } from './ReadingBay';
-import { BridgeCfg, LivingStillCfg, MOTION_DEFAULTS, cardExit, handoffBg, handoffCard, livingStill } from './ShotHoldShell';
+import { BridgeCfg, GhostCfg, GHOST_DEFAULT, LivingStillCfg, MOTION_DEFAULTS, cardExit, handoffBg, handoffCard, livingStill, pickupPose } from './ShotHoldShell';
 
 export interface FormulaLine {
   /** 相对本段起点的开始书写帧（semantic_pass 按口播时间计算） */
@@ -108,10 +108,13 @@ export interface FormulaBoardProps {
   living?: LivingStillCfg;
   dir?: 1 | -1;
   bridge?: BridgeCfg;
+  /** V8：本段是否正是上一段"幽灵预告"的对象——与 ReadingBay 完全同一套接口 */
+  pickup?: boolean;
+  ghostCfg?: GhostCfg;
   children: React.ReactNode;
 }
 
-export const FormulaBoard: React.FC<FormulaBoardProps> = ({ look, start, title, label, lines, src, fontUrl, living, dir = 1, bridge, children }) => {
+export const FormulaBoard: React.FC<FormulaBoardProps> = ({ look, start, title, label, lines, src, fontUrl, living, dir = 1, bridge, pickup, ghostCfg, children }) => {
   useFormulaFonts(fontUrl);
   const frame = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
@@ -133,6 +136,13 @@ export const FormulaBoard: React.FC<FormulaBoardProps> = ({ look, start, title, 
   const ex = cardExit(frame, durationInFrames, bcfg);
   const hstyle = bcfg.handoff === false ? undefined : bcfg.entryStyle;
   const hc = handoffCard(hstyle, enter, dir);
+  // V8：本段若正是上一段"幽灵预告"的对象，入场起点改为固定角落矩形——与 ReadingBay 完全同一套
+  // pickupPose() 机制，落点换成本组件自己的推演板矩形
+  const gcfg: GhostCfg = { ...GHOST_DEFAULT, ...(ghostCfg || {}) };
+  const pickupActive = Boolean(pickup) && gcfg.enabled;
+  const pp = pickupActive
+    ? pickupPose(enter, { x: gcfg.x, y: gcfg.y, w: gcfg.w, h: gcfg.h }, { x: BOARD_LEFT, y: BOARD_TOP, w: BOARD_W, h: BOARD_H }, { ax: 0.5, ay: 0.6 })
+    : null;
 
   const dim = look.dark ? 0.46 : 0.66;
   const bgStyle: React.CSSProperties = active
@@ -149,11 +159,11 @@ export const FormulaBoard: React.FC<FormulaBoardProps> = ({ look, start, title, 
   const chalk = '#F6F3EA';
   const acc = look.accent;
 
-  const sc = hc.s * pose.scale * ex.s;
-  const tx = hc.tx + pose.tx * enter + ex.tx;
-  const ty = hc.ty + pose.ty * enter + ex.ty;
-  const rx = mix(hc.rx0, pose.rx, enter);
-  const ry = hc.ry + pose.ry * enter + ex.ry;
+  const sc = (pp ? pp.s : hc.s) * pose.scale * ex.s;
+  const tx = (pp ? pp.tx : hc.tx) + pose.tx * enter + ex.tx;
+  const ty = (pp ? pp.ty : hc.ty) + pose.ty * enter + ex.ty;
+  const rx = mix(pp ? 0 : hc.rx0, pose.rx, enter);
+  const ry = (pp ? 0 : hc.ry) + pose.ry * enter + ex.ry;
   const bright = hc.bright * ex.bright;
 
   // 字号：最宽的一行占满可用板宽（上限 96px、下限 44px）；行高随行数自适应

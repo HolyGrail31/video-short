@@ -1,0 +1,14 @@
+{
+  "role": "camera",
+  "category": "camera",
+  "asset": "image-set",
+  "energy": "中高",
+  "min_images": 1,
+  "max_images": 4,
+  "slot_contract": "hero+context",
+  "image_readability": "multi-decor",
+  "function": "setup",
+  "reveal_frames": [48, 86, 172, 204],
+  "hint": "替换 4 张核心节点图（槽位 0–3 依次为路径第 1–4 站）与首尾大标题及 4 条节点短注，保留 6×3 网格中心扩散、镜头俯冲缩放与虚线信标正弦巡航骨骼。",
+  "use": "适用于多阶段历程回顾、案例巡展、产品多场景串联、章节开篇引入或将 4 个关键节点收束为一句核心结论的叙事段落。"
+}

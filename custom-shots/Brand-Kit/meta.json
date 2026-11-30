@@ -1,0 +1,14 @@
+{
+  "role": "ui",
+  "category": "interaction",
+  "asset": "mixed",
+  "energy": "中高",
+  "min_images": 1,
+  "max_images": 4,
+  "slot_contract": "hero+context",
+  "image_readability": "multi-decor",
+  "function": "setup",
+  "reveal_frames": [14, 60, 136, 192],
+  "hint": "替换 1~4 张主题图（主图 1 张 + 场景卡 3 张）及核心标题/指标文案，保留封面逐字扫色消散、三卡错峰升起、环形刻度读数爬升与三联品牌扇形展开动效",
+  "use": "适用于品牌/产品体系全景介绍、从多场景案例切入核心数据指标再收束至统一视觉规范的开场或承上启下段落"
+}

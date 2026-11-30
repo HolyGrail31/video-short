@@ -414,3 +414,63 @@ export const handoffBg = (style: BridgeStyle | undefined, p: number, dir: number
   sc = Math.max(sc, coverScale(tx, ty, rot, blurPx * 0.25));
   return `translate(${tx.toFixed(2)}px, ${ty.toFixed(2)}px) rotate(${rot.toFixed(3)}deg) scale(${sc.toFixed(4)})`;
 };
+
+// ═════════════════════════ V7 全片接力（Next-Up Ghost / Pickup，默认关闭） ═════════════════════════
+// 设计见 docs/V7_全片接力_设计方案.md。下一段的主视觉（图或短标题）在本段结尾提前以小/虚/斜的「幽灵预告」
+// 出现在屏幕固定角落（避开左下字幕安全区 y>880 与右上台标），下一段开场时若自己正是被预告的那个内容，
+// 入场起点锚定到这个固定角落矩形，而不是屏幕外/居中——即 pickupPose()。方向性 handoffCard() 不变、不冲突，
+// 这是另一种"起点"，两者不会同时作用于同一张卡（由调用方决定用哪个）。
+export interface GhostCfg {
+  enabled: boolean;
+  /** 本段结束前多少帧开始淡入预告 */
+  leadFrames: number;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  blur: number;
+  opacity: number;
+  /** 固定倾角（deg），非随机 */
+  tilt: number;
+}
+
+export const GHOST_DEFAULT: GhostCfg = {
+  enabled: false,
+  leadFrames: 36,
+  x: 1668,
+  y: 690,
+  w: 220,
+  h: 130,
+  blur: 7,
+  opacity: 0.55,
+  tilt: -4,
+};
+
+export interface GhostRect {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+/**
+ * 接棒姿态：enter∈[0,1] 时，返回让目标矩形（target）在屏幕上从 ghost 矩形平滑放大归位到 target 矩形
+ * 所需的 translate + scale（叠加在目标矩形自身 transformOrigin 为 anchor 的变换上）。
+ * s0 用 w/h 两个方向里更小的比例，保持长宽比不走形，溢出部分由调用方 overflow:hidden 裁掉。
+ */
+export const pickupPose = (
+  enter: number,
+  ghost: GhostRect,
+  target: GhostRect,
+  anchor: { ax: number; ay: number } = { ax: 0.5, ay: 0.5 }
+): { tx: number; ty: number; s: number } => {
+  const originX = target.x + target.w * anchor.ax;
+  const originY = target.y + target.h * anchor.ay;
+  const ghostCx = ghost.x + ghost.w / 2;
+  const ghostCy = ghost.y + ghost.h / 2;
+  const s0 = Math.min(ghost.w / target.w, ghost.h / target.h);
+  const tx0 = ghostCx - originX;
+  const ty0 = ghostCy - originY;
+  const t = Math.max(0, Math.min(1, enter));
+  return { tx: mix(tx0, 0, t), ty: mix(ty0, 0, t), s: mix(s0, 1, t) };
+};

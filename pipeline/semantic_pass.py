@@ -865,6 +865,7 @@ def run_semantic_pass(
                 pu, cu = p.get("_unit") or {}, c.get("_unit") or {}
                 pu["focus"] = list(dict.fromkeys((pu.get("focus") or []) + (cu.get("focus") or [])))
                 pu["entities"] = (pu.get("entities") or []) + (cu.get("entities") or [])
+                pu["flows"] = (pu.get("flows") or []) + (cu.get("flows") or [])
                 p["_unit"] = pu
                 p["_media_all"] = list(dict.fromkeys(p["_media_all"] + c["_media_all"]))
                 if c.get("_formula"):
@@ -1067,6 +1068,21 @@ def run_semantic_pass(
     img2ent = {im: n for n, v in cat.items() for im in v.get("images", [])}
     sync_tol = int(ecfg.get("card_sync_tol_frames", 30))
     card_gap = int(ecfg.get("rollcall_min_gap_frames", 14))
+    # V8.1/V8.2：关键语义呈现方式轮换（默认关闭，开关 motion.rollcall_variants.enabled）。
+    # 用"最久未被使用"（LRU）策略代替单纯 FIFO 队列——每次从当前这一段"数据上够资格"的候选里，
+    # 挑最久没被选中过的那个；没有资格的（如 network 需要本段声明了 flows 关系且校验通过）
+    # 不会被硬塞进来凑数，也不会打乱其余几种之间"轮完一圈才重复"的节奏。纯 Python 字典操作，0 token。
+    # 2026-11-30 真 bug 修复：rollcall_variants 在 semantic_tiers.json 里是跟 motion/formula 平级的
+    # 顶层字段（与 fcfg = rules.get("formula") 同一种读法），不在 motion 字典里面——写成
+    # (rules.get("motion") or {}).get("rollcall_variants") 永远读不到，导致用户本机 dry-run 实测
+    # 真实显示"未开启"，即便 json 里已经手动确认是 true。用 1122 集装箱真实 dry-run 输出核实到的。
+    bv_cfg = rules.get("rollcall_variants") or {}
+    # 2026-11-30：JSON 缺省 fallback 同步成与 semantic_tiers.json 当前 order 一致（只剩 rollcall/spotlight）——
+    # walkthrough/network 被用户要求砍掉，这个 fallback 只在 JSON 意外缺失 order 键时才会用到，正常不会触发
+    bv_order: List[str] = list(bv_cfg.get("order", ["rollcall", "spotlight"]))
+    bv_enabled = bool(bv_cfg.get("enabled"))
+    bv_last_used: Dict[str, int] = {v: -(10 ** 9) for v in bv_order}
+    counters["bay_variant"] = {}
     for i, c in enumerate(clips):
         c["clip_id"] = f"clip_{i + 1:02d}"
         c["order"] = i + 1
@@ -1076,7 +1092,7 @@ def run_semantic_pass(
         props["durationInFrames"] = int(c["total_frames"])
         props["nativeFrames"] = int(c["native_frames"])
         props["shotKey"] = k
-        for stale in ("bayStartFrame", "beats", "heroIndex", "heroTitle", "heroLabel", "heroUrl", "rollcall", "motion", "formula"):
+        for stale in ("bayStartFrame", "beats", "heroIndex", "heroTitle", "heroLabel", "heroUrl", "rollcall", "motion", "formula", "worldStage", "nextGhost", "cameFromGhost", "ghostCfg", "bayVariant", "flows", "entityChips"):
             props.pop(stale, None)
         tf = int(c["total_frames"])
         u = c.get("_unit") or {}
@@ -1186,6 +1202,60 @@ def run_semantic_pass(
                     lastf = f
                 props["rollcall"] = cards
                 counters["rollcall"] += 1
+                # V8.2：讲关系/讲资金流向——只有叙事稿在本段明确写了 flows 且 from/to 都能在本段
+                # 已绑定实体（ents_img，与点名卡同一份数据）里找到对应图时才生效；绝不凭空编造实体
+                # 关系，校验不过的边直接丢弃并记日志，不阻断渲染（与项目一贯"降级不阻断"的风格一致）
+                flow_decls = u.get("flows") or []
+                ent_by_norm: Dict[str, Dict[str, Any]] = {}
+                for e in ents_img:
+                    ent_by_norm[norm(e["display"])] = e
+                    ent_by_norm[norm(e["name"])] = e
+                flow_nodes: List[Dict[str, Any]] = []
+                flow_node_idx: Dict[str, int] = {}
+                flow_edges: List[Dict[str, Any]] = []
+                for fl in flow_decls:
+                    if not isinstance(fl, dict):
+                        continue
+                    fe = ent_by_norm.get(norm(str(fl.get("from") or "")))
+                    te = ent_by_norm.get(norm(str(fl.get("to") or "")))
+                    if not fe or not te or fe is te:
+                        log.append(f"{c.get('clip_id')}: WARN flows 声明的关系 {fl.get('from')}→{fl.get('to')} 本段找不到对应已绑定实体图，忽略该关系")
+                        continue
+                    for e in (fe, te):
+                        key = e["display"]
+                        if key not in flow_node_idx:
+                            flow_node_idx[key] = len(flow_nodes)
+                            flow_nodes.append({"name": e["display"], "images": order_images(e["images"], "logo")[:2], "f": int(e["f"])})
+                    flow_edges.append({"from": flow_node_idx[fe["display"]], "to": flow_node_idx[te["display"]], "label": str(fl.get("label") or "")[:6]})
+                if flow_edges and len(flow_nodes) >= 2:
+                    props["flows"] = {"nodes": flow_nodes, "edges": flow_edges}
+                    counters["flows"] = counters.get("flows", 0) + 1
+
+                # V8.1/V8.2：LRU 选呈现方式——候选 = 本段数据上够资格的几种（network 需要上面的 flows
+                # 校验通过），从中挑"最久没被选中过"的一个；不满足轮转开关时退回 'rollcall'，
+                # 与 V5.2～V7 行为完全一致，不引入任何新的失败模式
+                if bv_enabled:
+                    eligible = [v for v in bv_order if v != "network" or props.get("flows")]
+                    if not eligible:
+                        eligible = ["rollcall"]
+                    variant = min(eligible, key=lambda v: (bv_last_used[v], bv_order.index(v)))
+                    bv_last_used[variant] = i
+                    props["bayVariant"] = variant
+                    counters["bay_variant"][variant] = counters["bay_variant"].get(variant, 0) + 1
+                    if variant != "network":
+                        props.pop("flows", None)  # 未选中 network 时不下发 flows，避免渲染层读到无用数据
+                wscfg = (rules.get("motion") or {}).get("rollcall_world_stage") or {}
+                if wscfg.get("enabled") and props.get("bayVariant", "rollcall") == "rollcall":
+                    # V8.1：WorldStage 候场矩形是 RollCallBay 专属的渲染细节，切到另外两种呈现方式时不生效
+                    props["worldStage"] = {
+                        "enabled": True,
+                        "leadFrames": int(wscfg.get("lead_frames", 22)),
+                        "preMax": int(wscfg.get("pre_max", 4)),
+                        "blur": float(wscfg.get("blur", 7)),
+                        "opacity": float(wscfg.get("opacity", 0.52)),
+                        "tilt": float(wscfg.get("tilt", 4)),
+                        "saturate": float(wscfg.get("saturate", 0.82)),
+                    }
             read_sec = round((tf - bay) / fps, 2)
             need = max(2.0, (len(htitle) + len(label)) / cps + 0.8)
             if read_sec < need:
@@ -1202,6 +1272,25 @@ def run_semantic_pass(
                     beats.append({"f": int(f), "text": ch, "kind": "metric" if re.search(r"\d", ch) else "keyword"})
             if beats:
                 props["beats"] = beats
+            # V8.3（2026-11-30）：A 级实体轻量展示——与用户真实渲染复核确认的真 bug 对应：
+            # 点名/原位放大这套机制此前写死只服务 S 级，哪怕 A 级段落明确点了 2 个以上品牌名字，
+            # 也完全没有对应画面，整段退化成特效自己乱糊同一张图，"语义模糊"。
+            # 刻意不采用 S 级的隆重处理（大卡片/花苞展阖）：用户明确不想要高频出现的 A 级要点也用
+            # 同等力度的大动作，会显得疲劳、也会让真正的 S 级重点失去稀缺感。改为扩展本来就很克制的
+            # A 级下标条（SemanticOverlay），让它在文字旁多带一张实体小图标，力度刻意比 S 级低一档。
+            # c["_ents"] 在 entity_mode 下对所有级别的段落都会写入（见上面步骤 3.5），不需要新增绑定逻辑。
+            ents_a = [e for e in (c.get("_ents") or []) if e.get("images")]
+            if len(ents_a) >= 2:
+                entity_chips, lastf_a = [], -10 ** 6
+                for e in ents_a[:3]:
+                    f = max(6, int(e["f"]) - lead, lastf_a + card_gap)
+                    f = min(f, tf - 18)
+                    entity_chips.append({"f": int(f), "name": e["display"], "images": order_images(e["images"], "logo")[:1]})
+                    lastf_a = f
+                props["entityChips"] = entity_chips
+                counters["entity_chips"] = counters.get("entity_chips", 0) + 1
+            else:
+                props.pop("entityChips", None)
         # V5.3/V5.4 动感与衔接：段尾按【下一镜入场方向】顺势出场、段首按本镜方向接住；活静帧形态顺势对齐段尾方向
         if motion_cfg:
             br = dict(motion_cfg.get("bridge") or {})
@@ -1259,10 +1348,57 @@ def run_semantic_pass(
             f"{'·叙事稿' if c.get('_src') == 'narrative' else ''} | `{k}` | {shot.get('image_readability') or '—'} | "
             f"{title} | {subtitle} | {len(props['mediaUrls'])}（密 {n_dense}） | "
             f"{(str(read_sec) + 's') if tier == 'S' else '—'}{'·点名' + str(len(props['rollcall'])) if props.get('rollcall') else ''} | "
-            f"{' / '.join(shown) if shown else '—'} | {ent_note} | {c.get('motion_note', '—')} |"
+            f"{' / '.join(shown) if shown else '—'} | {ent_note} | {c.get('motion_note', '—')} | "
+            f"{props.get('bayVariant') or ('rollcall' if props.get('rollcall') else ('轻量·' + str(len(props['entityChips'])) if props.get('entityChips') else '—'))} |"
         )
         for tmp in ("_src", "_score", "_unit", "_hero", "_media_all", "_title_cands", "_ents", "_n_ent", "_gap", "_gap_notes", "_orig_key", "_has_metric", "_formula"):
             c.pop(tmp, None)
+
+    # 7.5 V7 全片接力（Next-Up Ghost / Pickup，默认关闭）：所有段的 props 已在上面的循环里定稿，
+    # 这里只做一次确定性的"向前/向后查一条"，不涉及任何创作判断。见 docs/V7_全片接力_设计方案.md
+    ghost_rules = (rules.get("motion") or {}).get("next_up_ghost") or {}
+    counters["ghost"] = 0
+    for c in clips:
+        for stale in ("nextGhost", "cameFromGhost", "ghostCfg"):
+            (c.get("props") or {}).pop(stale, None)
+    if ghost_rules.get("enabled"):
+        ghost_cfg_out = {
+            "enabled": True,
+            "leadFrames": int(ghost_rules.get("lead_frames", 36)),
+            "x": float(ghost_rules.get("x", 1668)),
+            "y": float(ghost_rules.get("y", 690)),
+            "w": float(ghost_rules.get("w", 220)),
+            "h": float(ghost_rules.get("h", 130)),
+            "blur": float(ghost_rules.get("blur", 7)),
+            "opacity": float(ghost_rules.get("opacity", 0.55)),
+            "tilt": float(ghost_rules.get("tilt", -4)),
+        }
+
+        def _ghost_content(np_: Dict[str, Any]) -> Optional[Dict[str, str]]:
+            if np_.get("tier") not in ("S", "A"):
+                return None
+            hero_url = np_.get("heroUrl")
+            if hero_url:
+                return {"kind": "image", "src": hero_url}
+            rc = np_.get("rollcall") or []
+            if rc and rc[0].get("images"):
+                return {"kind": "image", "src": rc[0]["images"][0]}
+            title = np_.get("heroTitle") or np_.get("anchorTitle")
+            if title:
+                return {"kind": "text", "text": title}
+            return None
+
+        for i, c in enumerate(clips):
+            props = c.setdefault("props", {})
+            if i + 1 < len(clips):
+                content = _ghost_content(clips[i + 1].get("props") or {})
+                if content:
+                    props["nextGhost"] = content
+                    props["ghostCfg"] = ghost_cfg_out
+            if i > 0 and (clips[i - 1].get("props") or {}).get("nextGhost"):
+                props["cameFromGhost"] = True
+                props["ghostCfg"] = ghost_cfg_out
+                counters["ghost"] += 1
 
     # 8. 汇总
     stats = {t: sum(1 for c in clips if c["tier"] == t) for t in TIERS}
@@ -1307,9 +1443,18 @@ def run_semantic_pass(
             (f"- **实体绑定（V5.2）**：目录 {len(cat)} 个实体 · 严格级别 {sorted(strict_tiers)} · 张冠李戴 {counters['miscast']} 处 · "
              f"说到未出现 {counters['missing']} 处 · 逐个点名段 {counters['rollcall']} 个 · 切段修补 {repaired} 处 · 素材缺口 {len(gaps)} 条"
              if entity_mode else "- 实体绑定（V5.2）：未开启（题材未开自动识别，叙事稿也未声明 entities），行为同 V5.1"),
+            (f"- **A 级实体轻量展示（V8.3）**：下标条附带实体小图标 {counters.get('entity_chips', 0)} 段"
+             " · 刻意比 S 级点名力度低一档，避免高频出现稀释真正重点的稀缺感" if counters.get("entity_chips") else
+             "- A 级实体轻量展示（V8.3）：本期无 A 级段落同时满足 ≥2 实体绑定条件，未触发"),
+            (f"- **关键语义呈现方式轮换（V8.1/V8.2）**：" + (
+                " · ".join(f"{k}×{v}" for k, v in sorted(counters["bay_variant"].items())) or "本期无逐个点名段，未触发"
+            ) + (f" · 关系网数据校验通过 {counters.get('flows', 0)} 处" if counters.get("flows") else "")
+             if bv_enabled else "- 关键语义呈现方式轮换（V8.1/V8.2）：未开启，逐个点名段固定用 RollCallBay（与 V5.2~V7 行为一致）"),
+            ("  逐段对照表见下方 `bayVariant` 列；也可直接看 `episode_plan.json` 里每段 `props.bayVariant` 字段，"
+             "这是实际渲染会读取的值，比看视频猜更准" if bv_enabled else ""),
             "",
-            "| clip | 时间(s) | 级别 | shot_key | 可读性 | 标题 | 副标题 | 槽位图数 | S 阅读 | 点亮要点 | 实体@出场 | 衔接（本镜入场→段尾出场） |",
-            "|---|---|---|---|---|---|---|---|---|---|---|---|",
+            "| clip | 时间(s) | 级别 | shot_key | 可读性 | 标题 | 副标题 | 槽位图数 | S 阅读 | 点亮要点 | 实体@出场 | 衔接（本镜入场→段尾出场） | 呈现方式 |",
+            "|---|---|---|---|---|---|---|---|---|---|---|---|---|",
             *rows,
             "",
             *(["## 点菜未上片原因", *[f"- `{x['key']}`：{x['reason']}" for x in coverage.get("uncovered", [])], ""] if coverage.get("uncovered") else []),
@@ -1330,7 +1475,7 @@ def run_semantic_pass(
             f"[semantic_pass] {episode_dir.name} · {prof_name} · {n0}->{len(clips)} clips · "
             f"S{stats['S']} A{stats['A']} B{stats['B']} C{stats['C']} · title_bad {counters['title_bad']} · "
             f"dense_in_decor {counters['dense_in_decor']} · miscast {counters['miscast']} · missing {counters['missing']} · "
-            f"rollcall {counters['rollcall']} · {'DRY-RUN' if dry_run else 'written'}"
+            f"rollcall {counters['rollcall']} · ghost {counters['ghost']} · {'DRY-RUN' if dry_run else 'written'}"
         )
     if dry_run:
         plan["_report"] = report

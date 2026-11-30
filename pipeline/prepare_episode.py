@@ -22,6 +22,36 @@ from typing import Any, Dict, List, Optional, Tuple
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 
+# V8（2026-11-29）：唯一新增的第三方依赖，纯可选、纯离线、优雅降级——
+# 未安装 jieba 时，以下逐行代码都不会被触碰，行为与安装前逐字节一致，不会报错、不会崩溃。
+# 作用域仅限于「无连词、无数字边界、字间也没有真实停顿证据」这一类残余情况的兜底，
+# 不参与、也不覆盖已经验证有效的连词/数字边界/停顿时长三道判断。
+try:
+    import jieba as _jieba  # type: ignore
+    _JIEBA_AVAILABLE = True
+except ImportError:
+    _jieba = None  # type: ignore
+    _JIEBA_AVAILABLE = False
+
+_JIEBA_USERDICT_LOADED = False
+
+
+def _ensure_jieba_userdict() -> None:
+    """加载 profiles/custom_terms.txt（可选，一行一个词）——项目自己的专有名词/行话
+    （如“箱东”“避坑”）写进这个文件后，jieba 分词永远不会把它们切开，不需要再等
+    音频里恰好有停顿证据。文件不存在时静默跳过，不影响任何行为。"""
+    global _JIEBA_USERDICT_LOADED
+    if not _JIEBA_AVAILABLE or _JIEBA_USERDICT_LOADED:
+        return
+    dict_path = ROOT_DIR / "profiles" / "custom_terms.txt"
+    if dict_path.is_file():
+        try:
+            _jieba.load_userdict(str(dict_path))  # type: ignore
+        except Exception:
+            pass
+    _JIEBA_USERDICT_LOADED = True
+
+
 METRIC_REGEX = re.compile(
     r"(\d+(?:\.\d+)?\s*(?:多|余|近)?\s*(?:[%％万亿千百倍元块美金刀]|个点|纳米|家|支|只|板|票|天|小时|分钟))"
 )
@@ -142,7 +172,7 @@ def strip_display_punctuation(text: str) -> str:
     return cleaned
 
 
-def split_clause_at_semantic_boundary(clause: str, max_chars: int = 16) -> List[str]:
+def split_clause_at_semantic_boundary(clause: str, max_chars: int = 16, gaps: Optional[List[float]] = None) -> List[str]:
     """
     当单个无标点半句超过 max_chars 时，优先在连词/介词边界（但/而且/比昨天/导致等）温和二分，
     绝不在双字词中间硬劈（彻底杜绝“下 / 跌”、“估 / 值”跨行断裂）。
@@ -150,6 +180,8 @@ def split_clause_at_semantic_boundary(clause: str, max_chars: int = 16) -> List[
     clean = strip_display_punctuation(clause)
     if len(clean) <= max_chars:
         return [clean] if clean else []
+
+    use_gaps = bool(gaps) and len(gaps) == len(clean) - 1
 
     # 尝试在中间区域 [4, len-4] 寻找连词、或【汉字与数字新词组交界处（如“压制估值 | 14纳米”）】
     best_split = -1
@@ -167,6 +199,56 @@ def split_clause_at_semantic_boundary(clause: str, max_chars: int = 16) -> List[
                 if best_split < 0 or abs(pos - mid) < abs(best_split - mid):
                     best_split = pos
 
+    if best_split < 0 and use_gaps:
+        # V8 修复：没有连词、没有数字边界时，在 [4, len-4] 里选"字间停顿最长"的位置——
+        # 这正是真人说话时真实换气/断词的地方，比硬猜中点可靠，也不会切开
+        # "箱东""避坑"这类说话时连读、中间没有真实停顿的双字词（因为那里的停顿值
+        # 本来就接近 0，自然不会被选中）。2026-11-29 用 1122 集装箱真实素材复核发现：
+        # 旧逻辑只保护连词/数字边界两类位置，没有任何音频证据参与决策，才会把
+        # "箱东"切成"箱/东"、把"避坑"切成"避/坑"。
+        best_gap = -1.0
+        for p in range(4, len(clean) - 3):
+            g = gaps[p - 1]
+            if g > best_gap or (g == best_gap and (best_split < 0 or abs(p - mid) < abs(best_split - mid))):
+                best_gap, best_split = g, p
+        if best_gap <= 0.02:
+            best_split = -1  # 全程无明显停顿（连续念白），退回旧的字符类型兜底，不瞎猜
+        elif _JIEBA_AVAILABLE:
+            # V8 二次核验：语音克隆模型（如 CosyVoice/Qwen-TTS 系）偶尔会在词中间读出不自然的
+            # 停顿（例如把"箱东"读成带停顿的"箱 东"），真实停顿长度本身不能证明这里就是对的
+            # 分词边界——克隆音频的停顿可信度低于字典分词。用 jieba 的词边界核验一次：若这段
+            # 停顿正好落在 jieba 认定的一个词中间，就不采信它，交给下面的 jieba 兜底分支重找。
+            _ensure_jieba_userdict()
+            try:
+                boundary_set = set()
+                pos = 0
+                for w in _jieba.cut(clean, HMM=True):  # type: ignore
+                    pos += len(w)
+                    boundary_set.add(pos)
+            except Exception:
+                boundary_set = None
+            if boundary_set is not None and best_split not in boundary_set:
+                best_split = -1
+
+    if best_split < 0 and _JIEBA_AVAILABLE:
+        # V8 兜底第二层：既没有连词/数字边界，字间也没有真实停顿证据——这正是
+        # "箱东""避坑"这类行话会被旧逻辑硬切开的情形。用 jieba 分词的词边界代替瞎猜，
+        # 永远不会切在 jieba 认定的一个词中间；行话/专有名词可写进
+        # profiles/custom_terms.txt 一次性登记，之后 100% 不会被切开。
+        _ensure_jieba_userdict()
+        try:
+            words = list(_jieba.cut(clean, HMM=True))  # type: ignore
+        except Exception:
+            words = []
+        pos = 0
+        boundaries = []
+        for w in words:
+            pos += len(w)
+            if 4 <= pos <= len(clean) - 4:
+                boundaries.append(pos)
+        if boundaries:
+            best_split = min(boundaries, key=lambda p: abs(p - mid))
+
     if best_split < 0:
         # 避开数字+量词内部：不拆在数字或紧跟的量词中间
         candidate = mid
@@ -176,10 +258,12 @@ def split_clause_at_semantic_boundary(clause: str, max_chars: int = 16) -> List[
 
     left = clean[:best_split].strip()
     right = clean[best_split:].strip()
+    left_gaps = gaps[:best_split - 1] if use_gaps else None
+    right_gaps = gaps[best_split:] if use_gaps else None
     out: List[str] = []
-    for part in (left, right):
+    for part, part_gaps in ((left, left_gaps), (right, right_gaps)):
         if len(part) > max_chars + 2:
-            out.extend(split_clause_at_semantic_boundary(part, max_chars=max_chars))
+            out.extend(split_clause_at_semantic_boundary(part, max_chars=max_chars, gaps=part_gaps))
         elif part:
             out.append(part)
     return out
@@ -331,7 +415,15 @@ def build_clean_subtitles_from_script_and_srt(
         if c_end_sec <= c_start_sec:
             c_end_sec = round(c_start_sec + 0.35, 3)
 
-        sub_parts = split_clause_at_semantic_boundary(pure_clause, max_chars=max_chars_per_line)
+        # V8 修复：把这个半句里"真实逐字时间轴"折算成逐字停顿秒数，喂给切分函数——
+        # 只有当 pure_clause 的字数与 [st_i, ed_i] 完全对应（没有拉丁字符间空格插入等
+        # 特殊情况）时才传，否则保持旧行为，不引入新风险
+        clause_gaps: Optional[List[float]] = None
+        if len(pure_clause) == ed_i - st_i + 1 and ed_i > st_i:
+            clause_gaps = [
+                max(0.0, char_times[k + 1][0] - char_times[k][1]) for k in range(st_i, ed_i)
+            ]
+        sub_parts = split_clause_at_semantic_boundary(pure_clause, max_chars=max_chars_per_line, gaps=clause_gaps)
         total_chars = sum(len(p) for p in sub_parts) or 1
         cursor_sec = c_start_sec
         span_sec = max(0.25, c_end_sec - c_start_sec)

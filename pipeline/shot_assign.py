@@ -199,7 +199,7 @@ def assign_with_coverage(
             if k in picks or s.get("is_impact") or s.get("energy_level") == "peak":
                 continue
             ok, _ = feasible(s, c)
-            if not ok or not dist_ok(i, k, 2) or uses.get(k, 0) >= max_uses:
+            if not ok or not dist_ok(i, k, cooldown) or uses.get(k, 0) >= max_uses:
                 continue
             v = fit_score(c, s, i, n) - 45.0 * uses.get(k, 0)
             if cand is None or v > cand[0] or (v == cand[0] and k < cand[1]):
@@ -211,8 +211,12 @@ def assign_with_coverage(
             continue
         c = clips[i]
         best: Optional[Tuple[float, str]] = None
-        # 补位阶梯：池内（冷却 4 / 2 次）→ 池内（冷却 2 / 3 次）→ 池外借用 → 池内（冷却 2 / 4 次，最后兜底）
-        ladder = ((cooldown, max_uses), (max(2, cooldown // 2), max_uses + 1), ("borrow", 0), (2, max_uses + 2))
+        # 补位阶梯：严格遵守 validate_plan.mjs --strict 的硬性冷却/次数上限（cooldown、max_uses 本身），
+        # 绝不越界——V5.4 早期版本的最后一档曾放宽到 (2, max_uses+2)，这会让补位阶梯自己产出一份
+        # 必定被门禁拒绝的 episode_plan.json（2026-11-29 用 1122 集装箱真实点菜单复现时发现）。
+        # 池内选项在严格限额下用尽时，直接进入池外借用；借用也用尽时保留该段原有镜头（不写入 assign，
+        # 不触碰 apply_shot），而不是被迫选一个违规动效。
+        ladder = ((cooldown, max_uses), ("borrow", 0))
         for cd, mu in ladder:
             if cd == "borrow":
                 kb = borrow(i, c)

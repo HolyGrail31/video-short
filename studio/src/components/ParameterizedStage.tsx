@@ -2,10 +2,13 @@ import React from 'react';
 import { SHOT_REGISTRY } from '../shots/registry';
 import { MotionBridge, ShotHoldShell, resolveMotion } from './ShotHoldShell';
 import { ShotPropsProvider, ShotcraftClipProps, resolveLook } from './ShotPropsContext';
-import { ReadingBay, resolveMediaSrc } from './ReadingBay';
+import { NextUpGhost, ReadingBay, resolveMediaSrc } from './ReadingBay';
 import { SemanticOverlay } from './SemanticOverlay';
 import { RollCallBay } from './RollCallBay';
 import { FormulaBoard } from './FormulaBoard';
+import { SpotlightGalleryBay } from './SpotlightGalleryBay';
+import { WalkThroughBay } from './WalkThroughBay';
+import { NetworkFlowBay } from './NetworkFlowBay';
 import { setBrandRuntime } from '../_fixtures/Brand';
 
 export type { ShotcraftClipProps };
@@ -54,6 +57,8 @@ export const ParameterizedStage: React.FC<ShotcraftClipProps> = (props) => {
 
   const heroSrc = props.heroUrl || media[Math.min(Math.max(0, props.heroIndex ?? 0), Math.max(0, media.length - 1))];
   const rollcall = (props.rollcall || []).filter((c) => c && c.images && c.images.length);
+  // V8.3：A 级实体轻量展示——与 S 级 rollcall 同一份数据形状（RollCallCard[]），但消费方是克制的 SemanticOverlay
+  const entityChips = (props.entityChips || []).filter((c) => c && c.images && c.images.length);
   const formulaLines = (props.formula?.lines || []).filter((l) => l && l.text);
   if (props.tier === 'S' && formulaLines.length > 0 && typeof props.bayStartFrame === 'number') {
     // V5.5 公式推演板：一行一行按口播手写推演；有主图时作为板内暗化背景
@@ -70,27 +75,43 @@ export const ParameterizedStage: React.FC<ShotcraftClipProps> = (props) => {
         living={motion.livingStill}
         dir={dir}
         bridge={bridgeCfg}
+        pickup={props.cameFromGhost}
+        ghostCfg={props.ghostCfg}
       >
         {shot}
       </FormulaBoard>
     );
   } else if (props.tier === 'S' && rollcall.length > 0 && typeof props.bayStartFrame === 'number') {
-    // V5.2 逐个点名：多实体 / 成对图实体，按口播点名时刻逐张落座 + 累计清单
+    // V5.2 逐个点名 / V8.1 原位放大 / V8.1 路径穿行：三者消费同一份 rollcall 数据，
+    // 只是呈现手法不同，由 semantic_pass.py 按不重复轮转规则写入 props.bayVariant（缺省 'rollcall'，
+    // 行为与 V5.2～V7 完全一致）
     const look = resolveLook(props.theme);
-    body = (
-      <RollCallBay
-        look={look}
-        start={props.bayStartFrame}
-        title={props.heroTitle}
-        label={props.heroLabel}
-        cards={rollcall}
-        living={motion.livingStill}
-        dir={dir}
-        bridge={bridgeCfg}
-      >
-        {shot}
-      </RollCallBay>
-    );
+    const variant = props.bayVariant || 'rollcall';
+    const rollcallCommon = {
+      look,
+      start: props.bayStartFrame,
+      title: props.heroTitle,
+      label: props.heroLabel,
+      cards: rollcall,
+      living: motion.livingStill,
+      dir,
+      bridge: bridgeCfg,
+      pickup: props.cameFromGhost,
+      ghostCfg: props.ghostCfg,
+    };
+    if (variant === 'spotlight') {
+      body = <SpotlightGalleryBay {...rollcallCommon}>{shot}</SpotlightGalleryBay>;
+    } else if (variant === 'walkthrough') {
+      body = <WalkThroughBay {...rollcallCommon}>{shot}</WalkThroughBay>;
+    } else if (variant === 'network' && props.flows) {
+      body = <NetworkFlowBay {...rollcallCommon} flows={props.flows}>{shot}</NetworkFlowBay>;
+    } else {
+      body = (
+        <RollCallBay {...rollcallCommon} worldStage={props.worldStage}>
+          {shot}
+        </RollCallBay>
+      );
+    }
   } else if (props.tier === 'S' && heroSrc && typeof props.bayStartFrame === 'number') {
     const look = resolveLook(props.theme);
     body = (
@@ -104,16 +125,18 @@ export const ParameterizedStage: React.FC<ShotcraftClipProps> = (props) => {
         living={motion.livingStill}
         dir={dir}
         bridge={bridgeCfg}
+        pickup={props.cameFromGhost}
+        ghostCfg={props.ghostCfg}
       >
         {shot}
       </ReadingBay>
     );
-  } else if (props.tier === 'A' && beats.length > 0) {
+  } else if (props.tier === 'A' && (beats.length > 0 || entityChips.length > 0)) {
     const look = resolveLook(props.theme);
     body = (
       <>
         {shot}
-        <SemanticOverlay look={look} beats={beats} />
+        <SemanticOverlay look={look} beats={beats} entityChips={entityChips} />
       </>
     );
   }
@@ -121,6 +144,8 @@ export const ParameterizedStage: React.FC<ShotcraftClipProps> = (props) => {
   return (
     <ShotPropsProvider value={props}>
       <MotionBridge cfg={bridgeCfg}>{body}</MotionBridge>
+      {/* V7 全片接力（默认关闭）：下一段预告，叠在本段任意演出之上，与 shotKey/Bay 种类无关 */}
+      <NextUpGhost look={stageLook} content={props.nextGhost} cfg={props.ghostCfg} />
     </ShotPropsProvider>
   );
 };

@@ -40,6 +40,26 @@ export interface ShotcraftClipProps {
   // ── V5.2 ──
   /** S 级逐个点名卡：按口播点名时刻登场（semantic_pass 计算） */
   rollcall?: { f: number; name: string; label?: string; images: string[] }[];
+  /** V6 WorldStage（试点，缺省关闭）：除第一张卡外的实体提前以中层「预摆」形态常驻画面 */
+  worldStage?: import('./RollCallBay').WorldStageCfg;
+  // ── V8.1 关键语义呈现方式轮换（默认 'rollcall'，与 V5.2 行为完全一致；见 semantic_pass.py 第 7.6 步）──
+  /** rollcall 数据的渲染方式：'rollcall' 逐个点名落座 / 'spotlight' 原位放大画廊 / 'walkthrough' 路径穿行。
+   * 三者消费同一份 rollcall 数据，只是呈现手法不同；由 semantic_pass.py 按不重复轮转规则写入。
+   * V8.2 新增 'network' 关系网/资金流向：只在 flows 字段存在时才会被选中，见下方 flows。 */
+  bayVariant?: 'rollcall' | 'spotlight' | 'walkthrough' | 'network';
+  /** V8.2：讲人物关系/讲资金流向——节点=已绑定实体图，边=叙事稿明确声明的关系（narrative.json flows 字段，
+   * 见 prompts/narrative_spec.md）。只有这个字段非空时 bayVariant 才可能是 'network'。 */
+  flows?: import('./NetworkFlowBay').NetworkFlowData;
+  // ── V8.3：A 级实体轻量展示（默认空，与 beats 同一个 SemanticOverlay 下标条混排）──
+  /** A 级点名 ≥2 实体却没有专属呈现的修复：下标条文字旁多挂一枚小圆头像。
+   * 与 rollcall 同一份数据形状（RollCallCard[]），但消费方是克制的 SemanticOverlay，不是隆重的大卡片舞台。 */
+  entityChips?: { f: number; name: string; label?: string; images: string[] }[];
+  // ── V7 全片接力（默认关闭，见 docs/V7_全片接力_设计方案.md） ──
+  /** 本段结尾预告下一段的主视觉（图或短标题） */
+  nextGhost?: import('./ReadingBay').NextGhostContent;
+  /** 本段是否正是上一段预告的对象：true 时入场锚定到幽灵预告的屏幕角落 */
+  cameFromGhost?: boolean;
+  ghostCfg?: import('./ShotHoldShell').GhostCfg;
   // ── V5.3 ──
   /** 活静帧 + 首尾顺势衔接（缺省值见 ShotHoldShell.MOTION_DEFAULTS；bridge.in / out 由 semantic_pass 按段落位置写入） */
   motion?: import('./ShotHoldShell').MotionInput;

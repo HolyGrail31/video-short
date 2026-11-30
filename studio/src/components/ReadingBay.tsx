@@ -12,7 +12,7 @@ import React from 'react';
 import { AbsoluteFill, Img, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { EASE, Grain, mix, ramp, softShadow } from '../_fixtures/Polish';
 import { alpha, Look, Sheen } from '../_fixtures/Look';
-import { BridgeCfg, LivingStillCfg, MOTION_DEFAULTS, cardExit, handoffBg, handoffCard, livingStill } from './ShotHoldShell';
+import { BridgeCfg, GhostCfg, GHOST_DEFAULT, LivingStillCfg, MOTION_DEFAULTS, cardExit, handoffBg, handoffCard, livingStill, pickupPose } from './ShotHoldShell';
 
 export interface SemanticBeat {
   /** 相对本段起点的帧号（semantic_pass 按 SRT 计算，已提前 3 帧） */
@@ -20,6 +20,86 @@ export interface SemanticBeat {
   text: string;
   kind?: 'metric' | 'keyword';
 }
+
+// V7 全片接力（默认关闭）：下一段的主视觉预告 + 本段若是被预告对象时的接棒入场。见 docs/V7_全片接力_设计方案.md
+export interface NextGhostContent {
+  kind: 'image' | 'text';
+  src?: string;
+  text?: string;
+}
+
+/** 本段结尾的「幽灵预告」：固定角落小卡，图用无框 cover 铺满（画报式对焦放大的取景逻辑），文字用小胶囊 */
+export const NextUpGhost: React.FC<{ look: Look; content?: NextGhostContent; cfg?: GhostCfg }> = ({ look, content, cfg }) => {
+  const frame = useCurrentFrame();
+  const { durationInFrames } = useVideoConfig();
+  const c: GhostCfg = { ...GHOST_DEFAULT, ...(cfg || {}) };
+  const hasContent = Boolean(content) && (content!.kind === 'image' ? Boolean(content!.src) : Boolean(content!.text));
+  if (!c.enabled || !hasContent) return null;
+  const startF = Math.max(0, durationInFrames - c.leadFrames);
+  if (frame < startF) return null;
+  const p = ramp(frame, startF, Math.min(16, c.leadFrames), EASE.out);
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        left: c.x,
+        top: c.y,
+        width: c.w,
+        height: c.h,
+        opacity: p * c.opacity,
+        transform: `rotate(${c.tilt.toFixed(2)}deg)`,
+        transformOrigin: '50% 50%',
+        pointerEvents: 'none',
+      }}
+    >
+      <div
+        style={{
+          position: 'relative',
+          width: '100%',
+          height: '100%',
+          borderRadius: 16,
+          overflow: 'hidden',
+          boxShadow: softShadow(24, { color: look.shadow }),
+        }}
+      >
+        {content!.kind === 'image' && content!.src ? (
+          <Img
+            src={resolveMediaSrc(content!.src)}
+            style={{
+              position: 'absolute',
+              inset: 0,
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+              filter: `blur(${c.blur}px)`,
+            }}
+          />
+        ) : (
+          <div
+            style={{
+              position: 'absolute',
+              inset: 0,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              textAlign: 'center',
+              padding: '0 10px',
+              background: alpha(look.surface, 0.85),
+              backdropFilter: 'blur(10px)',
+              fontFamily: CJK_STACK,
+              fontSize: 26,
+              fontWeight: 800,
+              color: look.ink,
+              filter: `blur(${(c.blur * 0.4).toFixed(2)}px)`,
+            }}
+          >
+            {content!.text}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
 
 export const CJK_STACK =
   'Inter, "SF Pro Display", "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif';
@@ -48,10 +128,13 @@ export interface ReadingBayProps {
   dir?: 1 | -1;
   /** V5.4 段尾顺势出场（outStyle / cardExit） */
   bridge?: BridgeCfg;
+  /** V7 全片接力：本段是否正是上一段"幽灵预告"的对象，true 时入场起点锚定到 ghostCfg 的屏幕角落而非方向性飞入 */
+  pickup?: boolean;
+  ghostCfg?: GhostCfg;
   children: React.ReactNode;
 }
 
-export const ReadingBay: React.FC<ReadingBayProps> = ({ look, start, src, title, label, beats = [], living, dir = 1, bridge, children }) => {
+export const ReadingBay: React.FC<ReadingBayProps> = ({ look, start, src, title, label, beats = [], living, dir = 1, bridge, pickup, ghostCfg, children }) => {
   const frame = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
   const s = Math.max(0, Math.min(Math.round(start), durationInFrames - 1));
@@ -72,6 +155,12 @@ export const ReadingBay: React.FC<ReadingBayProps> = ({ look, start, src, title,
   // V5.5 正推接力：卡片带着底层动效自己的运动方向飞入；handoff=false 时与 V5.4 一致
   const hstyle = bcfg.handoff === false ? undefined : bcfg.entryStyle;
   const hc = handoffCard(hstyle, enter, dir);
+  // V7 全片接力：pickup=true 时忽略方向性 handoffCard 起点，改用固定角落矩形作为入场起点（见 ShotHoldShell.pickupPose）
+  const gcfg: GhostCfg = { ...GHOST_DEFAULT, ...(ghostCfg || {}) };
+  const pickupActive = Boolean(pickup) && gcfg.enabled;
+  const pp = pickupActive
+    ? pickupPose(enter, { x: gcfg.x, y: gcfg.y, w: gcfg.w, h: gcfg.h }, { x: CARD_LEFT, y: CARD_TOP, w: CARD_W, h: CARD_H }, { ax: 0.5, ay: 0.6 })
+    : null;
 
   const dim = look.dark ? 0.5 : 0.74;
   const bgStyle: React.CSSProperties = active
@@ -82,11 +171,11 @@ export const ReadingBay: React.FC<ReadingBayProps> = ({ look, start, src, title,
       }
     : {};
 
-  const cardScale = hc.s * pose.scale * ex.s;
-  const cardX = hc.tx + pose.tx * enter + ex.tx;
-  const cardY = hc.ty + pose.ty * enter + ex.ty;
-  const cardTilt = mix(hc.rx0, pose.rx, enter);
-  const cardYaw = hc.ry + pose.ry * enter + ex.ry;
+  const cardScale = (pp ? pp.s : hc.s) * pose.scale * ex.s;
+  const cardX = (pp ? pp.tx : hc.tx) + pose.tx * enter + ex.tx;
+  const cardY = (pp ? pp.ty : hc.ty) + pose.ty * enter + ex.ty;
+  const cardTilt = mix(pp ? 0 : hc.rx0, pose.rx, enter);
+  const cardYaw = (pp ? 0 : hc.ry) + pose.ry * enter + ex.ry;
   const cardBright = hc.bright * ex.bright;
   const chips = beats.filter((b) => b && b.text).slice(0, 3);
 

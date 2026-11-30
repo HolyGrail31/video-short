@@ -1,0 +1,14 @@
+{
+  "role": "camera",
+  "category": "camera",
+  "asset": "image-set",
+  "energy": "高",
+  "min_images": 2,
+  "max_images": 4,
+  "slot_contract": "hero+context",
+  "image_readability": "multi-decor",
+  "function": "setup",
+  "reveal_frames": [24, 66, 106, 188],
+  "hint": "替换 4 张递进层次图片（slot 0~3）与结尾主标题/标签，保留 3 段指数级画中画穿透缩放与末帧圆角图标收敛动作。",
+  "use": "适用于从宏观背景层层穿透到微观核心细节的开场引入、多维度证据递进或品牌主张收束段落。"
+}
