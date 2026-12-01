@@ -877,6 +877,9 @@ def run_semantic_pass(
     # 3.5 V5.2 实体级图文绑定：严格级别只放本段点名的实体图（禁止预告 / 借相邻品牌图）；C 级氛围段豁免
     gaps: List[str] = []
     prev_hero: Optional[str] = None
+    # V5.9 全片轮换：同实体多图跨段复现时，记录每张图被选中过几次，让"最久未用"的那张优先出场，
+    # 不再永远钉死 first_imgs_list[0]；只作用于 with_img 分支，绝不影响非实体兜底池
+    img_use_count: Dict[str, int] = {}
     if entity_mode:
         tagged = {im: n for n, v in cat.items() for im in v.get("images", [])}
         for c in clips:
@@ -920,7 +923,12 @@ def run_semantic_pass(
                 # 主图 = 最先被点名实体的图（叙事稿 hero 只在属于该实体时保留），保证"先说先出"
                 first_imgs_list = order_images(with_img[0]["images"], "photo")
                 first_imgs = set(first_imgs_list)
-                hero = old_hero if old_hero in first_imgs else (first_imgs_list[0] if first_imgs_list else epool[0])
+                if old_hero in first_imgs:
+                    hero = old_hero
+                elif len(first_imgs_list) > 1:
+                    hero = min(first_imgs_list, key=lambda im: img_use_count.get(im, 0))
+                else:
+                    hero = first_imgs_list[0] if first_imgs_list else epool[0]
                 # V5.6 修复：同一实体连续两段都被判定为"最先点名"时（如同一只股票被拆成两句相邻话），
                 # 原逻辑会连续两次选中它的同一张图 —— 画面上就是"同一张图飞入、消失、再飞入一次"。
                 # 本实体若还有第二张素材图，优先换成那一张；只有该实体真的只有 1 张图（孤品）时才允许
@@ -942,6 +950,8 @@ def run_semantic_pass(
             if old_hero and old_hero != hero and not swapped_for_dedupe:
                 why = "不属于本段点名实体" if old_hero not in epool else "不是本段最先点名的实体"
                 log.append(f"{c.get('clip_id')}: 主图 {Path(old_hero).name} {why} → {Path(hero).name if hero else '无图'}")
+            if hero:
+                img_use_count[hero] = img_use_count.get(hero, 0) + 1
             c["_hero"] = hero
             c["_media_all"] = ([hero] if hero else []) + [m for m in epool if m != hero]
             if not is_text_only:
@@ -1093,7 +1103,12 @@ def run_semantic_pass(
     hcfg = (rules.get("motion") or {}).get("handoff") or {}
     motion_cfg = load_motion(rules)
     smotion = load_shot_motion()
-    img2ent = {im: n for n, v in cat.items() for im in v.get("images", [])}
+    # V5.9：一张图可以被叙事稿合法地同时声明给两个实体（如同一张合照兼顾商业发票 + 贸易合同），
+    # 升级为一对多集合，避免用单一归属名误判另一个合法实体的"张冠李戴"
+    img2ents: Dict[str, set] = {}
+    for n, v in cat.items():
+        for im in v.get("images", []):
+            img2ents.setdefault(im, set()).add(n)
     sync_tol = int(ecfg.get("card_sync_tol_frames", 30))
     card_gap = int(ecfg.get("rollcall_min_gap_frames", 14))
     # V8.1/V8.2：关键语义呈现方式轮换（默认关闭，开关 motion.rollcall_variants.enabled）。
@@ -1229,10 +1244,26 @@ def run_semantic_pass(
                 props.pop("beats", None)
                 counters["formula"] += 1
             elif len(ents_img) >= 2 or (len(ents_img) == 1 and len(ents_img[0]["images"]) >= 2):
+                # V8.5 溢出保护：rollcall_min_gap_frames 从 14 提到 32（给每张点名卡让出保底可读时长），
+                # 若实体多、按 32 帧顺延会把最后一张卡挤出 [bay, tf-24] 可用窗口，就按剩余空间均匀收敛
+                # 间距（保底不低于 20 帧，仍比旧的 14 帧宽，底层组件的 MIN_HOLD 依然吃得到）。
+                n_e = len(ents_img)
+                avail = max(0, (tf - 24) - bay)
+                eff_gap = card_gap
+                if n_e > 1 and (n_e - 1) * card_gap > avail:
+                    eff_gap = max(20, avail // (n_e - 1))
+                    log.append(f"{c.get('clip_id')}: 实体 {n_e} 个按 {card_gap} 帧顺延会挤出可用窗口，收敛为 {eff_gap} 帧/卡")
                 cards, lastf = [], -10 ** 6
                 for e in ents_img:
-                    f = max(int(bay), int(e["f"]) - lead, lastf + card_gap)
+                    f = max(int(bay), int(e["f"]) - lead, lastf + eff_gap)
+                    # 顺延上限：只有当这个实体确实是在镜头接管（bay）之后才被说到时，才用口播时刻 + 容差
+                    # 卡住顺延——避免为了腾可读时间把卡顺延到超出 validate_plan.mjs 的 ±sync_tol 红线
+                    if int(e["f"]) >= bay:
+                        f = min(f, int(e["f"]) + sync_tol - 2)
                     f = min(f, tf - 18)
+                    # 无论如何保证与上一张卡至少隔 18 帧——绝不倒退、绝不与前一张重叠（优先级高于上面
+                    # 两条上限，防止极端挤压下 sync_tol/tf-18 的裁剪把 f 顶回 lastf 甚至更早）
+                    f = max(f, lastf + 18)
                     cards.append({"f": int(f), "name": e["display"], "images": order_images(e["images"], "logo")[:2]})
                     lastf = f
                 props["rollcall"] = cards
@@ -1378,7 +1409,8 @@ def run_semantic_pass(
                 for card in props.get("rollcall") or []:
                     shown_imgs += card.get("images") or []
                 names = {e["name"] for e in ents}
-                bad = sorted({img2ent[m] for m in shown_imgs if m in img2ent and img2ent[m] not in names})
+                # V5.9：图的归属是一组实体，只要其中任意一个在本段被点名，就不算张冠李戴
+                bad = sorted({"/".join(sorted(img2ents[m])) for m in shown_imgs if m in img2ents and not (img2ents[m] & names)})
                 if bad:
                     counters["miscast"] += len(bad)
                     log.append(f"ERROR {c['clip_id']}: 画面出现未点名实体 {'、'.join(bad)}")

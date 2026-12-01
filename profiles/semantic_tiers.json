@@ -378,7 +378,7 @@
   "multi_entity_cooldown": 2,
   "multi_entity_max_uses": 3,
   "card_sync_tol_frames": 30,
-  "rollcall_min_gap_frames": 14,
+  "rollcall_min_gap_frames": 32,
   "profiles": {
    "customs": {
     "auto_infer": true,

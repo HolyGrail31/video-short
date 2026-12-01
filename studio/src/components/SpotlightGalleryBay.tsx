@@ -28,10 +28,12 @@ type Rect = { x: number; y: number; w: number; h: number };
 // 两个变体共用同一个大舞台尺寸，保证视觉体量一致，不会一个大一个小显得不统一。
 const STAGE: Rect = { x: 420, y: 150, w: 1428, h: 690 };
 const MAX_CARDS = 6;
-// 收合/展开过渡窗口：下一张开场的瞬间，上一张同时开始收合，两者在这段窗口内同时在场，
-// 形成"一合一开"的接棒重叠（参照用户提供的真实 demo 核实的手法，不是简单的淡入淡出）
-const OPEN_FRAMES = 20;
-const CLOSE_FRAMES = 18;
+// V8.5 平滑可读窗口（防"抢跑/闪烁"，与 RollCallBay 同一思路，各自独立声明常量）：收合/展开过渡窗口
+// 原本固定 20/18 帧，口播点名间隔紧时（如 14 帧）展开动画还没播完、收合就已经叠上去，图片从未真正
+// "完全展开过"。改为按"到下一张卡的间距"动态收敛，保底留出 MIN_HOLD 帧完全展开的静止可读窗口。
+const MIN_HOLD = 14;
+const OPEN_FLOOR = 8;
+const OPEN_MAX = 20; // 原 OPEN_FRAMES 默认值，间距宽裕（或最后一张没有下一张挤压）时沿用
 
 export interface SpotlightGalleryBayProps {
   look: Look;
@@ -60,6 +62,15 @@ export const SpotlightGalleryBay: React.FC<SpotlightGalleryBayProps> = ({
   const active = frame >= s;
   const list = valid.map((c) => ({ ...c, f: Math.max(s, Math.round(c.f)) }));
   const n = list.length;
+  /** V8.5：本张卡的展开时长——由"到下一张卡的间距 - 保底可读时长"决定，绝不低于 OPEN_FLOOR（闪切）、
+   * 不高于 OPEN_MAX（原值，白白占用可读窗口）。没有下一张（最后一张）不受挤压，沿用 OPEN_MAX。
+   * 上一张的收合（closeT）直接复用"下一张"的这个值，保证合上与展开的节奏严格匹配。 */
+  const openDuration = (i: number): number => {
+    const next = list[i + 1];
+    if (!next) return OPEN_MAX;
+    const gap = next.f - list[i].f;
+    return Math.max(OPEN_FLOOR, Math.min(OPEN_MAX, gap - MIN_HOLD));
+  };
   const bcfg = bridge || MOTION_DEFAULTS.bridge;
   const ex = cardExit(frame, durationInFrames, bcfg);
   const hstyle = bcfg.handoff === false ? undefined : bcfg.entryStyle;
@@ -154,15 +165,18 @@ export const SpotlightGalleryBay: React.FC<SpotlightGalleryBayProps> = ({
             {list.map((c, i) => {
               const nextF = i + 1 < n ? list[i + 1].f : Infinity;
               const renderFrom = c.f;
-              const renderUntil = Number.isFinite(nextF) ? nextF + CLOSE_FRAMES : Infinity;
+              // V8.5：本张卡的收合时长直接对齐"下一张卡"的展开时长（openDuration(i+1)），
+              // 保证合上与展开的节奏严格匹配，不再用固定的 18 帧
+              const closeDur = i + 1 < n ? openDuration(i + 1) : OPEN_MAX;
+              const renderUntil = Number.isFinite(nextF) ? nextF + closeDur : Infinity;
               if (frame < renderFrom || frame >= renderUntil) return null;
 
               // 展开：从进场那一刻起遮罩逐渐露出到全尺寸；收合：下一张开场的瞬间同时触发，
               // 与下一张的展开在同一段时间窗口内重叠——这正是"一合一开"接棒的来源。
               // revealPct = 当前露出的宽度百分比（3%=几乎全被遮罩盖住、只留一条细缝，100%=完全露出），
               // 这个数值只控制 clip-path 遮罩，不触碰图片本身的任何缩放，图片始终保持原始比例。
-              const openT = ramp(frame, c.f, OPEN_FRAMES, EASE.snappy);
-              const closeT = Number.isFinite(nextF) ? ramp(frame, nextF, CLOSE_FRAMES, EASE.snappy) : 0;
+              const openT = ramp(frame, c.f, openDuration(i), EASE.snappy);
+              const closeT = Number.isFinite(nextF) ? ramp(frame, nextF, closeDur, EASE.snappy) : 0;
               const revealPct = mix(mix(3, 100, openT), 3, closeT);
               const openFromLeft = i % 2 === 0;
               const isLast = i === n - 1;

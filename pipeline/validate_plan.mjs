@@ -228,8 +228,10 @@ if (plan.entity_catalog) {
   const rules = plan.semantic_rules || {};
   const STRICT = new Set(rules.entity_strict_tiers || ["S", "A", "B"]);
   const TOL = Number(rules.card_sync_tol_frames ?? 30);
-  const img2ent = {};
-  for (const [name, v] of Object.entries(cat)) for (const im of v.images || []) img2ent[im] = name;
+  // 一张图可以被叙事稿合法地同时声明给两个实体（如同一张合照兼顾商业发票 + 贸易合同），
+  // 升级为一对多集合，避免用单一归属名误判另一个合法实体的"张冠李戴"
+  const img2ents = {};
+  for (const [name, v] of Object.entries(cat)) for (const im of v.images || []) (img2ents[im] ||= new Set()).add(name);
   let miscast = 0, missing = 0, offsync = 0;
   clips.forEach((c, i) => {
     const label = c.clip_id || `clip_${i + 1}`;
@@ -241,10 +243,12 @@ if (plan.entity_catalog) {
     const rc = Array.isArray(p.rollcall) ? p.rollcall : [];
     const shown = [...(p.mediaUrls || []), ...(p.heroUrl ? [p.heroUrl] : []), ...rc.flatMap((x) => x.images || [])];
     for (const m of new Set(shown)) {
-      const e = img2ent[m];
-      if (e && !names.has(e)) {
+      const owners = img2ents[m];
+      if (owners && ![...owners].some((o) => names.has(o))) {
         miscast++;
-        (cat[e]?.declared ? errors : warnings).push(`${label}: image of "${e}" shown but "${e}" is not mentioned in this clip (张冠李戴 / 预告)`);
+        const ownerLabel = [...owners].join("/");
+        const isDeclared = [...owners].some((o) => cat[o]?.declared);
+        (isDeclared ? errors : warnings).push(`${label}: image of "${ownerLabel}" shown but none of [${ownerLabel}] is mentioned in this clip (张冠李戴 / 预告)`);
       }
     }
     const bay = Number(p.bayStartFrame ?? -1);

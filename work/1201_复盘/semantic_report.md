@@ -49,5 +49,4 @@
 | `clip_32` | 177.26–182.00 | **C**·叙事稿 | `SVG-Fly-in` | multi-decor | 评论区扣666 | 在逍遥雷达里综合评分是多少 | 5（密 5） | — | — | — | push→片尾 | — |
 
 ## 处理日志
-- clip_03: letterform-zoom → Photo-Letters（点菜覆盖）
-- clip_23: Photo-Letters → letterform-zoom（点菜覆盖）
+- 无

@@ -27,6 +27,18 @@
 写 clips/alignment.txt（每行：文件名 | 对应口播原句片段）。文件名核心词必须包含口播里点名的实体（个股名/公司名/术语），
 脚本靠它识别"说到哪只股票就定格哪张图"。
 
+【分支：乱码素材 / 多候选图低 Token 视觉过筛】若 clips/ 文件名本身已是清晰中文语义、无大面积重复序号，
+按上面主路径直接读文件名改名即可，不要调用下面的拼图脚本（省 Token 优先）。
+仅当 clips/ 出现以下任一情况时才触发这条分支：①文件名是乱码或系统默认名（如 IMG_*、wx_* 之类，无法判断画面内容）；
+②某类单证/实体的候选图 ≥ 30 张需要优中选优。触发后：
+  先跑 `python tools/build_contact_sheet.py --episode work/<期号>`（可选 `--cols 6 --rows 6`），
+  只读它生成的 `work/<期号>/_sheet/sheet_*.png` 与 `_sheet/index.txt` 这两种产物——
+  严禁逐张打开 clips/ 里几十张原图（会撑爆上下文，且这正是这个工具存在的意义）。
+  看完联系表后一次性做完：①把竖图（index.txt 标 V）、糊图/低分辨率图（标 LOW）、画面雷同的重复图、
+  跑题图移入 `work/<期号>/clips_rejected/`（严禁直接删除，留痕可追溯）；②对保留下来的 16:9 横屏好图
+  优中选优排序，再按本步骨架的规则（全局唯一两位序号 + 单实体核心词，多图轮换只用白名单后缀
+  `实拍/货轮/集装箱/照片/图片/截图/Logo` 区分）重命名，写 clips/alignment.txt。
+
 【第 2 步 生成骨架】
 python pipeline/prepare_episode.py --episode work/<期号>
 python pipeline/auto_match.py --episode work/<期号> --theme <主题>

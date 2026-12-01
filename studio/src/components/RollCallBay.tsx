@@ -132,7 +132,9 @@ export const HeroFrame: React.FC<{ look: Look; images: string[]; radius: number;
       {mainIsLogo ? (
         <Img src={mainSrc} style={{ position: 'absolute', inset: '15%', width: '70%', height: '70%', objectFit: 'contain' }} />
       ) : (
-        <Img src={mainSrc} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
+        // V8.5 红线修复：舞台 2.07:1 vs 典型 16:9 K 线图实测会裁掉约 14%（上下各 ~7%），刚好吃掉右上角
+        // 代码/角标；背景已有同图模糊铺底（上方 <Img> 的 blur(36px)），contain 留白不会露白边，零裁切
+        <Img src={mainSrc} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'contain' }} />
       )}
       {/* 底部暗角渐变：承托文字，任意底图都保证可读 */}
       <div
@@ -206,6 +208,13 @@ export interface RollCallBayProps {
 // V5.3：第一张卡登场前最多只留这么多帧给"焦点转移"，其余时间让底层动效继续表演（避免空舞台）
 const LEAD_IN = 14;
 
+// V8.5 平滑可读窗口（防"抢跑/闪烁"）：给每张点名卡设一个保底的"完全成形后静止可读"帧数；落座动画本身
+// 在间距紧时收敛到舒适值，绝不压成 4 帧以下的闪切。三者配合：间距=32 帧时 ENTER_COMFORT(10) +
+// MIN_HOLD(14) + 下一张 arriveLead(8=ENTER_FLOOR) 正好吃满，不倒扣、不重叠。
+const MIN_HOLD = 14;
+const ENTER_FLOOR = 8;
+const ENTER_COMFORT = 10;
+
 export const RollCallBay: React.FC<RollCallBayProps> = ({ look, start, title, label, cards, living, dir = 1, bridge, worldStage, pickup, ghostCfg, children }) => {
   const frame = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
@@ -228,14 +237,37 @@ export const RollCallBay: React.FC<RollCallBayProps> = ({ look, start, title, la
   const gcfg: GhostCfg = { ...GHOST_DEFAULT, ...(ghostCfg || {}) };
   const pickupEligible = Boolean(pickup) && gcfg.enabled;
 
+  /** V8.5：本张卡（没有拿到 PRE 候场时）自己的落座时长——由"到下一张卡的间距 - 保底可读时长"这笔预算
+   * 决定的舒适值，绝不低于 ENTER_FLOOR（避免闪切）、不高于 ENTER_COMFORT（避免白白占用可读窗口）。
+   * 拿到 PRE 候场的卡在 frame<c.f 时已经提前成形，落座成本为 0，不占用任何后续窗口。
+   * 最后一张卡没有"下一张"挤压它，沿用原版 20 帧（反正不会被挤压计算用到）。 */
+  const enterDuration = (i: number): number => {
+    if (preEligibleAt(i)) return 0;
+    const next = list[i + 1];
+    if (!next) return 20;
+    const gap = next.f - list[i].f;
+    const budget = Math.max(0, gap - MIN_HOLD);
+    return Math.max(ENTER_FLOOR, Math.min(ENTER_COMFORT, budget));
+  };
+
   // V6.1：下一张「提前靠近」与上一张「开始归位」必须用同一个起点/时长，否则舞台矩形上会同时叠两张卡（发现于本轮静帧复查）
+  // V8.5 修正：不能无条件倒扣"间距的一半"——那会吃掉上一张卡自己的落座成本和它的保底可读时长（真实渲染
+  // 复核发现，超声电子在 clip_27 只剩 1 帧可读）。改为"间距 - 上一张卡的落座成本 - 保底可读时长"，
+  // 没有余量就是 0（等 next.f 到了才同步归位，不再提前半路抢跑）。
   const arriveLead = (i: number): number => {
     if (i <= 0 || i >= list.length) return 16;
     const prevF = list[i - 1].f;
     const curF = list[i].f;
-    return Math.max(1, Math.min(ws.leadFrames, Math.max(1, (curF - prevF) / 2)));
+    const gap = curF - prevF;
+    const prevCost = enterDuration(i - 1);
+    return Math.max(0, Math.min(ws.leadFrames, gap - prevCost - MIN_HOLD));
   };
   const arriveStart = (i: number): number => (i >= 0 && i < list.length ? list[i].f - arriveLead(i) : durationInFrames);
+  /** V8.5：除槏位条件外，额外要求 arriveLead(i) >= 4——间距被挤到极限、lead 趋近 0 时，PRE→STAGE
+   * 过渡会近似"1 帧瞬移"（看起来像没有候场动画，候场矩形在原地凭空变成大图）；这种情况下让这张卡
+   * 退回"没有 PRE"的路径，改用 enterDuration(i) 自己完整跑一遍落座动画，反而更平滑。 */
+  const preEligibleAt = (i: number): boolean =>
+    ws.enabled && i > 0 && i - 1 < ws.preMax && arriveLead(i) >= 4;
 
   const pull = ramp(frame, s, 16, EASE.smooth);
   const headIn = ramp(frame, s + 4, 18, EASE.snappy);
@@ -316,10 +348,12 @@ export const RollCallBay: React.FC<RollCallBayProps> = ({ look, start, title, la
           ) : null}
 
           {list.map((c, i) => {
+            const preEligible = preEligibleAt(i);
             if (frame < c.f) {
               // V6 WorldStage（试点）：第一张卡沿用正推接力（不在此分支）；关闭时 / 超出 PRE 槏位上限时，
-              // 与 V5.2 原行为完全一致——到点才出现，不提前渲染任何东西。
-              if (!ws.enabled || i === 0 || i - 1 >= ws.preMax) return null;
+              // 与 V5.2 原行为完全一致——到点才出现，不提前渲染任何东西。preEligible 还包含 V8.5 的
+              // arriveLead>=4 门禁，lead 太小时宁可不进 PRE，交给下面的落座动画完整跑一遍。
+              if (!preEligible) return null;
               const slot = (i - 1) % ws.preMax;
               const preRect: Rect = { x: PRE_X, y: PRE_Y + slot * (PRE_H + PRE_GAP), w: PRE_W, h: PRE_H };
               const lead = arriveLead(i);
@@ -386,9 +420,10 @@ export const RollCallBay: React.FC<RollCallBayProps> = ({ look, start, title, la
             // t 推到 ≈1（上方 PRE 分支：lerpRect→stageRect、opacity→1、tilt→0），主分支接管瞬间
             // 绝不能让 enter/fadeIn 归零重新从 0 起跑——否则会出现"淡出到 0、再重新放大上浮 56px
             // 飞入一次"的二次登场假动作（即"第2只股票提前飞出→突然消失→又飞出来一次"）。
-            // 这类卡直接继承 PRE 已跑满的终态（enter=fadeIn=1）；i===0 或未进 PRE 槏位的卡照旧从 0 起跑。
-            const hadPre = ws.enabled && i > 0 && i - 1 < ws.preMax;
-            const enter = hadPre ? 1 : ramp(frame, c.f, 20, EASE.snappy);
+            // 这类卡直接继承 PRE 已跑满的终态（enter=fadeIn=1）；i===0 或未进 PRE 槏位的卡照旧从 0 起跑，
+            // V8.5：没拿到 PRE 的卡改用 enterDuration(i) 收敛后的舒适时长，不再硬编码 20 帧。
+            const hadPre = preEligible;
+            const enter = hadPre ? 1 : ramp(frame, c.f, enterDuration(i), EASE.snappy);
             const fadeIn = hadPre ? 1 : ramp(frame, c.f, 8, EASE.out);
             // V6.1：enabled 时，出场（本张归位清单）与下一张提前靠近用同一个起点/时长，严格同步；disabled 时逐帧沿用原值
             const dockStartFrame = next ? (ws.enabled ? arriveStart(i + 1) : next.f) : 0;
