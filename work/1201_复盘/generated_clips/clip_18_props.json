@@ -1,0 +1,148 @@
+{
+  "shotKey": "Gallery-Journey",
+  "durationInFrames": 182,
+  "nativeFrames": 240,
+  "theme": "lime",
+  "renderMode": "parameterized",
+  "anchorTitle": "明日量能标尺",
+  "subtitle": "守1.8万亿 破1.5万亿撤",
+  "kicker": "逍遥雷达 · 12.01 复盘",
+  "bullets": [
+    "盯紧量能标尺",
+    "18000亿上看强观察",
+    "跌破15000亿警戒线",
+    "撤退观望",
+    "18000亿上看强",
+    "破15000亿撤退"
+  ],
+  "metricValue": "18000亿",
+  "metricLabel": "盯紧量能标尺",
+  "mediaUrls": [
+    "_episode_media/1201/img_4825ffd4.png",
+    "_episode_media/1201/img_06ce03ce.png",
+    "_episode_media/1201/img_66f6e2a9.png"
+  ],
+  "videoUrl": "",
+  "clipIndex": 17,
+  "brand": {
+    "profile": "stock",
+    "name": "逍遥雷达",
+    "short": "逍遥雷达",
+    "decor": [
+      "自选股",
+      "龙虎榜",
+      "资金流",
+      "板块轮动",
+      "复盘笔记",
+      "盘口异动",
+      "分时承接",
+      "量能",
+      "情绪周期",
+      "主线",
+      "北向",
+      "风控"
+    ],
+    "decorLong": [
+      "主力资金净流向跟踪",
+      "板块轮动强度观察",
+      "情绪周期温度计",
+      "尾盘异动扫描",
+      "连板梯队晋级率",
+      "量价共振信号",
+      "龙头分歧承接观察",
+      "风控纪律清单"
+    ],
+    "pitch": {
+      "motto": "量化织网收散户，逍遥雷达指明路",
+      "taglines": [
+        "逍遥雷达 · 每日复盘",
+        "数据说话，纪律先行",
+        "多因子雷达 · 看清盘面底牌",
+        "复盘不追高，计划再出手"
+      ],
+      "features": [
+        "资金流向",
+        "情绪周期",
+        "板块轮动",
+        "龙头梯队",
+        "量能结构",
+        "风控纪律"
+      ],
+      "works": "逍遥雷达多因子复盘 · 仅为个人逻辑分享"
+    }
+  },
+  "profile": "stock",
+  "tier": "S",
+  "heroIndex": 0,
+  "heroUrl": "_episode_media/1201/img_4825ffd4.png",
+  "heroTitle": "量能水位线",
+  "heroLabel": "量能标尺",
+  "bayStartFrame": 48,
+  "beats": [
+    {
+      "f": 64,
+      "text": "18000亿上看强",
+      "kind": "metric"
+    },
+    {
+      "f": 105,
+      "text": "破15000亿撤退",
+      "kind": "metric"
+    }
+  ],
+  "motion": {
+    "livingStill": {
+      "enabled": true,
+      "pushTo": 1.035,
+      "perspective": 1400,
+      "rotY": [
+        -1.8,
+        1.8
+      ],
+      "rotX": [
+        0.8,
+        -0.5
+      ],
+      "fullDriftFrames": 150,
+      "sheenStrength": 0.14,
+      "sheenFrames": 54,
+      "sheenEvery": 180,
+      "sheenMax": 2,
+      "travel": 14,
+      "pattern": "tilt",
+      "dir": -1
+    },
+    "bridge": {
+      "enabled": true,
+      "frames": 6,
+      "scale": 1.03,
+      "shift": 6,
+      "blur": 2.5,
+      "entryStyle": "push",
+      "handoff": true,
+      "in": true,
+      "out": true,
+      "inStyle": "push",
+      "inDir": 1,
+      "outStyle": "rise",
+      "outDir": -1,
+      "cardExit": 12
+    }
+  },
+  "nextGhost": {
+    "kind": "image",
+    "src": "_episode_media/1201/img_6b4595c7.png"
+  },
+  "ghostCfg": {
+    "enabled": true,
+    "leadFrames": 36,
+    "x": 1668.0,
+    "y": 690.0,
+    "w": 220.0,
+    "h": 130.0,
+    "blur": 7.0,
+    "opacity": 0.55,
+    "tilt": -4.0
+  },
+  "cameFromGhost": true
+}
