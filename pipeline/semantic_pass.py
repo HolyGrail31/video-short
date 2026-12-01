@@ -876,6 +876,7 @@ def run_semantic_pass(
 
     # 3.5 V5.2 实体级图文绑定：严格级别只放本段点名的实体图（禁止预告 / 借相邻品牌图）；C 级氛围段豁免
     gaps: List[str] = []
+    prev_hero: Optional[str] = None
     if entity_mode:
         tagged = {im: n for n, v in cat.items() for im in v.get("images", [])}
         for c in clips:
@@ -891,7 +892,14 @@ def run_semantic_pass(
                 decl = list(dict.fromkeys(decl)) or None
             b = bind_clip(c, cat, mentions, decl, fps)
             c["_ents"] = b["ents"]
+            # V5.7 修复：text-only（纯文字排版，屏幕上不展示任何图）段落并未真正"出图"，
+            # 不该把它算进下一段的"防重复换图"判断——否则会像 clip_17/23 这样，污染下一段
+            # 本来语义对版正确的主图，造成误换。
+            cur_shot = director.get(c.get("shot_key") or "", {})
+            is_text_only = cur_shot.get("image_readability") == "text-only" or cur_shot.get("asset") in ("text", "ambient")
             if c["tier"] not in strict_tiers:
+                if not is_text_only:
+                    prev_hero = c.get("_hero")
                 continue
             with_img = [e for e in b["ents"] if e["images"]]
             c["_n_ent"] = len(with_img) if c["tier"] != "S" else 0
@@ -909,15 +917,30 @@ def run_semantic_pass(
             old_hero = c.get("_hero")
             if with_img:
                 # 主图 = 最先被点名实体的图（叙事稿 hero 只在属于该实体时保留），保证"先说先出"
-                first_imgs = set(with_img[0]["images"])
-                hero = old_hero if old_hero in first_imgs else epool[0]
+                first_imgs_list = order_images(with_img[0]["images"], "photo")
+                first_imgs = set(first_imgs_list)
+                hero = old_hero if old_hero in first_imgs else (first_imgs_list[0] if first_imgs_list else epool[0])
+                # V5.6 修复：同一实体连续两段都被判定为"最先点名"时（如同一只股票被拆成两句相邻话），
+                # 原逻辑会连续两次选中它的同一张图 —— 画面上就是"同一张图飞入、消失、再飞入一次"。
+                # 本实体若还有第二张素材图，优先换成那一张；只有该实体真的只有 1 张图（孤品）时才允许
+                # 如实重复，并在报告里留痕，不假装有图可换。
+                if not is_text_only and hero is not None and hero == prev_hero and len(first_imgs_list) > 1:
+                    alt = next((x for x in first_imgs_list if x != prev_hero), None)
+                    if alt:
+                        log.append(f"{c.get('clip_id')}: 主图与上一段同一实体重复 {Path(hero).name} → 换用该实体第二张图 {Path(alt).name}")
+                        hero = alt
             else:
+                # V5.7 修复：非实体兜底池（本段没有可点名的实体，图是按语义/叙事自动匹配好的）严禁为了
+                # "防重复"把语义对版图换成跟本段毫不相干的另一段的图——这是比"偶尔画面重复"更严重的
+                # 张冠李戴风险。非实体段宁可保留原对版图，即便与上一段相同，也绝不乱换。
                 hero = old_hero if old_hero in epool else (epool[0] if epool else None)
             if old_hero and old_hero != hero:
                 why = "不属于本段点名实体" if old_hero not in epool else "不是本段最先点名的实体"
                 log.append(f"{c.get('clip_id')}: 主图 {Path(old_hero).name} {why} → {Path(hero).name if hero else '无图'}")
             c["_hero"] = hero
             c["_media_all"] = ([hero] if hero else []) + [m for m in epool if m != hero]
+            if not is_text_only:
+                prev_hero = hero
 
     # 3.6 V5.4：C 级氛围段可借用全片素材铺墙纸（本段图在前）
     if "C" in wallpaper_tiers:

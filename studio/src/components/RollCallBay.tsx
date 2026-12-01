@@ -382,8 +382,14 @@ export const RollCallBay: React.FC<RollCallBayProps> = ({ look, start, title, la
               );
             }
             const next = list[i + 1];
-            const enter = ramp(frame, c.f, 20, EASE.snappy);
-            const fadeIn = ramp(frame, c.f, 8, EASE.out);
+            // V6.2 修复：WorldStage 开启时，i>0 且槏位在 ws.preMax 内的卡在 frame<c.f 分支已经把
+            // t 推到 ≈1（上方 PRE 分支：lerpRect→stageRect、opacity→1、tilt→0），主分支接管瞬间
+            // 绝不能让 enter/fadeIn 归零重新从 0 起跑——否则会出现"淡出到 0、再重新放大上浮 56px
+            // 飞入一次"的二次登场假动作（即"第2只股票提前飞出→突然消失→又飞出来一次"）。
+            // 这类卡直接继承 PRE 已跑满的终态（enter=fadeIn=1）；i===0 或未进 PRE 槏位的卡照旧从 0 起跑。
+            const hadPre = ws.enabled && i > 0 && i - 1 < ws.preMax;
+            const enter = hadPre ? 1 : ramp(frame, c.f, 20, EASE.snappy);
+            const fadeIn = hadPre ? 1 : ramp(frame, c.f, 8, EASE.out);
             // V6.1：enabled 时，出场（本张归位清单）与下一张提前靠近用同一个起点/时长，严格同步；disabled 时逐帧沿用原值
             const dockStartFrame = next ? (ws.enabled ? arriveStart(i + 1) : next.f) : 0;
             const dockDur = next ? (ws.enabled ? arriveLead(i + 1) : 16) : 1;

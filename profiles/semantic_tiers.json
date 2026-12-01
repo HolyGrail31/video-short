@@ -451,7 +451,7 @@
   },
   "next_up_ghost": {
    "_doc": "V7 全片接力（默认关闭）。enabled=true 时 semantic_pass.py 在所有段 props 定稿后做一次确定性向前/向后查找：若下一段是 S/A 级且有主图/点名实体图/标题，本段结尾写入 nextGhost（下一段预告，固定角落小卡）；若本段正是上一段预告的对象，写入 cameFromGhost=true，入场时锚定到这个固定角落而不是方向性飞入。目前仅 ReadingBay（S 级单主图）接入了 pickup 渲染；RollCallBay/FormulaBoard 的 pickup 渲染本轮未做，仍会收到 cameFromGhost 字段但组件尚不读取它，等价于忽略（不会报错，也不会生效）。x/y/w/h 是幽灵预告在屏幕上的固定矩形（1920x1080，右下角，避开左下字幕安全区与右上台标）。",
-   "enabled": true,
+   "enabled": false,
    "lead_frames": 36,
    "x": 1668,
    "y": 690,
