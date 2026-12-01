@@ -5,7 +5,7 @@
   "theme": "lime",
   "renderMode": "parameterized",
   "anchorTitle": "铁血风控纪律",
-  "subtitle": "负4点止损 5到10点落袋",
+  "subtitle": "严守负4个点防守红线",
   "kicker": "逍遥雷达 · 12.01 复盘",
   "bullets": [
     "严守负4个点防守红线",
@@ -13,7 +13,7 @@
     "分批落袋",
     "股市有风险",
     "入市需谨慎",
-    "负4个点防守线"
+    "严守负4个点红线"
   ],
   "metricValue": "4个点",
   "metricLabel": "严守负4个点",
@@ -75,21 +75,22 @@
   "tier": "S",
   "heroIndex": 0,
   "heroUrl": "_episode_media/1201/img_d045136f.png",
-  "heroTitle": "铁血风控",
+  "heroTitle": "铁血风控纪律",
   "heroLabel": "防守红线",
   "bayStartFrame": 60,
   "beats": [
     {
       "f": 76,
-      "text": "负4个点防守线",
+      "text": "严守负4个点红线",
       "kind": "metric"
     },
     {
       "f": 98,
-      "text": "5到10点落袋",
+      "text": "盈5到10点落袋",
       "kind": "metric"
     }
   ],
+  "readingBayVariant": "glass-card",
   "motion": {
     "livingStill": {
       "enabled": true,
@@ -128,17 +129,5 @@
       "outDir": 1,
       "cardExit": 12
     }
-  },
-  "cameFromGhost": true,
-  "ghostCfg": {
-    "enabled": true,
-    "leadFrames": 36,
-    "x": 1668.0,
-    "y": 690.0,
-    "w": 220.0,
-    "h": 130.0,
-    "blur": 7.0,
-    "opacity": 0.55,
-    "tilt": -4.0
   }
 }

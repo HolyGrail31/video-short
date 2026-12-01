@@ -4,7 +4,7 @@
   "nativeFrames": 180,
   "theme": "lime",
   "renderMode": "parameterized",
-  "anchorTitle": "暴力洗盘定调",
+  "anchorTitle": "暴力洗盘",
   "subtitle": "资金正在高低切换",
   "kicker": "逍遥雷达 · 12.01 复盘",
   "bullets": [
@@ -12,7 +12,8 @@
     "资金正在高低切换",
     "美债高企压制估值",
     "狙击海外算力",
-    "资金高低切换"
+    "资金高低切换",
+    "美债压制估值"
   ],
   "metricValue": "",
   "metricLabel": "",
@@ -81,8 +82,8 @@
       "kind": "keyword"
     },
     {
-      "f": 161,
-      "text": "狙击海外算力",
+      "f": 42,
+      "text": "美债压制估值",
       "kind": "keyword"
     }
   ],
@@ -123,21 +124,5 @@
       "outStyle": "push",
       "outDir": -1
     }
-  },
-  "nextGhost": {
-    "kind": "text",
-    "text": "狠洗杠杆浮盈"
-  },
-  "ghostCfg": {
-    "enabled": true,
-    "leadFrames": 36,
-    "x": 1668.0,
-    "y": 690.0,
-    "w": 220.0,
-    "h": 130.0,
-    "blur": 7.0,
-    "opacity": 0.55,
-    "tilt": -4.0
-  },
-  "cameFromGhost": true
+  }
 }

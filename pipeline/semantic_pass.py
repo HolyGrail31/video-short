@@ -915,6 +915,7 @@ def run_semantic_pass(
                 c["_gap"] = True
                 c["_gap_notes"].append(f"{c['tier']} 级：本段未点名任何有素材的实体 → 不放品牌图，降级文字 / 列表类动效")
             old_hero = c.get("_hero")
+            swapped_for_dedupe = False
             if with_img:
                 # 主图 = 最先被点名实体的图（叙事稿 hero 只在属于该实体时保留），保证"先说先出"
                 first_imgs_list = order_images(with_img[0]["images"], "photo")
@@ -929,12 +930,16 @@ def run_semantic_pass(
                     if alt:
                         log.append(f"{c.get('clip_id')}: 主图与上一段同一实体重复 {Path(hero).name} → 换用该实体第二张图 {Path(alt).name}")
                         hero = alt
+                        swapped_for_dedupe = True
             else:
                 # V5.7 修复：非实体兜底池（本段没有可点名的实体，图是按语义/叙事自动匹配好的）严禁为了
                 # "防重复"把语义对版图换成跟本段毫不相干的另一段的图——这是比"偶尔画面重复"更严重的
                 # 张冠李戴风险。非实体段宁可保留原对版图，即便与上一段相同，也绝不乱换。
                 hero = old_hero if old_hero in epool else (epool[0] if epool else None)
-            if old_hero and old_hero != hero:
+            # V5.8 修复：L927-931 的"同实体换第二张图"已经单独记过一条清晰日志（说明原因是去重，
+            # 不是"选错了实体"）；不要再落进这里误报成"不属于本段点名实体/不是本段最先点名的实体"，
+            # 那是另一种原因的日志，会跟去重原因打架、误导排查。
+            if old_hero and old_hero != hero and not swapped_for_dedupe:
                 why = "不属于本段点名实体" if old_hero not in epool else "不是本段最先点名的实体"
                 log.append(f"{c.get('clip_id')}: 主图 {Path(old_hero).name} {why} → {Path(hero).name if hero else '无图'}")
             c["_hero"] = hero
@@ -1106,6 +1111,13 @@ def run_semantic_pass(
     bv_enabled = bool(bv_cfg.get("enabled"))
     bv_last_used: Dict[str, int] = {v: -(10 ** 9) for v in bv_order}
     counters["bay_variant"] = {}
+    # V8.4：单主图阅读舱（ReadingBay）版式轮换，与上面 rollcall_variants 同一套 LRU 思路，各自独立计数
+    # （一段要么走 rollcall 分支要么走单主图 ReadingBay 分支，二者互斥，互不抢票）。
+    rb_cfg = rules.get("reading_bay_variants") or {}
+    rb_order: List[str] = list(rb_cfg.get("order", ["glass-card", "split-panel"]))
+    rb_enabled = bool(rb_cfg.get("enabled"))
+    rb_last_used: Dict[str, int] = {v: -(10 ** 9) for v in rb_order}
+    counters["reading_bay_variant"] = {}
     for i, c in enumerate(clips):
         c["clip_id"] = f"clip_{i + 1:02d}"
         c["order"] = i + 1
@@ -1115,7 +1127,7 @@ def run_semantic_pass(
         props["durationInFrames"] = int(c["total_frames"])
         props["nativeFrames"] = int(c["native_frames"])
         props["shotKey"] = k
-        for stale in ("bayStartFrame", "beats", "heroIndex", "heroTitle", "heroLabel", "heroUrl", "rollcall", "motion", "formula", "worldStage", "nextGhost", "cameFromGhost", "ghostCfg", "bayVariant", "flows", "entityChips"):
+        for stale in ("bayStartFrame", "beats", "heroIndex", "heroTitle", "heroLabel", "heroUrl", "rollcall", "motion", "formula", "worldStage", "nextGhost", "cameFromGhost", "ghostCfg", "bayVariant", "readingBayVariant", "flows", "entityChips"):
             props.pop(stale, None)
         tf = int(c["total_frames"])
         u = c.get("_unit") or {}
@@ -1279,6 +1291,16 @@ def run_semantic_pass(
                         "tilt": float(wscfg.get("tilt", 4)),
                         "saturate": float(wscfg.get("saturate", 0.82)),
                     }
+            else:
+                # V8.4：本段既无公式推演、也无≥2 实体/单实体≥2图（否则会走上面两个分支）——落到单主图
+                # ReadingBay 的情形。从 reading_bay_variants.order 里选"最久没被用过"的一种写入
+                # props.readingBayVariant（LRU，与 bay_variant 同一套写法）；关闭时不写字段，
+                # ParameterizedStage.tsx 默认回落 'glass-card'，逐帧与改动前一致。
+                if rb_enabled:
+                    variant_rb = min(rb_order, key=lambda v: (rb_last_used[v], rb_order.index(v)))
+                    rb_last_used[variant_rb] = i
+                    props["readingBayVariant"] = variant_rb
+                    counters["reading_bay_variant"][variant_rb] = counters["reading_bay_variant"].get(variant_rb, 0) + 1
             read_sec = round((tf - bay) / fps, 2)
             need = max(2.0, (len(htitle) + len(label)) / cps + 0.8)
             if read_sec < need:
@@ -1372,7 +1394,7 @@ def run_semantic_pass(
             f"{title} | {subtitle} | {len(props['mediaUrls'])}（密 {n_dense}） | "
             f"{(str(read_sec) + 's') if tier == 'S' else '—'}{'·点名' + str(len(props['rollcall'])) if props.get('rollcall') else ''} | "
             f"{' / '.join(shown) if shown else '—'} | {ent_note} | {c.get('motion_note', '—')} | "
-            f"{props.get('bayVariant') or ('rollcall' if props.get('rollcall') else ('轻量·' + str(len(props['entityChips'])) if props.get('entityChips') else '—'))} |"
+            f"{props.get('bayVariant') or props.get('readingBayVariant') or ('rollcall' if props.get('rollcall') else ('轻量·' + str(len(props['entityChips'])) if props.get('entityChips') else '—'))} |"
         )
         for tmp in ("_src", "_score", "_unit", "_hero", "_media_all", "_title_cands", "_ents", "_n_ent", "_gap", "_gap_notes", "_orig_key", "_has_metric", "_formula"):
             c.pop(tmp, None)

@@ -8,6 +8,14 @@
 //   ④ 退场：硬切给下一镜的登场动效（下一镜的入场就是能量）。
 // 安全区：顶部右侧留给台标，底部 y>880 留给剪映字幕轨，本组件不侵入。
 // 确定性渲染：无 Math.random / Date；全部是 frame 的纯函数。
+//
+// V8.4 版式轮换（variant，默认 'glass-card'，零回归）：
+//   'glass-card'  — 原版居中玻璃大卡（本次改动前的唯一形态，行为与数值完全不变）；
+//   'split-panel' — 左图右文分栏：左侧固定 16:9 净图区（SPLIT_IMG_*，严格 objectFit:'contain' 零裁切、
+//                   零文字覆盖），右侧独立信息栏纵向放 label + title + 强调线 + beats 跟读点亮；
+//                   两者共享同一套背景虚化 / livingStill / cardExit / handoffCard / pickupPose 时间原语，
+//                   只是几何尺寸与图文排布不同。由 pipeline/semantic_pass.py 按 LRU 写入
+//                   props.readingBayVariant，与 RollCallBay 的 bayVariant 轮换同一套思路。
 import React from 'react';
 import { AbsoluteFill, Img, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { EASE, Grain, mix, ramp, softShadow } from '../_fixtures/Polish';
@@ -109,10 +117,26 @@ export const resolveMediaSrc = (u: string): string => {
   return staticFile(u.replace(/^\/+/, ''));
 };
 
-const CARD_W = 1240;
-const CARD_H = 698;
-const CARD_TOP = 134;
-const CARD_LEFT = (1920 - CARD_W) / 2;
+// 'glass-card'（默认，原版几何，数值不变）
+const GLASS_W = 1240;
+const GLASS_H = 698;
+const GLASS_TOP = 134;
+const GLASS_LEFT = (1920 - GLASS_W) / 2;
+
+// 'split-panel'：左侧 16:9 净图区 + 右侧独立信息栏；两者顶部对齐在 y=150（与 RollCallBay 的
+// STAGE/DOCK 同一条基准线，经验证可避开右上台标安全区）；底边 150+668=818 < 880，留出剪映字幕轨。
+const SPLIT_IMG_X = 72;
+const SPLIT_IMG_Y = 150;
+const SPLIT_IMG_W = 1188;
+const SPLIT_IMG_H = 668;
+const SPLIT_GAP = 40;
+const SPLIT_PANEL_RIGHT_MARGIN = 72;
+const SPLIT_PANEL_X = SPLIT_IMG_X + SPLIT_IMG_W + SPLIT_GAP; // 1300
+const SPLIT_PANEL_Y = SPLIT_IMG_Y; // 150
+const SPLIT_PANEL_W = 1920 - SPLIT_PANEL_RIGHT_MARGIN - SPLIT_PANEL_X; // 548
+const SPLIT_PANEL_H = SPLIT_IMG_H; // 668
+
+export type ReadingBayVariant = 'glass-card' | 'split-panel';
 
 export interface ReadingBayProps {
   look: Look;
@@ -131,14 +155,36 @@ export interface ReadingBayProps {
   /** V7 全片接力：本段是否正是上一段"幽灵预告"的对象，true 时入场起点锚定到 ghostCfg 的屏幕角落而非方向性飞入 */
   pickup?: boolean;
   ghostCfg?: GhostCfg;
+  /** V8.4 版式轮换（缺省 'glass-card'，与改动前行为逐帧一致） */
+  variant?: ReadingBayVariant;
   children: React.ReactNode;
 }
 
-export const ReadingBay: React.FC<ReadingBayProps> = ({ look, start, src, title, label, beats = [], living, dir = 1, bridge, pickup, ghostCfg, children }) => {
+export const ReadingBay: React.FC<ReadingBayProps> = ({
+  look,
+  start,
+  src,
+  title,
+  label,
+  beats = [],
+  living,
+  dir = 1,
+  bridge,
+  pickup,
+  ghostCfg,
+  variant = 'glass-card',
+  children,
+}) => {
   const frame = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
   const s = Math.max(0, Math.min(Math.round(start), durationInFrames - 1));
   const active = frame >= s;
+  const isSplit = variant === 'split-panel';
+  // 两种版式共享同一套时间原语，只是几何尺寸不同——split-panel 的"卡"是左侧净图区
+  const cardW = isSplit ? SPLIT_IMG_W : GLASS_W;
+  const cardH = isSplit ? SPLIT_IMG_H : GLASS_H;
+  const cardLeft = isSplit ? SPLIT_IMG_X : GLASS_LEFT;
+  const cardTop = isSplit ? SPLIT_IMG_Y : GLASS_TOP;
 
   // 时间原语（全部钳位）
   const pull = ramp(frame, s, 16, EASE.smooth); // 景深焦点转移
@@ -159,7 +205,7 @@ export const ReadingBay: React.FC<ReadingBayProps> = ({ look, start, src, title,
   const gcfg: GhostCfg = { ...GHOST_DEFAULT, ...(ghostCfg || {}) };
   const pickupActive = Boolean(pickup) && gcfg.enabled;
   const pp = pickupActive
-    ? pickupPose(enter, { x: gcfg.x, y: gcfg.y, w: gcfg.w, h: gcfg.h }, { x: CARD_LEFT, y: CARD_TOP, w: CARD_W, h: CARD_H }, { ax: 0.5, ay: 0.6 })
+    ? pickupPose(enter, { x: gcfg.x, y: gcfg.y, w: gcfg.w, h: gcfg.h }, { x: cardLeft, y: cardTop, w: cardW, h: cardH }, { ax: 0.5, ay: 0.6 })
     : null;
 
   const dim = look.dark ? 0.5 : 0.74;
@@ -191,13 +237,13 @@ export const ReadingBay: React.FC<ReadingBayProps> = ({ look, start, src, title,
             }}
           />
 
-          {/* 标题行：标签胶囊 + 2~6 字主锚点 + 强调线 */}
-          {title || label ? (
+          {/* 标题行（仅 glass-card）：标签胶囊 + 2~6 字主锚点 + 强调线，居中悬在卡片上方 */}
+          {!isSplit && (title || label) ? (
             <div
               style={{
                 position: 'absolute',
-                left: CARD_LEFT,
-                top: CARD_TOP - 88,
+                left: cardLeft,
+                top: cardTop - 88,
                 height: 64,
                 display: 'flex',
                 alignItems: 'center',
@@ -249,14 +295,14 @@ export const ReadingBay: React.FC<ReadingBayProps> = ({ look, start, src, title,
             </div>
           ) : null}
 
-          {/* 主图玻璃卡：contain 完整显示 + 同图虚化铺底（任意比例图都不留黑边） */}
+          {/* 主图玻璃卡 / 分栏净图区：contain 完整显示 + 同图虚化铺底（任意比例图都不留黑边，零裁切） */}
           <div
             style={{
               position: 'absolute',
-              left: CARD_LEFT,
-              top: CARD_TOP,
-              width: CARD_W,
-              height: CARD_H,
+              left: cardLeft,
+              top: cardTop,
+              width: cardW,
+              height: cardH,
               perspective: lcfg.enabled ? lcfg.perspective : 1800,
             }}
           >
@@ -285,8 +331,8 @@ export const ReadingBay: React.FC<ReadingBayProps> = ({ look, start, src, title,
                   position: 'absolute',
                   left: -40,
                   top: -40,
-                  width: CARD_W + 80,
-                  height: CARD_H + 80,
+                  width: cardW + 80,
+                  height: cardH + 80,
                   objectFit: 'cover',
                   filter: 'blur(28px) saturate(1.1)',
                   opacity: 0.5,
@@ -309,50 +355,148 @@ export const ReadingBay: React.FC<ReadingBayProps> = ({ look, start, src, title,
             </div>
           </div>
 
-          {/* 跟读要点：按口播时间逐个点亮，挂在卡片下沿 */}
-          <div
-            style={{
-              position: 'absolute',
-              left: 0,
-              right: 0,
-              top: CARD_TOP + CARD_H - 32,
-              display: 'flex',
-              justifyContent: 'center',
-              gap: 18,
-              opacity: ex.opacity,
-              transform: `translate(${((cardX - hc.tx) * 0.7).toFixed(2)}px, ${((cardY - hc.ty) * 0.7).toFixed(2)}px)`,
-            }}
-          >
-            {chips.map((b, i) => {
-              const a = Math.max(s + 16, Math.round(b.f));
-              if (frame < a) return null;
-              const p = ramp(frame, a, 10, EASE.out);
-              const pop = ramp(frame, a, 16, EASE.overshoot);
-              const hot = Math.max(0, 1 - (frame - a) / 24);
-              const metric = b.kind === 'metric';
-              return (
+          {/* 跟读要点 —— glass-card：横向胶囊挂在卡片下沿（原版，零回归） */}
+          {!isSplit ? (
+            <div
+              style={{
+                position: 'absolute',
+                left: 0,
+                right: 0,
+                top: cardTop + cardH - 32,
+                display: 'flex',
+                justifyContent: 'center',
+                gap: 18,
+                opacity: ex.opacity,
+                transform: `translate(${((cardX - hc.tx) * 0.7).toFixed(2)}px, ${((cardY - hc.ty) * 0.7).toFixed(2)}px)`,
+              }}
+            >
+              {chips.map((b, i) => {
+                const a = Math.max(s + 16, Math.round(b.f));
+                if (frame < a) return null;
+                const p = ramp(frame, a, 10, EASE.out);
+                const pop = ramp(frame, a, 16, EASE.overshoot);
+                const hot = Math.max(0, 1 - (frame - a) / 24);
+                const metric = b.kind === 'metric';
+                return (
+                  <div
+                    key={`${i}-${b.text}`}
+                    style={{
+                      padding: metric ? '12px 28px' : '12px 24px',
+                      borderRadius: 999,
+                      fontSize: metric ? 36 : 30,
+                      fontWeight: 800,
+                      fontVariantNumeric: 'tabular-nums',
+                      whiteSpace: 'nowrap',
+                      background: metric ? look.accent : look.surface,
+                      color: metric ? look.onAccent : look.ink,
+                      border: `1px solid ${metric ? alpha(look.accent, 0.9) : look.line}`,
+                      boxShadow: `${softShadow(22, { color: look.shadow })}, 0 0 0 ${(2 + 5 * hot).toFixed(2)}px ${alpha(look.accent, 0.32 * hot)}`,
+                      opacity: p,
+                      transform: `translateY(${mix(18, 0, p).toFixed(2)}px) scale(${mix(0.72, 1, pop).toFixed(4)})`,
+                    }}
+                  >
+                    {b.text}
+                  </div>
+                );
+              })}
+            </div>
+          ) : null}
+
+          {/* 右侧信息栏 —— split-panel：label + title + 强调线 + beats 纵向跟读点亮
+              安全区自检：x 上限 1848（右边距 72px）、y 上限 818（剪映字幕轨 y>880 之上 62px）、
+              顶部 y=150 与左侧净图区同一基准线（RollCallBay STAGE/DOCK 已验证的台标安全线） */}
+          {isSplit ? (
+            <div
+              style={{
+                position: 'absolute',
+                left: SPLIT_PANEL_X,
+                top: SPLIT_PANEL_Y,
+                width: SPLIT_PANEL_W,
+                height: SPLIT_PANEL_H,
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'flex-start',
+                opacity: headIn * ex.opacity,
+                transform: `translateX(${(mix(26, 0, headIn) + ex.tx * 0.5).toFixed(2)}px) translateY(${(ex.ty * 0.5).toFixed(2)}px)`,
+              }}
+            >
+              {label ? (
                 <div
-                  key={`${i}-${b.text}`}
                   style={{
-                    padding: metric ? '12px 28px' : '12px 24px',
-                    borderRadius: 999,
-                    fontSize: metric ? 36 : 30,
+                    alignSelf: 'flex-start',
+                    background: look.accent,
+                    color: look.onAccent,
+                    fontSize: 22,
                     fontWeight: 800,
-                    fontVariantNumeric: 'tabular-nums',
+                    letterSpacing: '0.04em',
+                    padding: '7px 16px',
+                    borderRadius: 10,
                     whiteSpace: 'nowrap',
-                    background: metric ? look.accent : look.surface,
-                    color: metric ? look.onAccent : look.ink,
-                    border: `1px solid ${metric ? alpha(look.accent, 0.9) : look.line}`,
-                    boxShadow: `${softShadow(22, { color: look.shadow })}, 0 0 0 ${(2 + 5 * hot).toFixed(2)}px ${alpha(look.accent, 0.32 * hot)}`,
-                    opacity: p,
-                    transform: `translateY(${mix(18, 0, p).toFixed(2)}px) scale(${mix(0.72, 1, pop).toFixed(4)})`,
+                    boxShadow: softShadow(10, { color: look.shadow }),
+                    marginBottom: 20,
                   }}
                 >
-                  {b.text}
+                  {label}
                 </div>
-              );
-            })}
-          </div>
+              ) : null}
+              {title ? (
+                <div
+                  style={{
+                    color: look.ink,
+                    fontSize: 44,
+                    fontWeight: 800,
+                    lineHeight: 1.18,
+                    letterSpacing: '-0.01em',
+                    textShadow: look.dark ? `0 2px 18px ${alpha(look.shadow, 0.6)}` : 'none',
+                    marginBottom: 18,
+                  }}
+                >
+                  {title}
+                </div>
+              ) : null}
+              <div
+                style={{
+                  width: mix(0, 92, headIn),
+                  height: 4,
+                  borderRadius: 2,
+                  background: look.accent,
+                  opacity: 0.75,
+                  marginBottom: 26,
+                }}
+              />
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 14, overflow: 'hidden' }}>
+                {chips.map((b, i) => {
+                  const a = Math.max(s + 16, Math.round(b.f));
+                  if (frame < a) return null;
+                  const p = ramp(frame, a, 10, EASE.out);
+                  const pop = ramp(frame, a, 16, EASE.overshoot);
+                  const hot = Math.max(0, 1 - (frame - a) / 24);
+                  const metric = b.kind === 'metric';
+                  return (
+                    <div
+                      key={`split-${i}-${b.text}`}
+                      style={{
+                        padding: metric ? '14px 20px' : '12px 20px',
+                        borderRadius: 14,
+                        fontSize: metric ? 30 : 26,
+                        fontWeight: 800,
+                        fontVariantNumeric: 'tabular-nums',
+                        lineHeight: 1.3,
+                        background: metric ? look.accent : look.surface,
+                        color: metric ? look.onAccent : look.ink,
+                        border: `1px solid ${metric ? alpha(look.accent, 0.9) : look.line}`,
+                        boxShadow: `${softShadow(18, { color: look.shadow })}, 0 0 0 ${(2 + 5 * hot).toFixed(2)}px ${alpha(look.accent, 0.32 * hot)}`,
+                        opacity: p,
+                        transform: `translateX(${mix(18, 0, p).toFixed(2)}px) scale(${mix(0.86, 1, pop).toFixed(4)})`,
+                      }}
+                    >
+                      {b.text}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          ) : null}
 
           <Grain opacity={0.035} />
         </AbsoluteFill>

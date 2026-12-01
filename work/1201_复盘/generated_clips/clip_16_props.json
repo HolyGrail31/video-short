@@ -4,8 +4,8 @@
   "nativeFrames": 140,
   "theme": "lime",
   "renderMode": "parameterized",
-  "anchorTitle": "明日策略定调",
-  "subtitle": "远离虚火继续高低切换",
+  "anchorTitle": "明日策略推演",
+  "subtitle": "这才是真金白银抱团",
   "kicker": "逍遥雷达 · 12.01 复盘",
   "bullets": [
     "这才是真金白银抱团",
@@ -106,20 +106,5 @@
       "outStyle": "push",
       "outDir": -1
     }
-  },
-  "nextGhost": {
-    "kind": "text",
-    "text": "远离跟风虚火"
-  },
-  "ghostCfg": {
-    "enabled": true,
-    "leadFrames": 36,
-    "x": 1668.0,
-    "y": 690.0,
-    "w": 220.0,
-    "h": 130.0,
-    "blur": 7.0,
-    "opacity": 0.55,
-    "tilt": -4.0
   }
 }

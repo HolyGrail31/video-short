@@ -4,14 +4,14 @@
   "nativeFrames": 156,
   "theme": "lime",
   "renderMode": "parameterized",
-  "anchorTitle": "盯紧超声三环",
-  "subtitle": "超声资金流入居首领衔",
+  "anchorTitle": "硬件红榜品种",
+  "subtitle": "核心观察品种",
   "kicker": "逍遥雷达 · 12.01 复盘",
   "bullets": [
     "核心观察品种",
     "重点盯紧超声和三环",
     "超声资金流入居首",
-    "盯紧超声三环",
+    "盯紧超声和三环",
     "超声流入居首"
   ],
   "metricValue": "",
@@ -72,13 +72,13 @@
   "tier": "S",
   "heroIndex": 0,
   "heroUrl": "_episode_media/1201/img_6d946c0f.png",
-  "heroTitle": "硬件双核心",
-  "heroLabel": "核心观察",
+  "heroTitle": "硬件核心观察",
+  "heroLabel": "第2方向",
   "bayStartFrame": 57,
   "beats": [
     {
-      "f": 75,
-      "text": "盯紧超声三环",
+      "f": 73,
+      "text": "盯紧超声和三环",
       "kind": "keyword"
     },
     {
@@ -151,21 +151,5 @@
       "outDir": 1,
       "cardExit": 12
     }
-  },
-  "nextGhost": {
-    "kind": "text",
-    "text": "三环回踩承接"
-  },
-  "ghostCfg": {
-    "enabled": true,
-    "leadFrames": 36,
-    "x": 1668.0,
-    "y": 690.0,
-    "w": 220.0,
-    "h": 130.0,
-    "blur": 7.0,
-    "opacity": 0.55,
-    "tilt": -4.0
-  },
-  "cameFromGhost": true
+  }
 }

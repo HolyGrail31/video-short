@@ -4,14 +4,14 @@
   "nativeFrames": 150,
   "theme": "lime",
   "renderMode": "parameterized",
-  "anchorTitle": "明日黄金方向",
-  "subtitle": "第1方向战略资源重估",
+  "anchorTitle": "两大黄金方向",
+  "subtitle": "逍遥多因子雷达数据模型",
   "kicker": "逍遥雷达 · 12.01 复盘",
   "bullets": [
     "逍遥多因子雷达数据模型",
     "第1方向是战略资源重估",
-    "2大黄金方向",
-    "战略资源重估"
+    "战略资源重估",
+    "逍遥多因子雷达数据模型"
   ],
   "metricValue": "",
   "metricLabel": "",
@@ -71,11 +71,6 @@
   "tier": "A",
   "beats": [
     {
-      "f": 61,
-      "text": "2大黄金方向",
-      "kind": "metric"
-    },
-    {
       "f": 136,
       "text": "战略资源重估",
       "kind": "keyword"
@@ -118,17 +113,5 @@
       "outStyle": "push",
       "outDir": 1
     }
-  },
-  "cameFromGhost": true,
-  "ghostCfg": {
-    "enabled": true,
-    "leadFrames": 36,
-    "x": 1668.0,
-    "y": 690.0,
-    "w": 220.0,
-    "h": 130.0,
-    "blur": 7.0,
-    "opacity": 0.55,
-    "tilt": -4.0
   }
 }

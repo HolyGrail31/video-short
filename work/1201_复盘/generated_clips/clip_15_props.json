@@ -4,8 +4,8 @@
   "nativeFrames": 228,
   "theme": "lime",
   "renderMode": "parameterized",
-  "anchorTitle": "真强中军涨停",
-  "subtitle": "超声狂扫11亿中稀直线封板",
+  "anchorTitle": "真强中军封板",
+  "subtitle": "超声电子",
   "kicker": "逍遥雷达 · 12.01 复盘",
   "bullets": [
     "超声电子",
@@ -13,7 +13,7 @@
     "强势涨停",
     "中国稀土逆势旱地拔葱",
     "直线封板",
-    "超声狂扫11亿"
+    "超声主力狂扫11亿"
   ],
   "metricValue": "11亿",
   "metricLabel": "超声电子获主",
@@ -75,18 +75,18 @@
   "tier": "S",
   "heroIndex": 0,
   "heroUrl": "_episode_media/1201/img_6d946c0f.png",
-  "heroTitle": "真强双中军",
+  "heroTitle": "真强中军",
   "heroLabel": "主力抢筹",
   "bayStartFrame": 60,
   "beats": [
     {
       "f": 76,
-      "text": "超声狂扫11亿",
+      "text": "超声主力狂扫11亿",
       "kind": "metric"
     },
     {
       "f": 98,
-      "text": "中国稀土封板",
+      "text": "中国稀土直线封板",
       "kind": "keyword"
     }
   ],
@@ -154,17 +154,5 @@
       "outDir": 1,
       "cardExit": 12
     }
-  },
-  "cameFromGhost": true,
-  "ghostCfg": {
-    "enabled": true,
-    "leadFrames": 36,
-    "x": 1668.0,
-    "y": 690.0,
-    "w": 220.0,
-    "h": 130.0,
-    "blur": 7.0,
-    "opacity": 0.55,
-    "tilt": -4.0
   }
 }

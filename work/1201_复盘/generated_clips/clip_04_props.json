@@ -4,8 +4,8 @@
   "nativeFrames": 140,
   "theme": "lime",
   "renderMode": "parameterized",
-  "anchorTitle": "赚钱效应冰冻",
-  "subtitle": "涨停骤降72家 跌停18家",
+  "anchorTitle": "情绪冰冻",
+  "subtitle": "涨停骤降72家",
   "kicker": "逍遥雷达 · 12.01 复盘",
   "bullets": [
     "涨停骤降72家",
@@ -16,7 +16,7 @@
   "metricValue": "72家",
   "metricLabel": "涨停骤降72",
   "mediaUrls": [
-    "_episode_media/1201/img_ca70e387.png"
+    "_episode_media/1201/img_d012678f.png"
   ],
   "videoUrl": "",
   "clipIndex": 3,
@@ -118,17 +118,5 @@
       "outStyle": "push",
       "outDir": -1
     }
-  },
-  "cameFromGhost": true,
-  "ghostCfg": {
-    "enabled": true,
-    "leadFrames": 36,
-    "x": 1668.0,
-    "y": 690.0,
-    "w": 220.0,
-    "h": 130.0,
-    "blur": 7.0,
-    "opacity": 0.55,
-    "tilt": -4.0
   }
 }

@@ -5,15 +5,15 @@
   "theme": "lime",
   "renderMode": "parameterized",
   "anchorTitle": "明日量能标尺",
-  "subtitle": "守1.8万亿 破1.5万亿撤",
+  "subtitle": "盯紧量能标尺",
   "kicker": "逍遥雷达 · 12.01 复盘",
   "bullets": [
     "盯紧量能标尺",
     "18000亿上看强观察",
     "跌破15000亿警戒线",
     "撤退观望",
-    "18000亿上看强",
-    "破15000亿撤退"
+    "18000亿强观察",
+    "破15000亿观望"
   ],
   "metricValue": "18000亿",
   "metricLabel": "盯紧量能标尺",
@@ -75,21 +75,22 @@
   "tier": "S",
   "heroIndex": 0,
   "heroUrl": "_episode_media/1201/img_4825ffd4.png",
-  "heroTitle": "量能水位线",
-  "heroLabel": "量能标尺",
+  "heroTitle": "量能水位标尺",
+  "heroLabel": "操作标尺",
   "bayStartFrame": 48,
   "beats": [
     {
       "f": 64,
-      "text": "18000亿上看强",
+      "text": "18000亿强观察",
       "kind": "metric"
     },
     {
       "f": 105,
-      "text": "破15000亿撤退",
+      "text": "破15000亿观望",
       "kind": "metric"
     }
   ],
+  "readingBayVariant": "glass-card",
   "motion": {
     "livingStill": {
       "enabled": true,
@@ -128,21 +129,5 @@
       "outDir": -1,
       "cardExit": 12
     }
-  },
-  "nextGhost": {
-    "kind": "image",
-    "src": "_episode_media/1201/img_6b4595c7.png"
-  },
-  "ghostCfg": {
-    "enabled": true,
-    "leadFrames": 36,
-    "x": 1668.0,
-    "y": 690.0,
-    "w": 220.0,
-    "h": 130.0,
-    "blur": 7.0,
-    "opacity": 0.55,
-    "tilt": -4.0
-  },
-  "cameFromGhost": true
+  }
 }

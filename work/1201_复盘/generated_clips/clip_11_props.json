@@ -4,14 +4,14 @@
   "nativeFrames": 140,
   "theme": "lime",
   "renderMode": "parameterized",
-  "anchorTitle": "连板梯队断层",
-  "subtitle": "暴跌超8点市值破3000亿",
+  "anchorTitle": "连板生态断层",
+  "subtitle": "暴跌超8个点",
   "kicker": "逍遥雷达 · 12.01 复盘",
   "bullets": [
     "暴跌超8个点",
     "市值跌破3000亿",
     "连板梯队更是惨不忍睹",
-    "跌破3000亿"
+    "暴跌超8个点"
   ],
   "metricValue": "8个点",
   "metricLabel": "暴跌超8个点",
@@ -77,7 +77,7 @@
     },
     {
       "f": 38,
-      "text": "跌破3000亿",
+      "text": "市值跌破3000亿",
       "kind": "metric"
     }
   ],
@@ -118,21 +118,5 @@
       "outStyle": "spin",
       "outDir": 1
     }
-  },
-  "nextGhost": {
-    "kind": "image",
-    "src": "_episode_media/1201/img_ccd8e9c5.png"
-  },
-  "ghostCfg": {
-    "enabled": true,
-    "leadFrames": 36,
-    "x": 1668.0,
-    "y": 690.0,
-    "w": 220.0,
-    "h": 130.0,
-    "blur": 7.0,
-    "opacity": 0.55,
-    "tilt": -4.0
-  },
-  "cameFromGhost": true
+  }
 }

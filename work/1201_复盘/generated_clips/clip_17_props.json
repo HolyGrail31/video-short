@@ -5,13 +5,13 @@
   "theme": "lime",
   "renderMode": "parameterized",
   "anchorTitle": "远离跟风虚火",
-  "subtitle": "地产跟风白酒切勿追高",
+  "subtitle": "地产后排跟风和脉冲白酒",
   "kicker": "逍遥雷达 · 12.01 复盘",
   "bullets": [
     "地产后排跟风和脉冲白酒",
     "明天极易高开低走",
     "千万别追高",
-    "极易高开低走"
+    "地产白酒别追高"
   ],
   "metricValue": "",
   "metricLabel": "",
@@ -71,13 +71,8 @@
   "tier": "A",
   "beats": [
     {
-      "f": 61,
-      "text": "极易高开低走",
-      "kind": "keyword"
-    },
-    {
-      "f": 111,
-      "text": "千万别追高",
+      "f": 12,
+      "text": "地产白酒别追高",
       "kind": "keyword"
     }
   ],
@@ -118,21 +113,5 @@
       "outStyle": "push",
       "outDir": 1
     }
-  },
-  "nextGhost": {
-    "kind": "image",
-    "src": "_episode_media/1201/img_4825ffd4.png"
-  },
-  "ghostCfg": {
-    "enabled": true,
-    "leadFrames": 36,
-    "x": 1668.0,
-    "y": 690.0,
-    "w": 220.0,
-    "h": 130.0,
-    "blur": 7.0,
-    "opacity": 0.55,
-    "tilt": -4.0
-  },
-  "cameFromGhost": true
+  }
 }

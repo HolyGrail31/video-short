@@ -5,13 +5,14 @@
   "theme": "lime",
   "renderMode": "parameterized",
   "anchorTitle": "狠洗杠杆浮盈",
-  "subtitle": "主力反手闷棍洗融资盘",
+  "subtitle": "昨天融资客刚狂冲572亿",
   "kicker": "逍遥雷达 · 12.01 复盘",
   "bullets": [
     "昨天融资客刚狂冲572亿",
     "主力今天反手闷棍",
     "狠洗杠杆浮盈",
-    "融资狂冲572亿"
+    "融资狂冲572亿",
+    "主力反手闷棍"
   ],
   "metricValue": "572亿",
   "metricLabel": "昨天融资客刚",
@@ -74,6 +75,11 @@
       "f": 6,
       "text": "融资狂冲572亿",
       "kind": "metric"
+    },
+    {
+      "f": 42,
+      "text": "主力反手闷棍",
+      "kind": "keyword"
     }
   ],
   "motion": {
@@ -113,17 +119,5 @@
       "outStyle": "flash",
       "outDir": 1
     }
-  },
-  "cameFromGhost": true,
-  "ghostCfg": {
-    "enabled": true,
-    "leadFrames": 36,
-    "x": 1668.0,
-    "y": 690.0,
-    "w": 220.0,
-    "h": 130.0,
-    "blur": 7.0,
-    "opacity": 0.55,
-    "tilt": -4.0
   }
 }

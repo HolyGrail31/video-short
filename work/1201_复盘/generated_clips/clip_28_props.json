@@ -5,13 +5,13 @@
   "theme": "lime",
   "renderMode": "parameterized",
   "anchorTitle": "三环回踩承接",
-  "subtitle": "趋势稳健关注回踩机会",
+  "subtitle": "三环趋势稳健",
   "kicker": "逍遥雷达 · 12.01 复盘",
   "bullets": [
     "三环趋势稳健",
     "适合看回踩承接",
     "最后立下铁血风控纪律",
-    "适合回踩承接"
+    "三环看回踩承接"
   ],
   "metricValue": "",
   "metricLabel": "",
@@ -71,13 +71,8 @@
   "tier": "A",
   "beats": [
     {
-      "f": 6,
-      "text": "三环趋势稳健",
-      "kind": "keyword"
-    },
-    {
-      "f": 42,
-      "text": "适合回踩承接",
+      "f": 12,
+      "text": "三环看回踩承接",
       "kind": "keyword"
     }
   ],
@@ -118,21 +113,5 @@
       "outStyle": "push",
       "outDir": -1
     }
-  },
-  "nextGhost": {
-    "kind": "image",
-    "src": "_episode_media/1201/img_d045136f.png"
-  },
-  "ghostCfg": {
-    "enabled": true,
-    "leadFrames": 36,
-    "x": 1668.0,
-    "y": 690.0,
-    "w": 220.0,
-    "h": 130.0,
-    "blur": 7.0,
-    "opacity": 0.55,
-    "tilt": -4.0
-  },
-  "cameFromGhost": true
+  }
 }

@@ -490,5 +490,13 @@
    "rollcall",
    "spotlight"
   ]
+ },
+ "reading_bay_variants": {
+  "_doc": "V8.4 单主图阅读舱（ReadingBay）版式轮换（默认开启，与 rollcall_variants 同一套 LRU 思路）。enabled=true 时，semantic_pass.py 对每一段 S 级单主图数据，从 order 里挑出当前这段够资格的几种，再选最久没被用过的一种写入 props.readingBayVariant。'glass-card'=原版居中玻璃大卡（本次改动前的唯一形态，零回归）；'split-panel'=左图右文分栏终端版式（左侧 16:9 净图区严格 contain 零裁切，右侧独立信息栏放 label/title/强调线/beats 跟读点亮）。2026-12-01 评估后明确不做 'full-bleed'（主图铺满+暗角浮字）：会裁切或遮挡 K 线/船司 Logo 等高密度信息图，违反 S 级 100% 可读红线，未加入此列表、代码也未实现。",
+  "enabled": true,
+  "order": [
+   "glass-card",
+   "split-panel"
+  ]
  }
 }

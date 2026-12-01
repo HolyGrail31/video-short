@@ -5,20 +5,21 @@
   "theme": "lime",
   "renderMode": "parameterized",
   "anchorTitle": "主线总锚中稀",
-  "subtitle": "平低开或爆量秒绿即退潮",
+  "subtitle": "平低开或爆量秒绿",
   "kicker": "逍遥雷达 · 12.01 复盘",
   "bullets": [
     "平低开或爆量秒绿",
     "就是全面退潮",
     "主线总锚重点盯紧中稀",
-    "主线总锚盯中稀",
-    "秒绿即全面退潮"
+    "平低开全面退潮",
+    "主线总锚中稀"
   ],
   "metricValue": "",
   "metricLabel": "",
   "mediaUrls": [
     "_episode_media/1201/img_c9b8d07d.png",
-    "_episode_media/1201/img_9b6248b2.png"
+    "_episode_media/1201/img_06ce03ce.png",
+    "_episode_media/1201/img_66f6e2a9.png"
   ],
   "videoUrl": "",
   "clipIndex": 20,
@@ -79,15 +80,16 @@
   "beats": [
     {
       "f": 63,
-      "text": "主线总锚盯中稀",
+      "text": "平低开全面退潮",
       "kind": "keyword"
     },
     {
       "f": 83,
-      "text": "秒绿即全面退潮",
+      "text": "主线总锚中稀",
       "kind": "keyword"
     }
   ],
+  "readingBayVariant": "glass-card",
   "motion": {
     "livingStill": {
       "enabled": true,
@@ -126,21 +128,5 @@
       "outDir": 1,
       "cardExit": 12
     }
-  },
-  "nextGhost": {
-    "kind": "image",
-    "src": "_episode_media/1201/img_06ce03ce.png"
-  },
-  "ghostCfg": {
-    "enabled": true,
-    "leadFrames": 36,
-    "x": 1668.0,
-    "y": 690.0,
-    "w": 220.0,
-    "h": 130.0,
-    "blur": 7.0,
-    "opacity": 0.55,
-    "tilt": -4.0
-  },
-  "cameFromGhost": true
+  }
 }

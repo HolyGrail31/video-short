@@ -4,8 +4,8 @@
   "nativeFrames": 150,
   "theme": "lime",
   "renderMode": "parameterized",
-  "anchorTitle": "中际旭创砸盘",
-  "subtitle": "主力净砸超24亿",
+  "anchorTitle": "中际旭创",
+  "subtitle": "先看高危砸盘雷区",
   "kicker": "逍遥雷达 · 12.01 复盘",
   "bullets": [
     "先看高危砸盘雷区",
@@ -75,7 +75,7 @@
   "heroIndex": 0,
   "heroUrl": "_episode_media/1201/img_eb4217a5.png",
   "heroTitle": "中际旭创",
-  "heroLabel": "砸盘雷区",
+  "heroLabel": "高危雷区",
   "bayStartFrame": 48,
   "beats": [
     {
@@ -84,6 +84,7 @@
       "kind": "metric"
     }
   ],
+  "readingBayVariant": "glass-card",
   "motion": {
     "livingStill": {
       "enabled": true,
@@ -122,21 +123,5 @@
       "outDir": 1,
       "cardExit": 12
     }
-  },
-  "nextGhost": {
-    "kind": "image",
-    "src": "_episode_media/1201/img_49fbf744.png"
-  },
-  "ghostCfg": {
-    "enabled": true,
-    "leadFrames": 36,
-    "x": 1668.0,
-    "y": 690.0,
-    "w": 220.0,
-    "h": 130.0,
-    "blur": 7.0,
-    "opacity": 0.55,
-    "tilt": -4.0
-  },
-  "cameFromGhost": true
+  }
 }

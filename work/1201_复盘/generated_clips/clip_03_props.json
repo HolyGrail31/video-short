@@ -4,7 +4,7 @@
   "nativeFrames": 240,
   "theme": "lime",
   "renderMode": "parameterized",
-  "anchorTitle": "大幅缩量普跌",
+  "anchorTitle": "缩量普跌",
   "subtitle": "全天成交19000亿",
   "kicker": "逍遥雷达 · 12.01 复盘",
   "bullets": [
@@ -12,12 +12,12 @@
     "比昨天缩量4200多亿",
     "超3900只个股绿盘",
     "成交19000亿",
-    "超3900只绿盘"
+    "超3900股绿盘"
   ],
   "metricValue": "19000亿",
   "metricLabel": "全天成交19",
   "mediaUrls": [
-    "_episode_media/1201/img_d012678f.png"
+    "_episode_media/1201/img_35e1952f.png"
   ],
   "videoUrl": "",
   "clipIndex": 2,
@@ -78,7 +78,7 @@
     },
     {
       "f": 128,
-      "text": "超3900只绿盘",
+      "text": "超3900股绿盘",
       "kind": "metric"
     }
   ],
@@ -119,21 +119,5 @@
       "outStyle": "flash",
       "outDir": 1
     }
-  },
-  "nextGhost": {
-    "kind": "text",
-    "text": "赚钱效应冰冻"
-  },
-  "ghostCfg": {
-    "enabled": true,
-    "leadFrames": 36,
-    "x": 1668.0,
-    "y": 690.0,
-    "w": 220.0,
-    "h": 130.0,
-    "blur": 7.0,
-    "opacity": 0.55,
-    "tilt": -4.0
-  },
-  "cameFromGhost": true
+  }
 }

@@ -37,8 +37,8 @@
         "nativeFrames": 250,
         "theme": "lime",
         "renderMode": "parameterized",
-        "anchorTitle": "12月首战大洗盘",
-        "subtitle": "逍遥雷达指明路",
+        "anchorTitle": "暴力洗盘高低切",
+        "subtitle": "量化织网收散户",
         "kicker": "逍遥雷达 · 12.01 复盘",
         "bullets": [
           "量化织网收散户",
@@ -49,11 +49,11 @@
         "metricValue": "",
         "metricLabel": "",
         "mediaUrls": [
-          "clips/14_旧妖退潮警示雷达清单.png",
-          "clips/15_证通电子K线5板缩量通道.png",
-          "clips/16_常山北明K线4板顶一字.png",
           "clips/01_12月1日A股洗盘缩量4242亿总览.jpg",
-          "clips/02_上证指数K线大盘走势.png"
+          "clips/02_上证指数K线大盘走势.png",
+          "clips/03_核心指数涨跌幅对比表.png",
+          "clips/04_盘面水温19000亿与暴力洗盘定调总览.png",
+          "clips/05_主力资金净流入Top8高低切换数据.png"
         ],
         "videoUrl": "",
         "clipIndex": 0,
@@ -147,11 +147,11 @@
       },
       "tier": "C",
       "media_density": {
-        "clips/14_旧妖退潮警示雷达清单.png": "dense",
-        "clips/15_证通电子K线5板缩量通道.png": "dense",
-        "clips/16_常山北明K线4板顶一字.png": "dense",
         "clips/01_12月1日A股洗盘缩量4242亿总览.jpg": "dense",
-        "clips/02_上证指数K线大盘走势.png": "dense"
+        "clips/02_上证指数K线大盘走势.png": "dense",
+        "clips/03_核心指数涨跌幅对比表.png": "dense",
+        "clips/04_盘面水温19000亿与暴力洗盘定调总览.png": "dense",
+        "clips/05_主力资金净流入Top8高低切换数据.png": "dense"
       },
       "hero_density": "dense",
       "motion_note": "pull→rise",
@@ -183,8 +183,8 @@
         "nativeFrames": 156,
         "theme": "lime",
         "renderMode": "parameterized",
-        "anchorTitle": "首战遇冷洗盘",
-        "subtitle": "大盘直接浇了盆冰水",
+        "anchorTitle": "12月首战遇冷",
+        "subtitle": "今天是12月1日星期二",
         "kicker": "逍遥雷达 · 12.01 复盘",
         "bullets": [
           "今天是12月1日星期二",
@@ -285,21 +285,6 @@
             "outStyle": "pull",
             "outDir": -1
           }
-        },
-        "nextGhost": {
-          "kind": "text",
-          "text": "大幅缩量普跌"
-        },
-        "ghostCfg": {
-          "enabled": true,
-          "leadFrames": 36,
-          "x": 1668.0,
-          "y": 690.0,
-          "w": 220.0,
-          "h": 130.0,
-          "blur": 7.0,
-          "opacity": 0.55,
-          "tilt": -4.0
         }
       },
       "tier": "B",
@@ -336,7 +321,7 @@
         "nativeFrames": 240,
         "theme": "lime",
         "renderMode": "parameterized",
-        "anchorTitle": "大幅缩量普跌",
+        "anchorTitle": "缩量普跌",
         "subtitle": "全天成交19000亿",
         "kicker": "逍遥雷达 · 12.01 复盘",
         "bullets": [
@@ -344,12 +329,12 @@
           "比昨天缩量4200多亿",
           "超3900只个股绿盘",
           "成交19000亿",
-          "超3900只绿盘"
+          "超3900股绿盘"
         ],
         "metricValue": "19000亿",
         "metricLabel": "全天成交19",
         "mediaUrls": [
-          "clips/03_核心指数涨跌幅对比表.png"
+          "clips/02_上证指数K线大盘走势.png"
         ],
         "videoUrl": "",
         "clipIndex": 2,
@@ -410,7 +395,7 @@
           },
           {
             "f": 128,
-            "text": "超3900只绿盘",
+            "text": "超3900股绿盘",
             "kind": "metric"
           }
         ],
@@ -451,27 +436,11 @@
             "outStyle": "flash",
             "outDir": 1
           }
-        },
-        "nextGhost": {
-          "kind": "text",
-          "text": "赚钱效应冰冻"
-        },
-        "ghostCfg": {
-          "enabled": true,
-          "leadFrames": 36,
-          "x": 1668.0,
-          "y": 690.0,
-          "w": 220.0,
-          "h": 130.0,
-          "blur": 7.0,
-          "opacity": 0.55,
-          "tilt": -4.0
-        },
-        "cameFromGhost": true
+        }
       },
       "tier": "A",
       "media_density": {
-        "clips/03_核心指数涨跌幅对比表.png": "dense"
+        "clips/02_上证指数K线大盘走势.png": "dense"
       },
       "hero_density": "dense",
       "motion_note": "pull→flash",
@@ -503,8 +472,8 @@
         "nativeFrames": 140,
         "theme": "lime",
         "renderMode": "parameterized",
-        "anchorTitle": "赚钱效应冰冻",
-        "subtitle": "涨停骤降72家 跌停18家",
+        "anchorTitle": "情绪冰冻",
+        "subtitle": "涨停骤降72家",
         "kicker": "逍遥雷达 · 12.01 复盘",
         "bullets": [
           "涨停骤降72家",
@@ -515,7 +484,7 @@
         "metricValue": "72家",
         "metricLabel": "涨停骤降72",
         "mediaUrls": [
-          "clips/04_盘面水温19000亿与暴力洗盘定调总览.png"
+          "clips/03_核心指数涨跌幅对比表.png"
         ],
         "videoUrl": "",
         "clipIndex": 3,
@@ -617,23 +586,11 @@
             "outStyle": "push",
             "outDir": -1
           }
-        },
-        "cameFromGhost": true,
-        "ghostCfg": {
-          "enabled": true,
-          "leadFrames": 36,
-          "x": 1668.0,
-          "y": 690.0,
-          "w": 220.0,
-          "h": 130.0,
-          "blur": 7.0,
-          "opacity": 0.55,
-          "tilt": -4.0
         }
       },
       "tier": "A",
       "media_density": {
-        "clips/04_盘面水温19000亿与暴力洗盘定调总览.png": "dense"
+        "clips/03_核心指数涨跌幅对比表.png": "dense"
       },
       "hero_density": "dense",
       "motion_note": "flash→push",
@@ -666,7 +623,7 @@
         "theme": "lime",
         "renderMode": "parameterized",
         "anchorTitle": "别慌",
-        "subtitle": "今天绝不是全面崩盘",
+        "subtitle": "听逍遥撕开主力底牌",
         "kicker": "逍遥雷达 · 12.01 复盘",
         "bullets": [
           "别慌",
@@ -677,7 +634,7 @@
         "metricValue": "",
         "metricLabel": "",
         "mediaUrls": [
-          "clips/05_主力资金净流入Top8高低切换数据.png"
+          "clips/04_盘面水温19000亿与暴力洗盘定调总览.png"
         ],
         "videoUrl": "",
         "clipIndex": 4,
@@ -767,26 +724,11 @@
             "outStyle": "push",
             "outDir": 1
           }
-        },
-        "nextGhost": {
-          "kind": "text",
-          "text": "暴力洗盘定调"
-        },
-        "ghostCfg": {
-          "enabled": true,
-          "leadFrames": 36,
-          "x": 1668.0,
-          "y": 690.0,
-          "w": 220.0,
-          "h": 130.0,
-          "blur": 7.0,
-          "opacity": 0.55,
-          "tilt": -4.0
         }
       },
       "tier": "C",
       "media_density": {
-        "clips/05_主力资金净流入Top8高低切换数据.png": "dense"
+        "clips/04_盘面水温19000亿与暴力洗盘定调总览.png": "dense"
       },
       "hero_density": "dense",
       "motion_note": "push→push",
@@ -818,7 +760,7 @@
         "nativeFrames": 180,
         "theme": "lime",
         "renderMode": "parameterized",
-        "anchorTitle": "暴力洗盘定调",
+        "anchorTitle": "暴力洗盘",
         "subtitle": "资金正在高低切换",
         "kicker": "逍遥雷达 · 12.01 复盘",
         "bullets": [
@@ -826,7 +768,8 @@
           "资金正在高低切换",
           "美债高企压制估值",
           "狙击海外算力",
-          "资金高低切换"
+          "资金高低切换",
+          "美债压制估值"
         ],
         "metricValue": "",
         "metricLabel": "",
@@ -895,8 +838,8 @@
             "kind": "keyword"
           },
           {
-            "f": 161,
-            "text": "狙击海外算力",
+            "f": 42,
+            "text": "美债压制估值",
             "kind": "keyword"
           }
         ],
@@ -937,23 +880,7 @@
             "outStyle": "push",
             "outDir": -1
           }
-        },
-        "nextGhost": {
-          "kind": "text",
-          "text": "狠洗杠杆浮盈"
-        },
-        "ghostCfg": {
-          "enabled": true,
-          "leadFrames": 36,
-          "x": 1668.0,
-          "y": 690.0,
-          "w": 220.0,
-          "h": 130.0,
-          "blur": 7.0,
-          "opacity": 0.55,
-          "tilt": -4.0
-        },
-        "cameFromGhost": true
+        }
       },
       "tier": "A",
       "media_density": {
@@ -994,13 +921,14 @@
         "theme": "lime",
         "renderMode": "parameterized",
         "anchorTitle": "狠洗杠杆浮盈",
-        "subtitle": "主力反手闷棍洗融资盘",
+        "subtitle": "昨天融资客刚狂冲572亿",
         "kicker": "逍遥雷达 · 12.01 复盘",
         "bullets": [
           "昨天融资客刚狂冲572亿",
           "主力今天反手闷棍",
           "狠洗杠杆浮盈",
-          "融资狂冲572亿"
+          "融资狂冲572亿",
+          "主力反手闷棍"
         ],
         "metricValue": "572亿",
         "metricLabel": "昨天融资客刚",
@@ -1063,6 +991,11 @@
             "f": 6,
             "text": "融资狂冲572亿",
             "kind": "metric"
+          },
+          {
+            "f": 42,
+            "text": "主力反手闷棍",
+            "kind": "keyword"
           }
         ],
         "motion": {
@@ -1102,18 +1035,6 @@
             "outStyle": "flash",
             "outDir": 1
           }
-        },
-        "cameFromGhost": true,
-        "ghostCfg": {
-          "enabled": true,
-          "leadFrames": 36,
-          "x": 1668.0,
-          "y": 690.0,
-          "w": 220.0,
-          "h": 130.0,
-          "blur": 7.0,
-          "opacity": 0.55,
-          "tilt": -4.0
         }
       },
       "tier": "A",
@@ -1150,8 +1071,8 @@
         "nativeFrames": 140,
         "theme": "lime",
         "renderMode": "parameterized",
-        "anchorTitle": "个股冰火分化",
-        "subtitle": "尾盘15分钟大资金托底",
+        "anchorTitle": "尾盘资金托底",
+        "subtitle": "尾盘15分钟",
         "kicker": "逍遥雷达 · 12.01 复盘",
         "bullets": [
           "尾盘15分钟",
@@ -1254,21 +1175,6 @@
             "outStyle": "pull",
             "outDir": -1
           }
-        },
-        "nextGhost": {
-          "kind": "image",
-          "src": "clips/07_中际旭创K线主力净砸24亿.png"
-        },
-        "ghostCfg": {
-          "enabled": true,
-          "leadFrames": 36,
-          "x": 1668.0,
-          "y": 690.0,
-          "w": 220.0,
-          "h": 130.0,
-          "blur": 7.0,
-          "opacity": 0.55,
-          "tilt": -4.0
         }
       },
       "tier": "B",
@@ -1305,8 +1211,8 @@
         "nativeFrames": 150,
         "theme": "lime",
         "renderMode": "parameterized",
-        "anchorTitle": "中际旭创砸盘",
-        "subtitle": "主力净砸超24亿",
+        "anchorTitle": "中际旭创",
+        "subtitle": "先看高危砸盘雷区",
         "kicker": "逍遥雷达 · 12.01 复盘",
         "bullets": [
           "先看高危砸盘雷区",
@@ -1376,7 +1282,7 @@
         "heroIndex": 0,
         "heroUrl": "clips/07_中际旭创K线主力净砸24亿.png",
         "heroTitle": "中际旭创",
-        "heroLabel": "砸盘雷区",
+        "heroLabel": "高危雷区",
         "bayStartFrame": 48,
         "beats": [
           {
@@ -1385,6 +1291,7 @@
             "kind": "metric"
           }
         ],
+        "readingBayVariant": "glass-card",
         "motion": {
           "livingStill": {
             "enabled": true,
@@ -1423,23 +1330,7 @@
             "outDir": 1,
             "cardExit": 12
           }
-        },
-        "nextGhost": {
-          "kind": "image",
-          "src": "clips/08_宇树科技K线暴跌8个点.png"
-        },
-        "ghostCfg": {
-          "enabled": true,
-          "leadFrames": 36,
-          "x": 1668.0,
-          "y": 690.0,
-          "w": 220.0,
-          "h": 130.0,
-          "blur": 7.0,
-          "opacity": 0.55,
-          "tilt": -4.0
-        },
-        "cameFromGhost": true
+        }
       },
       "tier": "S",
       "media_density": {
@@ -1486,8 +1377,8 @@
         "nativeFrames": 150,
         "theme": "lime",
         "renderMode": "parameterized",
-        "anchorTitle": "宇树科技雷区",
-        "subtitle": "碰上出口管制黑天鹅",
+        "anchorTitle": "宇树科技",
+        "subtitle": "高位派发",
         "kicker": "逍遥雷达 · 12.01 复盘",
         "bullets": [
           "高位派发",
@@ -1572,6 +1463,7 @@
             "kind": "keyword"
           }
         ],
+        "readingBayVariant": "split-panel",
         "motion": {
           "livingStill": {
             "enabled": true,
@@ -1610,23 +1502,7 @@
             "outDir": -1,
             "cardExit": 12
           }
-        },
-        "nextGhost": {
-          "kind": "text",
-          "text": "连板梯队断层"
-        },
-        "ghostCfg": {
-          "enabled": true,
-          "leadFrames": 36,
-          "x": 1668.0,
-          "y": 690.0,
-          "w": 220.0,
-          "h": 130.0,
-          "blur": 7.0,
-          "opacity": 0.55,
-          "tilt": -4.0
-        },
-        "cameFromGhost": true
+        }
       },
       "tier": "S",
       "media_density": {
@@ -1673,14 +1549,14 @@
         "nativeFrames": 140,
         "theme": "lime",
         "renderMode": "parameterized",
-        "anchorTitle": "连板梯队断层",
-        "subtitle": "暴跌超8点市值破3000亿",
+        "anchorTitle": "连板生态断层",
+        "subtitle": "暴跌超8个点",
         "kicker": "逍遥雷达 · 12.01 复盘",
         "bullets": [
           "暴跌超8个点",
           "市值跌破3000亿",
           "连板梯队更是惨不忍睹",
-          "跌破3000亿"
+          "暴跌超8个点"
         ],
         "metricValue": "8个点",
         "metricLabel": "暴跌超8个点",
@@ -1746,7 +1622,7 @@
           },
           {
             "f": 38,
-            "text": "跌破3000亿",
+            "text": "市值跌破3000亿",
             "kind": "metric"
           }
         ],
@@ -1787,23 +1663,7 @@
             "outStyle": "spin",
             "outDir": 1
           }
-        },
-        "nextGhost": {
-          "kind": "image",
-          "src": "clips/11_九阳股份K线一字跌停.png"
-        },
-        "ghostCfg": {
-          "enabled": true,
-          "leadFrames": 36,
-          "x": 1668.0,
-          "y": 690.0,
-          "w": 220.0,
-          "h": 130.0,
-          "blur": 7.0,
-          "opacity": 0.55,
-          "tilt": -4.0
-        },
-        "cameFromGhost": true
+        }
       },
       "tier": "A",
       "media_density": {
@@ -1839,8 +1699,8 @@
         "nativeFrames": 168,
         "theme": "lime",
         "renderMode": "parameterized",
-        "anchorTitle": "旧妖批量跌停",
-        "subtitle": "高位人气股集中封死跌停",
+        "anchorTitle": "核按钮重灾区",
+        "subtitle": "九阳股份一字跌停",
         "kicker": "逍遥雷达 · 12.01 复盘",
         "bullets": [
           "九阳股份一字跌停",
@@ -1848,7 +1708,7 @@
           "核按跌停",
           "九阳一字跌停",
           "克来核按跌停",
-          "真视通遭监控"
+          "真视通重点监控"
         ],
         "metricValue": "",
         "metricLabel": "",
@@ -1856,8 +1716,8 @@
           "clips/11_九阳股份K线一字跌停.png",
           "clips/12_克来机电K线核按跌停.png",
           "clips/13_真视通K线重点监控跌停.png",
-          "clips/14_旧妖退潮警示雷达清单.png",
-          "clips/14_旧妖退潮警示雷达清单.png",
+          "clips/10_断板核按钮重灾区梯队清单.png",
+          "clips/10_断板核按钮重灾区梯队清单.png",
           "clips/11_九阳股份K线一字跌停.png",
           "clips/12_克来机电K线核按跌停.png",
           "clips/13_真视通K线重点监控跌停.png"
@@ -1915,8 +1775,8 @@
         "tier": "S",
         "heroIndex": 0,
         "heroUrl": "clips/11_九阳股份K线一字跌停.png",
-        "heroTitle": "旧妖跌停榜",
-        "heroLabel": "核按钮",
+        "heroTitle": "断板核按钮",
+        "heroLabel": "跌停雷区",
         "bayStartFrame": 48,
         "beats": [
           {
@@ -1931,7 +1791,7 @@
           },
           {
             "f": 106,
-            "text": "真视通遭监控",
+            "text": "真视通重点监控",
             "kind": "keyword"
           }
         ],
@@ -2006,30 +1866,14 @@
             "outDir": -1,
             "cardExit": 12
           }
-        },
-        "nextGhost": {
-          "kind": "image",
-          "src": "clips/15_证通电子K线5板缩量通道.png"
-        },
-        "ghostCfg": {
-          "enabled": true,
-          "leadFrames": 36,
-          "x": 1668.0,
-          "y": 690.0,
-          "w": 220.0,
-          "h": 130.0,
-          "blur": 7.0,
-          "opacity": 0.55,
-          "tilt": -4.0
-        },
-        "cameFromGhost": true
+        }
       },
       "tier": "S",
       "media_density": {
         "clips/11_九阳股份K线一字跌停.png": "dense",
         "clips/12_克来机电K线核按跌停.png": "dense",
         "clips/13_真视通K线重点监控跌停.png": "dense",
-        "clips/14_旧妖退潮警示雷达清单.png": "dense"
+        "clips/10_断板核按钮重灾区梯队清单.png": "dense"
       },
       "hero_density": "dense",
       "motion_note": "spin→slide-left",
@@ -2086,8 +1930,8 @@
         "nativeFrames": 190,
         "theme": "lime",
         "renderMode": "parameterized",
-        "anchorTitle": "高标缩量顶板",
-        "subtitle": "换手不到1个点难以介入",
+        "anchorTitle": "高标缩量通道",
+        "subtitle": "旧妖全面退潮",
         "kicker": "逍遥雷达 · 12.01 复盘",
         "bullets": [
           "旧妖全面退潮",
@@ -2157,7 +2001,7 @@
         "heroIndex": 0,
         "heroUrl": "clips/15_证通电子K线5板缩量通道.png",
         "heroTitle": "高标通道板",
-        "heroLabel": "连板天梯",
+        "heroLabel": "连板风险",
         "bayStartFrame": 60,
         "beats": [
           {
@@ -2231,18 +2075,6 @@
             "outDir": 1,
             "cardExit": 12
           }
-        },
-        "cameFromGhost": true,
-        "ghostCfg": {
-          "enabled": true,
-          "leadFrames": 36,
-          "x": 1668.0,
-          "y": 690.0,
-          "w": 220.0,
-          "h": 130.0,
-          "blur": 7.0,
-          "opacity": 0.55,
-          "tilt": -4.0
         }
       },
       "tier": "S",
@@ -2298,7 +2130,7 @@
         "theme": "lime",
         "renderMode": "parameterized",
         "anchorTitle": "真强中军阵营",
-        "subtitle": "拒绝接飞刀拥抱真强中军",
+        "subtitle": "现在谁去接飞刀谁吃面",
         "kicker": "逍遥雷达 · 12.01 复盘",
         "bullets": [
           "现在谁去接飞刀谁吃面",
@@ -2399,21 +2231,6 @@
             "outStyle": "slide-left",
             "outDir": -1
           }
-        },
-        "nextGhost": {
-          "kind": "image",
-          "src": "clips/19_超声电子K线主力狂扫11亿涨停.png"
-        },
-        "ghostCfg": {
-          "enabled": true,
-          "leadFrames": 36,
-          "x": 1668.0,
-          "y": 690.0,
-          "w": 220.0,
-          "h": 130.0,
-          "blur": 7.0,
-          "opacity": 0.55,
-          "tilt": -4.0
         }
       },
       "tier": "B",
@@ -2450,8 +2267,8 @@
         "nativeFrames": 228,
         "theme": "lime",
         "renderMode": "parameterized",
-        "anchorTitle": "真强中军涨停",
-        "subtitle": "超声狂扫11亿中稀直线封板",
+        "anchorTitle": "真强中军封板",
+        "subtitle": "超声电子",
         "kicker": "逍遥雷达 · 12.01 复盘",
         "bullets": [
           "超声电子",
@@ -2459,7 +2276,7 @@
           "强势涨停",
           "中国稀土逆势旱地拔葱",
           "直线封板",
-          "超声狂扫11亿"
+          "超声主力狂扫11亿"
         ],
         "metricValue": "11亿",
         "metricLabel": "超声电子获主",
@@ -2521,18 +2338,18 @@
         "tier": "S",
         "heroIndex": 0,
         "heroUrl": "clips/19_超声电子K线主力狂扫11亿涨停.png",
-        "heroTitle": "真强双中军",
+        "heroTitle": "真强中军",
         "heroLabel": "主力抢筹",
         "bayStartFrame": 60,
         "beats": [
           {
             "f": 76,
-            "text": "超声狂扫11亿",
+            "text": "超声主力狂扫11亿",
             "kind": "metric"
           },
           {
             "f": 98,
-            "text": "中国稀土封板",
+            "text": "中国稀土直线封板",
             "kind": "keyword"
           }
         ],
@@ -2600,18 +2417,6 @@
             "outDir": 1,
             "cardExit": 12
           }
-        },
-        "cameFromGhost": true,
-        "ghostCfg": {
-          "enabled": true,
-          "leadFrames": 36,
-          "x": 1668.0,
-          "y": 690.0,
-          "w": 220.0,
-          "h": 130.0,
-          "blur": 7.0,
-          "opacity": 0.55,
-          "tilt": -4.0
         }
       },
       "tier": "S",
@@ -2667,8 +2472,8 @@
         "nativeFrames": 140,
         "theme": "lime",
         "renderMode": "parameterized",
-        "anchorTitle": "明日策略定调",
-        "subtitle": "远离虚火继续高低切换",
+        "anchorTitle": "明日策略推演",
+        "subtitle": "这才是真金白银抱团",
         "kicker": "逍遥雷达 · 12.01 复盘",
         "bullets": [
           "这才是真金白银抱团",
@@ -2769,21 +2574,6 @@
             "outStyle": "push",
             "outDir": -1
           }
-        },
-        "nextGhost": {
-          "kind": "text",
-          "text": "远离跟风虚火"
-        },
-        "ghostCfg": {
-          "enabled": true,
-          "leadFrames": 36,
-          "x": 1668.0,
-          "y": 690.0,
-          "w": 220.0,
-          "h": 130.0,
-          "blur": 7.0,
-          "opacity": 0.55,
-          "tilt": -4.0
         }
       },
       "tier": "B",
@@ -2821,13 +2611,13 @@
         "theme": "lime",
         "renderMode": "parameterized",
         "anchorTitle": "远离跟风虚火",
-        "subtitle": "地产跟风白酒切勿追高",
+        "subtitle": "地产后排跟风和脉冲白酒",
         "kicker": "逍遥雷达 · 12.01 复盘",
         "bullets": [
           "地产后排跟风和脉冲白酒",
           "明天极易高开低走",
           "千万别追高",
-          "极易高开低走"
+          "地产白酒别追高"
         ],
         "metricValue": "",
         "metricLabel": "",
@@ -2887,13 +2677,8 @@
         "tier": "A",
         "beats": [
           {
-            "f": 61,
-            "text": "极易高开低走",
-            "kind": "keyword"
-          },
-          {
-            "f": 111,
-            "text": "千万别追高",
+            "f": 12,
+            "text": "地产白酒别追高",
             "kind": "keyword"
           }
         ],
@@ -2934,23 +2719,7 @@
             "outStyle": "push",
             "outDir": 1
           }
-        },
-        "nextGhost": {
-          "kind": "image",
-          "src": "clips/21_明日资金切换推演与量能水位标尺.png"
-        },
-        "ghostCfg": {
-          "enabled": true,
-          "leadFrames": 36,
-          "x": 1668.0,
-          "y": 690.0,
-          "w": 220.0,
-          "h": 130.0,
-          "blur": 7.0,
-          "opacity": 0.55,
-          "tilt": -4.0
-        },
-        "cameFromGhost": true
+        }
       },
       "tier": "A",
       "media_density": {
@@ -2987,15 +2756,15 @@
         "theme": "lime",
         "renderMode": "parameterized",
         "anchorTitle": "明日量能标尺",
-        "subtitle": "守1.8万亿 破1.5万亿撤",
+        "subtitle": "盯紧量能标尺",
         "kicker": "逍遥雷达 · 12.01 复盘",
         "bullets": [
           "盯紧量能标尺",
           "18000亿上看强观察",
           "跌破15000亿警戒线",
           "撤退观望",
-          "18000亿上看强",
-          "破15000亿撤退"
+          "18000亿强观察",
+          "破15000亿观望"
         ],
         "metricValue": "18000亿",
         "metricLabel": "盯紧量能标尺",
@@ -3057,21 +2826,22 @@
         "tier": "S",
         "heroIndex": 0,
         "heroUrl": "clips/21_明日资金切换推演与量能水位标尺.png",
-        "heroTitle": "量能水位线",
-        "heroLabel": "量能标尺",
+        "heroTitle": "量能水位标尺",
+        "heroLabel": "操作标尺",
         "bayStartFrame": 48,
         "beats": [
           {
             "f": 64,
-            "text": "18000亿上看强",
+            "text": "18000亿强观察",
             "kind": "metric"
           },
           {
             "f": 105,
-            "text": "破15000亿撤退",
+            "text": "破15000亿观望",
             "kind": "metric"
           }
         ],
+        "readingBayVariant": "glass-card",
         "motion": {
           "livingStill": {
             "enabled": true,
@@ -3110,23 +2880,7 @@
             "outDir": -1,
             "cardExit": 12
           }
-        },
-        "nextGhost": {
-          "kind": "image",
-          "src": "clips/16_常山北明K线4板顶一字.png"
-        },
-        "ghostCfg": {
-          "enabled": true,
-          "leadFrames": 36,
-          "x": 1668.0,
-          "y": 690.0,
-          "w": 220.0,
-          "h": 130.0,
-          "blur": 7.0,
-          "opacity": 0.55,
-          "tilt": -4.0
-        },
-        "cameFromGhost": true
+        }
       },
       "tier": "S",
       "media_density": {
@@ -3165,13 +2919,13 @@
         "theme": "lime",
         "renderMode": "parameterized",
         "anchorTitle": "情绪总锚常山",
-        "subtitle": "明早9点25分盯紧风向标",
+        "subtitle": "明早9点25分",
         "kicker": "逍遥雷达 · 12.01 复盘",
         "bullets": [
           "明早9点25分",
           "盯死2只风向标",
           "情绪总锚重点盯紧常山",
-          "明早9点25分"
+          "情绪总锚常山"
         ],
         "metricValue": "2只",
         "metricLabel": "明早9点25",
@@ -3243,11 +2997,12 @@
             "kind": "metric"
           },
           {
-            "f": 70,
-            "text": "盯死2只风向标",
-            "kind": "metric"
+            "f": 80,
+            "text": "情绪总锚常山",
+            "kind": "keyword"
           }
         ],
+        "readingBayVariant": "split-panel",
         "motion": {
           "livingStill": {
             "enabled": true,
@@ -3286,23 +3041,7 @@
             "outDir": 1,
             "cardExit": 12
           }
-        },
-        "nextGhost": {
-          "kind": "text",
-          "text": "证通红盘验证"
-        },
-        "ghostCfg": {
-          "enabled": true,
-          "leadFrames": 36,
-          "x": 1668.0,
-          "y": 690.0,
-          "w": 220.0,
-          "h": 130.0,
-          "blur": 7.0,
-          "opacity": 0.55,
-          "tilt": -4.0
-        },
-        "cameFromGhost": true
+        }
       },
       "tier": "S",
       "media_density": {
@@ -3349,8 +3088,8 @@
         "nativeFrames": 172,
         "theme": "lime",
         "renderMode": "parameterized",
-        "anchorTitle": "证通红盘验证",
-        "subtitle": "高开5个点以上退潮止血",
+        "anchorTitle": "退潮止血条件",
+        "subtitle": "高开5个点以上",
         "kicker": "逍遥雷达 · 12.01 复盘",
         "bullets": [
           "高开5个点以上",
@@ -3464,23 +3203,7 @@
             "outStyle": "push",
             "outDir": -1
           }
-        },
-        "nextGhost": {
-          "kind": "image",
-          "src": "clips/20_中国稀土K线逆势旱地拔葱封板.png"
-        },
-        "ghostCfg": {
-          "enabled": true,
-          "leadFrames": 36,
-          "x": 1668.0,
-          "y": 690.0,
-          "w": 220.0,
-          "h": 130.0,
-          "blur": 7.0,
-          "opacity": 0.55,
-          "tilt": -4.0
-        },
-        "cameFromGhost": true
+        }
       },
       "tier": "A",
       "media_density": {
@@ -3526,20 +3249,21 @@
         "theme": "lime",
         "renderMode": "parameterized",
         "anchorTitle": "主线总锚中稀",
-        "subtitle": "平低开或爆量秒绿即退潮",
+        "subtitle": "平低开或爆量秒绿",
         "kicker": "逍遥雷达 · 12.01 复盘",
         "bullets": [
           "平低开或爆量秒绿",
           "就是全面退潮",
           "主线总锚重点盯紧中稀",
-          "主线总锚盯中稀",
-          "秒绿即全面退潮"
+          "平低开全面退潮",
+          "主线总锚中稀"
         ],
         "metricValue": "",
         "metricLabel": "",
         "mediaUrls": [
           "clips/20_中国稀土K线逆势旱地拔葱封板.png",
-          "clips/14_旧妖退潮警示雷达清单.png"
+          "clips/22_明早9点25分双风向标总锚终端.png",
+          "clips/23_明日两大黄金方向红榜观察总览.png"
         ],
         "videoUrl": "",
         "clipIndex": 20,
@@ -3600,15 +3324,16 @@
         "beats": [
           {
             "f": 63,
-            "text": "主线总锚盯中稀",
+            "text": "平低开全面退潮",
             "kind": "keyword"
           },
           {
             "f": 83,
-            "text": "秒绿即全面退潮",
+            "text": "主线总锚中稀",
             "kind": "keyword"
           }
         ],
+        "readingBayVariant": "glass-card",
         "motion": {
           "livingStill": {
             "enabled": true,
@@ -3647,28 +3372,13 @@
             "outDir": 1,
             "cardExit": 12
           }
-        },
-        "nextGhost": {
-          "kind": "image",
-          "src": "clips/22_明早9点25分双风向标总锚终端.png"
-        },
-        "ghostCfg": {
-          "enabled": true,
-          "leadFrames": 36,
-          "x": 1668.0,
-          "y": 690.0,
-          "w": 220.0,
-          "h": 130.0,
-          "blur": 7.0,
-          "opacity": 0.55,
-          "tilt": -4.0
-        },
-        "cameFromGhost": true
+        }
       },
       "tier": "S",
       "media_density": {
         "clips/20_中国稀土K线逆势旱地拔葱封板.png": "dense",
-        "clips/14_旧妖退潮警示雷达清单.png": "dense"
+        "clips/22_明早9点25分双风向标总锚终端.png": "dense",
+        "clips/23_明日两大黄金方向红榜观察总览.png": "dense"
       },
       "hero_density": "dense",
       "motion_note": "push→rise",
@@ -3709,8 +3419,8 @@
         "nativeFrames": 246,
         "theme": "lime",
         "renderMode": "parameterized",
-        "anchorTitle": "竞价决断标准",
-        "subtitle": "高开5点确立 不及2点放弃",
+        "anchorTitle": "主线竞价锚点",
+        "subtitle": "竞价高开5个点以上",
         "kicker": "逍遥雷达 · 12.01 复盘",
         "bullets": [
           "竞价高开5个点以上",
@@ -3718,7 +3428,7 @@
           "说明新主线彻底确立",
           "涨幅不及2个点",
           "立刻放弃接力",
-          "高开5个点以上"
+          "高开5个点确立"
         ],
         "metricValue": "5个点",
         "metricLabel": "竞价高开5个",
@@ -3779,21 +3489,22 @@
         "tier": "S",
         "heroIndex": 0,
         "heroUrl": "clips/22_明早9点25分双风向标总锚终端.png",
-        "heroTitle": "双风向标锚",
+        "heroTitle": "双风向标终端",
         "heroLabel": "竞价条件",
         "bayStartFrame": 48,
         "beats": [
           {
             "f": 64,
-            "text": "高开5个点以上",
+            "text": "高开5个点确立",
             "kind": "metric"
           },
           {
             "f": 129,
-            "text": "涨幅不及2个点",
+            "text": "不及2个点放弃",
             "kind": "metric"
           }
         ],
+        "readingBayVariant": "split-panel",
         "motion": {
           "livingStill": {
             "enabled": true,
@@ -3832,23 +3543,7 @@
             "outDir": -1,
             "cardExit": 12
           }
-        },
-        "nextGhost": {
-          "kind": "text",
-          "text": "明日黄金方向"
-        },
-        "ghostCfg": {
-          "enabled": true,
-          "leadFrames": 36,
-          "x": 1668.0,
-          "y": 690.0,
-          "w": 220.0,
-          "h": 130.0,
-          "blur": 7.0,
-          "opacity": 0.55,
-          "tilt": -4.0
-        },
-        "cameFromGhost": true
+        }
       },
       "tier": "S",
       "media_density": {
@@ -3885,14 +3580,14 @@
         "nativeFrames": 150,
         "theme": "lime",
         "renderMode": "parameterized",
-        "anchorTitle": "明日黄金方向",
-        "subtitle": "第1方向战略资源重估",
+        "anchorTitle": "两大黄金方向",
+        "subtitle": "逍遥多因子雷达数据模型",
         "kicker": "逍遥雷达 · 12.01 复盘",
         "bullets": [
           "逍遥多因子雷达数据模型",
           "第1方向是战略资源重估",
-          "2大黄金方向",
-          "战略资源重估"
+          "战略资源重估",
+          "逍遥多因子雷达数据模型"
         ],
         "metricValue": "",
         "metricLabel": "",
@@ -3952,11 +3647,6 @@
         "tier": "A",
         "beats": [
           {
-            "f": 61,
-            "text": "2大黄金方向",
-            "kind": "metric"
-          },
-          {
             "f": 136,
             "text": "战略资源重估",
             "kind": "keyword"
@@ -3999,18 +3689,6 @@
             "outStyle": "push",
             "outDir": 1
           }
-        },
-        "cameFromGhost": true,
-        "ghostCfg": {
-          "enabled": true,
-          "leadFrames": 36,
-          "x": 1668.0,
-          "y": 690.0,
-          "w": 220.0,
-          "h": 130.0,
-          "blur": 7.0,
-          "opacity": 0.55,
-          "tilt": -4.0
         }
       },
       "tier": "A",
@@ -4047,8 +3725,8 @@
         "nativeFrames": 180,
         "theme": "lime",
         "renderMode": "parameterized",
-        "anchorTitle": "资源双重共振",
-        "subtitle": "稀土细则与钴出口暂停",
+        "anchorTitle": "稀土钴双共振",
+        "subtitle": "稀土细则落地",
         "kicker": "逍遥雷达 · 12.01 复盘",
         "bullets": [
           "稀土细则落地",
@@ -4061,8 +3739,7 @@
         "mediaUrls": [
           "clips/23_明日两大黄金方向红榜观察总览.png",
           "clips/26_铁血风控纪律负4个点防守与合规声明.png",
-          "clips/01_12月1日A股洗盘缩量4242亿总览.jpg",
-          "clips/02_上证指数K线大盘走势.png"
+          "clips/01_12月1日A股洗盘缩量4242亿总览.jpg"
         ],
         "videoUrl": "",
         "clipIndex": 23,
@@ -4152,29 +3829,13 @@
             "outStyle": "push",
             "outDir": -1
           }
-        },
-        "nextGhost": {
-          "kind": "image",
-          "src": "clips/20_中国稀土K线逆势旱地拔葱封板.png"
-        },
-        "ghostCfg": {
-          "enabled": true,
-          "leadFrames": 36,
-          "x": 1668.0,
-          "y": 690.0,
-          "w": 220.0,
-          "h": 130.0,
-          "blur": 7.0,
-          "opacity": 0.55,
-          "tilt": -4.0
         }
       },
       "tier": "B",
       "media_density": {
         "clips/23_明日两大黄金方向红榜观察总览.png": "dense",
         "clips/26_铁血风控纪律负4个点防守与合规声明.png": "dense",
-        "clips/01_12月1日A股洗盘缩量4242亿总览.jpg": "dense",
-        "clips/02_上证指数K线大盘走势.png": "dense"
+        "clips/01_12月1日A股洗盘缩量4242亿总览.jpg": "dense"
       },
       "hero_density": "dense",
       "motion_note": "push→push",
@@ -4206,14 +3867,14 @@
         "nativeFrames": 165,
         "theme": "lime",
         "renderMode": "parameterized",
-        "anchorTitle": "盯紧中稀寒锐",
-        "subtitle": "明天看分歧承接别顶一字",
+        "anchorTitle": "资源红榜品种",
+        "subtitle": "代表品种重点盯紧中稀和寒锐",
         "kicker": "逍遥雷达 · 12.01 复盘",
         "bullets": [
           "明天看分歧承接",
           "别顶无量一字",
-          "重点盯中稀寒锐",
-          "看分歧承接"
+          "盯紧中稀和寒锐",
+          "看分歧别顶一字"
         ],
         "metricValue": "",
         "metricLabel": "",
@@ -4274,18 +3935,18 @@
         "tier": "S",
         "heroIndex": 0,
         "heroUrl": "clips/20_中国稀土K线逆势旱地拔葱封板.png",
-        "heroTitle": "资源双核心",
-        "heroLabel": "核心观察",
+        "heroTitle": "战略资源观察",
+        "heroLabel": "第1方向",
         "bayStartFrame": 54,
         "beats": [
           {
-            "f": 72,
-            "text": "重点盯中稀寒锐",
+            "f": 70,
+            "text": "盯紧中稀和寒锐",
             "kind": "keyword"
           },
           {
-            "f": 84,
-            "text": "看分歧承接",
+            "f": 92,
+            "text": "看分歧别顶一字",
             "kind": "keyword"
           }
         ],
@@ -4344,23 +4005,7 @@
             "outDir": 1,
             "cardExit": 12
           }
-        },
-        "nextGhost": {
-          "kind": "text",
-          "text": "硬件高低切换"
-        },
-        "ghostCfg": {
-          "enabled": true,
-          "leadFrames": 36,
-          "x": 1668.0,
-          "y": 690.0,
-          "w": 220.0,
-          "h": 130.0,
-          "blur": 7.0,
-          "opacity": 0.55,
-          "tilt": -4.0
-        },
-        "cameFromGhost": true
+        }
       },
       "tier": "S",
       "media_density": {
@@ -4414,19 +4059,19 @@
         "nativeFrames": 172,
         "theme": "lime",
         "renderMode": "parameterized",
-        "anchorTitle": "硬件高低切换",
+        "anchorTitle": "硬件高低切",
         "subtitle": "电子元件开启涨价周期",
         "kicker": "逍遥雷达 · 12.01 复盘",
         "bullets": [
           "电子元件开启涨价周期",
           "主力疯狂沉淀",
-          "硬件高低切",
-          "电子元件涨价"
+          "电子元件涨价",
+          "电子元件开启涨价周期"
         ],
         "metricValue": "",
         "metricLabel": "",
         "mediaUrls": [
-          "clips/05_主力资金净流入Top8高低切换数据.png"
+          "clips/23_明日两大黄金方向红榜观察总览.png"
         ],
         "videoUrl": "",
         "clipIndex": 25,
@@ -4481,13 +4126,13 @@
         "tier": "A",
         "beats": [
           {
-            "f": 6,
-            "text": "硬件高低切",
+            "f": 12,
+            "text": "电子元件涨价",
             "kind": "keyword"
           },
           {
-            "f": 42,
-            "text": "电子元件涨价",
+            "f": 133,
+            "text": "主力疯狂沉淀",
             "kind": "keyword"
           }
         ],
@@ -4528,27 +4173,11 @@
             "outStyle": "spin",
             "outDir": -1
           }
-        },
-        "nextGhost": {
-          "kind": "image",
-          "src": "clips/19_超声电子K线主力狂扫11亿涨停.png"
-        },
-        "ghostCfg": {
-          "enabled": true,
-          "leadFrames": 36,
-          "x": 1668.0,
-          "y": 690.0,
-          "w": 220.0,
-          "h": 130.0,
-          "blur": 7.0,
-          "opacity": 0.55,
-          "tilt": -4.0
-        },
-        "cameFromGhost": true
+        }
       },
       "tier": "A",
       "media_density": {
-        "clips/05_主力资金净流入Top8高低切换数据.png": "dense"
+        "clips/23_明日两大黄金方向红榜观察总览.png": "dense"
       },
       "hero_density": "dense",
       "motion_note": "push→spin",
@@ -4580,14 +4209,14 @@
         "nativeFrames": 156,
         "theme": "lime",
         "renderMode": "parameterized",
-        "anchorTitle": "盯紧超声三环",
-        "subtitle": "超声资金流入居首领衔",
+        "anchorTitle": "硬件红榜品种",
+        "subtitle": "核心观察品种",
         "kicker": "逍遥雷达 · 12.01 复盘",
         "bullets": [
           "核心观察品种",
           "重点盯紧超声和三环",
           "超声资金流入居首",
-          "盯紧超声三环",
+          "盯紧超声和三环",
           "超声流入居首"
         ],
         "metricValue": "",
@@ -4648,13 +4277,13 @@
         "tier": "S",
         "heroIndex": 0,
         "heroUrl": "clips/19_超声电子K线主力狂扫11亿涨停.png",
-        "heroTitle": "硬件双核心",
-        "heroLabel": "核心观察",
+        "heroTitle": "硬件核心观察",
+        "heroLabel": "第2方向",
         "bayStartFrame": 57,
         "beats": [
           {
-            "f": 75,
-            "text": "盯紧超声三环",
+            "f": 73,
+            "text": "盯紧超声和三环",
             "kind": "keyword"
           },
           {
@@ -4727,23 +4356,7 @@
             "outDir": 1,
             "cardExit": 12
           }
-        },
-        "nextGhost": {
-          "kind": "text",
-          "text": "三环回踩承接"
-        },
-        "ghostCfg": {
-          "enabled": true,
-          "leadFrames": 36,
-          "x": 1668.0,
-          "y": 690.0,
-          "w": 220.0,
-          "h": 130.0,
-          "blur": 7.0,
-          "opacity": 0.55,
-          "tilt": -4.0
-        },
-        "cameFromGhost": true
+        }
       },
       "tier": "S",
       "media_density": {
@@ -4797,13 +4410,13 @@
         "theme": "lime",
         "renderMode": "parameterized",
         "anchorTitle": "三环回踩承接",
-        "subtitle": "趋势稳健关注回踩机会",
+        "subtitle": "三环趋势稳健",
         "kicker": "逍遥雷达 · 12.01 复盘",
         "bullets": [
           "三环趋势稳健",
           "适合看回踩承接",
           "最后立下铁血风控纪律",
-          "适合回踩承接"
+          "三环看回踩承接"
         ],
         "metricValue": "",
         "metricLabel": "",
@@ -4863,13 +4476,8 @@
         "tier": "A",
         "beats": [
           {
-            "f": 6,
-            "text": "三环趋势稳健",
-            "kind": "keyword"
-          },
-          {
-            "f": 42,
-            "text": "适合回踩承接",
+            "f": 12,
+            "text": "三环看回踩承接",
             "kind": "keyword"
           }
         ],
@@ -4910,23 +4518,7 @@
             "outStyle": "push",
             "outDir": -1
           }
-        },
-        "nextGhost": {
-          "kind": "image",
-          "src": "clips/26_铁血风控纪律负4个点防守与合规声明.png"
-        },
-        "ghostCfg": {
-          "enabled": true,
-          "leadFrames": 36,
-          "x": 1668.0,
-          "y": 690.0,
-          "w": 220.0,
-          "h": 130.0,
-          "blur": 7.0,
-          "opacity": 0.55,
-          "tilt": -4.0
-        },
-        "cameFromGhost": true
+        }
       },
       "tier": "A",
       "media_density": {
@@ -4972,7 +4564,7 @@
         "theme": "lime",
         "renderMode": "parameterized",
         "anchorTitle": "铁血风控纪律",
-        "subtitle": "负4点止损 5到10点落袋",
+        "subtitle": "严守负4个点防守红线",
         "kicker": "逍遥雷达 · 12.01 复盘",
         "bullets": [
           "严守负4个点防守红线",
@@ -4980,7 +4572,7 @@
           "分批落袋",
           "股市有风险",
           "入市需谨慎",
-          "负4个点防守线"
+          "严守负4个点红线"
         ],
         "metricValue": "4个点",
         "metricLabel": "严守负4个点",
@@ -5042,21 +4634,22 @@
         "tier": "S",
         "heroIndex": 0,
         "heroUrl": "clips/26_铁血风控纪律负4个点防守与合规声明.png",
-        "heroTitle": "铁血风控",
+        "heroTitle": "铁血风控纪律",
         "heroLabel": "防守红线",
         "bayStartFrame": 60,
         "beats": [
           {
             "f": 76,
-            "text": "负4个点防守线",
+            "text": "严守负4个点红线",
             "kind": "metric"
           },
           {
             "f": 98,
-            "text": "5到10点落袋",
+            "text": "盈5到10点落袋",
             "kind": "metric"
           }
         ],
+        "readingBayVariant": "glass-card",
         "motion": {
           "livingStill": {
             "enabled": true,
@@ -5095,18 +4688,6 @@
             "outDir": 1,
             "cardExit": 12
           }
-        },
-        "cameFromGhost": true,
-        "ghostCfg": {
-          "enabled": true,
-          "leadFrames": 36,
-          "x": 1668.0,
-          "y": 690.0,
-          "w": 220.0,
-          "h": 130.0,
-          "blur": 7.0,
-          "opacity": 0.55,
-          "tilt": -4.0
         }
       },
       "tier": "S",
@@ -5145,14 +4726,14 @@
         "nativeFrames": 240,
         "theme": "lime",
         "renderMode": "parameterized",
-        "anchorTitle": "复盘风险提示",
-        "subtitle": "仅供复盘分享不作投资依据",
+        "anchorTitle": "风险合规提示",
+        "subtitle": "绝对不作为任何投资买卖依据",
         "kicker": "逍遥雷达 · 12.01 复盘",
         "bullets": [
-          "复盘风险提示",
-          "复盘风险提示",
-          "复盘风险提示",
-          "复盘风险提示"
+          "风险合规提示",
+          "风险合规提示",
+          "风险合规提示",
+          "风险合规提示"
         ],
         "metricValue": "",
         "metricLabel": "",
@@ -5290,7 +4871,7 @@
         "theme": "lime",
         "renderMode": "parameterized",
         "anchorTitle": "点赞关注收藏",
-        "subtitle": "觉得硬核请长按一键三连",
+        "subtitle": "觉得讲得硬核",
         "kicker": "逍遥雷达 · 12.01 复盘",
         "bullets": [
           "觉得讲得硬核",
@@ -5431,8 +5012,8 @@
         "nativeFrames": 300,
         "theme": "lime",
         "renderMode": "parameterized",
-        "anchorTitle": "评论区聊看法",
-        "subtitle": "在评论区聊聊你的看法",
+        "anchorTitle": "评论区扣666",
+        "subtitle": "在逍遥雷达里综合评分是多少",
         "kicker": "逍遥雷达 · 12.01 复盘",
         "bullets": [
           "直接在评论区聊聊你的看法",
@@ -5443,11 +5024,11 @@
         "metricValue": "",
         "metricLabel": "",
         "mediaUrls": [
-          "clips/14_旧妖退潮警示雷达清单.png",
-          "clips/15_证通电子K线5板缩量通道.png",
-          "clips/16_常山北明K线4板顶一字.png",
           "clips/01_12月1日A股洗盘缩量4242亿总览.jpg",
-          "clips/02_上证指数K线大盘走势.png"
+          "clips/02_上证指数K线大盘走势.png",
+          "clips/03_核心指数涨跌幅对比表.png",
+          "clips/04_盘面水温19000亿与暴力洗盘定调总览.png",
+          "clips/05_主力资金净流入Top8高低切换数据.png"
         ],
         "videoUrl": "",
         "clipIndex": 31,
@@ -5539,11 +5120,11 @@
       },
       "tier": "C",
       "media_density": {
-        "clips/14_旧妖退潮警示雷达清单.png": "dense",
-        "clips/15_证通电子K线5板缩量通道.png": "dense",
-        "clips/16_常山北明K线4板顶一字.png": "dense",
         "clips/01_12月1日A股洗盘缩量4242亿总览.jpg": "dense",
-        "clips/02_上证指数K线大盘走势.png": "dense"
+        "clips/02_上证指数K线大盘走势.png": "dense",
+        "clips/03_核心指数涨跌幅对比表.png": "dense",
+        "clips/04_盘面水温19000亿与暴力洗盘定调总览.png": "dense",
+        "clips/05_主力资金净流入Top8高低切换数据.png": "dense"
       },
       "hero_density": "dense",
       "motion_note": "push→片尾",

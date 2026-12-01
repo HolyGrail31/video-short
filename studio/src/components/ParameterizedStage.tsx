@@ -125,6 +125,7 @@ export const ParameterizedStage: React.FC<ShotcraftClipProps> = (props) => {
         living={motion.livingStill}
         dir={dir}
         bridge={bridgeCfg}
+        variant={props.readingBayVariant || 'glass-card'}
         pickup={props.cameFromGhost}
         ghostCfg={props.ghostCfg}
       >

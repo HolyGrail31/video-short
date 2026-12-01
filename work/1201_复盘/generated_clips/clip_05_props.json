@@ -5,7 +5,7 @@
   "theme": "lime",
   "renderMode": "parameterized",
   "anchorTitle": "别慌",
-  "subtitle": "今天绝不是全面崩盘",
+  "subtitle": "听逍遥撕开主力底牌",
   "kicker": "逍遥雷达 · 12.01 复盘",
   "bullets": [
     "别慌",
@@ -16,7 +16,7 @@
   "metricValue": "",
   "metricLabel": "",
   "mediaUrls": [
-    "_episode_media/1201/img_9cb5f8d1.png"
+    "_episode_media/1201/img_ca70e387.png"
   ],
   "videoUrl": "",
   "clipIndex": 4,
@@ -106,20 +106,5 @@
       "outStyle": "push",
       "outDir": 1
     }
-  },
-  "nextGhost": {
-    "kind": "text",
-    "text": "暴力洗盘定调"
-  },
-  "ghostCfg": {
-    "enabled": true,
-    "leadFrames": 36,
-    "x": 1668.0,
-    "y": 690.0,
-    "w": 220.0,
-    "h": 130.0,
-    "blur": 7.0,
-    "opacity": 0.55,
-    "tilt": -4.0
   }
 }

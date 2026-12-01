@@ -5,13 +5,13 @@
   "theme": "lime",
   "renderMode": "parameterized",
   "anchorTitle": "情绪总锚常山",
-  "subtitle": "明早9点25分盯紧风向标",
+  "subtitle": "明早9点25分",
   "kicker": "逍遥雷达 · 12.01 复盘",
   "bullets": [
     "明早9点25分",
     "盯死2只风向标",
     "情绪总锚重点盯紧常山",
-    "明早9点25分"
+    "情绪总锚常山"
   ],
   "metricValue": "2只",
   "metricLabel": "明早9点25",
@@ -83,11 +83,12 @@
       "kind": "metric"
     },
     {
-      "f": 70,
-      "text": "盯死2只风向标",
-      "kind": "metric"
+      "f": 80,
+      "text": "情绪总锚常山",
+      "kind": "keyword"
     }
   ],
+  "readingBayVariant": "split-panel",
   "motion": {
     "livingStill": {
       "enabled": true,
@@ -126,21 +127,5 @@
       "outDir": 1,
       "cardExit": 12
     }
-  },
-  "nextGhost": {
-    "kind": "text",
-    "text": "证通红盘验证"
-  },
-  "ghostCfg": {
-    "enabled": true,
-    "leadFrames": 36,
-    "x": 1668.0,
-    "y": 690.0,
-    "w": 220.0,
-    "h": 130.0,
-    "blur": 7.0,
-    "opacity": 0.55,
-    "tilt": -4.0
-  },
-  "cameFromGhost": true
+  }
 }

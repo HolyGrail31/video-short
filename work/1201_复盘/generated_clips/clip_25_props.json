@@ -4,14 +4,14 @@
   "nativeFrames": 165,
   "theme": "lime",
   "renderMode": "parameterized",
-  "anchorTitle": "盯紧中稀寒锐",
-  "subtitle": "明天看分歧承接别顶一字",
+  "anchorTitle": "资源红榜品种",
+  "subtitle": "代表品种重点盯紧中稀和寒锐",
   "kicker": "逍遥雷达 · 12.01 复盘",
   "bullets": [
     "明天看分歧承接",
     "别顶无量一字",
-    "重点盯中稀寒锐",
-    "看分歧承接"
+    "盯紧中稀和寒锐",
+    "看分歧别顶一字"
   ],
   "metricValue": "",
   "metricLabel": "",
@@ -72,18 +72,18 @@
   "tier": "S",
   "heroIndex": 0,
   "heroUrl": "_episode_media/1201/img_c9b8d07d.png",
-  "heroTitle": "资源双核心",
-  "heroLabel": "核心观察",
+  "heroTitle": "战略资源观察",
+  "heroLabel": "第1方向",
   "bayStartFrame": 54,
   "beats": [
     {
-      "f": 72,
-      "text": "重点盯中稀寒锐",
+      "f": 70,
+      "text": "盯紧中稀和寒锐",
       "kind": "keyword"
     },
     {
-      "f": 84,
-      "text": "看分歧承接",
+      "f": 92,
+      "text": "看分歧别顶一字",
       "kind": "keyword"
     }
   ],
@@ -142,21 +142,5 @@
       "outDir": 1,
       "cardExit": 12
     }
-  },
-  "nextGhost": {
-    "kind": "text",
-    "text": "硬件高低切换"
-  },
-  "ghostCfg": {
-    "enabled": true,
-    "leadFrames": 36,
-    "x": 1668.0,
-    "y": 690.0,
-    "w": 220.0,
-    "h": 130.0,
-    "blur": 7.0,
-    "opacity": 0.55,
-    "tilt": -4.0
-  },
-  "cameFromGhost": true
+  }
 }

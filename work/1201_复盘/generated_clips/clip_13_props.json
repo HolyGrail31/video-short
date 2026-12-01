@@ -4,8 +4,8 @@
   "nativeFrames": 190,
   "theme": "lime",
   "renderMode": "parameterized",
-  "anchorTitle": "高标缩量顶板",
-  "subtitle": "换手不到1个点难以介入",
+  "anchorTitle": "高标缩量通道",
+  "subtitle": "旧妖全面退潮",
   "kicker": "逍遥雷达 · 12.01 复盘",
   "bullets": [
     "旧妖全面退潮",
@@ -75,7 +75,7 @@
   "heroIndex": 0,
   "heroUrl": "_episode_media/1201/img_fcd870cf.png",
   "heroTitle": "高标通道板",
-  "heroLabel": "连板天梯",
+  "heroLabel": "连板风险",
   "bayStartFrame": 60,
   "beats": [
     {
@@ -149,17 +149,5 @@
       "outDir": 1,
       "cardExit": 12
     }
-  },
-  "cameFromGhost": true,
-  "ghostCfg": {
-    "enabled": true,
-    "leadFrames": 36,
-    "x": 1668.0,
-    "y": 690.0,
-    "w": 220.0,
-    "h": 130.0,
-    "blur": 7.0,
-    "opacity": 0.55,
-    "tilt": -4.0
   }
 }

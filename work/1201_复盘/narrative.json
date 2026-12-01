@@ -1,106 +1,93 @@
 {
   "profile": "stock",
-  "episode_title": "12月首战大洗盘",
+  "episode_title": "暴力洗盘高低切",
   "units": [
     {
       "seg": "seg_01",
       "tier": "C",
-      "short_title": "逍遥复盘开场",
-      "subtitle": "逍遥雷达指明路"
+      "short_title": "逍遥复盘"
     },
     {
       "seg": "seg_02",
       "tier": "B",
-      "short_title": "首战遇冷洗盘",
-      "subtitle": "大盘直接浇了盆冰水"
+      "short_title": "12月首战遇冷"
     },
     {
       "seg": "seg_03",
       "tier": "A",
-      "short_title": "大幅缩量普跌",
-      "subtitle": "全天成交19000亿",
-      "focus": ["成交19000亿", "超3900只绿盘"]
+      "short_title": "缩量普跌",
+      "focus": ["成交19000亿", "超3900股绿盘"]
     },
     {
       "seg": "seg_04",
       "tier": "A",
-      "short_title": "赚钱效应冰冻",
-      "subtitle": "涨停骤降72家 跌停18家",
+      "short_title": "情绪冰冻",
       "focus": ["涨停骤降72家", "跌停飙到18家"]
     },
     {
       "seg": "seg_05",
       "tier": "C",
-      "short_title": "撕开主力底牌",
-      "subtitle": "今天绝不是全面崩盘"
+      "short_title": "撕开主力底牌"
     },
     {
       "seg": "seg_06",
       "tier": "A",
-      "short_title": "暴力洗盘定调",
-      "subtitle": "资金正在高低切换",
-      "focus": ["资金高低切换", "狙击海外算力"]
+      "short_title": "暴力洗盘",
+      "focus": ["资金高低切换", "美债压制估值"]
     },
     {
       "seg": "seg_07",
       "tier": "A",
       "short_title": "狠洗杠杆浮盈",
-      "subtitle": "主力反手闷棍洗融资盘",
-      "focus": ["融资狂冲572亿"]
+      "focus": ["融资狂冲572亿", "主力反手闷棍"]
     },
     {
       "seg": "seg_08",
       "tier": "B",
-      "short_title": "个股冰火分化",
-      "subtitle": "尾盘15分钟大资金托底"
+      "short_title": "尾盘资金托底"
     },
     {
       "seg": "seg_09",
       "tier": "S",
-      "short_title": "中际旭创砸盘",
+      "short_title": "中际旭创",
       "title": "中际旭创",
-      "label": "砸盘雷区",
-      "subtitle": "主力净砸超24亿",
-      "focus": ["主力净砸超24亿"],
+      "label": "高危雷区",
       "entities": [
         {
           "name": "中际旭创",
           "images": ["07_中际旭创K线主力净砸24亿.png"]
         }
       ],
-      "hero": "07_中际旭创K线主力净砸24亿.png"
+      "hero": "07_中际旭创K线主力净砸24亿.png",
+      "focus": ["主力净砸超24亿"]
     },
     {
       "seg": "seg_10",
       "tier": "S",
-      "short_title": "宇树科技雷区",
+      "short_title": "宇树科技",
       "title": "宇树科技",
       "label": "黑天鹅",
-      "subtitle": "碰上出口管制黑天鹅",
-      "focus": ["出口管制黑天鹅"],
       "entities": [
         {
           "name": "宇树科技",
           "images": ["08_宇树科技K线暴跌8个点.png"]
         }
       ],
-      "hero": "08_宇树科技K线暴跌8个点.png"
+      "hero": "08_宇树科技K线暴跌8个点.png",
+      "focus": ["出口管制黑天鹅"]
     },
     {
       "seg": "seg_11",
       "tier": "A",
-      "short_title": "连板梯队断层",
-      "subtitle": "暴跌超8点市值破3000亿",
-      "focus": ["暴跌超8个点", "跌破3000亿"]
+      "short_title": "连板生态断层",
+      "focus": ["暴跌超8个点", "市值跌破3000亿"]
     },
     {
       "seg": "seg_12",
       "tier": "S",
-      "short_title": "旧妖批量跌停",
-      "title": "旧妖跌停榜",
-      "label": "核按钮",
-      "subtitle": "高位人气股集中封死跌停",
-      "focus": ["九阳一字跌停", "克来核按跌停", "真视通遭监控"],
+      "short_title": "核按钮重灾区",
+      "title": "断板核按钮",
+      "label": "跌停雷区",
       "entities": [
         {
           "name": "九阳股份",
@@ -114,16 +101,15 @@
           "name": "真视通",
           "images": ["13_真视通K线重点监控跌停.png"]
         }
-      ]
+      ],
+      "focus": ["九阳一字跌停", "克来核按跌停", "真视通重点监控"]
     },
     {
       "seg": "seg_13",
       "tier": "S",
-      "short_title": "高标缩量顶板",
+      "short_title": "高标缩量通道",
       "title": "高标通道板",
-      "label": "连板天梯",
-      "subtitle": "换手不到1个点难以介入",
-      "focus": ["证通电子5板", "常山北明4板", "换手不到1个点"],
+      "label": "连板风险",
       "entities": [
         {
           "name": "证通电子",
@@ -133,22 +119,20 @@
           "name": "常山北明",
           "images": ["16_常山北明K线4板顶一字.png"]
         }
-      ]
+      ],
+      "focus": ["证通电子5板", "常山北明4板", "换手不到1个点"]
     },
     {
       "seg": "seg_14",
       "tier": "B",
-      "short_title": "真强中军阵营",
-      "subtitle": "拒绝接飞刀拥抱真强中军"
+      "short_title": "真强中军阵营"
     },
     {
       "seg": "seg_15",
       "tier": "S",
-      "short_title": "真强中军涨停",
-      "title": "真强双中军",
+      "short_title": "真强中军封板",
+      "title": "真强中军",
       "label": "主力抢筹",
-      "subtitle": "超声狂扫11亿中稀直线封板",
-      "focus": ["超声狂扫11亿", "中国稀土封板"],
       "entities": [
         {
           "name": "超声电子",
@@ -158,30 +142,28 @@
           "name": "中国稀土",
           "images": ["20_中国稀土K线逆势旱地拔葱封板.png"]
         }
-      ]
+      ],
+      "focus": ["超声主力狂扫11亿", "中国稀土直线封板"]
     },
     {
       "seg": "seg_16",
       "tier": "B",
-      "short_title": "明日策略定调",
-      "subtitle": "远离虚火继续高低切换"
+      "short_title": "明日策略推演"
     },
     {
       "seg": "seg_17",
       "tier": "A",
       "short_title": "远离跟风虚火",
-      "subtitle": "地产跟风白酒切勿追高",
-      "focus": ["极易高开低走", "千万别追高"]
+      "focus": ["地产白酒别追高"]
     },
     {
       "seg": "seg_18",
       "tier": "S",
       "short_title": "明日量能标尺",
-      "title": "量能水位线",
-      "label": "量能标尺",
-      "subtitle": "守1.8万亿 破1.5万亿撤",
-      "focus": ["18000亿上看强", "破15000亿撤退"],
-      "hero": "21_明日资金切换推演与量能水位标尺.png"
+      "title": "量能水位标尺",
+      "label": "操作标尺",
+      "hero": "21_明日资金切换推演与量能水位标尺.png",
+      "focus": ["18000亿强观察", "破15000亿观望"]
     },
     {
       "seg": "seg_19",
@@ -189,8 +171,6 @@
       "short_title": "情绪总锚常山",
       "title": "常山北明",
       "label": "情绪总锚",
-      "subtitle": "明早9点25分盯紧风向标",
-      "focus": ["明早9点25分", "盯死2只风向标"],
       "entities": [
         {
           "name": "常山北明",
@@ -198,21 +178,21 @@
           "images": ["16_常山北明K线4板顶一字.png"]
         }
       ],
-      "hero": "16_常山北明K线4板顶一字.png"
+      "hero": "16_常山北明K线4板顶一字.png",
+      "focus": ["明早9点25分", "情绪总锚常山"]
     },
     {
       "seg": "seg_20",
       "tier": "A",
-      "short_title": "证通红盘验证",
-      "subtitle": "高开5个点以上退潮止血",
-      "focus": ["高开5个点以上", "证通保持红盘"],
+      "short_title": "退潮止血条件",
       "entities": [
         {
           "name": "证通电子",
           "alias": ["证通"],
           "images": ["15_证通电子K线5板缩量通道.png"]
         }
-      ]
+      ],
+      "focus": ["高开5个点以上", "证通保持红盘"]
     },
     {
       "seg": "seg_21",
@@ -220,8 +200,6 @@
       "short_title": "主线总锚中稀",
       "title": "中国稀土",
       "label": "主线总锚",
-      "subtitle": "平低开或爆量秒绿即退潮",
-      "focus": ["主线总锚盯中稀", "秒绿即全面退潮"],
       "entities": [
         {
           "name": "中国稀土",
@@ -229,41 +207,35 @@
           "images": ["20_中国稀土K线逆势旱地拔葱封板.png"]
         }
       ],
-      "hero": "20_中国稀土K线逆势旱地拔葱封板.png"
+      "hero": "20_中国稀土K线逆势旱地拔葱封板.png",
+      "focus": ["平低开全面退潮", "主线总锚中稀"]
     },
     {
       "seg": "seg_22",
       "tier": "S",
-      "short_title": "竞价决断标准",
-      "title": "双风向标锚",
+      "short_title": "主线竞价锚点",
+      "title": "双风向标终端",
       "label": "竞价条件",
-      "subtitle": "高开5点确立 不及2点放弃",
-      "focus": ["高开5个点以上", "涨幅不及2个点"],
-      "hero": "22_明早9点25分双风向标总锚终端.png"
+      "hero": "22_明早9点25分双风向标总锚终端.png",
+      "focus": ["高开5个点确立", "不及2个点放弃"]
     },
     {
       "seg": "seg_23",
       "tier": "A",
-      "short_title": "明日黄金方向",
-      "subtitle": "第1方向战略资源重估",
-      "focus": ["2大黄金方向", "战略资源重估"],
-      "hero": "23_明日两大黄金方向红榜观察总览.png"
+      "short_title": "两大黄金方向",
+      "focus": ["战略资源重估"]
     },
     {
       "seg": "seg_24",
       "tier": "B",
-      "short_title": "资源双重共振",
-      "subtitle": "稀土细则与钴出口暂停",
-      "hero": "23_明日两大黄金方向红榜观察总览.png"
+      "short_title": "稀土钴双共振"
     },
     {
       "seg": "seg_25",
       "tier": "S",
-      "short_title": "盯紧中稀寒锐",
-      "title": "资源双核心",
-      "label": "核心观察",
-      "subtitle": "明天看分歧承接别顶一字",
-      "focus": ["重点盯中稀寒锐", "看分歧承接"],
+      "short_title": "资源红榜品种",
+      "title": "战略资源观察",
+      "label": "第1方向",
       "entities": [
         {
           "name": "中国稀土",
@@ -275,24 +247,21 @@
           "alias": ["寒锐"],
           "images": ["24_寒锐钴业K线战略资源钴出口共振.png"]
         }
-      ]
+      ],
+      "focus": ["盯紧中稀和寒锐", "看分歧别顶一字"]
     },
     {
       "seg": "seg_26",
       "tier": "A",
-      "short_title": "硬件高低切换",
-      "subtitle": "电子元件开启涨价周期",
-      "focus": ["硬件高低切", "电子元件涨价"],
-      "hero": "05_主力资金净流入Top8高低切换数据.png"
+      "short_title": "硬件高低切",
+      "focus": ["电子元件涨价", "主力疯狂沉淀"]
     },
     {
       "seg": "seg_27",
       "tier": "S",
-      "short_title": "盯紧超声三环",
-      "title": "硬件双核心",
-      "label": "核心观察",
-      "subtitle": "超声资金流入居首领衔",
-      "focus": ["盯紧超声三环", "超声流入居首"],
+      "short_title": "硬件红榜品种",
+      "title": "硬件核心观察",
+      "label": "第2方向",
       "entities": [
         {
           "name": "超声电子",
@@ -304,49 +273,45 @@
           "alias": ["三环"],
           "images": ["25_三环集团K线人工智能硬件趋势稳健.png"]
         }
-      ]
+      ],
+      "focus": ["盯紧超声和三环", "超声流入居首"]
     },
     {
       "seg": "seg_28",
       "tier": "A",
       "short_title": "三环回踩承接",
-      "subtitle": "趋势稳健关注回踩机会",
-      "focus": ["三环趋势稳健", "适合回踩承接"],
       "entities": [
         {
           "name": "三环集团",
           "alias": ["三环"],
           "images": ["25_三环集团K线人工智能硬件趋势稳健.png"]
         }
-      ]
+      ],
+      "focus": ["三环看回踩承接"]
     },
     {
       "seg": "seg_29",
       "tier": "S",
       "short_title": "铁血风控纪律",
-      "title": "铁血风控",
+      "title": "铁血风控纪律",
       "label": "防守红线",
-      "subtitle": "负4点止损 5到10点落袋",
-      "focus": ["负4个点防守线", "5到10点落袋"],
-      "hero": "26_铁血风控纪律负4个点防守与合规声明.png"
+      "hero": "26_铁血风控纪律负4个点防守与合规声明.png",
+      "focus": ["严守负4个点红线", "盈5到10点落袋"]
     },
     {
       "seg": "seg_30",
       "tier": "C",
-      "short_title": "复盘风险提示",
-      "subtitle": "仅供复盘分享不作投资依据"
+      "short_title": "风险合规提示"
     },
     {
       "seg": "seg_31",
       "tier": "C",
-      "short_title": "点赞关注收藏",
-      "subtitle": "觉得硬核请长按一键三连"
+      "short_title": "点赞关注收藏"
     },
     {
       "seg": "seg_32",
       "tier": "C",
-      "short_title": "评论区聊看法",
-      "subtitle": "在评论区聊聊你的看法"
+      "short_title": "评论区扣666"
     }
   ]
 }

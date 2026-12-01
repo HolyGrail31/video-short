@@ -4,8 +4,8 @@
   "nativeFrames": 246,
   "theme": "lime",
   "renderMode": "parameterized",
-  "anchorTitle": "竞价决断标准",
-  "subtitle": "高开5点确立 不及2点放弃",
+  "anchorTitle": "主线竞价锚点",
+  "subtitle": "竞价高开5个点以上",
   "kicker": "逍遥雷达 · 12.01 复盘",
   "bullets": [
     "竞价高开5个点以上",
@@ -13,7 +13,7 @@
     "说明新主线彻底确立",
     "涨幅不及2个点",
     "立刻放弃接力",
-    "高开5个点以上"
+    "高开5个点确立"
   ],
   "metricValue": "5个点",
   "metricLabel": "竞价高开5个",
@@ -74,21 +74,22 @@
   "tier": "S",
   "heroIndex": 0,
   "heroUrl": "_episode_media/1201/img_06ce03ce.png",
-  "heroTitle": "双风向标锚",
+  "heroTitle": "双风向标终端",
   "heroLabel": "竞价条件",
   "bayStartFrame": 48,
   "beats": [
     {
       "f": 64,
-      "text": "高开5个点以上",
+      "text": "高开5个点确立",
       "kind": "metric"
     },
     {
       "f": 129,
-      "text": "涨幅不及2个点",
+      "text": "不及2个点放弃",
       "kind": "metric"
     }
   ],
+  "readingBayVariant": "split-panel",
   "motion": {
     "livingStill": {
       "enabled": true,
@@ -127,21 +128,5 @@
       "outDir": -1,
       "cardExit": 12
     }
-  },
-  "nextGhost": {
-    "kind": "text",
-    "text": "明日黄金方向"
-  },
-  "ghostCfg": {
-    "enabled": true,
-    "leadFrames": 36,
-    "x": 1668.0,
-    "y": 690.0,
-    "w": 220.0,
-    "h": 130.0,
-    "blur": 7.0,
-    "opacity": 0.55,
-    "tilt": -4.0
-  },
-  "cameFromGhost": true
+  }
 }

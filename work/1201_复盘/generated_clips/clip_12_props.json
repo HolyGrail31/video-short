@@ -4,8 +4,8 @@
   "nativeFrames": 168,
   "theme": "lime",
   "renderMode": "parameterized",
-  "anchorTitle": "旧妖批量跌停",
-  "subtitle": "高位人气股集中封死跌停",
+  "anchorTitle": "核按钮重灾区",
+  "subtitle": "九阳股份一字跌停",
   "kicker": "逍遥雷达 · 12.01 复盘",
   "bullets": [
     "九阳股份一字跌停",
@@ -13,7 +13,7 @@
     "核按跌停",
     "九阳一字跌停",
     "克来核按跌停",
-    "真视通遭监控"
+    "真视通重点监控"
   ],
   "metricValue": "",
   "metricLabel": "",
@@ -21,8 +21,8 @@
     "_episode_media/1201/img_ccd8e9c5.png",
     "_episode_media/1201/img_14aef8e2.png",
     "_episode_media/1201/img_f45a4e68.png",
-    "_episode_media/1201/img_9b6248b2.png",
-    "_episode_media/1201/img_9b6248b2.png",
+    "_episode_media/1201/img_585191ca.png",
+    "_episode_media/1201/img_585191ca.png",
     "_episode_media/1201/img_ccd8e9c5.png",
     "_episode_media/1201/img_14aef8e2.png",
     "_episode_media/1201/img_f45a4e68.png"
@@ -80,8 +80,8 @@
   "tier": "S",
   "heroIndex": 0,
   "heroUrl": "_episode_media/1201/img_ccd8e9c5.png",
-  "heroTitle": "旧妖跌停榜",
-  "heroLabel": "核按钮",
+  "heroTitle": "断板核按钮",
+  "heroLabel": "跌停雷区",
   "bayStartFrame": 48,
   "beats": [
     {
@@ -96,7 +96,7 @@
     },
     {
       "f": 106,
-      "text": "真视通遭监控",
+      "text": "真视通重点监控",
       "kind": "keyword"
     }
   ],
@@ -171,21 +171,5 @@
       "outDir": -1,
       "cardExit": 12
     }
-  },
-  "nextGhost": {
-    "kind": "image",
-    "src": "_episode_media/1201/img_fcd870cf.png"
-  },
-  "ghostCfg": {
-    "enabled": true,
-    "leadFrames": 36,
-    "x": 1668.0,
-    "y": 690.0,
-    "w": 220.0,
-    "h": 130.0,
-    "blur": 7.0,
-    "opacity": 0.55,
-    "tilt": -4.0
-  },
-  "cameFromGhost": true
+  }
 }

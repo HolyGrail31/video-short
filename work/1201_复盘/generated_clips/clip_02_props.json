@@ -4,8 +4,8 @@
   "nativeFrames": 156,
   "theme": "lime",
   "renderMode": "parameterized",
-  "anchorTitle": "首战遇冷洗盘",
-  "subtitle": "大盘直接浇了盆冰水",
+  "anchorTitle": "12月首战遇冷",
+  "subtitle": "今天是12月1日星期二",
   "kicker": "逍遥雷达 · 12.01 复盘",
   "bullets": [
     "今天是12月1日星期二",
@@ -106,20 +106,5 @@
       "outStyle": "pull",
       "outDir": -1
     }
-  },
-  "nextGhost": {
-    "kind": "text",
-    "text": "大幅缩量普跌"
-  },
-  "ghostCfg": {
-    "enabled": true,
-    "leadFrames": 36,
-    "x": 1668.0,
-    "y": 690.0,
-    "w": 220.0,
-    "h": 130.0,
-    "blur": 7.0,
-    "opacity": 0.55,
-    "tilt": -4.0
   }
 }

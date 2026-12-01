@@ -4,8 +4,8 @@
   "nativeFrames": 150,
   "theme": "lime",
   "renderMode": "parameterized",
-  "anchorTitle": "宇树科技雷区",
-  "subtitle": "碰上出口管制黑天鹅",
+  "anchorTitle": "宇树科技",
+  "subtitle": "高位派发",
   "kicker": "逍遥雷达 · 12.01 复盘",
   "bullets": [
     "高位派发",
@@ -90,6 +90,7 @@
       "kind": "keyword"
     }
   ],
+  "readingBayVariant": "split-panel",
   "motion": {
     "livingStill": {
       "enabled": true,
@@ -128,21 +129,5 @@
       "outDir": -1,
       "cardExit": 12
     }
-  },
-  "nextGhost": {
-    "kind": "text",
-    "text": "连板梯队断层"
-  },
-  "ghostCfg": {
-    "enabled": true,
-    "leadFrames": 36,
-    "x": 1668.0,
-    "y": 690.0,
-    "w": 220.0,
-    "h": 130.0,
-    "blur": 7.0,
-    "opacity": 0.55,
-    "tilt": -4.0
-  },
-  "cameFromGhost": true
+  }
 }

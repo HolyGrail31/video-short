@@ -4,8 +4,8 @@
   "nativeFrames": 140,
   "theme": "lime",
   "renderMode": "parameterized",
-  "anchorTitle": "个股冰火分化",
-  "subtitle": "尾盘15分钟大资金托底",
+  "anchorTitle": "尾盘资金托底",
+  "subtitle": "尾盘15分钟",
   "kicker": "逍遥雷达 · 12.01 复盘",
   "bullets": [
     "尾盘15分钟",
@@ -108,20 +108,5 @@
       "outStyle": "pull",
       "outDir": -1
     }
-  },
-  "nextGhost": {
-    "kind": "image",
-    "src": "_episode_media/1201/img_eb4217a5.png"
-  },
-  "ghostCfg": {
-    "enabled": true,
-    "leadFrames": 36,
-    "x": 1668.0,
-    "y": 690.0,
-    "w": 220.0,
-    "h": 130.0,
-    "blur": 7.0,
-    "opacity": 0.55,
-    "tilt": -4.0
   }
 }

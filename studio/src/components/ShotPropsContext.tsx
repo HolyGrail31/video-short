@@ -47,6 +47,11 @@ export interface ShotcraftClipProps {
    * 三者消费同一份 rollcall 数据，只是呈现手法不同；由 semantic_pass.py 按不重复轮转规则写入。
    * V8.2 新增 'network' 关系网/资金流向：只在 flows 字段存在时才会被选中，见下方 flows。 */
   bayVariant?: 'rollcall' | 'spotlight' | 'walkthrough' | 'network';
+  // ── V8.4 单主图阅读舱版式轮换（默认 'glass-card'，与改动前行为完全一致；见 semantic_pass.py 第 7.x 步）──
+  /** ReadingBay（S 级单主图）的渲染版式：'glass-card' 居中玻璃大卡（原版）/ 'split-panel' 左图右文分栏。
+   * 两者消费同一份 heroUrl/heroTitle/heroLabel/beats，只是呈现手法不同；由 semantic_pass.py 按不重复
+   * 轮换规则写入，与 bayVariant 轮换同一套思路。 */
+  readingBayVariant?: 'glass-card' | 'split-panel';
   /** V8.2：讲人物关系/讲资金流向——节点=已绑定实体图，边=叙事稿明确声明的关系（narrative.json flows 字段，
    * 见 prompts/narrative_spec.md）。只有这个字段非空时 bayVariant 才可能是 'network'。 */
   flows?: import('./NetworkFlowBay').NetworkFlowData;

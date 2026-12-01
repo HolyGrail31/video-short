@@ -4,8 +4,8 @@
   "nativeFrames": 172,
   "theme": "lime",
   "renderMode": "parameterized",
-  "anchorTitle": "证通红盘验证",
-  "subtitle": "高开5个点以上退潮止血",
+  "anchorTitle": "退潮止血条件",
+  "subtitle": "高开5个点以上",
   "kicker": "逍遥雷达 · 12.01 复盘",
   "bullets": [
     "高开5个点以上",
@@ -119,21 +119,5 @@
       "outStyle": "push",
       "outDir": -1
     }
-  },
-  "nextGhost": {
-    "kind": "image",
-    "src": "_episode_media/1201/img_c9b8d07d.png"
-  },
-  "ghostCfg": {
-    "enabled": true,
-    "leadFrames": 36,
-    "x": 1668.0,
-    "y": 690.0,
-    "w": 220.0,
-    "h": 130.0,
-    "blur": 7.0,
-    "opacity": 0.55,
-    "tilt": -4.0
-  },
-  "cameFromGhost": true
+  }
 }
