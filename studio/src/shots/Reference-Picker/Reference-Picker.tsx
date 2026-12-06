@@ -564,7 +564,11 @@ export const ReferencePicker: React.FC = () => {
               10,
               EASE.out
             );
-            const useReal = hasMedia && mediaCount >= 5;
+            // 修复：director-index.json 声明本动效 min_images=1（接受最少 1 张真实素材），
+            // 但原逻辑要求 mediaCount>=5 才使用真图，导致 1~4 张素材（customs/外贸类常见情况）
+            // 时 8 张背景卡全部回退成假山峰SVG占位图。改为与组件自身注释"fallback mode (when
+            // hasMedia is false)"一致：只要有素材就用真图（素材不足时 pickImage 内部循环复用）。
+            const useReal = hasMedia;
             const slot = getSecondarySlot(idx + 3);
 
             return (
@@ -1074,7 +1078,9 @@ export const ReferencePicker: React.FC = () => {
           mix(1, 1.04, gatherP * (1 - dealP));
 
         const borderActive = isSelected ? badgeFadeOut : 0;
-        const useReal = hasMedia && mediaCount > 1;
+        // 修复：同上——4 张"已选中"大卡同样被要求 mediaCount>1，单张素材时连选中卡
+        // 也会退化成假图，与"min_images=1"的素材契约相悖。改为只要有素材就用真图。
+        const useReal = hasMedia;
         const slot = getSecondarySlot(selIdx);
 
         return (

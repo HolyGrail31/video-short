@@ -1,5 +1,5 @@
 window.SHOT_MENU = {
-  "generatedAt": "2026-11-30T20:08:46.084Z",
+  "generatedAt": "2026-12-06T18:13:54.036Z",
   "libraryRevision": "bdd94be16d60fa8f",
   "libraryStats": {
     "cardCount": 124,
