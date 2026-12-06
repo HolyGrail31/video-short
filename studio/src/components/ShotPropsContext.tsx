@@ -71,6 +71,17 @@ export interface ShotcraftClipProps {
   // ── V5.5 ──
   /** S 级公式推演板：每行在口播说到时开始手写（semantic_pass 计算 f） */
   formula?: { title?: string; label?: string; fontUrl?: string; lines: { f: number; text: string; result?: boolean }[] };
+  // ── V9 PresenterLayer（真人出镜三态融合，semantic_pass 仅在 work/<期号>/myvideo.mp4 存在时写入；
+  //    不存在时字段不存在，PresenterLayer 渲染为 null，全链路与旧版 100% 一致）──
+  presenter?: {
+    mode: 'hero' | 'split' | 'bubble';
+    /** 上一段的 mode（仅当与本段不同时才写入，用于跨段 14 帧 lerpRect 平滑形变） */
+    prevMode?: 'hero' | 'split' | 'bubble';
+    /** build_capcut_draft.py 的 prepare_presenter_slices() 预切片 + stage_episode_media_to_studio() 暂存后的相对路径 */
+    videoUrl?: string;
+    /** myvideo.mp4 实测宽高比（ffprobe 测得，缺省按 16:9 兜底），用于 hero 态去水印裁切系数计算 */
+    aspectRatio?: number;
+  };
 }
 
 export const THEME_TO_LOOK: Record<string, LookName> = {

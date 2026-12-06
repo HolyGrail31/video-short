@@ -19,12 +19,16 @@
  },
  "tier_caps": {
   "s_share_max": 0.45,
-  "s_merge_max_sec": 13.5
+  "s_merge_max_sec": 13.5,
+  "_doc_profile_override": "各 profile 可在自己的 profiles.<name> 里用 s_share_max / s_score_min 覆盖本节全局默认值，classify() 与占比封顶均按 profile 优先读取",
+  "s_score_min": 5
  },
  "profiles": {
   "stock": {
    "default_label": "重点",
    "entity_weight": 5,
+   "s_score_min": 7,
+   "s_share_max": 0.28,
    "S_keywords": [
     "盯紧",
     "盯死",
@@ -103,6 +107,8 @@
   "customs": {
    "default_label": "要点",
    "entity_weight": 5,
+   "s_score_min": 5,
+   "s_share_max": 0.40,
    "S_keywords": [
     "定义",
     "是指",
@@ -177,6 +183,8 @@
   "quant": {
    "default_label": "要点",
    "entity_weight": 3,
+   "s_score_min": 5,
+   "s_share_max": 0.40,
    "S_keywords": [
     "公式",
     "参数",

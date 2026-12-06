@@ -33,6 +33,7 @@ V5.1 追加：
 import argparse
 import copy
 import json
+import subprocess
 import re
 import math
 import shutil
@@ -199,14 +200,17 @@ def classify(text: str, idx: int, total: int, prof: Dict[str, Any], core: str = 
     has_metric = bool(METRIC_REGEX.search(t) or TIME_REGEX.search(t))
     ent = entity_hit(t, core)
     s_score = 3 * len(s_hits) + (2 if has_metric else 0) + (int(prof.get("entity_weight", 5)) if ent else 0)
+    # V5.6 修复：S 级判定门槛改为按 profile 读取（profiles/semantic_tiers.json → profiles.<name>.s_score_min），
+    # 不再对 stock/customs/quant 用同一把硬编码 5 分门槛（股票复盘"数字+常见词"极易凑到 5 分导致 S 级泛滥）。
+    s_score_min = int(prof.get("s_score_min", 5))
     # 氛围优先：开场、免责、引导互动一律 C（让动效尽情表演）
     if idx == 0:
         return "C", s_score
     if len(c_hits) >= 2 or (c_hits and idx == total - 1):
         return "C", s_score
-    if c_hits and s_score < 5 and not has_metric:
+    if c_hits and s_score < s_score_min and not has_metric:
         return "C", s_score
-    if s_score >= 5:
+    if s_score >= s_score_min:
         return "S", s_score
     if a_hits or has_metric or s_score >= 3:
         return "A", s_score
@@ -615,6 +619,29 @@ def load_shot_motion() -> Dict[str, Any]:
     return {}
 
 
+# V9 PresenterLayer（真人出镜三态融合）：仅在 work/<期号>/myvideo.mp4 存在时才会被调用一次。
+# 直接用 Remotion 自带 ffprobe（studio/node_modules/@remotion/compositor-win32-x64-msvc/ffprobe.exe），
+# 零外部依赖；探测失败（找不到二进制 / 非视频 / 解析异常）时返回 None，由调用方按 16:9 兜底，不阻断主流程。
+def probe_presenter_aspect_ratio(video_path: Path) -> Optional[float]:
+    ffprobe_bin = ROOT_DIR / "studio" / "node_modules" / "@remotion" / "compositor-win32-x64-msvc" / "ffprobe.exe"
+    if not ffprobe_bin.is_file():
+        print("[semantic_pass] WARN: 未找到 Remotion 自带 ffprobe，myvideo.mp4 宽高比探测跳过，PresenterLayer 将按 16:9 兜底")
+        return None
+    try:
+        out = subprocess.run(
+            [str(ffprobe_bin), "-v", "error", "-select_streams", "v:0",
+             "-show_entries", "stream=width,height", "-of", "json", str(video_path)],
+            capture_output=True, text=True, timeout=15, check=True,
+        )
+        data = json.loads(out.stdout)
+        st = (data.get("streams") or [{}])[0]
+        w, h = float(st.get("width") or 0), float(st.get("height") or 0)
+        return (w / h) if w > 0 and h > 0 else None
+    except Exception as e:  # noqa: BLE001
+        print(f"[semantic_pass] WARN: myvideo.mp4 宽高比探测失败，按 16:9 兜底：{e}")
+        return None
+
+
 BRIDGE_STYLES = ("push", "pull", "slide-left", "slide-right", "slide-up", "slide-down", "spin", "flash", "rise", "focus")
 
 
@@ -780,10 +807,18 @@ def run_semantic_pass(
     director = load_director()
     pool = load_selection_keys(episode_dir, set(director))
 
+    # V9 PresenterLayer（真人出镜三态融合）：自动开关——仅当 work/<期号>/myvideo.mp4 存在时激活；
+    # 不存在时（如 A 股复盘）presenter_enabled=False，下方循环不会写入 props.presenter，全链路与旧版 100% 一致。
+    presenter_video_path = episode_dir / "myvideo.mp4"
+    presenter_enabled = presenter_video_path.is_file()
+    presenter_aspect_ratio = probe_presenter_aspect_ratio(presenter_video_path) if presenter_enabled else None
+
     clips: List[Dict[str, Any]] = copy.deepcopy(plan.get("clips", []))
     log: List[str] = []
     n0 = len(clips)
     brand = build_brand(prof_name, episode_dir, dry_run, log)
+    if presenter_enabled:
+        log.append(f"PresenterLayer 已激活：检测到 myvideo.mp4（宽高比 {presenter_aspect_ratio or '未知，按16:9兜底'}）")
 
     # 0. V5.2 实体目录 + 逐字时间轴 + 切段修补（未开启实体模式且叙事稿无 entities 时整段跳过，行为与 V5.1 一致）
     ecfg = rules.get("entity") or {}
@@ -838,13 +873,15 @@ def run_semantic_pass(
             c["_formula"] = fl
 
     # 2. S 占比封顶（只降级规则判定的 S，不动智能体 narrative 指定的 S）
+    # V5.6 修复：s_share_max 改为按 profile 读取（stock 收紧、customs/quant 保持宽容），tier_caps 里的值仅作全局兜底默认
+    s_share_max = float(prof.get("s_share_max", caps.get("s_share_max", 0.45)))
     s_rule = [c for c in clips if c["tier"] == "S" and c["_src"] == "rule" and not c.get("_formula")]
     s_all = sum(1 for c in clips if c["tier"] == "S")
-    cap = int(caps.get("s_share_max", 0.45) * len(clips))
+    cap = int(s_share_max * len(clips))
     if s_all > cap:
         for c in sorted(s_rule, key=lambda x: (x["_score"], x["start_sec"]))[: s_all - cap]:
             c["tier"] = "A"
-            log.append(f"{c.get('clip_id')}: S 占比超 {int(caps.get('s_share_max', 0.45) * 100)}%，降为 A")
+            log.append(f"{c.get('clip_id')}: S 占比超 {int(s_share_max * 100)}%（规则判定 S 优先降级），降为 A")
 
     # 3. S 级同主图合并（讲多久留多久）
     merged: List[Dict[str, Any]] = []
@@ -956,6 +993,24 @@ def run_semantic_pass(
             c["_media_all"] = ([hero] if hero else []) + [m for m in epool if m != hero]
             if not is_text_only:
                 prev_hero = hero
+
+    # 3.55 V5.6 修复：S 占比二次封顶（规则 S 已优先降级后，若仅 narrative.json 手标的 S 就已超占比）。
+    # 只在此时才动 _src=="narrative" 的 S，且排除公式推演段（_formula，不可砍）与多实体点名段
+    # （本段同时点名 ≥2 个带图实体，判定为"真正需要看清"的硬证据，不可砍）；按 _score 从低到高降级为 A，并留痝日志。
+    s_all_2 = sum(1 for c in clips if c["tier"] == "S")
+    cap_2 = int(s_share_max * len(clips))
+    if s_all_2 > cap_2:
+        s_narrative = [
+            c for c in clips
+            if c["tier"] == "S" and c["_src"] == "narrative" and not c.get("_formula")
+            and len([e for e in (c.get("_ents") or []) if e.get("images")]) < 2
+        ]
+        for c in sorted(s_narrative, key=lambda x: (x["_score"], x["start_sec"]))[: s_all_2 - cap_2]:
+            c["tier"] = "A"
+            log.append(
+                f"{c.get('clip_id')}: S 占比超 {int(s_share_max * 100)}%"
+                f"（规则判定 S 已降级仍超标，narrative.json 手标的单主图非公式 S 段按分数降级），降为 A"
+            )
 
     # 3.6 V5.4：C 级氛围段可借用全片素材铺墙纸（本段图在前）
     if "C" in wallpaper_tiers:
@@ -1142,7 +1197,8 @@ def run_semantic_pass(
         props["durationInFrames"] = int(c["total_frames"])
         props["nativeFrames"] = int(c["native_frames"])
         props["shotKey"] = k
-        for stale in ("bayStartFrame", "beats", "heroIndex", "heroTitle", "heroLabel", "heroUrl", "rollcall", "motion", "formula", "worldStage", "nextGhost", "cameFromGhost", "ghostCfg", "bayVariant", "readingBayVariant", "flows", "entityChips"):
+        for stale in ("bayStartFrame", "beats", "heroIndex", "heroTitle", "heroLabel", "heroUrl", "rollcall", "motion", "formula", "worldStage", "nextGhost", "cameFromGhost", "ghostCfg", "bayVariant", "readingBayVariant", "flows", "entityChips", "presenter"):
+            # V9：presenter 同样先清空再按本轮 presenter_enabled 重新写入，保证 myvideo.mp4 移除后旧 props 不残留
             props.pop(stale, None)
         tf = int(c["total_frames"])
         u = c.get("_unit") or {}
@@ -1178,6 +1234,30 @@ def run_semantic_pass(
             props["brand"] = brand_props
         props["profile"] = prof_name
         props["tier"] = tier
+
+        # V9 PresenterLayer（真人出镜三态融合）：自动开关——仅 presenter_enabled 时写入，
+        # 否则上面的 stale-pop 已清空 props["presenter"]，全链路与旧版 100% 一致。
+        # 三态规则：首段/尾段/C 级氛围 → hero 大画幅；B 级或 text-only 段 → split 左侧竖框；
+        # 其余（S/A，即真正承载语义重点的段）→ bubble 右下角呼吸气泡，不挡阅读舱/胶囊/清单/台标。
+        if presenter_enabled:
+            is_text_only_shot = shot.get("image_readability") == "text-only"
+            if i == 0 or i == len(clips) - 1 or tier == "C":
+                presenter_mode = "hero"
+            elif tier == "B" or is_text_only_shot:
+                presenter_mode = "split"
+            else:
+                presenter_mode = "bubble"
+            prev_presenter = (clips[i - 1].get("props") or {}).get("presenter") if i > 0 else None
+            presenter_props: Dict[str, Any] = {
+                "mode": presenter_mode,
+                "sourceStartSec": round(float(c["start_sec"]), 3),
+                "sourceEndSec": round(float(c["end_sec"]), 3),
+            }
+            if presenter_aspect_ratio:
+                presenter_props["aspectRatio"] = round(presenter_aspect_ratio, 4)
+            if prev_presenter and prev_presenter.get("mode") and prev_presenter["mode"] != presenter_mode:
+                presenter_props["prevMode"] = prev_presenter["mode"]
+            props["presenter"] = presenter_props
 
         read_sec = 0.0
         shown: List[str] = []

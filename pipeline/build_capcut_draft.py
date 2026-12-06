@@ -227,6 +227,23 @@ def stage_episode_media_to_studio(
                 shutil.copy2(cand_v, dst_v)
             updated["videoUrl"] = f"_episode_media/{ep_slug}/{safe_vname}"
 
+    # V9 PresenterLayer（真人出镜三态融合）：presenter.videoUrl 指向 prepare_presenter_slices() 预切好的
+    # work/<期号>/_presenter_slices/clip_XX.mp4，同样需要暂存到 studio/public/ 才能被 staticFile() 加载；
+    # 用独立的 pvid_ 前缀与上面的顶层 videoUrl（vid_ 前缀）区分，避免同名碰撞。未激活时 presenter 字段不存在，原样跳过。
+    presenter = updated.get("presenter")
+    if isinstance(presenter, dict):
+        raw_pv = presenter.get("videoUrl") or ""
+        if isinstance(raw_pv, str) and raw_pv and not raw_pv.startswith(("http://", "https://", "_episode_media/")):
+            cand_pv = Path(raw_pv) if Path(raw_pv).is_absolute() else (episode_dir / raw_pv)
+            if cand_pv.is_file():
+                pub_dir.mkdir(parents=True, exist_ok=True)
+                safe_pvname = f"pvid_{cand_pv.stem[:16]}{cand_pv.suffix.lower()}"
+                safe_pvname = re.sub(r"[^a-zA-Z0-9_\-\.]", "_", safe_pvname)
+                dst_pv = pub_dir / safe_pvname
+                if not dst_pv.is_file() or dst_pv.stat().st_size != cand_pv.stat().st_size:
+                    shutil.copy2(cand_pv, dst_pv)
+                presenter["videoUrl"] = f"_episode_media/{ep_slug}/{safe_pvname}"
+
     # V7（2026-11-29 补漏）：下一棒预告（nextGhost）kind=image 时同样引用 clips/ 下的原始文件，
     # 之前遗漏了暂存这一步，导致 Remotion staticFile() 在 studio/public/ 下找不到该文件、404。
     # 这是本轮新增字段漏接的真实 bug，不是环境或网络问题。
@@ -272,6 +289,72 @@ def stage_episode_media_to_studio(
             node["images"] = staged_f
 
     return updated
+
+
+def prepare_presenter_slices(episode_dir: Path, plan: Dict[str, Any], root_dir: Path) -> bool:
+    """V9 PresenterLayer（真人出镜三态融合）：仅当 work/<期号>/myvideo.mp4 存在时激活，不存在时 0 开销 0 副作用。
+
+    按 episode_plan.json 各段（semantic_pass.py 已写入 props.presenter.sourceStartSec/sourceEndSec，
+    经 S 级同主图合并后的最终窗口）用 Remotion 自带 ffmpeg（零外部依赖）精确切出静音、30fps CFR、
+    高频关键帧的轻量切片，放入 work/<期号>/_presenter_slices/clip_XX.mp4（严禁放进 clips/，那是原始素材目录）。
+    切片已存在且比 myvideo.mp4 与 episode_plan.json 都新时直接复用，不重复切。
+    返回是否有任何切片字段被写入/更新（供调用方决定是否需要把 plan 重新落盘）。
+    """
+    presenter_video = episode_dir / "myvideo.mp4"
+    if not presenter_video.is_file():
+        return False
+
+    ffmpeg_bin = root_dir / "studio" / "node_modules" / "@remotion" / "compositor-win32-x64-msvc" / "ffmpeg.exe"
+    if not ffmpeg_bin.is_file():
+        print("[build_capcut_draft] WARN: 未找到 Remotion 自带 ffmpeg，跳过 PresenterLayer 预切片（presenter overlay 本期不生效）")
+        return False
+
+    slices_dir = episode_dir / "_presenter_slices"
+    slices_dir.mkdir(parents=True, exist_ok=True)
+    plan_path = episode_dir / "episode_plan.json"
+    video_mtime = presenter_video.stat().st_mtime
+    plan_mtime = plan_path.stat().st_mtime if plan_path.is_file() else 0.0
+
+    changed = False
+    for clip in plan.get("clips", []):
+        presenter = (clip.get("props") or {}).get("presenter")
+        if not isinstance(presenter, dict):
+            continue
+        clip_id = clip.get("clip_id", "clip")
+        start_sec = float(presenter.get("sourceStartSec", 0.0))
+        end_sec = float(presenter.get("sourceEndSec", start_sec))
+        dur = max(0.05, end_sec - start_sec)
+        out_path = slices_dir / f"{clip_id}.mp4"
+
+        cached = (
+            out_path.is_file()
+            and out_path.stat().st_size > 1000
+            and out_path.stat().st_mtime > video_mtime
+            and out_path.stat().st_mtime > plan_mtime
+        )
+        if not cached:
+            cmd = [
+                str(ffmpeg_bin), "-y",
+                "-i", str(presenter_video.resolve()),
+                "-ss", f"{start_sec:.3f}",
+                "-t", f"{dur:.3f}",
+                "-an", "-r", "30", "-vsync", "cfr", "-g", "15",
+                "-pix_fmt", "yuv420p", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+                str(out_path),
+            ]
+            print(f"[build_capcut_draft] PresenterLayer 预切片：{clip_id} [{start_sec:.2f}s, {end_sec:.2f}s]")
+            subprocess.run(cmd, cwd=str(episode_dir.resolve()), check=True, capture_output=True)
+            if not out_path.is_file() or out_path.stat().st_size == 0:
+                raise RuntimeError(f"PresenterLayer 预切片失败: {out_path}")
+        else:
+            print(f"[build_capcut_draft] PresenterLayer 断点续切：复用已缓存切片 {out_path.name}")
+
+        rel_url = f"_presenter_slices/{clip_id}.mp4"
+        if presenter.get("videoUrl") != rel_url:
+            presenter["videoUrl"] = rel_url
+            changed = True
+
+    return changed
 
 
 def render_plan_clips_with_studio(
@@ -929,6 +1012,14 @@ def run_full_pipeline(
     # 2.5 V5 语义分级后处理（0 Token 确定性：S 级阅读舱 / A 级跟读标注 / 防重复冷却；幂等，可反复运行）
     if semantic:
         plan = run_semantic_pass(episode_dir, profile=profile)
+
+    # 2.6 V9 PresenterLayer（真人出镜三态融合）：自动开关——仅当 work/<期号>/myvideo.mp4 存在时激活，
+    # 不存在时（如 A 股复盘）0 开销、0 副作用。必须在 S 级同主图合并（2.5 内）之后才能拿到最终段落窗口，
+    # 又必须在 --strict 校验与渲染之前把 presenter.videoUrl 落盘，否则 Remotion 渲染时读不到切片路径。
+    presenter_changed = prepare_presenter_slices(episode_dir, plan, ROOT_DIR)
+    if presenter_changed:
+        plan_path.write_text(json.dumps(plan, ensure_ascii=False, indent=2), encoding="utf-8")
+        print("[build_capcut_draft] PresenterLayer 切片路径已写回 episode_plan.json")
 
     # 3. 执行 --strict 门禁校验
     subprocess.run(

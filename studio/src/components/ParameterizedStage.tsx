@@ -5,6 +5,7 @@ import { ShotPropsProvider, ShotcraftClipProps, resolveLook } from './ShotPropsC
 import { NextUpGhost, ReadingBay, resolveMediaSrc } from './ReadingBay';
 import { SemanticOverlay } from './SemanticOverlay';
 import { RollCallBay } from './RollCallBay';
+import { PresenterLayer } from './PresenterLayer';
 import { FormulaBoard } from './FormulaBoard';
 import { SpotlightGalleryBay } from './SpotlightGalleryBay';
 import { WalkThroughBay } from './WalkThroughBay';
@@ -106,8 +107,17 @@ export const ParameterizedStage: React.FC<ShotcraftClipProps> = (props) => {
     } else if (variant === 'network' && props.flows) {
       body = <NetworkFlowBay {...rollcallCommon} flows={props.flows}>{shot}</NetworkFlowBay>;
     } else {
+      // V9 PresenterLayer：本段真人气泡（bubble）落座在右下角 x=1656,y=648 时，与 worldStage 默认
+      // preMax=4 的 PRE 候场槏位（y 止于 712）会有少量重叠；此时临时把 preMax 收到 3（PRE 止于
+      // y=568），与气泡顶边 648 之间留出 80px 纯净安全间距。presenter 未激活或 worldStage 未开启
+      // （生产默认 enabled=false）时 effectiveWorldStage 与 props.worldStage 完全相同，零副作用。
+      const presenterBubbleActive = props.presenter?.mode === 'bubble';
+      const effectiveWorldStage =
+        presenterBubbleActive && props.worldStage?.enabled
+          ? { ...props.worldStage, preMax: Math.min(props.worldStage.preMax ?? 4, 3) }
+          : props.worldStage;
       body = (
-        <RollCallBay {...rollcallCommon} worldStage={props.worldStage}>
+        <RollCallBay {...rollcallCommon} worldStage={effectiveWorldStage}>
           {shot}
         </RollCallBay>
       );
@@ -147,6 +157,9 @@ export const ParameterizedStage: React.FC<ShotcraftClipProps> = (props) => {
       <MotionBridge cfg={bridgeCfg}>{body}</MotionBridge>
       {/* V7 全片接力（默认关闭）：下一段预告，叠在本段任意演出之上，与 shotKey/Bay 种类无关 */}
       <NextUpGhost look={stageLook} content={props.nextGhost} cfg={props.ghostCfg} />
+      {/* V9 PresenterLayer（真人出镜三态融合，默认关闭）：仅当 work/<期号>/myvideo.mp4 存在、
+          semantic_pass 写入 props.presenter 时才渲染；否则 PresenterLayer 内部直接返回 null，零开销 */}
+      <PresenterLayer presenter={props.presenter} />
     </ShotPropsProvider>
   );
 };
