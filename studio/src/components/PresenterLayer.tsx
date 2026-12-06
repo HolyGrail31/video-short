@@ -8,7 +8,8 @@
 //
 // 三态：
 //   hero   —— 首段/尾段/C 级氛围：大画幅圆角框（1480×760，居中），打破平台前 3 秒纯 AI 限流；
-//   split  —— B 级叙述过渡 / text-only 纯文字段：左侧 36% 竖框（691×1080，贴屏幕左边）；
+//   split  —— B 级叙述过渡 / text-only 纯文字段（S 级恒定 bubble，不受此态影响）：左侧悬浮圆
+//             （420×420，x=56,y=360，完整圆形不探出画面），与 bubble 共享柔和描边与投影；
 //   bubble —— S/A 级（真正承载语义重点的段）：右下角 220×220 圆形呼吸气泡，让 95% 舞台还给单证/图表/动效，
 //             避开字幕安全区（y>880）、左下 SemanticOverlay 胶囊、左侧 RollCallBay 清单与右上台标。
 //
@@ -16,7 +17,8 @@
 // 「AI生成」水印，零额外放大；hero 态因大框本身也接近 16:9、天然裁切不够，额外加一层按实测宽高比
 // 计算的 scale + 偏右下 transformOrigin，无痕把水印推出画面，不切头顶（见 computeHeroCrop）。
 //
-// 跨段形变：当 prevMode 存在且与本段 mode 不同时，段首 14 帧内用 lerpRect + borderRadius 插值平滑过渡；
+// 跨段形变：当 prevMode 存在且与本段 mode 不同时，段首 18 帧（0.6s）内用 lerpRect + borderRadius
+// 插值平滑过渡——bubble↔split 均为圆形，视觉上呈现"小圆游走变大圆"的丝滑跨屏效果；
 // 首段（无 prevMode）只做柔和淡入，不做位移，不乱飞；mode 与上一段相同时直接稳定显示（无需过渡）。
 import React from 'react';
 import { AbsoluteFill, OffthreadVideo, useCurrentFrame, useVideoConfig } from 'remotion';
@@ -36,13 +38,14 @@ type Rect = { x: number; y: number; w: number; h: number; radius: number };
 
 // 三态落座几何（1920×1080 像素坐标）：
 // - hero：居中大画幅，左右边距各 220px 对称，下边界卡在 880（字幕安全区上沿），上边界避开右上台标角
-// - split：贴左边缘全高竖框，宽度 = 1920 × 36%
+// - split：左侧悬浮圆（直径 420 ≈ 屏高 39%），x=56/y=360 —— 底边 780 < 880（避字幕），完整圆形
+//   不探出画面，比旧版全高竖框大幅收窄对背景动效（如 text-only 类）左列内容的遮挡面积
 // - bubble：右下角呼吸气泡，x=1656/y=648 —— 底边 868 < 880（避字幕），顶边 648 与 RollCallBay 默认
 //   PRE 槏位（y 150~712，4 槏）留有间隙；当该段同时开 worldStage 时由 ParameterizedStage 把 preMax 收到 3
 //   （PRE 止于 y=568），与此处顶边 648 之间留出 80px 纯净安全间距，彻底零遮挡（见 ParameterizedStage.tsx）
 const MODE_RECTS: Record<PresenterMode, Rect> = {
   hero: { x: 220, y: 120, w: 1480, h: 760, radius: 32 },
-  split: { x: 0, y: 0, w: Math.round(1920 * 0.36), h: 1080, radius: 0 },
+  split: { x: 56, y: 360, w: 420, h: 420, radius: 210 },
   bubble: { x: 1656, y: 648, w: 220, h: 220, radius: 110 },
 };
 
@@ -52,7 +55,7 @@ const MODE_OBJECT_POSITION: Record<PresenterMode, string> = {
   bubble: '50% 25%',
 };
 
-const MORPH_FRAMES = 14;
+const MORPH_FRAMES = 18;
 
 const lerpRect = (a: Rect, b: Rect, t: number): Rect => ({
   x: mix(a.x, b.x, t),
@@ -112,8 +115,11 @@ export const PresenterLayer: React.FC<{ presenter?: PresenterProps }> = ({ prese
           borderRadius: rect.radius,
           overflow: 'hidden',
           opacity,
-          boxShadow: mode === 'bubble' ? softShadow(28, { color: '#000', strength: 0.4 }) : undefined,
-          border: mode === 'bubble' ? '3px solid rgba(255,255,255,0.86)' : undefined,
+          // split 改为悬浮圆后与 bubble 共享同一套柔和描边与投影（hero 态是方形大画幅，不需要）
+          boxShadow:
+            mode === 'bubble' || mode === 'split' ? softShadow(28, { color: '#000', strength: 0.4 }) : undefined,
+          border:
+            mode === 'bubble' || mode === 'split' ? '3px solid rgba(255,255,255,0.86)' : undefined,
         }}
       >
         <div

@@ -1188,6 +1188,14 @@ def run_semantic_pass(
     rb_enabled = bool(rb_cfg.get("enabled"))
     rb_last_used: Dict[str, int] = {v: -(10 ** 9) for v in rb_order}
     counters["reading_bay_variant"] = {}
+    # V9.1 PresenterLayer：中段 hero 频次保险——首尾段 hero 不受影响（规则独立、硬性）；
+    # 中间非首尾的 C 级段最多触发 presenter_hero_middle_max 次，且与上一次中段 hero 的间隔
+    # 需 >= presenter_hero_middle_cooldown_sec 秒，超出的降级为 split，与全片峰值冲击镜
+    # "≤3 处且间隔 ≥25s" 的防抖风格一致（见 AGENTS.md）。
+    presenter_hero_middle_max = 2
+    presenter_hero_middle_cooldown_sec = 20.0
+    presenter_hero_middle_count = 0
+    presenter_hero_middle_last_start: Optional[float] = None
     for i, c in enumerate(clips):
         c["clip_id"] = f"clip_{i + 1:02d}"
         c["order"] = i + 1
@@ -1241,9 +1249,31 @@ def run_semantic_pass(
         # 其余（S/A，即真正承载语义重点的段）→ bubble 右下角呼吸气泡，不挡阅读舱/胶囊/清单/台标。
         if presenter_enabled:
             is_text_only_shot = shot.get("image_readability") == "text-only"
-            if i == 0 or i == len(clips) - 1 or tier == "C":
+            is_first_or_last = i == 0 or i == len(clips) - 1
+            if is_first_or_last:
+                # 首尾段 hero 为硬性规则，不受下方中段频次/冷却限制
                 presenter_mode = "hero"
-            elif tier == "B" or is_text_only_shot:
+            elif tier == "C":
+                # V9.1 中段 hero 频次保险：全片中间的 C 级氛围段最多触发 presenter_hero_middle_max
+                # 次，且与上一次中段 hero 间隔需 >= presenter_hero_middle_cooldown_sec 秒，
+                # 超出的降级为 split（留痕到处理日志），参照 AGENTS.md 峰值冲击镜 ≤3 处/间隔 ≥25s 的防抖风格。
+                start_sec = float(c["start_sec"])
+                cooldown_ok = (
+                    presenter_hero_middle_last_start is None
+                    or start_sec - presenter_hero_middle_last_start >= presenter_hero_middle_cooldown_sec
+                )
+                if presenter_hero_middle_count < presenter_hero_middle_max and cooldown_ok:
+                    presenter_mode = "hero"
+                    presenter_hero_middle_count += 1
+                    presenter_hero_middle_last_start = start_sec
+                else:
+                    presenter_mode = "split"
+                    why = "已达频次上限" if presenter_hero_middle_count >= presenter_hero_middle_max else f"冷却未满 {presenter_hero_middle_cooldown_sec:.0f}s"
+                    log.append(f"{c.get('clip_id')}: PresenterLayer 中段 hero {why}，降为 split")
+            # V9.1 修复：真实渲染暴露的 bug——S 级重点若恰好配到 text-only 可读性的动效（如
+            # letterform-zoom/flying-words 等 7 款，见 menu/director-index.json），会被错误劫持成
+            # split，与锁定方案"S/A 一律 bubble"相悖。改为仅 A/B 级受 text-only 影响，S 级恒定 bubble。
+            elif tier == "B" or (is_text_only_shot and tier != "S"):
                 presenter_mode = "split"
             else:
                 presenter_mode = "bubble"
