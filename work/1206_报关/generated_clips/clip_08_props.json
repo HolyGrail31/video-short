@@ -1,0 +1,152 @@
+{
+  "shotKey": "circle-match-iris",
+  "durationInFrames": 187,
+  "nativeFrames": 165,
+  "theme": "sand",
+  "renderMode": "parameterized",
+  "anchorTitle": "担责信用降级",
+  "subtitle": "拿不出审查证据将罚款降级",
+  "kicker": "外贸实操 · 12.06",
+  "bullets": [
+    "拿不出来就得担责罚款",
+    "须留存审查证据",
+    "担责罚款并降级",
+    "拿不出来就得担责罚款"
+  ],
+  "metricValue": "",
+  "metricLabel": "",
+  "mediaUrls": [
+    "_episode_media/1206/img_c841b037.png",
+    "_episode_media/1206/img_31a16b76.png"
+  ],
+  "videoUrl": "",
+  "clipIndex": 7,
+  "brand": {
+    "profile": "customs",
+    "name": "",
+    "short": "",
+    "decor": [
+      "报关单",
+      "提单",
+      "箱单",
+      "发票",
+      "HS编码",
+      "退税",
+      "订舱",
+      "船期",
+      "清关",
+      "查验",
+      "监管方式",
+      "结汇"
+    ],
+    "decorLong": [
+      "出口报关单证清单",
+      "HS编码归类要点",
+      "订舱与船期确认",
+      "目的港清关风险",
+      "出口退税核对表",
+      "装箱与查验注意事项"
+    ],
+    "pitch": {
+      "motto": "把外贸流程讲清楚",
+      "taglines": [
+        "外贸实操 · 一看就懂",
+        "单证不出错，货物不卡关",
+        "选船订舱有门道",
+        "报关流程讲清楚"
+      ],
+      "features": [
+        "报关",
+        "单证",
+        "订舱",
+        "船期",
+        "清关",
+        "退税"
+      ],
+      "works": "外贸报关科普 · 仅供参考"
+    }
+  },
+  "profile": "customs",
+  "tier": "S",
+  "presenter": {
+    "mode": "bubble",
+    "sourceStartSec": 44.847,
+    "sourceEndSec": 51.055,
+    "aspectRatio": 1.7778,
+    "prevMode": "split",
+    "videoUrl": "_episode_media/1206/pvid_clip_08.mp4"
+  },
+  "heroIndex": 0,
+  "heroUrl": "_episode_media/1206/img_c841b037.png",
+  "heroTitle": "后端举证追责",
+  "heroLabel": "后端红线",
+  "bayStartFrame": 54,
+  "beats": [
+    {
+      "f": 72,
+      "text": "须留存审查证据",
+      "kind": "keyword"
+    },
+    {
+      "f": 92,
+      "text": "担责罚款并降级",
+      "kind": "keyword"
+    }
+  ],
+  "rollcall": [
+    {
+      "f": 54,
+      "name": "审查义务",
+      "images": [
+        "_episode_media/1206/img_c841b037.png"
+      ]
+    },
+    {
+      "f": 133,
+      "name": "信用等级",
+      "images": [
+        "_episode_media/1206/img_31a16b76.png"
+      ]
+    }
+  ],
+  "bayVariant": "spotlight",
+  "motion": {
+    "livingStill": {
+      "enabled": true,
+      "pushTo": 1.035,
+      "perspective": 1400,
+      "rotY": [
+        -1.8,
+        1.8
+      ],
+      "rotX": [
+        0.8,
+        -0.5
+      ],
+      "fullDriftFrames": 150,
+      "sheenStrength": 0.14,
+      "sheenFrames": 54,
+      "sheenEvery": 180,
+      "sheenMax": 2,
+      "travel": 14,
+      "pattern": "yaw",
+      "dir": -1
+    },
+    "bridge": {
+      "enabled": true,
+      "frames": 6,
+      "scale": 1.03,
+      "shift": 6,
+      "blur": 2.5,
+      "entryStyle": "push",
+      "handoff": true,
+      "in": true,
+      "out": true,
+      "inStyle": "push",
+      "inDir": 1,
+      "outStyle": "push",
+      "outDir": -1,
+      "cardExit": 12
+    }
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "shotKey": "page-waterfall-wall",
+  "durationInFrames": 204,
+  "nativeFrames": 150,
+  "theme": "sand",
+  "renderMode": "parameterized",
+  "anchorTitle": "新规堵死买单出口",
+  "subtitle": "留给买单出口只剩二十多天",
+  "kicker": "外贸实操 · 12.06",
+  "bullets": [
+    "我说句实在话",
+    "留给买单出口的日子",
+    "真就剩二十多天了",
+    "我说句实在话"
+  ],
+  "metricValue": "",
+  "metricLabel": "",
+  "mediaUrls": [
+    "_episode_media/1206/img_a44b8bb8.png",
+    "_episode_media/1206/img_3b448e17.png",
+    "_episode_media/1206/img_c576d1b1.png",
+    "_episode_media/1206/img_89021d8f.png",
+    "_episode_media/1206/img_d50d5311.png",
+    "_episode_media/1206/img_11325609.png",
+    "_episode_media/1206/img_03ff62bf.png",
+    "_episode_media/1206/img_c841b037.png",
+    "_episode_media/1206/img_31a16b76.png",
+    "_episode_media/1206/img_43074abd.png"
+  ],
+  "videoUrl": "",
+  "clipIndex": 0,
+  "brand": {
+    "profile": "customs",
+    "name": "",
+    "short": "",
+    "decor": [
+      "报关单",
+      "提单",
+      "箱单",
+      "发票",
+      "HS编码",
+      "退税",
+      "订舱",
+      "船期",
+      "清关",
+      "查验",
+      "监管方式",
+      "结汇"
+    ],
+    "decorLong": [
+      "出口报关单证清单",
+      "HS编码归类要点",
+      "订舱与船期确认",
+      "目的港清关风险",
+      "出口退税核对表",
+      "装箱与查验注意事项"
+    ],
+    "pitch": {
+      "motto": "把外贸流程讲清楚",
+      "taglines": [
+        "外贸实操 · 一看就懂",
+        "单证不出错，货物不卡关",
+        "选船订舱有门道",
+        "报关流程讲清楚"
+      ],
+      "features": [
+        "报关",
+        "单证",
+        "订舱",
+        "船期",
+        "清关",
+        "退税"
+      ],
+      "works": "外贸报关科普 · 仅供参考"
+    }
+  },
+  "profile": "customs",
+  "tier": "C",
+  "presenter": {
+    "mode": "hero",
+    "sourceStartSec": 0.0,
+    "sourceEndSec": 6.803,
+    "aspectRatio": 1.7778,
+    "videoUrl": "_episode_media/1206/pvid_clip_01.mp4"
+  },
+  "motion": {
+    "livingStill": {
+      "enabled": true,
+      "pushTo": 1.035,
+      "perspective": 1400,
+      "rotY": [
+        -1.8,
+        1.8
+      ],
+      "rotX": [
+        0.8,
+        -0.5
+      ],
+      "fullDriftFrames": 150,
+      "sheenStrength": 0.14,
+      "sheenFrames": 54,
+      "sheenEvery": 180,
+      "sheenMax": 2,
+      "travel": 14,
+      "pattern": "yaw",
+      "dir": 1
+    },
+    "bridge": {
+      "enabled": true,
+      "frames": 6,
+      "scale": 1.03,
+      "shift": 6,
+      "blur": 2.5,
+      "entryStyle": "slide-up",
+      "handoff": true,
+      "in": false,
+      "out": true,
+      "inStyle": "slide-up",
+      "inDir": -1,
+      "outStyle": "spin",
+      "outDir": 1
+    }
+  }
+}

@@ -1,0 +1,3748 @@
+{
+  "episode": "1206_报关",
+  "fps": 30,
+  "resolution": "1920x1080",
+  "aspect_ratio": "16:9",
+  "theme": "sand",
+  "render_mode": "parameterized",
+  "libraryRevision": "bdd94be16d60fa8f",
+  "total_duration": 136.0,
+  "total_frames": 4080,
+  "peak_impact_count": 1,
+  "unique_shots_used": 19,
+  "clips": [
+    {
+      "clip_id": "clip_01",
+      "order": 1,
+      "start_sec": 0.0,
+      "end_sec": 6.803,
+      "duration": 6.803,
+      "start_frame": 0,
+      "end_frame": 204,
+      "total_frames": 204,
+      "native_frames": 150,
+      "hold_frames": 54,
+      "shot_key": "page-waterfall-wall",
+      "card": "page-waterfall-wall",
+      "role": "entrance",
+      "energy_level": "medium",
+      "is_impact": false,
+      "match_reason": "用户点菜单指定 (钦点主菜)",
+      "text": "在广州和深圳码头跑了十几年报关 我说句实在话 留给买单出口的日子 真就剩二十多天了",
+      "theme": "sand",
+      "render_mode": "parameterized",
+      "props": {
+        "shotKey": "page-waterfall-wall",
+        "durationInFrames": 204,
+        "nativeFrames": 150,
+        "theme": "sand",
+        "renderMode": "parameterized",
+        "anchorTitle": "新规堵死买单出口",
+        "subtitle": "留给买单出口只剩二十多天",
+        "kicker": "外贸实操 · 12.06",
+        "bullets": [
+          "我说句实在话",
+          "留给买单出口的日子",
+          "真就剩二十多天了",
+          "我说句实在话"
+        ],
+        "metricValue": "",
+        "metricLabel": "",
+        "mediaUrls": [
+          "clips/01_深圳码头实拍.png",
+          "clips/02_海关总署实拍.png",
+          "clips/03_167号公告（表）.png",
+          "clips/04_工厂实拍.png",
+          "clips/05_报关行货轮实拍.png",
+          "clips/06_代理委托（表）.png",
+          "clips/07_杂单实拍.png",
+          "clips/08_审查义务实拍.png",
+          "clips/09_信用等级（表）.png",
+          "clips/10_税号（表）.png"
+        ],
+        "videoUrl": "",
+        "clipIndex": 0,
+        "brand": {
+          "profile": "customs",
+          "name": "",
+          "short": "",
+          "decor": [
+            "报关单",
+            "提单",
+            "箱单",
+            "发票",
+            "HS编码",
+            "退税",
+            "订舱",
+            "船期",
+            "清关",
+            "查验",
+            "监管方式",
+            "结汇"
+          ],
+          "decorLong": [
+            "出口报关单证清单",
+            "HS编码归类要点",
+            "订舱与船期确认",
+            "目的港清关风险",
+            "出口退税核对表",
+            "装箱与查验注意事项"
+          ],
+          "pitch": {
+            "motto": "把外贸流程讲清楚",
+            "taglines": [
+              "外贸实操 · 一看就懂",
+              "单证不出错，货物不卡关",
+              "选船订舱有门道",
+              "报关流程讲清楚"
+            ],
+            "features": [
+              "报关",
+              "单证",
+              "订舱",
+              "船期",
+              "清关",
+              "退税"
+            ],
+            "works": "外贸报关科普 · 仅供参考"
+          }
+        },
+        "profile": "customs",
+        "tier": "C",
+        "presenter": {
+          "mode": "hero",
+          "sourceStartSec": 0.0,
+          "sourceEndSec": 6.803,
+          "aspectRatio": 1.7778,
+          "videoUrl": "_presenter_slices/clip_01.mp4"
+        },
+        "motion": {
+          "livingStill": {
+            "enabled": true,
+            "pushTo": 1.035,
+            "perspective": 1400,
+            "rotY": [
+              -1.8,
+              1.8
+            ],
+            "rotX": [
+              0.8,
+              -0.5
+            ],
+            "fullDriftFrames": 150,
+            "sheenStrength": 0.14,
+            "sheenFrames": 54,
+            "sheenEvery": 180,
+            "sheenMax": 2,
+            "travel": 14,
+            "pattern": "yaw",
+            "dir": 1
+          },
+          "bridge": {
+            "enabled": true,
+            "frames": 6,
+            "scale": 1.03,
+            "shift": 6,
+            "blur": 2.5,
+            "entryStyle": "slide-up",
+            "handoff": true,
+            "in": false,
+            "out": true,
+            "inStyle": "slide-up",
+            "inDir": -1,
+            "outStyle": "spin",
+            "outDir": 1
+          }
+        }
+      },
+      "tier": "C",
+      "media_density": {
+        "clips/01_深圳码头实拍.png": "light",
+        "clips/02_海关总署实拍.png": "light",
+        "clips/03_167号公告（表）.png": "dense",
+        "clips/04_工厂实拍.png": "light",
+        "clips/05_报关行货轮实拍.png": "light",
+        "clips/06_代理委托（表）.png": "dense",
+        "clips/07_杂单实拍.png": "light",
+        "clips/08_审查义务实拍.png": "light",
+        "clips/09_信用等级（表）.png": "dense",
+        "clips/10_税号（表）.png": "dense"
+      },
+      "hero_density": "light",
+      "motion_note": "slide-up→spin",
+      "entities": [
+        {
+          "name": "深圳码头",
+          "f": 26,
+          "declared": true,
+          "images": [
+            "clips/01_深圳码头实拍.png"
+          ]
+        }
+      ]
+    },
+    {
+      "clip_id": "clip_02",
+      "order": 2,
+      "start_sec": 6.803,
+      "end_sec": 12.738,
+      "duration": 5.935,
+      "start_frame": 204,
+      "end_frame": 382,
+      "total_frames": 178,
+      "native_frames": 156,
+      "hold_frames": 22,
+      "shot_key": "magician-card-flourish",
+      "card": "magician-card-flourish",
+      "role": "opening",
+      "energy_level": "high",
+      "is_impact": false,
+      "match_reason": "用户点菜单指定 (钦点主菜)",
+      "text": "12月1号 海关总署刚发2026年第167号公告 明年1月1号正式落地",
+      "theme": "sand",
+      "render_mode": "parameterized",
+      "props": {
+        "shotKey": "magician-card-flourish",
+        "durationInFrames": 178,
+        "nativeFrames": 156,
+        "theme": "sand",
+        "renderMode": "parameterized",
+        "anchorTitle": "167号新规",
+        "subtitle": "明年1月1号正式实施",
+        "kicker": "外贸实操 · 12.06",
+        "bullets": [
+          "12月1号",
+          "明年1月1号正式落地",
+          "12月1号发布",
+          "明年1月1号落地"
+        ],
+        "metricValue": "",
+        "metricLabel": "",
+        "mediaUrls": [
+          "clips/02_海关总署实拍.png"
+        ],
+        "videoUrl": "",
+        "clipIndex": 1,
+        "brand": {
+          "profile": "customs",
+          "name": "",
+          "short": "",
+          "decor": [
+            "报关单",
+            "提单",
+            "箱单",
+            "发票",
+            "HS编码",
+            "退税",
+            "订舱",
+            "船期",
+            "清关",
+            "查验",
+            "监管方式",
+            "结汇"
+          ],
+          "decorLong": [
+            "出口报关单证清单",
+            "HS编码归类要点",
+            "订舱与船期确认",
+            "目的港清关风险",
+            "出口退税核对表",
+            "装箱与查验注意事项"
+          ],
+          "pitch": {
+            "motto": "把外贸流程讲清楚",
+            "taglines": [
+              "外贸实操 · 一看就懂",
+              "单证不出错，货物不卡关",
+              "选船订舱有门道",
+              "报关流程讲清楚"
+            ],
+            "features": [
+              "报关",
+              "单证",
+              "订舱",
+              "船期",
+              "清关",
+              "退税"
+            ],
+            "works": "外贸报关科普 · 仅供参考"
+          }
+        },
+        "profile": "customs",
+        "tier": "S",
+        "presenter": {
+          "mode": "bubble",
+          "sourceStartSec": 6.803,
+          "sourceEndSec": 12.738,
+          "aspectRatio": 1.7778,
+          "prevMode": "hero",
+          "videoUrl": "_presenter_slices/clip_02.mp4"
+        },
+        "heroIndex": 0,
+        "heroUrl": "clips/02_海关总署实拍.png",
+        "heroTitle": "167号公告",
+        "heroLabel": "重磅新规",
+        "bayStartFrame": 57,
+        "beats": [
+          {
+            "f": 75,
+            "text": "12月1号发布",
+            "kind": "metric"
+          },
+          {
+            "f": 95,
+            "text": "明年1月1号落地",
+            "kind": "metric"
+          }
+        ],
+        "rollcall": [
+          {
+            "f": 57,
+            "name": "海关总署",
+            "images": [
+              "clips/02_海关总署实拍.png"
+            ]
+          },
+          {
+            "f": 91,
+            "name": "167号公告",
+            "images": [
+              "clips/03_167号公告（表）.png"
+            ]
+          }
+        ],
+        "bayVariant": "rollcall",
+        "worldStage": {
+          "enabled": true,
+          "leadFrames": 22,
+          "preMax": 4,
+          "blur": 7.0,
+          "opacity": 0.52,
+          "tilt": 4.0,
+          "saturate": 0.82
+        },
+        "motion": {
+          "livingStill": {
+            "enabled": true,
+            "pushTo": 1.035,
+            "perspective": 1400,
+            "rotY": [
+              -1.8,
+              1.8
+            ],
+            "rotX": [
+              0.8,
+              -0.5
+            ],
+            "fullDriftFrames": 150,
+            "sheenStrength": 0.14,
+            "sheenFrames": 54,
+            "sheenEvery": 180,
+            "sheenMax": 2,
+            "travel": 14,
+            "pattern": "yaw",
+            "dir": -1
+          },
+          "bridge": {
+            "enabled": true,
+            "frames": 6,
+            "scale": 1.03,
+            "shift": 6,
+            "blur": 2.5,
+            "entryStyle": "spin",
+            "handoff": true,
+            "in": true,
+            "out": true,
+            "inStyle": "spin",
+            "inDir": 1,
+            "outStyle": "push",
+            "outDir": -1,
+            "cardExit": 12
+          }
+        }
+      },
+      "tier": "S",
+      "media_density": {
+        "clips/02_海关总署实拍.png": "light"
+      },
+      "hero_density": "light",
+      "motion_note": "spin→push",
+      "entities": [
+        {
+          "name": "海关总署",
+          "f": 31,
+          "declared": true,
+          "images": [
+            "clips/02_海关总署实拍.png"
+          ]
+        },
+        {
+          "name": "167号公告",
+          "f": 94,
+          "declared": true,
+          "images": [
+            "clips/03_167号公告（表）.png"
+          ]
+        }
+      ]
+    },
+    {
+      "clip_id": "clip_03",
+      "order": 3,
+      "start_sec": 12.738,
+      "end_sec": 19.403,
+      "duration": 6.665,
+      "start_frame": 382,
+      "end_frame": 582,
+      "total_frames": 200,
+      "native_frames": 172,
+      "hold_frames": 28,
+      "shot_key": "spotlight-hero-card",
+      "card": "spotlight-hero-card",
+      "role": "opening",
+      "energy_level": "high",
+      "is_impact": false,
+      "match_reason": "V5.1 semantic_pass 换镜：点菜覆盖",
+      "text": "别看文件是在规范报关 说白了 就是要把借抬头出货彻底堵死 以前没进出口权的工厂和卖家",
+      "theme": "sand",
+      "render_mode": "parameterized",
+      "props": {
+        "shotKey": "spotlight-hero-card",
+        "durationInFrames": 200,
+        "nativeFrames": 172,
+        "theme": "sand",
+        "renderMode": "parameterized",
+        "anchorTitle": "堵死借抬头",
+        "subtitle": "表面规范报关实则堵死借抬头",
+        "kicker": "外贸实操 · 12.06",
+        "bullets": [
+          "别看文件是在规范报关",
+          "说白了",
+          "彻底堵死借抬头",
+          "别看文件是在规范报关"
+        ],
+        "metricValue": "",
+        "metricLabel": "",
+        "mediaUrls": [
+          "clips/04_工厂实拍.png"
+        ],
+        "videoUrl": "",
+        "clipIndex": 2,
+        "brand": {
+          "profile": "customs",
+          "name": "",
+          "short": "",
+          "decor": [
+            "报关单",
+            "提单",
+            "箱单",
+            "发票",
+            "HS编码",
+            "退税",
+            "订舱",
+            "船期",
+            "清关",
+            "查验",
+            "监管方式",
+            "结汇"
+          ],
+          "decorLong": [
+            "出口报关单证清单",
+            "HS编码归类要点",
+            "订舱与船期确认",
+            "目的港清关风险",
+            "出口退税核对表",
+            "装箱与查验注意事项"
+          ],
+          "pitch": {
+            "motto": "把外贸流程讲清楚",
+            "taglines": [
+              "外贸实操 · 一看就懂",
+              "单证不出错，货物不卡关",
+              "选船订舱有门道",
+              "报关流程讲清楚"
+            ],
+            "features": [
+              "报关",
+              "单证",
+              "订舱",
+              "船期",
+              "清关",
+              "退税"
+            ],
+            "works": "外贸报关科普 · 仅供参考"
+          }
+        },
+        "profile": "customs",
+        "tier": "A",
+        "presenter": {
+          "mode": "bubble",
+          "sourceStartSec": 12.738,
+          "sourceEndSec": 19.403,
+          "aspectRatio": 1.7778,
+          "videoUrl": "_presenter_slices/clip_03.mp4"
+        },
+        "beats": [
+          {
+            "f": 12,
+            "text": "彻底堵死借抬头",
+            "kind": "keyword"
+          }
+        ],
+        "motion": {
+          "livingStill": {
+            "enabled": true,
+            "pushTo": 1.035,
+            "perspective": 1400,
+            "rotY": [
+              -1.8,
+              1.8
+            ],
+            "rotX": [
+              0.8,
+              -0.5
+            ],
+            "fullDriftFrames": 150,
+            "sheenStrength": 0.14,
+            "sheenFrames": 54,
+            "sheenEvery": 180,
+            "sheenMax": 2,
+            "travel": 14,
+            "pattern": "tilt",
+            "dir": 1
+          },
+          "bridge": {
+            "enabled": true,
+            "frames": 6,
+            "scale": 1.03,
+            "shift": 6,
+            "blur": 2.5,
+            "entryStyle": "push",
+            "handoff": true,
+            "in": true,
+            "out": true,
+            "inStyle": "push",
+            "inDir": -1,
+            "outStyle": "slide-down",
+            "outDir": 1
+          }
+        }
+      },
+      "tier": "A",
+      "media_density": {
+        "clips/04_工厂实拍.png": "light"
+      },
+      "hero_density": "light",
+      "motion_note": "push→slide-down",
+      "entities": [
+        {
+          "name": "工厂",
+          "f": 178,
+          "declared": true,
+          "images": [
+            "clips/04_工厂实拍.png"
+          ]
+        }
+      ]
+    },
+    {
+      "clip_id": "clip_04",
+      "order": 4,
+      "start_sec": 19.403,
+      "end_sec": 25.453,
+      "duration": 6.05,
+      "start_frame": 582,
+      "end_frame": 764,
+      "total_frames": 182,
+      "native_frames": 140,
+      "hold_frames": 42,
+      "shot_key": "neon-frame-orbit-drop",
+      "card": "neon-frame-orbit-drop",
+      "role": "entrance",
+      "energy_level": "high",
+      "is_impact": false,
+      "match_reason": "V5.1 semantic_pass 换镜：点菜覆盖",
+      "text": "花点钱借别人公司抬头就能出货 那时候报关行只收钱做单 不看货也不问货主是谁",
+      "theme": "sand",
+      "render_mode": "parameterized",
+      "props": {
+        "shotKey": "neon-frame-orbit-drop",
+        "durationInFrames": 182,
+        "nativeFrames": 140,
+        "theme": "sand",
+        "renderMode": "parameterized",
+        "anchorTitle": "旧买单模式",
+        "subtitle": "过去报关行只收钱不问货主",
+        "kicker": "外贸实操 · 12.06",
+        "bullets": [
+          "那时候报关行只收钱做单",
+          "不看货也不问货主是谁",
+          "那时候报关行只收钱做单",
+          "不看货也不问货主是谁"
+        ],
+        "metricValue": "",
+        "metricLabel": "",
+        "mediaUrls": [
+          "clips/05_报关行货轮实拍.png"
+        ],
+        "videoUrl": "",
+        "clipIndex": 3,
+        "brand": {
+          "profile": "customs",
+          "name": "",
+          "short": "",
+          "decor": [
+            "报关单",
+            "提单",
+            "箱单",
+            "发票",
+            "HS编码",
+            "退税",
+            "订舱",
+            "船期",
+            "清关",
+            "查验",
+            "监管方式",
+            "结汇"
+          ],
+          "decorLong": [
+            "出口报关单证清单",
+            "HS编码归类要点",
+            "订舱与船期确认",
+            "目的港清关风险",
+            "出口退税核对表",
+            "装箱与查验注意事项"
+          ],
+          "pitch": {
+            "motto": "把外贸流程讲清楚",
+            "taglines": [
+              "外贸实操 · 一看就懂",
+              "单证不出错，货物不卡关",
+              "选船订舱有门道",
+              "报关流程讲清楚"
+            ],
+            "features": [
+              "报关",
+              "单证",
+              "订舱",
+              "船期",
+              "清关",
+              "退税"
+            ],
+            "works": "外贸报关科普 · 仅供参考"
+          }
+        },
+        "profile": "customs",
+        "tier": "B",
+        "presenter": {
+          "mode": "split",
+          "sourceStartSec": 19.403,
+          "sourceEndSec": 25.453,
+          "aspectRatio": 1.7778,
+          "prevMode": "bubble",
+          "videoUrl": "_presenter_slices/clip_04.mp4"
+        },
+        "motion": {
+          "livingStill": {
+            "enabled": true,
+            "pushTo": 1.035,
+            "perspective": 1400,
+            "rotY": [
+              -1.8,
+              1.8
+            ],
+            "rotX": [
+              0.8,
+              -0.5
+            ],
+            "fullDriftFrames": 150,
+            "sheenStrength": 0.14,
+            "sheenFrames": 54,
+            "sheenEvery": 180,
+            "sheenMax": 2,
+            "travel": 14,
+            "pattern": "yaw",
+            "dir": -1
+          },
+          "bridge": {
+            "enabled": true,
+            "frames": 6,
+            "scale": 1.03,
+            "shift": 6,
+            "blur": 2.5,
+            "entryStyle": "slide-down",
+            "handoff": true,
+            "in": true,
+            "out": true,
+            "inStyle": "slide-down",
+            "inDir": 1,
+            "outStyle": "push",
+            "outDir": -1
+          }
+        }
+      },
+      "tier": "B",
+      "media_density": {
+        "clips/05_报关行货轮实拍.png": "light"
+      },
+      "hero_density": "light",
+      "motion_note": "slide-down→push",
+      "entities": [
+        {
+          "name": "报关行",
+          "f": 91,
+          "declared": true,
+          "images": [
+            "clips/05_报关行货轮实拍.png"
+          ]
+        }
+      ]
+    },
+    {
+      "clip_id": "clip_05",
+      "order": 5,
+      "start_sec": 25.453,
+      "end_sec": 32.349,
+      "duration": 6.896,
+      "start_frame": 764,
+      "end_frame": 970,
+      "total_frames": 206,
+      "native_frames": 180,
+      "hold_frames": 26,
+      "shot_key": "flying-words",
+      "card": "flying-words",
+      "role": "typography",
+      "energy_level": "high",
+      "is_impact": false,
+      "match_reason": "V5.1 semantic_pass 换镜：点菜覆盖",
+      "text": "柜子能上船就行 现在还有老手觉得风声紧 一阵就过去了 这次真别侥幸 新规是前后两头一起卡死",
+      "theme": "sand",
+      "render_mode": "parameterized",
+      "props": {
+        "shotKey": "flying-words",
+        "durationInFrames": 206,
+        "nativeFrames": 180,
+        "theme": "sand",
+        "renderMode": "parameterized",
+        "anchorTitle": "两头一起卡死",
+        "subtitle": "别抱侥幸心理这次前后严管",
+        "kicker": "外贸实操 · 12.06",
+        "bullets": [
+          "柜子能上船就行",
+          "现在还有老手觉得风声紧",
+          "一阵就过去了",
+          "这次真别侥幸",
+          "新规是前后两头一起卡死",
+          "前后两头卡死"
+        ],
+        "metricValue": "",
+        "metricLabel": "",
+        "mediaUrls": [],
+        "videoUrl": "",
+        "clipIndex": 4,
+        "brand": {
+          "profile": "customs",
+          "name": "",
+          "short": "",
+          "decor": [
+            "报关单",
+            "提单",
+            "箱单",
+            "发票",
+            "HS编码",
+            "退税",
+            "订舱",
+            "船期",
+            "清关",
+            "查验",
+            "监管方式",
+            "结汇"
+          ],
+          "decorLong": [
+            "出口报关单证清单",
+            "HS编码归类要点",
+            "订舱与船期确认",
+            "目的港清关风险",
+            "出口退税核对表",
+            "装箱与查验注意事项"
+          ],
+          "pitch": {
+            "motto": "把外贸流程讲清楚",
+            "taglines": [
+              "外贸实操 · 一看就懂",
+              "单证不出错，货物不卡关",
+              "选船订舱有门道",
+              "报关流程讲清楚"
+            ],
+            "features": [
+              "报关",
+              "单证",
+              "订舱",
+              "船期",
+              "清关",
+              "退税"
+            ],
+            "works": "外贸报关科普 · 仅供参考"
+          }
+        },
+        "profile": "customs",
+        "tier": "A",
+        "presenter": {
+          "mode": "split",
+          "sourceStartSec": 25.453,
+          "sourceEndSec": 32.349,
+          "aspectRatio": 1.7778,
+          "videoUrl": "_presenter_slices/clip_05.mp4"
+        },
+        "beats": [
+          {
+            "f": 12,
+            "text": "前后两头卡死",
+            "kind": "keyword"
+          }
+        ],
+        "motion": {
+          "livingStill": {
+            "enabled": true,
+            "pushTo": 1.035,
+            "perspective": 1400,
+            "rotY": [
+              -1.8,
+              1.8
+            ],
+            "rotX": [
+              0.8,
+              -0.5
+            ],
+            "fullDriftFrames": 150,
+            "sheenStrength": 0.14,
+            "sheenFrames": 54,
+            "sheenEvery": 180,
+            "sheenMax": 2,
+            "travel": 14,
+            "pattern": "yaw",
+            "dir": 1
+          },
+          "bridge": {
+            "enabled": true,
+            "frames": 6,
+            "scale": 1.03,
+            "shift": 6,
+            "blur": 2.5,
+            "entryStyle": "push",
+            "handoff": true,
+            "in": true,
+            "out": true,
+            "inStyle": "push",
+            "inDir": -1,
+            "outStyle": "push",
+            "outDir": 1
+          }
+        }
+      },
+      "tier": "A",
+      "media_density": {},
+      "motion_note": "push→push",
+      "entities": []
+    },
+    {
+      "clip_id": "clip_06",
+      "order": 6,
+      "start_sec": 32.349,
+      "end_sec": 38.52,
+      "duration": 6.171,
+      "start_frame": 970,
+      "end_frame": 1156,
+      "total_frames": 186,
+      "native_frames": 240,
+      "hold_frames": 0,
+      "shot_key": "Gallery-Journey",
+      "card": "Gallery-Journey",
+      "role": "camera",
+      "energy_level": "high",
+      "is_impact": false,
+      "match_reason": "用户点菜单指定 (钦点主菜)",
+      "text": "先看前端接单 公告第三条写得很硬 报关行接单前必须先 核实代理委托关系真不真",
+      "theme": "sand",
+      "render_mode": "parameterized",
+      "props": {
+        "shotKey": "Gallery-Journey",
+        "durationInFrames": 186,
+        "nativeFrames": 240,
+        "theme": "sand",
+        "renderMode": "parameterized",
+        "anchorTitle": "前端核实委托",
+        "subtitle": "公告第三条要求查验真实委托",
+        "kicker": "外贸实操 · 12.06",
+        "bullets": [
+          "先看前端接单",
+          "公告第三条写得很硬",
+          "报关行接单前必须先",
+          "核实代理委托关系真不真",
+          "公告第三条硬要求",
+          "必须核实代理委托"
+        ],
+        "metricValue": "",
+        "metricLabel": "",
+        "mediaUrls": [
+          "clips/06_代理委托（表）.png"
+        ],
+        "videoUrl": "",
+        "clipIndex": 5,
+        "brand": {
+          "profile": "customs",
+          "name": "",
+          "short": "",
+          "decor": [
+            "报关单",
+            "提单",
+            "箱单",
+            "发票",
+            "HS编码",
+            "退税",
+            "订舱",
+            "船期",
+            "清关",
+            "查验",
+            "监管方式",
+            "结汇"
+          ],
+          "decorLong": [
+            "出口报关单证清单",
+            "HS编码归类要点",
+            "订舱与船期确认",
+            "目的港清关风险",
+            "出口退税核对表",
+            "装箱与查验注意事项"
+          ],
+          "pitch": {
+            "motto": "把外贸流程讲清楚",
+            "taglines": [
+              "外贸实操 · 一看就懂",
+              "单证不出错，货物不卡关",
+              "选船订舱有门道",
+              "报关流程讲清楚"
+            ],
+            "features": [
+              "报关",
+              "单证",
+              "订舱",
+              "船期",
+              "清关",
+              "退税"
+            ],
+            "works": "外贸报关科普 · 仅供参考"
+          }
+        },
+        "profile": "customs",
+        "tier": "S",
+        "presenter": {
+          "mode": "bubble",
+          "sourceStartSec": 32.349,
+          "sourceEndSec": 38.52,
+          "aspectRatio": 1.7778,
+          "prevMode": "split",
+          "videoUrl": "_presenter_slices/clip_06.mp4"
+        },
+        "heroIndex": 0,
+        "heroUrl": "clips/06_代理委托（表）.png",
+        "heroTitle": "代理报关委托",
+        "heroLabel": "前端红线",
+        "bayStartFrame": 48,
+        "beats": [
+          {
+            "f": 66,
+            "text": "公告第三条硬要求",
+            "kind": "keyword"
+          },
+          {
+            "f": 86,
+            "text": "必须核实代理委托",
+            "kind": "keyword"
+          }
+        ],
+        "readingBayVariant": "glass-card",
+        "motion": {
+          "livingStill": {
+            "enabled": true,
+            "pushTo": 1.035,
+            "perspective": 1400,
+            "rotY": [
+              -1.8,
+              1.8
+            ],
+            "rotX": [
+              0.8,
+              -0.5
+            ],
+            "fullDriftFrames": 150,
+            "sheenStrength": 0.14,
+            "sheenFrames": 54,
+            "sheenEvery": 180,
+            "sheenMax": 2,
+            "travel": 14,
+            "pattern": "yaw",
+            "dir": -1
+          },
+          "bridge": {
+            "enabled": true,
+            "frames": 6,
+            "scale": 1.03,
+            "shift": 6,
+            "blur": 2.5,
+            "entryStyle": "push",
+            "handoff": true,
+            "in": true,
+            "out": true,
+            "inStyle": "push",
+            "inDir": 1,
+            "outStyle": "push",
+            "outDir": -1,
+            "cardExit": 12
+          }
+        }
+      },
+      "tier": "S",
+      "media_density": {
+        "clips/06_代理委托（表）.png": "dense"
+      },
+      "hero_density": "dense",
+      "motion_note": "push→push",
+      "entities": [
+        {
+          "name": "代理委托",
+          "f": 143,
+          "declared": true,
+          "images": [
+            "clips/06_代理委托（表）.png"
+          ]
+        }
+      ]
+    },
+    {
+      "clip_id": "clip_07",
+      "order": 7,
+      "start_sec": 38.52,
+      "end_sec": 44.847,
+      "duration": 6.327,
+      "start_frame": 1156,
+      "end_frame": 1345,
+      "total_frames": 189,
+      "native_frames": 132,
+      "hold_frames": 57,
+      "shot_key": "crash-zoom-punch",
+      "card": "crash-zoom-punch",
+      "role": "camera",
+      "energy_level": "peak",
+      "is_impact": true,
+      "match_reason": "V5.1 semantic_pass 换镜：点菜覆盖",
+      "text": "搞清对方是不是真实货主 来路不明的杂单以后谁也不敢接 再看后端核查 事后海关查下来",
+      "theme": "sand",
+      "render_mode": "parameterized",
+      "props": {
+        "shotKey": "crash-zoom-punch",
+        "durationInFrames": 189,
+        "nativeFrames": 132,
+        "theme": "sand",
+        "renderMode": "parameterized",
+        "anchorTitle": "拒接杂单",
+        "subtitle": "摸清真实货主再看后端核查",
+        "kicker": "外贸实操 · 12.06",
+        "bullets": [
+          "搞清对方是不是真实货主",
+          "再看后端核查",
+          "事后海关查下来",
+          "搞清对方是不是真实货主"
+        ],
+        "metricValue": "",
+        "metricLabel": "",
+        "mediaUrls": [
+          "clips/07_杂单实拍.png"
+        ],
+        "videoUrl": "",
+        "clipIndex": 6,
+        "brand": {
+          "profile": "customs",
+          "name": "",
+          "short": "",
+          "decor": [
+            "报关单",
+            "提单",
+            "箱单",
+            "发票",
+            "HS编码",
+            "退税",
+            "订舱",
+            "船期",
+            "清关",
+            "查验",
+            "监管方式",
+            "结汇"
+          ],
+          "decorLong": [
+            "出口报关单证清单",
+            "HS编码归类要点",
+            "订舱与船期确认",
+            "目的港清关风险",
+            "出口退税核对表",
+            "装箱与查验注意事项"
+          ],
+          "pitch": {
+            "motto": "把外贸流程讲清楚",
+            "taglines": [
+              "外贸实操 · 一看就懂",
+              "单证不出错，货物不卡关",
+              "选船订舱有门道",
+              "报关流程讲清楚"
+            ],
+            "features": [
+              "报关",
+              "单证",
+              "订舱",
+              "船期",
+              "清关",
+              "退税"
+            ],
+            "works": "外贸报关科普 · 仅供参考"
+          }
+        },
+        "profile": "customs",
+        "tier": "B",
+        "presenter": {
+          "mode": "split",
+          "sourceStartSec": 38.52,
+          "sourceEndSec": 44.847,
+          "aspectRatio": 1.7778,
+          "prevMode": "bubble",
+          "videoUrl": "_presenter_slices/clip_07.mp4"
+        },
+        "motion": {
+          "livingStill": {
+            "enabled": true,
+            "pushTo": 1.035,
+            "perspective": 1400,
+            "rotY": [
+              -1.8,
+              1.8
+            ],
+            "rotX": [
+              0.8,
+              -0.5
+            ],
+            "fullDriftFrames": 150,
+            "sheenStrength": 0.14,
+            "sheenFrames": 54,
+            "sheenEvery": 180,
+            "sheenMax": 2,
+            "travel": 14,
+            "pattern": "yaw",
+            "dir": 1
+          },
+          "bridge": {
+            "enabled": true,
+            "frames": 6,
+            "scale": 1.03,
+            "shift": 6,
+            "blur": 2.5,
+            "entryStyle": "push",
+            "handoff": true,
+            "in": true,
+            "out": true,
+            "inStyle": "push",
+            "inDir": -1,
+            "outStyle": "push",
+            "outDir": 1
+          }
+        }
+      },
+      "tier": "B",
+      "media_density": {
+        "clips/07_杂单实拍.png": "light"
+      },
+      "hero_density": "light",
+      "motion_note": "push→push",
+      "entities": [
+        {
+          "name": "杂单",
+          "f": 81,
+          "declared": true,
+          "images": [
+            "clips/07_杂单实拍.png"
+          ]
+        }
+      ]
+    },
+    {
+      "clip_id": "clip_08",
+      "order": 8,
+      "start_sec": 44.847,
+      "end_sec": 51.055,
+      "duration": 6.208,
+      "start_frame": 1345,
+      "end_frame": 1532,
+      "total_frames": 187,
+      "native_frames": 165,
+      "hold_frames": 22,
+      "shot_key": "circle-match-iris",
+      "card": "circle-match-iris",
+      "role": "transition",
+      "energy_level": "high",
+      "is_impact": false,
+      "match_reason": "用户点菜单指定 (钦点主菜)",
+      "text": "报关行必须拿出履行审查义务的证据 拿不出来就得担责罚款 企业信用等级还要被直接下调",
+      "theme": "sand",
+      "render_mode": "parameterized",
+      "props": {
+        "shotKey": "circle-match-iris",
+        "durationInFrames": 187,
+        "nativeFrames": 165,
+        "theme": "sand",
+        "renderMode": "parameterized",
+        "anchorTitle": "担责信用降级",
+        "subtitle": "拿不出审查证据将罚款降级",
+        "kicker": "外贸实操 · 12.06",
+        "bullets": [
+          "拿不出来就得担责罚款",
+          "须留存审查证据",
+          "担责罚款并降级",
+          "拿不出来就得担责罚款"
+        ],
+        "metricValue": "",
+        "metricLabel": "",
+        "mediaUrls": [
+          "clips/08_审查义务实拍.png",
+          "clips/09_信用等级（表）.png"
+        ],
+        "videoUrl": "",
+        "clipIndex": 7,
+        "brand": {
+          "profile": "customs",
+          "name": "",
+          "short": "",
+          "decor": [
+            "报关单",
+            "提单",
+            "箱单",
+            "发票",
+            "HS编码",
+            "退税",
+            "订舱",
+            "船期",
+            "清关",
+            "查验",
+            "监管方式",
+            "结汇"
+          ],
+          "decorLong": [
+            "出口报关单证清单",
+            "HS编码归类要点",
+            "订舱与船期确认",
+            "目的港清关风险",
+            "出口退税核对表",
+            "装箱与查验注意事项"
+          ],
+          "pitch": {
+            "motto": "把外贸流程讲清楚",
+            "taglines": [
+              "外贸实操 · 一看就懂",
+              "单证不出错，货物不卡关",
+              "选船订舱有门道",
+              "报关流程讲清楚"
+            ],
+            "features": [
+              "报关",
+              "单证",
+              "订舱",
+              "船期",
+              "清关",
+              "退税"
+            ],
+            "works": "外贸报关科普 · 仅供参考"
+          }
+        },
+        "profile": "customs",
+        "tier": "S",
+        "presenter": {
+          "mode": "bubble",
+          "sourceStartSec": 44.847,
+          "sourceEndSec": 51.055,
+          "aspectRatio": 1.7778,
+          "prevMode": "split",
+          "videoUrl": "_presenter_slices/clip_08.mp4"
+        },
+        "heroIndex": 0,
+        "heroUrl": "clips/08_审查义务实拍.png",
+        "heroTitle": "后端举证追责",
+        "heroLabel": "后端红线",
+        "bayStartFrame": 54,
+        "beats": [
+          {
+            "f": 72,
+            "text": "须留存审查证据",
+            "kind": "keyword"
+          },
+          {
+            "f": 92,
+            "text": "担责罚款并降级",
+            "kind": "keyword"
+          }
+        ],
+        "rollcall": [
+          {
+            "f": 54,
+            "name": "审查义务",
+            "images": [
+              "clips/08_审查义务实拍.png"
+            ]
+          },
+          {
+            "f": 133,
+            "name": "信用等级",
+            "images": [
+              "clips/09_信用等级（表）.png"
+            ]
+          }
+        ],
+        "bayVariant": "spotlight",
+        "motion": {
+          "livingStill": {
+            "enabled": true,
+            "pushTo": 1.035,
+            "perspective": 1400,
+            "rotY": [
+              -1.8,
+              1.8
+            ],
+            "rotX": [
+              0.8,
+              -0.5
+            ],
+            "fullDriftFrames": 150,
+            "sheenStrength": 0.14,
+            "sheenFrames": 54,
+            "sheenEvery": 180,
+            "sheenMax": 2,
+            "travel": 14,
+            "pattern": "yaw",
+            "dir": -1
+          },
+          "bridge": {
+            "enabled": true,
+            "frames": 6,
+            "scale": 1.03,
+            "shift": 6,
+            "blur": 2.5,
+            "entryStyle": "push",
+            "handoff": true,
+            "in": true,
+            "out": true,
+            "inStyle": "push",
+            "inDir": 1,
+            "outStyle": "push",
+            "outDir": -1,
+            "cardExit": 12
+          }
+        }
+      },
+      "tier": "S",
+      "media_density": {
+        "clips/08_审查义务实拍.png": "light",
+        "clips/09_信用等级（表）.png": "dense"
+      },
+      "hero_density": "light",
+      "motion_note": "push→push",
+      "entities": [
+        {
+          "name": "审查义务",
+          "f": 45,
+          "declared": true,
+          "images": [
+            "clips/08_审查义务实拍.png"
+          ]
+        },
+        {
+          "name": "信用等级",
+          "f": 136,
+          "declared": true,
+          "images": [
+            "clips/09_信用等级（表）.png"
+          ]
+        }
+      ]
+    },
+    {
+      "clip_id": "clip_09",
+      "order": 9,
+      "start_sec": 51.055,
+      "end_sec": 57.937,
+      "duration": 6.882,
+      "start_frame": 1532,
+      "end_frame": 1738,
+      "total_frames": 206,
+      "native_frames": 140,
+      "hold_frames": 66,
+      "shot_key": "neon-frame-forerun",
+      "card": "neon-frame-forerun",
+      "role": "entrance",
+      "energy_level": "high",
+      "is_impact": false,
+      "match_reason": "V5.1 semantic_pass 换镜：点菜覆盖",
+      "text": "更狠的是六项核心数据逐一比对 品名 数量 税号 加上价格 许可证和原产地 一项都糊弄不了",
+      "theme": "sand",
+      "render_mode": "parameterized",
+      "props": {
+        "shotKey": "neon-frame-forerun",
+        "durationInFrames": 206,
+        "nativeFrames": 140,
+        "theme": "sand",
+        "renderMode": "parameterized",
+        "anchorTitle": "六项数据比对",
+        "subtitle": "品名数量税号价格许可原产地",
+        "kicker": "外贸实操 · 12.06",
+        "bullets": [
+          "品名",
+          "数量",
+          "税号",
+          "加上价格",
+          "许可证和原产地",
+          "一项都糊弄不了"
+        ],
+        "metricValue": "",
+        "metricLabel": "",
+        "mediaUrls": [
+          "clips/10_税号（表）.png"
+        ],
+        "videoUrl": "",
+        "clipIndex": 8,
+        "brand": {
+          "profile": "customs",
+          "name": "",
+          "short": "",
+          "decor": [
+            "报关单",
+            "提单",
+            "箱单",
+            "发票",
+            "HS编码",
+            "退税",
+            "订舱",
+            "船期",
+            "清关",
+            "查验",
+            "监管方式",
+            "结汇"
+          ],
+          "decorLong": [
+            "出口报关单证清单",
+            "HS编码归类要点",
+            "订舱与船期确认",
+            "目的港清关风险",
+            "出口退税核对表",
+            "装箱与查验注意事项"
+          ],
+          "pitch": {
+            "motto": "把外贸流程讲清楚",
+            "taglines": [
+              "外贸实操 · 一看就懂",
+              "单证不出错，货物不卡关",
+              "选船订舱有门道",
+              "报关流程讲清楚"
+            ],
+            "features": [
+              "报关",
+              "单证",
+              "订舱",
+              "船期",
+              "清关",
+              "退税"
+            ],
+            "works": "外贸报关科普 · 仅供参考"
+          }
+        },
+        "profile": "customs",
+        "tier": "S",
+        "presenter": {
+          "mode": "bubble",
+          "sourceStartSec": 51.055,
+          "sourceEndSec": 57.937,
+          "aspectRatio": 1.7778,
+          "videoUrl": "_presenter_slices/clip_09.mp4"
+        },
+        "heroIndex": 0,
+        "heroUrl": "clips/10_税号（表）.png",
+        "heroTitle": "报关单六要素",
+        "heroLabel": "必查清单",
+        "bayStartFrame": 60,
+        "beats": [
+          {
+            "f": 78,
+            "text": "品名数量与税号",
+            "kind": "keyword"
+          },
+          {
+            "f": 98,
+            "text": "价格许可原产地",
+            "kind": "keyword"
+          },
+          {
+            "f": 118,
+            "text": "六项逐一比对",
+            "kind": "keyword"
+          }
+        ],
+        "readingBayVariant": "split-panel",
+        "motion": {
+          "livingStill": {
+            "enabled": true,
+            "pushTo": 1.035,
+            "perspective": 1400,
+            "rotY": [
+              -1.8,
+              1.8
+            ],
+            "rotX": [
+              0.8,
+              -0.5
+            ],
+            "fullDriftFrames": 150,
+            "sheenStrength": 0.14,
+            "sheenFrames": 54,
+            "sheenEvery": 180,
+            "sheenMax": 2,
+            "travel": 14,
+            "pattern": "pull",
+            "dir": 1
+          },
+          "bridge": {
+            "enabled": true,
+            "frames": 6,
+            "scale": 1.03,
+            "shift": 6,
+            "blur": 2.5,
+            "entryStyle": "push",
+            "handoff": true,
+            "in": true,
+            "out": true,
+            "inStyle": "push",
+            "inDir": -1,
+            "outStyle": "pull",
+            "outDir": 1,
+            "cardExit": 12
+          }
+        }
+      },
+      "tier": "S",
+      "media_density": {
+        "clips/10_税号（表）.png": "dense"
+      },
+      "hero_density": "dense",
+      "motion_note": "push→pull",
+      "entities": [
+        {
+          "name": "税号",
+          "f": 104,
+          "declared": true,
+          "images": [
+            "clips/10_税号（表）.png"
+          ]
+        }
+      ]
+    },
+    {
+      "clip_id": "clip_10",
+      "order": 10,
+      "start_sec": 57.937,
+      "end_sec": 62.992,
+      "duration": 5.055,
+      "start_frame": 1738,
+      "end_frame": 1890,
+      "total_frames": 152,
+      "native_frames": 150,
+      "hold_frames": 2,
+      "shot_key": "integration-hub-map",
+      "card": "integration-hub-map",
+      "role": "entrance",
+      "energy_level": "high",
+      "is_impact": false,
+      "match_reason": "V5.1 semantic_pass 换镜：点菜覆盖",
+      "text": "价格明显离谱 必须补资料给说法 税号跟货主对不上 得由货主本人确认",
+      "theme": "sand",
+      "render_mode": "parameterized",
+      "props": {
+        "shotKey": "integration-hub-map",
+        "durationInFrames": 152,
+        "nativeFrames": 150,
+        "theme": "sand",
+        "renderMode": "parameterized",
+        "anchorTitle": "核价税号双核",
+        "subtitle": "价格离谱补资料税号本人确认",
+        "kicker": "外贸实操 · 12.06",
+        "bullets": [
+          "价格明显离谱",
+          "必须补资料给说法",
+          "税号跟货主对不上",
+          "得由货主本人确认",
+          "价格离谱须补资料",
+          "税号须货主确认"
+        ],
+        "metricValue": "",
+        "metricLabel": "",
+        "mediaUrls": [
+          "clips/11_价格（表）.png",
+          "clips/11_价格（表）.png",
+          "clips/11_价格（表）.png",
+          "clips/11_价格（表）.png"
+        ],
+        "videoUrl": "",
+        "clipIndex": 9,
+        "brand": {
+          "profile": "customs",
+          "name": "",
+          "short": "",
+          "decor": [
+            "报关单",
+            "提单",
+            "箱单",
+            "发票",
+            "HS编码",
+            "退税",
+            "订舱",
+            "船期",
+            "清关",
+            "查验",
+            "监管方式",
+            "结汇"
+          ],
+          "decorLong": [
+            "出口报关单证清单",
+            "HS编码归类要点",
+            "订舱与船期确认",
+            "目的港清关风险",
+            "出口退税核对表",
+            "装箱与查验注意事项"
+          ],
+          "pitch": {
+            "motto": "把外贸流程讲清楚",
+            "taglines": [
+              "外贸实操 · 一看就懂",
+              "单证不出错，货物不卡关",
+              "选船订舱有门道",
+              "报关流程讲清楚"
+            ],
+            "features": [
+              "报关",
+              "单证",
+              "订舱",
+              "船期",
+              "清关",
+              "退税"
+            ],
+            "works": "外贸报关科普 · 仅供参考"
+          }
+        },
+        "profile": "customs",
+        "tier": "S",
+        "presenter": {
+          "mode": "bubble",
+          "sourceStartSec": 57.937,
+          "sourceEndSec": 62.992,
+          "aspectRatio": 1.7778,
+          "videoUrl": "_presenter_slices/clip_10.mp4"
+        },
+        "heroIndex": 0,
+        "heroUrl": "clips/11_价格（表）.png",
+        "heroTitle": "核价与税号确认",
+        "heroLabel": "异常处置",
+        "bayStartFrame": 48,
+        "beats": [
+          {
+            "f": 66,
+            "text": "价格离谱须补资料",
+            "kind": "keyword"
+          },
+          {
+            "f": 86,
+            "text": "税号须货主确认",
+            "kind": "keyword"
+          }
+        ],
+        "readingBayVariant": "glass-card",
+        "motion": {
+          "livingStill": {
+            "enabled": true,
+            "pushTo": 1.035,
+            "perspective": 1400,
+            "rotY": [
+              -1.8,
+              1.8
+            ],
+            "rotX": [
+              0.8,
+              -0.5
+            ],
+            "fullDriftFrames": 150,
+            "sheenStrength": 0.14,
+            "sheenFrames": 54,
+            "sheenEvery": 180,
+            "sheenMax": 2,
+            "travel": 14,
+            "pattern": "yaw",
+            "dir": -1
+          },
+          "bridge": {
+            "enabled": true,
+            "frames": 6,
+            "scale": 1.03,
+            "shift": 6,
+            "blur": 2.5,
+            "entryStyle": "pull",
+            "handoff": true,
+            "in": true,
+            "out": true,
+            "inStyle": "pull",
+            "inDir": 1,
+            "outStyle": "push",
+            "outDir": -1,
+            "cardExit": 12
+          }
+        }
+      },
+      "tier": "S",
+      "media_density": {
+        "clips/11_价格（表）.png": "dense"
+      },
+      "hero_density": "dense",
+      "motion_note": "pull→push",
+      "entities": [
+        {
+          "name": "价格",
+          "f": 4,
+          "declared": true,
+          "images": [
+            "clips/11_价格（表）.png"
+          ]
+        }
+      ]
+    },
+    {
+      "clip_id": "clip_11",
+      "order": 11,
+      "start_sec": 62.992,
+      "end_sec": 69.135,
+      "duration": 6.143,
+      "start_frame": 1890,
+      "end_frame": 2074,
+      "total_frames": 184,
+      "native_frames": 180,
+      "hold_frames": 4,
+      "shot_key": "flying-words",
+      "card": "flying-words",
+      "role": "typography",
+      "energy_level": "high",
+      "is_impact": false,
+      "match_reason": "V5.1 semantic_pass 换镜：点菜覆盖",
+      "text": "这套组合拳下来 借壳和虚假申报的口子全封死了 那没进出口权又拿 不到发票的老板怎么办",
+      "theme": "sand",
+      "render_mode": "parameterized",
+      "props": {
+        "shotKey": "flying-words",
+        "durationInFrames": 184,
+        "nativeFrames": 180,
+        "theme": "sand",
+        "renderMode": "parameterized",
+        "anchorTitle": "无票老板出路",
+        "subtitle": "借壳口子封死没票该怎么走",
+        "kicker": "外贸实操 · 12.06",
+        "bullets": [
+          "这套组合拳下来",
+          "那没进出口权又拿",
+          "不到发票的老板怎么办",
+          "这套组合拳下来"
+        ],
+        "metricValue": "",
+        "metricLabel": "",
+        "mediaUrls": [],
+        "videoUrl": "",
+        "clipIndex": 10,
+        "brand": {
+          "profile": "customs",
+          "name": "",
+          "short": "",
+          "decor": [
+            "报关单",
+            "提单",
+            "箱单",
+            "发票",
+            "HS编码",
+            "退税",
+            "订舱",
+            "船期",
+            "清关",
+            "查验",
+            "监管方式",
+            "结汇"
+          ],
+          "decorLong": [
+            "出口报关单证清单",
+            "HS编码归类要点",
+            "订舱与船期确认",
+            "目的港清关风险",
+            "出口退税核对表",
+            "装箱与查验注意事项"
+          ],
+          "pitch": {
+            "motto": "把外贸流程讲清楚",
+            "taglines": [
+              "外贸实操 · 一看就懂",
+              "单证不出错，货物不卡关",
+              "选船订舱有门道",
+              "报关流程讲清楚"
+            ],
+            "features": [
+              "报关",
+              "单证",
+              "订舱",
+              "船期",
+              "清关",
+              "退税"
+            ],
+            "works": "外贸报关科普 · 仅供参考"
+          }
+        },
+        "profile": "customs",
+        "tier": "B",
+        "presenter": {
+          "mode": "split",
+          "sourceStartSec": 62.992,
+          "sourceEndSec": 69.135,
+          "aspectRatio": 1.7778,
+          "prevMode": "bubble",
+          "videoUrl": "_presenter_slices/clip_11.mp4"
+        },
+        "motion": {
+          "livingStill": {
+            "enabled": true,
+            "pushTo": 1.035,
+            "perspective": 1400,
+            "rotY": [
+              -1.8,
+              1.8
+            ],
+            "rotX": [
+              0.8,
+              -0.5
+            ],
+            "fullDriftFrames": 150,
+            "sheenStrength": 0.14,
+            "sheenFrames": 54,
+            "sheenEvery": 180,
+            "sheenMax": 2,
+            "travel": 14,
+            "pattern": "truck",
+            "dir": -1
+          },
+          "bridge": {
+            "enabled": true,
+            "frames": 6,
+            "scale": 1.03,
+            "shift": 6,
+            "blur": 2.5,
+            "entryStyle": "push",
+            "handoff": true,
+            "in": true,
+            "out": true,
+            "inStyle": "push",
+            "inDir": -1,
+            "outStyle": "slide-left",
+            "outDir": 1
+          }
+        }
+      },
+      "tier": "B",
+      "media_density": {},
+      "motion_note": "push→slide-left",
+      "entities": []
+    },
+    {
+      "clip_id": "clip_12",
+      "order": 12,
+      "start_sec": 69.135,
+      "end_sec": 77.091,
+      "duration": 7.956,
+      "start_frame": 2074,
+      "end_frame": 2313,
+      "total_frames": 239,
+      "native_frames": 190,
+      "hold_frames": 49,
+      "shot_key": "line-carry-transition",
+      "card": "line-carry-transition",
+      "role": "transition",
+      "energy_level": "medium",
+      "is_impact": false,
+      "match_reason": "V5.1 semantic_pass 换镜：点菜覆盖",
+      "text": "手里有进项票的 老实走0110一般贸易常规报关 实在没票的 直接切到1039 市场采购贸易阳光出口",
+      "theme": "sand",
+      "render_mode": "parameterized",
+      "props": {
+        "shotKey": "line-carry-transition",
+        "durationInFrames": 239,
+        "nativeFrames": 190,
+        "theme": "sand",
+        "renderMode": "parameterized",
+        "anchorTitle": "两套合规通道",
+        "subtitle": "有票走0110无票切1039",
+        "kicker": "外贸实操 · 12.06",
+        "bullets": [
+          "手里有进项票的",
+          "实在没票的",
+          "直接切到1039",
+          "市场采购贸易阳光出口",
+          "有进项票走0110",
+          "没票切1039出口"
+        ],
+        "metricValue": "",
+        "metricLabel": "",
+        "mediaUrls": [
+          "clips/12_进项票（表）.png",
+          "clips/13_市场采购贸易实拍.png"
+        ],
+        "videoUrl": "",
+        "clipIndex": 11,
+        "brand": {
+          "profile": "customs",
+          "name": "",
+          "short": "",
+          "decor": [
+            "报关单",
+            "提单",
+            "箱单",
+            "发票",
+            "HS编码",
+            "退税",
+            "订舱",
+            "船期",
+            "清关",
+            "查验",
+            "监管方式",
+            "结汇"
+          ],
+          "decorLong": [
+            "出口报关单证清单",
+            "HS编码归类要点",
+            "订舱与船期确认",
+            "目的港清关风险",
+            "出口退税核对表",
+            "装箱与查验注意事项"
+          ],
+          "pitch": {
+            "motto": "把外贸流程讲清楚",
+            "taglines": [
+              "外贸实操 · 一看就懂",
+              "单证不出错，货物不卡关",
+              "选船订舱有门道",
+              "报关流程讲清楚"
+            ],
+            "features": [
+              "报关",
+              "单证",
+              "订舱",
+              "船期",
+              "清关",
+              "退税"
+            ],
+            "works": "外贸报关科普 · 仅供参考"
+          }
+        },
+        "profile": "customs",
+        "tier": "S",
+        "presenter": {
+          "mode": "bubble",
+          "sourceStartSec": 69.135,
+          "sourceEndSec": 77.091,
+          "aspectRatio": 1.7778,
+          "prevMode": "split",
+          "videoUrl": "_presenter_slices/clip_12.mp4"
+        },
+        "heroIndex": 0,
+        "heroUrl": "clips/12_进项票（表）.png",
+        "heroTitle": "合规报关分流",
+        "heroLabel": "路径选择",
+        "bayStartFrame": 60,
+        "beats": [
+          {
+            "f": 76,
+            "text": "有进项票走0110",
+            "kind": "metric"
+          },
+          {
+            "f": 147,
+            "text": "没票切1039出口",
+            "kind": "metric"
+          }
+        ],
+        "rollcall": [
+          {
+            "f": 60,
+            "name": "进项票",
+            "images": [
+              "clips/12_进项票（表）.png"
+            ]
+          },
+          {
+            "f": 188,
+            "name": "市场采购贸易",
+            "images": [
+              "clips/13_市场采购贸易实拍.png"
+            ]
+          }
+        ],
+        "bayVariant": "rollcall",
+        "worldStage": {
+          "enabled": true,
+          "leadFrames": 22,
+          "preMax": 4,
+          "blur": 7.0,
+          "opacity": 0.52,
+          "tilt": 4.0,
+          "saturate": 0.82
+        },
+        "motion": {
+          "livingStill": {
+            "enabled": true,
+            "pushTo": 1.035,
+            "perspective": 1400,
+            "rotY": [
+              -1.8,
+              1.8
+            ],
+            "rotX": [
+              0.8,
+              -0.5
+            ],
+            "fullDriftFrames": 150,
+            "sheenStrength": 0.14,
+            "sheenFrames": 54,
+            "sheenEvery": 180,
+            "sheenMax": 2,
+            "travel": 14,
+            "pattern": "tilt",
+            "dir": -1
+          },
+          "bridge": {
+            "enabled": true,
+            "frames": 6,
+            "scale": 1.03,
+            "shift": 6,
+            "blur": 2.5,
+            "entryStyle": "slide-left",
+            "handoff": true,
+            "in": true,
+            "out": true,
+            "inStyle": "slide-left",
+            "inDir": 1,
+            "outStyle": "rise",
+            "outDir": -1,
+            "cardExit": 12
+          }
+        }
+      },
+      "tier": "S",
+      "media_density": {
+        "clips/12_进项票（表）.png": "dense",
+        "clips/13_市场采购贸易实拍.png": "light"
+      },
+      "hero_density": "dense",
+      "motion_note": "slide-left→rise",
+      "entities": [
+        {
+          "name": "进项票",
+          "f": 16,
+          "declared": true,
+          "images": [
+            "clips/12_进项票（表）.png"
+          ]
+        },
+        {
+          "name": "市场采购贸易",
+          "f": 191,
+          "declared": true,
+          "images": [
+            "clips/13_市场采购贸易实拍.png"
+          ]
+        }
+      ]
+    },
+    {
+      "clip_id": "clip_13",
+      "order": 13,
+      "start_sec": 77.091,
+      "end_sec": 83.228,
+      "duration": 6.137,
+      "start_frame": 2313,
+      "end_frame": 2497,
+      "total_frames": 184,
+      "native_frames": 246,
+      "hold_frames": 0,
+      "shot_key": "title-demote-to-label",
+      "card": "title-demote-to-label",
+      "role": "typography",
+      "energy_level": "low",
+      "is_impact": false,
+      "match_reason": "V5.1 semantic_pass 换镜：点菜覆盖",
+      "text": "1039有三个实在好处 报关不要进项发票 直接免征增值税出货 彻底避开买单风险",
+      "theme": "sand",
+      "render_mode": "parameterized",
+      "props": {
+        "shotKey": "title-demote-to-label",
+        "durationInFrames": 184,
+        "nativeFrames": 246,
+        "theme": "sand",
+        "renderMode": "parameterized",
+        "anchorTitle": "无票免增值税",
+        "subtitle": "不要进项发票彻底避开买单",
+        "kicker": "外贸实操 · 12.06",
+        "bullets": [
+          "1039有三个实在好处",
+          "报关不要进项发票",
+          "直接免征增值税出货",
+          "彻底避开买单风险",
+          "免征增值税出货",
+          "避开买单风险"
+        ],
+        "metricValue": "",
+        "metricLabel": "",
+        "mediaUrls": [],
+        "videoUrl": "",
+        "clipIndex": 12,
+        "brand": {
+          "profile": "customs",
+          "name": "",
+          "short": "",
+          "decor": [
+            "报关单",
+            "提单",
+            "箱单",
+            "发票",
+            "HS编码",
+            "退税",
+            "订舱",
+            "船期",
+            "清关",
+            "查验",
+            "监管方式",
+            "结汇"
+          ],
+          "decorLong": [
+            "出口报关单证清单",
+            "HS编码归类要点",
+            "订舱与船期确认",
+            "目的港清关风险",
+            "出口退税核对表",
+            "装箱与查验注意事项"
+          ],
+          "pitch": {
+            "motto": "把外贸流程讲清楚",
+            "taglines": [
+              "外贸实操 · 一看就懂",
+              "单证不出错，货物不卡关",
+              "选船订舱有门道",
+              "报关流程讲清楚"
+            ],
+            "features": [
+              "报关",
+              "单证",
+              "订舱",
+              "船期",
+              "清关",
+              "退税"
+            ],
+            "works": "外贸报关科普 · 仅供参考"
+          }
+        },
+        "profile": "customs",
+        "tier": "A",
+        "presenter": {
+          "mode": "bubble",
+          "sourceStartSec": 77.091,
+          "sourceEndSec": 83.228,
+          "aspectRatio": 1.7778,
+          "videoUrl": "_presenter_slices/clip_13.mp4"
+        },
+        "beats": [
+          {
+            "f": 96,
+            "text": "免征增值税出货",
+            "kind": "keyword"
+          },
+          {
+            "f": 141,
+            "text": "避开买单风险",
+            "kind": "keyword"
+          }
+        ],
+        "motion": {
+          "livingStill": {
+            "enabled": true,
+            "pushTo": 1.035,
+            "perspective": 1400,
+            "rotY": [
+              -1.8,
+              1.8
+            ],
+            "rotX": [
+              0.8,
+              -0.5
+            ],
+            "fullDriftFrames": 150,
+            "sheenStrength": 0.14,
+            "sheenFrames": 54,
+            "sheenEvery": 180,
+            "sheenMax": 2,
+            "travel": 14,
+            "pattern": "tilt",
+            "dir": -1
+          },
+          "bridge": {
+            "enabled": true,
+            "frames": 6,
+            "scale": 1.03,
+            "shift": 6,
+            "blur": 2.5,
+            "entryStyle": "rise",
+            "handoff": true,
+            "in": true,
+            "out": true,
+            "inStyle": "rise",
+            "inDir": -1,
+            "outStyle": "rise",
+            "outDir": 1
+          }
+        }
+      },
+      "tier": "A",
+      "media_density": {},
+      "motion_note": "rise→rise",
+      "entities": []
+    },
+    {
+      "clip_id": "clip_14",
+      "order": 14,
+      "start_sec": 83.228,
+      "end_sec": 89.9,
+      "duration": 6.672,
+      "start_frame": 2497,
+      "end_frame": 2697,
+      "total_frames": 200,
+      "native_frames": 156,
+      "hold_frames": 44,
+      "shot_key": "scanline-assemble-flyin",
+      "card": "scanline-assemble-flyin",
+      "role": "entrance",
+      "energy_level": "high",
+      "is_impact": false,
+      "match_reason": "用户点菜单指定 (钦点主菜)",
+      "text": "收汇能用国内对公账户直接结汇 连个体户银行账户都能收美金 不用再找有风险的第三方平台平账",
+      "theme": "sand",
+      "render_mode": "parameterized",
+      "props": {
+        "shotKey": "scanline-assemble-flyin",
+        "durationInFrames": 200,
+        "nativeFrames": 156,
+        "theme": "sand",
+        "renderMode": "parameterized",
+        "anchorTitle": "阳光对公结汇",
+        "subtitle": "个体户账户也能直接收美金",
+        "kicker": "外贸实操 · 12.06",
+        "bullets": [
+          "对公账户直结汇",
+          "个体户可收美金",
+          "对公账户直结汇",
+          "个体户可收美金"
+        ],
+        "metricValue": "",
+        "metricLabel": "",
+        "mediaUrls": [
+          "clips/14_对公账户实拍.png"
+        ],
+        "videoUrl": "",
+        "clipIndex": 13,
+        "brand": {
+          "profile": "customs",
+          "name": "",
+          "short": "",
+          "decor": [
+            "报关单",
+            "提单",
+            "箱单",
+            "发票",
+            "HS编码",
+            "退税",
+            "订舱",
+            "船期",
+            "清关",
+            "查验",
+            "监管方式",
+            "结汇"
+          ],
+          "decorLong": [
+            "出口报关单证清单",
+            "HS编码归类要点",
+            "订舱与船期确认",
+            "目的港清关风险",
+            "出口退税核对表",
+            "装箱与查验注意事项"
+          ],
+          "pitch": {
+            "motto": "把外贸流程讲清楚",
+            "taglines": [
+              "外贸实操 · 一看就懂",
+              "单证不出错，货物不卡关",
+              "选船订舱有门道",
+              "报关流程讲清楚"
+            ],
+            "features": [
+              "报关",
+              "单证",
+              "订舱",
+              "船期",
+              "清关",
+              "退税"
+            ],
+            "works": "外贸报关科普 · 仅供参考"
+          }
+        },
+        "profile": "customs",
+        "tier": "A",
+        "presenter": {
+          "mode": "bubble",
+          "sourceStartSec": 83.228,
+          "sourceEndSec": 89.9,
+          "aspectRatio": 1.7778,
+          "videoUrl": "_presenter_slices/clip_14.mp4"
+        },
+        "beats": [
+          {
+            "f": 12,
+            "text": "对公账户直结汇",
+            "kind": "keyword"
+          },
+          {
+            "f": 42,
+            "text": "个体户可收美金",
+            "kind": "keyword"
+          }
+        ],
+        "motion": {
+          "livingStill": {
+            "enabled": true,
+            "pushTo": 1.035,
+            "perspective": 1400,
+            "rotY": [
+              -1.8,
+              1.8
+            ],
+            "rotX": [
+              0.8,
+              -0.5
+            ],
+            "fullDriftFrames": 150,
+            "sheenStrength": 0.14,
+            "sheenFrames": 54,
+            "sheenEvery": 180,
+            "sheenMax": 2,
+            "travel": 14,
+            "pattern": "yaw",
+            "dir": -1
+          },
+          "bridge": {
+            "enabled": true,
+            "frames": 6,
+            "scale": 1.03,
+            "shift": 6,
+            "blur": 2.5,
+            "entryStyle": "rise",
+            "handoff": true,
+            "in": true,
+            "out": true,
+            "inStyle": "rise",
+            "inDir": 1,
+            "outStyle": "push",
+            "outDir": -1
+          }
+        }
+      },
+      "tier": "A",
+      "media_density": {
+        "clips/14_对公账户实拍.png": "light"
+      },
+      "hero_density": "light",
+      "motion_note": "rise→push",
+      "entities": [
+        {
+          "name": "对公账户",
+          "f": 35,
+          "declared": true,
+          "images": [
+            "clips/14_对公账户实拍.png"
+          ]
+        }
+      ]
+    },
+    {
+      "clip_id": "clip_15",
+      "order": 15,
+      "start_sec": 89.9,
+      "end_sec": 95.242,
+      "duration": 5.342,
+      "start_frame": 2697,
+      "end_frame": 2857,
+      "total_frames": 160,
+      "native_frames": 150,
+      "hold_frames": 10,
+      "shot_key": "letterform-zoom",
+      "card": "transition-travel",
+      "role": "transition",
+      "energy_level": "medium",
+      "is_impact": false,
+      "match_reason": "V5.1 semantic_pass 换镜：点菜覆盖",
+      "text": "资金链干干净净 税务按个体户经营所得缴完个税 合法拿完税证明 钱赚得踏实",
+      "theme": "sand",
+      "render_mode": "parameterized",
+      "props": {
+        "shotKey": "letterform-zoom",
+        "durationInFrames": 160,
+        "nativeFrames": 150,
+        "theme": "sand",
+        "renderMode": "parameterized",
+        "anchorTitle": "合法完税证明",
+        "subtitle": "按个体户缴个税资金干干净净",
+        "kicker": "外贸实操 · 12.06",
+        "bullets": [
+          "资金链干干净净",
+          "合法拿完税证明",
+          "钱赚得踏实",
+          "按经营所得缴个税"
+        ],
+        "metricValue": "",
+        "metricLabel": "",
+        "mediaUrls": [
+          "clips/15_完税证明（表）.png"
+        ],
+        "videoUrl": "",
+        "clipIndex": 14,
+        "brand": {
+          "profile": "customs",
+          "name": "",
+          "short": "",
+          "decor": [
+            "报关单",
+            "提单",
+            "箱单",
+            "发票",
+            "HS编码",
+            "退税",
+            "订舱",
+            "船期",
+            "清关",
+            "查验",
+            "监管方式",
+            "结汇"
+          ],
+          "decorLong": [
+            "出口报关单证清单",
+            "HS编码归类要点",
+            "订舱与船期确认",
+            "目的港清关风险",
+            "出口退税核对表",
+            "装箱与查验注意事项"
+          ],
+          "pitch": {
+            "motto": "把外贸流程讲清楚",
+            "taglines": [
+              "外贸实操 · 一看就懂",
+              "单证不出错，货物不卡关",
+              "选船订舱有门道",
+              "报关流程讲清楚"
+            ],
+            "features": [
+              "报关",
+              "单证",
+              "订舱",
+              "船期",
+              "清关",
+              "退税"
+            ],
+            "works": "外贸报关科普 · 仅供参考"
+          }
+        },
+        "profile": "customs",
+        "tier": "S",
+        "presenter": {
+          "mode": "split",
+          "sourceStartSec": 89.9,
+          "sourceEndSec": 95.242,
+          "aspectRatio": 1.7778,
+          "prevMode": "bubble",
+          "videoUrl": "_presenter_slices/clip_15.mp4"
+        },
+        "heroIndex": 0,
+        "heroUrl": "clips/15_完税证明（表）.png",
+        "heroTitle": "个税完税证明",
+        "heroLabel": "税务闭环",
+        "bayStartFrame": 48,
+        "beats": [
+          {
+            "f": 66,
+            "text": "按经营所得缴个税",
+            "kind": "keyword"
+          },
+          {
+            "f": 98,
+            "text": "合法拿完税证明",
+            "kind": "keyword"
+          }
+        ],
+        "readingBayVariant": "split-panel",
+        "motion": {
+          "livingStill": {
+            "enabled": true,
+            "pushTo": 1.035,
+            "perspective": 1400,
+            "rotY": [
+              -1.8,
+              1.8
+            ],
+            "rotX": [
+              0.8,
+              -0.5
+            ],
+            "fullDriftFrames": 150,
+            "sheenStrength": 0.14,
+            "sheenFrames": 54,
+            "sheenEvery": 180,
+            "sheenMax": 2,
+            "travel": 14,
+            "pattern": "yaw",
+            "dir": 1
+          },
+          "bridge": {
+            "enabled": true,
+            "frames": 6,
+            "scale": 1.03,
+            "shift": 6,
+            "blur": 2.5,
+            "entryStyle": "push",
+            "handoff": true,
+            "in": true,
+            "out": true,
+            "inStyle": "push",
+            "inDir": -1,
+            "outStyle": "push",
+            "outDir": 1,
+            "cardExit": 12
+          }
+        }
+      },
+      "tier": "S",
+      "media_density": {
+        "clips/15_完税证明（表）.png": "dense"
+      },
+      "hero_density": "dense",
+      "motion_note": "push→push",
+      "entities": [
+        {
+          "name": "完税证明",
+          "f": 117,
+          "declared": true,
+          "images": [
+            "clips/15_完税证明（表）.png"
+          ]
+        }
+      ]
+    },
+    {
+      "clip_id": "clip_16",
+      "order": 16,
+      "start_sec": 95.242,
+      "end_sec": 103.386,
+      "duration": 8.144,
+      "start_frame": 2857,
+      "end_frame": 3102,
+      "total_frames": 245,
+      "native_frames": 240,
+      "hold_frames": 5,
+      "shot_key": "Reference-Picker",
+      "card": "Reference-Picker",
+      "role": "ui",
+      "energy_level": "high",
+      "is_impact": false,
+      "match_reason": "V5.1 semantic_pass 换镜：点菜覆盖",
+      "text": "不过我得泼盆冷水提醒两句 1039只能免税不能退税 单票上限十五万美元 还得在国家试点市场 完成主体备案才能落地",
+      "theme": "sand",
+      "render_mode": "parameterized",
+      "props": {
+        "shotKey": "Reference-Picker",
+        "durationInFrames": 245,
+        "nativeFrames": 240,
+        "theme": "sand",
+        "renderMode": "parameterized",
+        "anchorTitle": "1039门槛",
+        "subtitle": "免税不退税须试点主体备案",
+        "kicker": "外贸实操 · 12.06",
+        "bullets": [
+          "不过我得泼盆冷水提醒两句",
+          "1039只能免税不能退税",
+          "单票上限十五万美元",
+          "还得在国家试点市场",
+          "完成主体备案才能落地",
+          "免税不能退税"
+        ],
+        "metricValue": "1039只",
+        "metricLabel": "不过我得泼盆",
+        "mediaUrls": [
+          "clips/16_试点市场实拍.png"
+        ],
+        "videoUrl": "",
+        "clipIndex": 15,
+        "brand": {
+          "profile": "customs",
+          "name": "",
+          "short": "",
+          "decor": [
+            "报关单",
+            "提单",
+            "箱单",
+            "发票",
+            "HS编码",
+            "退税",
+            "订舱",
+            "船期",
+            "清关",
+            "查验",
+            "监管方式",
+            "结汇"
+          ],
+          "decorLong": [
+            "出口报关单证清单",
+            "HS编码归类要点",
+            "订舱与船期确认",
+            "目的港清关风险",
+            "出口退税核对表",
+            "装箱与查验注意事项"
+          ],
+          "pitch": {
+            "motto": "把外贸流程讲清楚",
+            "taglines": [
+              "外贸实操 · 一看就懂",
+              "单证不出错，货物不卡关",
+              "选船订舱有门道",
+              "报关流程讲清楚"
+            ],
+            "features": [
+              "报关",
+              "单证",
+              "订舱",
+              "船期",
+              "清关",
+              "退税"
+            ],
+            "works": "外贸报关科普 · 仅供参考"
+          }
+        },
+        "profile": "customs",
+        "tier": "S",
+        "presenter": {
+          "mode": "bubble",
+          "sourceStartSec": 95.242,
+          "sourceEndSec": 103.386,
+          "aspectRatio": 1.7778,
+          "prevMode": "split",
+          "videoUrl": "_presenter_slices/clip_16.mp4"
+        },
+        "heroIndex": 0,
+        "heroUrl": "clips/16_试点市场实拍.png",
+        "heroTitle": "1039落地红线",
+        "heroLabel": "避坑提醒",
+        "bayStartFrame": 60,
+        "beats": [
+          {
+            "f": 76,
+            "text": "免税不能退税",
+            "kind": "keyword"
+          },
+          {
+            "f": 118,
+            "text": "单票上限十五万",
+            "kind": "keyword"
+          },
+          {
+            "f": 130,
+            "text": "国家试点市场备案",
+            "kind": "keyword"
+          }
+        ],
+        "readingBayVariant": "glass-card",
+        "motion": {
+          "livingStill": {
+            "enabled": true,
+            "pushTo": 1.035,
+            "perspective": 1400,
+            "rotY": [
+              -1.8,
+              1.8
+            ],
+            "rotX": [
+              0.8,
+              -0.5
+            ],
+            "fullDriftFrames": 150,
+            "sheenStrength": 0.14,
+            "sheenFrames": 54,
+            "sheenEvery": 180,
+            "sheenMax": 2,
+            "travel": 14,
+            "pattern": "yaw",
+            "dir": -1
+          },
+          "bridge": {
+            "enabled": true,
+            "frames": 6,
+            "scale": 1.03,
+            "shift": 6,
+            "blur": 2.5,
+            "entryStyle": "push",
+            "handoff": true,
+            "in": true,
+            "out": true,
+            "inStyle": "push",
+            "inDir": 1,
+            "outStyle": "push",
+            "outDir": -1,
+            "cardExit": 12
+          }
+        }
+      },
+      "tier": "S",
+      "media_density": {
+        "clips/16_试点市场实拍.png": "light"
+      },
+      "hero_density": "light",
+      "motion_note": "push→push",
+      "entities": [
+        {
+          "name": "试点市场",
+          "f": 184,
+          "declared": true,
+          "images": [
+            "clips/16_试点市场实拍.png"
+          ]
+        }
+      ]
+    },
+    {
+      "clip_id": "clip_17",
+      "order": 17,
+      "start_sec": 103.386,
+      "end_sec": 111.612,
+      "duration": 8.226,
+      "start_frame": 3102,
+      "end_frame": 3348,
+      "total_frames": 246,
+      "native_frames": 234,
+      "hold_frames": 12,
+      "shot_key": "Brand-Kit",
+      "card": "Brand-Kit",
+      "role": "ui",
+      "energy_level": "high",
+      "is_impact": false,
+      "match_reason": "V5.1 semantic_pass 换镜：点菜覆盖",
+      "text": "而且就算换了合规通道 刚才那六项单证要素照样不能瞎填 前端审单没把好关 一样会触发查验甚至拉低信用等级",
+      "theme": "sand",
+      "render_mode": "parameterized",
+      "props": {
+        "shotKey": "Brand-Kit",
+        "durationInFrames": 246,
+        "nativeFrames": 234,
+        "theme": "sand",
+        "renderMode": "parameterized",
+        "anchorTitle": "严把前端审单",
+        "subtitle": "六要素填错照样查验降信用",
+        "kicker": "外贸实操 · 12.06",
+        "bullets": [
+          "而且就算换了合规通道",
+          "前端审单没把好关",
+          "六项要素不能瞎填",
+          "严防查验降信用"
+        ],
+        "metricValue": "",
+        "metricLabel": "",
+        "mediaUrls": [
+          "clips/17_查验实拍.png"
+        ],
+        "videoUrl": "",
+        "clipIndex": 16,
+        "brand": {
+          "profile": "customs",
+          "name": "",
+          "short": "",
+          "decor": [
+            "报关单",
+            "提单",
+            "箱单",
+            "发票",
+            "HS编码",
+            "退税",
+            "订舱",
+            "船期",
+            "清关",
+            "查验",
+            "监管方式",
+            "结汇"
+          ],
+          "decorLong": [
+            "出口报关单证清单",
+            "HS编码归类要点",
+            "订舱与船期确认",
+            "目的港清关风险",
+            "出口退税核对表",
+            "装箱与查验注意事项"
+          ],
+          "pitch": {
+            "motto": "把外贸流程讲清楚",
+            "taglines": [
+              "外贸实操 · 一看就懂",
+              "单证不出错，货物不卡关",
+              "选船订舱有门道",
+              "报关流程讲清楚"
+            ],
+            "features": [
+              "报关",
+              "单证",
+              "订舱",
+              "船期",
+              "清关",
+              "退税"
+            ],
+            "works": "外贸报关科普 · 仅供参考"
+          }
+        },
+        "profile": "customs",
+        "tier": "A",
+        "presenter": {
+          "mode": "bubble",
+          "sourceStartSec": 103.386,
+          "sourceEndSec": 111.612,
+          "aspectRatio": 1.7778,
+          "videoUrl": "_presenter_slices/clip_17.mp4"
+        },
+        "beats": [
+          {
+            "f": 12,
+            "text": "六项要素不能瞎填",
+            "kind": "keyword"
+          },
+          {
+            "f": 42,
+            "text": "严防查验降信用",
+            "kind": "keyword"
+          }
+        ],
+        "motion": {
+          "livingStill": {
+            "enabled": true,
+            "pushTo": 1.035,
+            "perspective": 1400,
+            "rotY": [
+              -1.8,
+              1.8
+            ],
+            "rotX": [
+              0.8,
+              -0.5
+            ],
+            "fullDriftFrames": 150,
+            "sheenStrength": 0.14,
+            "sheenFrames": 54,
+            "sheenEvery": 180,
+            "sheenMax": 2,
+            "travel": 14,
+            "pattern": "yaw",
+            "dir": 1
+          },
+          "bridge": {
+            "enabled": true,
+            "frames": 6,
+            "scale": 1.03,
+            "shift": 6,
+            "blur": 2.5,
+            "entryStyle": "push",
+            "handoff": true,
+            "in": true,
+            "out": true,
+            "inStyle": "push",
+            "inDir": -1,
+            "outStyle": "flash",
+            "outDir": 1
+          }
+        }
+      },
+      "tier": "A",
+      "media_density": {
+        "clips/17_查验实拍.png": "light"
+      },
+      "hero_density": "light",
+      "motion_note": "push→flash",
+      "entities": [
+        {
+          "name": "查验",
+          "f": 194,
+          "declared": true,
+          "images": [
+            "clips/17_查验实拍.png"
+          ]
+        }
+      ]
+    },
+    {
+      "clip_id": "clip_18",
+      "order": 18,
+      "start_sec": 111.612,
+      "end_sec": 117.85,
+      "duration": 6.238,
+      "start_frame": 3348,
+      "end_frame": 3536,
+      "total_frames": 188,
+      "native_frames": 140,
+      "hold_frames": 48,
+      "shot_key": "paparazzi-flash",
+      "card": "beat-cut-moves",
+      "role": "emphasis",
+      "energy_level": "high",
+      "is_impact": false,
+      "match_reason": "V5.1 semantic_pass 换镜：点菜覆盖",
+      "text": "财税和收汇合规的源头 第一步就是把报关模式选对 我们在广州深圳一线口岸天天盯单",
+      "theme": "sand",
+      "render_mode": "parameterized",
+      "props": {
+        "shotKey": "paparazzi-flash",
+        "durationInFrames": 188,
+        "nativeFrames": 140,
+        "theme": "sand",
+        "renderMode": "parameterized",
+        "anchorTitle": "选对报关模式",
+        "subtitle": "财税与收汇合规从报关起步",
+        "kicker": "外贸实操 · 12.06",
+        "bullets": [
+          "财税和收汇合规的源头",
+          "第一步就是把报关模式选对",
+          "报关是合规源头",
+          "广深一线口岸实操"
+        ],
+        "metricValue": "",
+        "metricLabel": "",
+        "mediaUrls": [
+          "clips/18_一线口岸实拍.png"
+        ],
+        "videoUrl": "",
+        "clipIndex": 17,
+        "brand": {
+          "profile": "customs",
+          "name": "",
+          "short": "",
+          "decor": [
+            "报关单",
+            "提单",
+            "箱单",
+            "发票",
+            "HS编码",
+            "退税",
+            "订舱",
+            "船期",
+            "清关",
+            "查验",
+            "监管方式",
+            "结汇"
+          ],
+          "decorLong": [
+            "出口报关单证清单",
+            "HS编码归类要点",
+            "订舱与船期确认",
+            "目的港清关风险",
+            "出口退税核对表",
+            "装箱与查验注意事项"
+          ],
+          "pitch": {
+            "motto": "把外贸流程讲清楚",
+            "taglines": [
+              "外贸实操 · 一看就懂",
+              "单证不出错，货物不卡关",
+              "选船订舱有门道",
+              "报关流程讲清楚"
+            ],
+            "features": [
+              "报关",
+              "单证",
+              "订舱",
+              "船期",
+              "清关",
+              "退税"
+            ],
+            "works": "外贸报关科普 · 仅供参考"
+          }
+        },
+        "profile": "customs",
+        "tier": "A",
+        "presenter": {
+          "mode": "bubble",
+          "sourceStartSec": 111.612,
+          "sourceEndSec": 117.85,
+          "aspectRatio": 1.7778,
+          "videoUrl": "_presenter_slices/clip_18.mp4"
+        },
+        "beats": [
+          {
+            "f": 12,
+            "text": "报关是合规源头",
+            "kind": "keyword"
+          },
+          {
+            "f": 42,
+            "text": "广深一线口岸实操",
+            "kind": "keyword"
+          }
+        ],
+        "motion": {
+          "livingStill": {
+            "enabled": true,
+            "pushTo": 1.035,
+            "perspective": 1400,
+            "rotY": [
+              -1.8,
+              1.8
+            ],
+            "rotX": [
+              0.8,
+              -0.5
+            ],
+            "fullDriftFrames": 150,
+            "sheenStrength": 0.14,
+            "sheenFrames": 54,
+            "sheenEvery": 180,
+            "sheenMax": 2,
+            "travel": 14,
+            "pattern": "tilt",
+            "dir": -1
+          },
+          "bridge": {
+            "enabled": true,
+            "frames": 6,
+            "scale": 1.03,
+            "shift": 6,
+            "blur": 2.5,
+            "entryStyle": "flash",
+            "handoff": true,
+            "in": true,
+            "out": true,
+            "inStyle": "flash",
+            "inDir": 1,
+            "outStyle": "rise",
+            "outDir": -1
+          }
+        }
+      },
+      "tier": "A",
+      "media_density": {
+        "clips/18_一线口岸实拍.png": "light"
+      },
+      "hero_density": "light",
+      "motion_note": "flash→rise",
+      "entities": [
+        {
+          "name": "一线口岸",
+          "f": 143,
+          "declared": true,
+          "images": [
+            "clips/18_一线口岸实拍.png"
+          ]
+        }
+      ]
+    },
+    {
+      "clip_id": "clip_19",
+      "order": 19,
+      "start_sec": 117.85,
+      "end_sec": 125.331,
+      "duration": 7.481,
+      "start_frame": 3536,
+      "end_frame": 3760,
+      "total_frames": 224,
+      "native_frames": 246,
+      "hold_frames": 0,
+      "shot_key": "title-demote-to-label",
+      "card": "title-demote-to-label",
+      "role": "typography",
+      "energy_level": "low",
+      "is_impact": false,
+      "match_reason": "V5.1 semantic_pass 换镜：点菜覆盖",
+      "text": "花都国家级1039试点落地 加上0110 9710 9810的前端合规预审 每天都在实操",
+      "theme": "sand",
+      "render_mode": "parameterized",
+      "props": {
+        "shotKey": "title-demote-to-label",
+        "durationInFrames": 224,
+        "nativeFrames": 246,
+        "theme": "sand",
+        "renderMode": "parameterized",
+        "anchorTitle": "多模式预审",
+        "subtitle": "花都试点与多模式合规预审",
+        "kicker": "外贸实操 · 12.06",
+        "bullets": [
+          "加上0110",
+          "9710",
+          "9810的前端合规预审",
+          "每天都在实操",
+          "花都1039落地",
+          "0110与9710预审"
+        ],
+        "metricValue": "",
+        "metricLabel": "",
+        "mediaUrls": [],
+        "videoUrl": "",
+        "clipIndex": 18,
+        "brand": {
+          "profile": "customs",
+          "name": "",
+          "short": "",
+          "decor": [
+            "报关单",
+            "提单",
+            "箱单",
+            "发票",
+            "HS编码",
+            "退税",
+            "订舱",
+            "船期",
+            "清关",
+            "查验",
+            "监管方式",
+            "结汇"
+          ],
+          "decorLong": [
+            "出口报关单证清单",
+            "HS编码归类要点",
+            "订舱与船期确认",
+            "目的港清关风险",
+            "出口退税核对表",
+            "装箱与查验注意事项"
+          ],
+          "pitch": {
+            "motto": "把外贸流程讲清楚",
+            "taglines": [
+              "外贸实操 · 一看就懂",
+              "单证不出错，货物不卡关",
+              "选船订舱有门道",
+              "报关流程讲清楚"
+            ],
+            "features": [
+              "报关",
+              "单证",
+              "订舱",
+              "船期",
+              "清关",
+              "退税"
+            ],
+            "works": "外贸报关科普 · 仅供参考"
+          }
+        },
+        "profile": "customs",
+        "tier": "A",
+        "presenter": {
+          "mode": "bubble",
+          "sourceStartSec": 117.85,
+          "sourceEndSec": 125.331,
+          "aspectRatio": 1.7778,
+          "videoUrl": "_presenter_slices/clip_19.mp4"
+        },
+        "beats": [
+          {
+            "f": 6,
+            "text": "花都1039落地",
+            "kind": "metric"
+          },
+          {
+            "f": 85,
+            "text": "0110与9710预审",
+            "kind": "metric"
+          }
+        ],
+        "motion": {
+          "livingStill": {
+            "enabled": true,
+            "pushTo": 1.035,
+            "perspective": 1400,
+            "rotY": [
+              -1.8,
+              1.8
+            ],
+            "rotX": [
+              0.8,
+              -0.5
+            ],
+            "fullDriftFrames": 150,
+            "sheenStrength": 0.14,
+            "sheenFrames": 54,
+            "sheenEvery": 180,
+            "sheenMax": 2,
+            "travel": 14,
+            "pattern": "yaw",
+            "dir": 1
+          },
+          "bridge": {
+            "enabled": true,
+            "frames": 6,
+            "scale": 1.03,
+            "shift": 6,
+            "blur": 2.5,
+            "entryStyle": "rise",
+            "handoff": true,
+            "in": true,
+            "out": true,
+            "inStyle": "rise",
+            "inDir": -1,
+            "outStyle": "spin",
+            "outDir": 1
+          }
+        }
+      },
+      "tier": "A",
+      "media_density": {},
+      "motion_note": "rise→spin",
+      "entities": []
+    },
+    {
+      "clip_id": "clip_20",
+      "order": 20,
+      "start_sec": 125.331,
+      "end_sec": 131.416,
+      "duration": 6.085,
+      "start_frame": 3760,
+      "end_frame": 3942,
+      "total_frames": 182,
+      "native_frames": 168,
+      "hold_frames": 14,
+      "shot_key": "carousel-3d",
+      "card": "carousel-3d",
+      "role": "entrance",
+      "energy_level": "medium",
+      "is_impact": false,
+      "match_reason": "V5.1 semantic_pass 换镜：点菜覆盖",
+      "text": "拿不准怎么选模式 或者怕新规落地前单证踩坑 评论区打出你的品名和大概体量",
+      "theme": "sand",
+      "render_mode": "parameterized",
+      "props": {
+        "shotKey": "carousel-3d",
+        "durationInFrames": 182,
+        "nativeFrames": 168,
+        "theme": "sand",
+        "renderMode": "parameterized",
+        "anchorTitle": "评论区留品名",
+        "subtitle": "打出你的品名与大概体量",
+        "kicker": "外贸实操 · 12.06",
+        "bullets": [
+          "拿不准怎么选模式",
+          "或者怕新规落地前单证踩坑",
+          "拿不准怎么选模式",
+          "或者怕新规落地前单证踩坑"
+        ],
+        "metricValue": "",
+        "metricLabel": "",
+        "mediaUrls": [
+          "clips/19_单证核对清单.png",
+          "clips/01_深圳码头实拍.png",
+          "clips/02_海关总署实拍.png",
+          "clips/03_167号公告（表）.png",
+          "clips/04_工厂实拍.png",
+          "clips/05_报关行货轮实拍.png",
+          "clips/06_代理委托（表）.png",
+          "clips/07_杂单实拍.png"
+        ],
+        "videoUrl": "",
+        "clipIndex": 19,
+        "brand": {
+          "profile": "customs",
+          "name": "",
+          "short": "",
+          "decor": [
+            "报关单",
+            "提单",
+            "箱单",
+            "发票",
+            "HS编码",
+            "退税",
+            "订舱",
+            "船期",
+            "清关",
+            "查验",
+            "监管方式",
+            "结汇"
+          ],
+          "decorLong": [
+            "出口报关单证清单",
+            "HS编码归类要点",
+            "订舱与船期确认",
+            "目的港清关风险",
+            "出口退税核对表",
+            "装箱与查验注意事项"
+          ],
+          "pitch": {
+            "motto": "把外贸流程讲清楚",
+            "taglines": [
+              "外贸实操 · 一看就懂",
+              "单证不出错，货物不卡关",
+              "选船订舱有门道",
+              "报关流程讲清楚"
+            ],
+            "features": [
+              "报关",
+              "单证",
+              "订舱",
+              "船期",
+              "清关",
+              "退税"
+            ],
+            "works": "外贸报关科普 · 仅供参考"
+          }
+        },
+        "profile": "customs",
+        "tier": "C",
+        "presenter": {
+          "mode": "hero",
+          "sourceStartSec": 125.331,
+          "sourceEndSec": 131.416,
+          "aspectRatio": 1.7778,
+          "prevMode": "bubble",
+          "videoUrl": "_presenter_slices/clip_20.mp4"
+        },
+        "motion": {
+          "livingStill": {
+            "enabled": true,
+            "pushTo": 1.035,
+            "perspective": 1400,
+            "rotY": [
+              -1.8,
+              1.8
+            ],
+            "rotX": [
+              0.8,
+              -0.5
+            ],
+            "fullDriftFrames": 150,
+            "sheenStrength": 0.14,
+            "sheenFrames": 54,
+            "sheenEvery": 180,
+            "sheenMax": 2,
+            "travel": 14,
+            "pattern": "yaw",
+            "dir": -1
+          },
+          "bridge": {
+            "enabled": true,
+            "frames": 6,
+            "scale": 1.03,
+            "shift": 6,
+            "blur": 2.5,
+            "entryStyle": "spin",
+            "handoff": true,
+            "in": true,
+            "out": true,
+            "inStyle": "spin",
+            "inDir": 1,
+            "outStyle": "push",
+            "outDir": -1
+          }
+        }
+      },
+      "tier": "C",
+      "media_density": {
+        "clips/19_单证核对清单.png": "dense",
+        "clips/01_深圳码头实拍.png": "light",
+        "clips/02_海关总署实拍.png": "light",
+        "clips/03_167号公告（表）.png": "dense",
+        "clips/04_工厂实拍.png": "light",
+        "clips/05_报关行货轮实拍.png": "light",
+        "clips/06_代理委托（表）.png": "dense",
+        "clips/07_杂单实拍.png": "light"
+      },
+      "hero_density": "dense",
+      "motion_note": "spin→push",
+      "entities": []
+    },
+    {
+      "clip_id": "clip_21",
+      "order": 21,
+      "start_sec": 131.416,
+      "end_sec": 136.0,
+      "duration": 4.584,
+      "start_frame": 3942,
+      "end_frame": 4080,
+      "total_frames": 138,
+      "native_frames": 73,
+      "hold_frames": 65,
+      "shot_key": "type-and-filter",
+      "card": "type-and-filter",
+      "role": "ui",
+      "energy_level": "high",
+      "is_impact": false,
+      "match_reason": "V5.1 semantic_pass 换镜：点菜覆盖",
+      "text": "或者私信发我 一线团队帮你匹配方案 再发你一份单证核对清单",
+      "theme": "sand",
+      "render_mode": "parameterized",
+      "props": {
+        "shotKey": "type-and-filter",
+        "durationInFrames": 138,
+        "nativeFrames": 73,
+        "theme": "sand",
+        "renderMode": "parameterized",
+        "anchorTitle": "领单证清单",
+        "subtitle": "私信匹配方案领核对清单",
+        "kicker": "外贸实操 · 12.06",
+        "bullets": [
+          "或者私信发我",
+          "一线团队帮你匹配方案",
+          "再发你一份单证核对清单",
+          "或者私信发我"
+        ],
+        "metricValue": "",
+        "metricLabel": "",
+        "mediaUrls": [
+          "clips/19_单证核对清单.png",
+          "clips/01_深圳码头实拍.png",
+          "clips/02_海关总署实拍.png"
+        ],
+        "videoUrl": "",
+        "clipIndex": 20,
+        "brand": {
+          "profile": "customs",
+          "name": "",
+          "short": "",
+          "decor": [
+            "报关单",
+            "提单",
+            "箱单",
+            "发票",
+            "HS编码",
+            "退税",
+            "订舱",
+            "船期",
+            "清关",
+            "查验",
+            "监管方式",
+            "结汇"
+          ],
+          "decorLong": [
+            "出口报关单证清单",
+            "HS编码归类要点",
+            "订舱与船期确认",
+            "目的港清关风险",
+            "出口退税核对表",
+            "装箱与查验注意事项"
+          ],
+          "pitch": {
+            "motto": "把外贸流程讲清楚",
+            "taglines": [
+              "外贸实操 · 一看就懂",
+              "单证不出错，货物不卡关",
+              "选船订舱有门道",
+              "报关流程讲清楚"
+            ],
+            "features": [
+              "报关",
+              "单证",
+              "订舱",
+              "船期",
+              "清关",
+              "退税"
+            ],
+            "works": "外贸报关科普 · 仅供参考"
+          }
+        },
+        "profile": "customs",
+        "tier": "C",
+        "presenter": {
+          "mode": "hero",
+          "sourceStartSec": 131.416,
+          "sourceEndSec": 136.0,
+          "aspectRatio": 1.7778,
+          "videoUrl": "_presenter_slices/clip_21.mp4"
+        },
+        "motion": {
+          "livingStill": {
+            "enabled": true,
+            "pushTo": 1.035,
+            "perspective": 1400,
+            "rotY": [
+              -1.8,
+              1.8
+            ],
+            "rotX": [
+              0.8,
+              -0.5
+            ],
+            "fullDriftFrames": 150,
+            "sheenStrength": 0.14,
+            "sheenFrames": 54,
+            "sheenEvery": 180,
+            "sheenMax": 2,
+            "travel": 14,
+            "pattern": "yaw",
+            "dir": 1
+          },
+          "bridge": {
+            "enabled": true,
+            "frames": 6,
+            "scale": 1.03,
+            "shift": 6,
+            "blur": 2.5,
+            "entryStyle": "push",
+            "handoff": true,
+            "in": true,
+            "out": false,
+            "inStyle": "push",
+            "inDir": -1
+          }
+        }
+      },
+      "tier": "C",
+      "media_density": {
+        "clips/19_单证核对清单.png": "dense",
+        "clips/01_深圳码头实拍.png": "light",
+        "clips/02_海关总署实拍.png": "light"
+      },
+      "hero_density": "dense",
+      "motion_note": "push→片尾",
+      "entities": [
+        {
+          "name": "单证核对清单",
+          "f": 107,
+          "declared": true,
+          "images": [
+            "clips/19_单证核对清单.png"
+          ]
+        }
+      ]
+    }
+  ],
+  "semantic_pass_version": "v5.5",
+  "semantic_profile": "customs",
+  "semantic_rules": {
+    "cooldown": 4,
+    "max_uses": 2,
+    "min_read_frames": 60,
+    "title_max": 8,
+    "bad_end_chars": "的了到超和与在是第",
+    "decor_wallpaper_tiers": [
+      "C",
+      "S"
+    ],
+    "brand_unsafe_shots": [],
+    "entity_strict_tiers": [
+      "A",
+      "B",
+      "S"
+    ],
+    "card_sync_tol_frames": 30
+  },
+  "selection_coverage": {
+    "picked": 25,
+    "covered": 19,
+    "uncovered": [
+      {
+        "key": "Endless-Zoom",
+        "reason": "仅 11 段合规，这些段落已按适配度分给其他点菜（点菜 25 款 / 本期 21 段）"
+      },
+      {
+        "key": "Photo-Folders",
+        "reason": "仅 11 段合规，这些段落已按适配度分给其他点菜（点菜 25 款 / 本期 21 段）"
+      },
+      {
+        "key": "Photo-Letters",
+        "reason": "仅 17 段合规，这些段落已按适配度分给其他点菜（点菜 25 款 / 本期 21 段）"
+      },
+      {
+        "key": "SVG-Fly-in",
+        "reason": "仅 11 段合规，这些段落已按适配度分给其他点菜（点菜 25 款 / 本期 21 段）"
+      },
+      {
+        "key": "Wall-Metrics",
+        "reason": "仅 17 段合规，这些段落已按适配度分给其他点菜（点菜 25 款 / 本期 21 段）"
+      },
+      {
+        "key": "photo-wall",
+        "reason": "仅 11 段合规，这些段落已按适配度分给其他点菜（点菜 25 款 / 本期 21 段）"
+      }
+    ],
+    "borrowed": [],
+    "uses": {
+      "Brand-Kit": 1,
+      "Gallery-Journey": 1,
+      "Reference-Picker": 1,
+      "carousel-3d": 1,
+      "circle-match-iris": 1,
+      "crash-zoom-punch": 1,
+      "flying-words": 2,
+      "integration-hub-map": 1,
+      "letterform-zoom": 1,
+      "line-carry-transition": 1,
+      "magician-card-flourish": 1,
+      "neon-frame-forerun": 1,
+      "neon-frame-orbit-drop": 1,
+      "page-waterfall-wall": 1,
+      "paparazzi-flash": 1,
+      "scanline-assemble-flyin": 1,
+      "spotlight-hero-card": 1,
+      "title-demote-to-label": 2,
+      "type-and-filter": 1
+    }
+  },
+  "entity_catalog": {
+    "深圳码头": {
+      "images": [
+        "clips/01_深圳码头实拍.png"
+      ],
+      "declared": true,
+      "source": "auto"
+    },
+    "海关总署": {
+      "images": [
+        "clips/02_海关总署实拍.png"
+      ],
+      "declared": true,
+      "source": "auto"
+    },
+    "167号公告": {
+      "images": [
+        "clips/03_167号公告（表）.png"
+      ],
+      "declared": true,
+      "source": "auto"
+    },
+    "工厂": {
+      "images": [
+        "clips/04_工厂实拍.png"
+      ],
+      "declared": true,
+      "source": "auto"
+    },
+    "报关行": {
+      "images": [
+        "clips/05_报关行货轮实拍.png"
+      ],
+      "declared": true,
+      "source": "auto"
+    },
+    "代理委托": {
+      "images": [
+        "clips/06_代理委托（表）.png"
+      ],
+      "declared": true,
+      "source": "auto"
+    },
+    "杂单": {
+      "images": [
+        "clips/07_杂单实拍.png"
+      ],
+      "declared": true,
+      "source": "auto"
+    },
+    "审查义务": {
+      "images": [
+        "clips/08_审查义务实拍.png"
+      ],
+      "declared": true,
+      "source": "auto"
+    },
+    "信用等级": {
+      "images": [
+        "clips/09_信用等级（表）.png"
+      ],
+      "declared": true,
+      "source": "auto"
+    },
+    "税号": {
+      "images": [
+        "clips/10_税号（表）.png"
+      ],
+      "declared": true,
+      "source": "auto"
+    },
+    "价格": {
+      "images": [
+        "clips/11_价格（表）.png"
+      ],
+      "declared": true,
+      "source": "auto"
+    },
+    "进项票": {
+      "images": [
+        "clips/12_进项票（表）.png"
+      ],
+      "declared": true,
+      "source": "auto"
+    },
+    "市场采购贸易": {
+      "images": [
+        "clips/13_市场采购贸易实拍.png"
+      ],
+      "declared": true,
+      "source": "auto"
+    },
+    "对公账户": {
+      "images": [
+        "clips/14_对公账户实拍.png"
+      ],
+      "declared": true,
+      "source": "auto"
+    },
+    "完税证明": {
+      "images": [
+        "clips/15_完税证明（表）.png"
+      ],
+      "declared": true,
+      "source": "auto"
+    },
+    "试点市场": {
+      "images": [
+        "clips/16_试点市场实拍.png"
+      ],
+      "declared": true,
+      "source": "auto"
+    },
+    "查验": {
+      "images": [
+        "clips/17_查验实拍.png"
+      ],
+      "declared": true,
+      "source": "auto"
+    },
+    "一线口岸": {
+      "images": [
+        "clips/18_一线口岸实拍.png"
+      ],
+      "declared": true,
+      "source": "auto"
+    },
+    "单证核对清单": {
+      "images": [
+        "clips/19_单证核对清单.png"
+      ],
+      "declared": true,
+      "source": "auto"
+    }
+  },
+  "tier_stats": {
+    "S": 8,
+    "A": 7,
+    "B": 3,
+    "C": 3
+  }
+}
