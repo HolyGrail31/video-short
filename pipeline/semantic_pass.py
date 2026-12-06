@@ -47,7 +47,7 @@ from entity_bind import (  # noqa: E402
     bind_clip, char_timeline, find_mentions, infer_catalog, list_clip_images, merge_declared, norm, order_images,
     repair_boundaries,
 )
-from shot_assign import assign_with_coverage  # noqa: E402
+from shot_assign import assign_with_coverage, wall_repetition_penalty  # noqa: E402
 VERSION = "v5.5"
 TIERS = ("S", "A", "B", "C")
 
@@ -761,6 +761,7 @@ def pick_alternative(
             sc += 10
         if c.get("_gap") and (s.get("asset") in ("text", "unspecified", "ambient") or ro == "text-only"):
             sc += 20  # V5.2 素材缺口：降级文字 / 列表类
+        sc += wall_repetition_penalty(c, s)  # V9.2 门当户对：大照片墙 + 本段图少 → 软扣分，让位给图多的段落
         cand = (sc, key)
         if best is None or cand[0] > best[0] or (cand[0] == best[0] and cand[1] < best[1]):
             best = cand

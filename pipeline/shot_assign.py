@@ -69,6 +69,32 @@ def hungarian(cost: List[List[float]]) -> List[int]:
     return res
 
 
+def wall_repetition_penalty(c: Dict[str, Any], s: Dict[str, Any]) -> float:
+    """V9.2 软扣分（思路 A：门当户对选片，不动 validate_plan.mjs / 50+ 动效源码）。
+
+    天生需要多张不同图才好看的"多格照片墙"动效（image_readability=='multi-decor'，
+    或 max_images>=5 且 asset 为 image-set/mixed 的大容量相册类，如 Reference-Picker/
+    Gallery-Journey/photo-wall/page-waterfall-wall/carousel-3d），若本段实际可用的不重复
+    图片数偏少（1~3 张），按稀缺程度递减扣分，引导排片把它们自然让给图多的段落：
+    C 级（全片墙纸段，见 semantic_pass.py 第 3.6 步天然拿到全片素材池）或≥4张不重复图
+    的段落。只是打分项、不是硬性门禁——只影响 assign_with_coverage/pick_alternative 在
+    已通过 feasible()/valid() 硬约束之后的相对排序，池内确实没有其他合规动效可换时，
+    这类墙仍会被选中（软保底，不会导致"无镜可选"）。
+    """
+    ro = s.get("image_readability")
+    asset = s.get("asset")
+    mx = int(s.get("max_images") or 0)
+    is_big_wall = ro == "multi-decor" or (mx >= 5 and asset in ("image-set", "mixed"))
+    if not is_big_wall:
+        return 0.0
+    if c.get("tier") == "C":
+        return 0.0  # C 级/墙纸段天然可借全片素材，不受此扣分影响
+    n_avail = len(set(c.get("_media_all") or []))
+    if n_avail <= 0 or n_avail >= 4:
+        return 0.0  # 0 张是素材缺口的另一个问题（不归这里管）；>=4 张已经够铺满，不扣分
+    return -18.0 * (4 - n_avail)
+
+
 def fit_score(c: Dict[str, Any], s: Dict[str, Any], i: int, n: int) -> float:
     """动效 s 放在第 i 段 c 的位置 / 语义适配度（越高越好，确定性）"""
     sc = 0.0
@@ -100,6 +126,7 @@ def fit_score(c: Dict[str, Any], s: Dict[str, Any], i: int, n: int) -> float:
         sc += 10
     if c.get("_gap"):
         sc += 20 if (s.get("asset") in ("text", "unspecified", "ambient") or ro == "text-only") else -15
+    sc += wall_repetition_penalty(c, s)
     if s.get("key") == c.get("_orig_key"):
         sc += 15
     if s.get("is_impact") and c.get("_has_metric"):
