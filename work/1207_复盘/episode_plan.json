@@ -1,0 +1,4776 @@
+{
+  "episode": "1207_复盘",
+  "fps": 30,
+  "resolution": "1920x1080",
+  "aspect_ratio": "16:9",
+  "theme": "lime",
+  "render_mode": "parameterized",
+  "libraryRevision": "bdd94be16d60fa8f",
+  "total_duration": 206.0,
+  "total_frames": 6180,
+  "peak_impact_count": 1,
+  "unique_shots_used": 26,
+  "clips": [
+    {
+      "clip_id": "clip_01",
+      "order": 1,
+      "start_sec": 0.0,
+      "end_sec": 7.412,
+      "duration": 7.412,
+      "start_frame": 0,
+      "end_frame": 222,
+      "total_frames": 222,
+      "native_frames": 250,
+      "hold_frames": 0,
+      "shot_key": "photo-wall",
+      "card": "photo-wall",
+      "role": "opening",
+      "energy_level": "high",
+      "is_impact": false,
+      "match_reason": "V5.1 semantic_pass 换镜：点菜覆盖",
+      "text": "表面逆势收涨3.6% 主力暗中狂抛 24.29亿居全场第一 这根诱多红阳线骗了多少人",
+      "theme": "lime",
+      "render_mode": "parameterized",
+      "props": {
+        "shotKey": "photo-wall",
+        "durationInFrames": 222,
+        "nativeFrames": 250,
+        "theme": "lime",
+        "renderMode": "parameterized",
+        "anchorTitle": "缩量退潮排雷",
+        "subtitle": "主力暗中狂抛24.29亿",
+        "kicker": "逍遥雷达 · 12.07 复盘",
+        "bullets": [
+          "表面逆势收涨3.6%",
+          "主力暗中狂抛",
+          "24.29亿居全场第一",
+          "这根诱多红阳线骗了多少人",
+          "收涨3.6%",
+          "24.29亿"
+        ],
+        "metricValue": "3.6%",
+        "metricLabel": "表面逆势收涨",
+        "mediaUrls": [
+          "clips/01_诱多红阳线实景.jpg",
+          "clips/02_两市骤缩1.57万亿退潮核按钮总览.png",
+          "clips/03_上交所两市缩量实景.jpg",
+          "clips/04_上证指数大盘分时走势.png",
+          "clips/05_主要宽基指数涨跌幅对比表.png"
+        ],
+        "videoUrl": "",
+        "clipIndex": 0,
+        "brand": {
+          "profile": "stock",
+          "name": "逍遥雷达",
+          "short": "逍遥雷达",
+          "decor": [
+            "自选股",
+            "龙虎榜",
+            "资金流",
+            "板块轮动",
+            "复盘笔记",
+            "盘口异动",
+            "分时承接",
+            "量能",
+            "情绪周期",
+            "主线",
+            "北向",
+            "风控"
+          ],
+          "decorLong": [
+            "主力资金净流向跟踪",
+            "板块轮动强度观察",
+            "情绪周期温度计",
+            "尾盘异动扫描",
+            "连板梯队晋级率",
+            "量价共振信号",
+            "龙头分歧承接观察",
+            "风控纪律清单"
+          ],
+          "pitch": {
+            "motto": "量化织网收散户，逍遥雷达指明路",
+            "taglines": [
+              "逍遥雷达 · 每日复盘",
+              "数据说话，纪律先行",
+              "多因子雷达 · 看清盘面底牌",
+              "复盘不追高，计划再出手"
+            ],
+            "features": [
+              "资金流向",
+              "情绪周期",
+              "板块轮动",
+              "龙头梯队",
+              "量能结构",
+              "风控纪律"
+            ],
+            "works": "逍遥雷达多因子复盘 · 仅为个人逻辑分享"
+          }
+        },
+        "profile": "stock",
+        "tier": "C",
+        "motion": {
+          "livingStill": {
+            "enabled": true,
+            "pushTo": 1.035,
+            "perspective": 1400,
+            "rotY": [
+              -1.8,
+              1.8
+            ],
+            "rotX": [
+              0.8,
+              -0.5
+            ],
+            "fullDriftFrames": 150,
+            "sheenStrength": 0.14,
+            "sheenFrames": 54,
+            "sheenEvery": 180,
+            "sheenMax": 2,
+            "travel": 14,
+            "pattern": "yaw",
+            "dir": 1
+          },
+          "bridge": {
+            "enabled": true,
+            "frames": 6,
+            "scale": 1.03,
+            "shift": 6,
+            "blur": 2.5,
+            "entryStyle": "pull",
+            "handoff": true,
+            "in": false,
+            "out": true,
+            "inStyle": "pull",
+            "inDir": -1,
+            "outStyle": "push",
+            "outDir": 1
+          }
+        }
+      },
+      "tier": "C",
+      "media_density": {
+        "clips/01_诱多红阳线实景.jpg": "light",
+        "clips/02_两市骤缩1.57万亿退潮核按钮总览.png": "dense",
+        "clips/03_上交所两市缩量实景.jpg": "light",
+        "clips/04_上证指数大盘分时走势.png": "dense",
+        "clips/05_主要宽基指数涨跌幅对比表.png": "dense"
+      },
+      "hero_density": "light",
+      "motion_note": "pull→push",
+      "entities": []
+    },
+    {
+      "clip_id": "clip_02",
+      "order": 2,
+      "start_sec": 7.412,
+      "end_sec": 13.729,
+      "duration": 6.317,
+      "start_frame": 222,
+      "end_frame": 412,
+      "total_frames": 190,
+      "native_frames": 172,
+      "hold_frames": 18,
+      "shot_key": "spotlight-hero-card",
+      "card": "spotlight-hero-card",
+      "role": "opening",
+      "energy_level": "high",
+      "is_impact": false,
+      "match_reason": "V5.1 semantic_pass 换镜：点菜覆盖",
+      "text": "12月7日周一 两市骤缩4489亿至1.57万亿 3887股下跌",
+      "theme": "lime",
+      "render_mode": "parameterized",
+      "props": {
+        "shotKey": "spotlight-hero-card",
+        "durationInFrames": 190,
+        "nativeFrames": 172,
+        "theme": "lime",
+        "renderMode": "parameterized",
+        "anchorTitle": "两市缩量普跌",
+        "subtitle": "12月7日周一",
+        "kicker": "逍遥雷达 · 12.07 复盘",
+        "bullets": [
+          "12月7日周一",
+          "3887股下跌",
+          "骤缩4489亿",
+          "12月7日周一"
+        ],
+        "metricValue": "4489亿",
+        "metricLabel": "12月7日周",
+        "mediaUrls": [
+          "clips/02_两市骤缩1.57万亿退潮核按钮总览.png"
+        ],
+        "videoUrl": "",
+        "clipIndex": 1,
+        "brand": {
+          "profile": "stock",
+          "name": "逍遥雷达",
+          "short": "逍遥雷达",
+          "decor": [
+            "自选股",
+            "龙虎榜",
+            "资金流",
+            "板块轮动",
+            "复盘笔记",
+            "盘口异动",
+            "分时承接",
+            "量能",
+            "情绪周期",
+            "主线",
+            "北向",
+            "风控"
+          ],
+          "decorLong": [
+            "主力资金净流向跟踪",
+            "板块轮动强度观察",
+            "情绪周期温度计",
+            "尾盘异动扫描",
+            "连板梯队晋级率",
+            "量价共振信号",
+            "龙头分歧承接观察",
+            "风控纪律清单"
+          ],
+          "pitch": {
+            "motto": "量化织网收散户，逍遥雷达指明路",
+            "taglines": [
+              "逍遥雷达 · 每日复盘",
+              "数据说话，纪律先行",
+              "多因子雷达 · 看清盘面底牌",
+              "复盘不追高，计划再出手"
+            ],
+            "features": [
+              "资金流向",
+              "情绪周期",
+              "板块轮动",
+              "龙头梯队",
+              "量能结构",
+              "风控纪律"
+            ],
+            "works": "逍遥雷达多因子复盘 · 仅为个人逻辑分享"
+          }
+        },
+        "profile": "stock",
+        "tier": "A",
+        "beats": [
+          {
+            "f": 38,
+            "text": "骤缩4489亿",
+            "kind": "metric"
+          },
+          {
+            "f": 116,
+            "text": "3887股下跌",
+            "kind": "metric"
+          }
+        ],
+        "motion": {
+          "livingStill": {
+            "enabled": true,
+            "pushTo": 1.035,
+            "perspective": 1400,
+            "rotY": [
+              -1.8,
+              1.8
+            ],
+            "rotX": [
+              0.8,
+              -0.5
+            ],
+            "fullDriftFrames": 150,
+            "sheenStrength": 0.14,
+            "sheenFrames": 54,
+            "sheenEvery": 180,
+            "sheenMax": 2,
+            "travel": 14,
+            "pattern": "yaw",
+            "dir": -1
+          },
+          "bridge": {
+            "enabled": true,
+            "frames": 6,
+            "scale": 1.03,
+            "shift": 6,
+            "blur": 2.5,
+            "entryStyle": "push",
+            "handoff": true,
+            "in": true,
+            "out": true,
+            "inStyle": "push",
+            "inDir": 1,
+            "outStyle": "push",
+            "outDir": -1
+          }
+        }
+      },
+      "tier": "A",
+      "media_density": {
+        "clips/02_两市骤缩1.57万亿退潮核按钮总览.png": "dense"
+      },
+      "hero_density": "dense",
+      "motion_note": "push→push",
+      "entities": []
+    },
+    {
+      "clip_id": "clip_03",
+      "order": 3,
+      "start_sec": 13.729,
+      "end_sec": 21.526,
+      "duration": 7.797,
+      "start_frame": 412,
+      "end_frame": 646,
+      "total_frames": 234,
+      "native_frames": 240,
+      "hold_frames": 0,
+      "shot_key": "Endless-Zoom",
+      "card": "Endless-Zoom",
+      "role": "camera",
+      "energy_level": "high",
+      "is_impact": false,
+      "match_reason": "V5.1 semantic_pass 换镜：点菜覆盖",
+      "text": "49股跌停 正式进入退潮核按钮期 先复核上期红绿灯 格尔软件 封单超5.7亿触发绿灯晋级",
+      "theme": "lime",
+      "render_mode": "parameterized",
+      "props": {
+        "shotKey": "Endless-Zoom",
+        "durationInFrames": 234,
+        "nativeFrames": 240,
+        "theme": "lime",
+        "renderMode": "parameterized",
+        "anchorTitle": "复核格尔晋级",
+        "subtitle": "49股跌停进入退潮核按钮期",
+        "kicker": "逍遥雷达 · 12.07 复盘",
+        "bullets": [
+          "49股跌停",
+          "正式进入退潮核按钮期",
+          "先复核上期红绿灯",
+          "格尔软件",
+          "封单超5.7亿"
+        ],
+        "metricValue": "5.7亿",
+        "metricLabel": "49股跌停",
+        "mediaUrls": [
+          "clips/19_后量子迁移制冷机实景.jpg",
+          "clips/06_海外AI算力机房实景.jpg"
+        ],
+        "videoUrl": "",
+        "clipIndex": 2,
+        "brand": {
+          "profile": "stock",
+          "name": "逍遥雷达",
+          "short": "逍遥雷达",
+          "decor": [
+            "自选股",
+            "龙虎榜",
+            "资金流",
+            "板块轮动",
+            "复盘笔记",
+            "盘口异动",
+            "分时承接",
+            "量能",
+            "情绪周期",
+            "主线",
+            "北向",
+            "风控"
+          ],
+          "decorLong": [
+            "主力资金净流向跟踪",
+            "板块轮动强度观察",
+            "情绪周期温度计",
+            "尾盘异动扫描",
+            "连板梯队晋级率",
+            "量价共振信号",
+            "龙头分歧承接观察",
+            "风控纪律清单"
+          ],
+          "pitch": {
+            "motto": "量化织网收散户，逍遥雷达指明路",
+            "taglines": [
+              "逍遥雷达 · 每日复盘",
+              "数据说话，纪律先行",
+              "多因子雷达 · 看清盘面底牌",
+              "复盘不追高，计划再出手"
+            ],
+            "features": [
+              "资金流向",
+              "情绪周期",
+              "板块轮动",
+              "龙头梯队",
+              "量能结构",
+              "风控纪律"
+            ],
+            "works": "逍遥雷达多因子复盘 · 仅为个人逻辑分享"
+          }
+        },
+        "profile": "stock",
+        "tier": "A",
+        "beats": [
+          {
+            "f": 6,
+            "text": "49股跌停",
+            "kind": "metric"
+          },
+          {
+            "f": 159,
+            "text": "封单超5.7亿",
+            "kind": "metric"
+          }
+        ],
+        "motion": {
+          "livingStill": {
+            "enabled": true,
+            "pushTo": 1.035,
+            "perspective": 1400,
+            "rotY": [
+              -1.8,
+              1.8
+            ],
+            "rotX": [
+              0.8,
+              -0.5
+            ],
+            "fullDriftFrames": 150,
+            "sheenStrength": 0.14,
+            "sheenFrames": 54,
+            "sheenEvery": 180,
+            "sheenMax": 2,
+            "travel": 14,
+            "pattern": "pull",
+            "dir": 1
+          },
+          "bridge": {
+            "enabled": true,
+            "frames": 6,
+            "scale": 1.03,
+            "shift": 6,
+            "blur": 2.5,
+            "entryStyle": "push",
+            "handoff": true,
+            "in": true,
+            "out": true,
+            "inStyle": "push",
+            "inDir": -1,
+            "outStyle": "pull",
+            "outDir": 1
+          }
+        }
+      },
+      "tier": "A",
+      "media_density": {
+        "clips/19_后量子迁移制冷机实景.jpg": "light",
+        "clips/06_海外AI算力机房实景.jpg": "light"
+      },
+      "hero_density": "dense",
+      "motion_note": "push→pull",
+      "entities": [
+        {
+          "name": "格尔软件",
+          "f": 143,
+          "declared": true,
+          "images": [
+            "clips/25_格尔软件竞价红绿灯风向标数据.png",
+            "clips/20_格尔软件K线分时走势.png",
+            "clips/19_后量子迁移制冷机实景.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "clip_id": "clip_04",
+      "order": 4,
+      "start_sec": 21.526,
+      "end_sec": 29.642,
+      "duration": 8.116,
+      "start_frame": 646,
+      "end_frame": 889,
+      "total_frames": 243,
+      "native_frames": 240,
+      "hold_frames": 3,
+      "shot_key": "Photo-Letters",
+      "card": "Photo-Letters",
+      "role": "opening",
+      "energy_level": "high",
+      "is_impact": false,
+      "match_reason": "V5.1 semantic_pass 换镜：点菜覆盖",
+      "text": "华胜天成 高开不及预期且主力狂出24亿 排雷应验 光模块同步重挫 唯一偏差在外围芯片突跌带崩军工",
+      "theme": "lime",
+      "render_mode": "parameterized",
+      "props": {
+        "shotKey": "Photo-Letters",
+        "durationInFrames": 243,
+        "nativeFrames": 240,
+        "theme": "lime",
+        "renderMode": "parameterized",
+        "anchorTitle": "华胜排雷应验",
+        "subtitle": "高开不及预期主力狂出24亿",
+        "kicker": "逍遥雷达 · 12.07 复盘",
+        "bullets": [
+          "华胜天成",
+          "排雷应验",
+          "光模块同步重挫",
+          "主力狂出24亿"
+        ],
+        "metricValue": "24亿",
+        "metricLabel": "华胜天成",
+        "mediaUrls": [
+          "clips/08_华胜天成K线分时走势.png",
+          "clips/26_华胜天成竞价红绿灯风向标数据.png",
+          "clips/09_华胜天成主力资金流出榜TOP8.png",
+          "clips/10_华胜天成主力流出超前四对比表.png",
+          "clips/11_芯片产业链晶圆光模块实景.jpg",
+          "clips/14_红盘天量背离排雷法公式数据.png",
+          "clips/15_五粮液真合力锚资金对比总览.png"
+        ],
+        "videoUrl": "",
+        "clipIndex": 3,
+        "brand": {
+          "profile": "stock",
+          "name": "逍遥雷达",
+          "short": "逍遥雷达",
+          "decor": [
+            "自选股",
+            "龙虎榜",
+            "资金流",
+            "板块轮动",
+            "复盘笔记",
+            "盘口异动",
+            "分时承接",
+            "量能",
+            "情绪周期",
+            "主线",
+            "北向",
+            "风控"
+          ],
+          "decorLong": [
+            "主力资金净流向跟踪",
+            "板块轮动强度观察",
+            "情绪周期温度计",
+            "尾盘异动扫描",
+            "连板梯队晋级率",
+            "量价共振信号",
+            "龙头分歧承接观察",
+            "风控纪律清单"
+          ],
+          "pitch": {
+            "motto": "量化织网收散户，逍遥雷达指明路",
+            "taglines": [
+              "逍遥雷达 · 每日复盘",
+              "数据说话，纪律先行",
+              "多因子雷达 · 看清盘面底牌",
+              "复盘不追高，计划再出手"
+            ],
+            "features": [
+              "资金流向",
+              "情绪周期",
+              "板块轮动",
+              "龙头梯队",
+              "量能结构",
+              "风控纪律"
+            ],
+            "works": "逍遥雷达多因子复盘 · 仅为个人逻辑分享"
+          }
+        },
+        "profile": "stock",
+        "tier": "A",
+        "beats": [
+          {
+            "f": 19,
+            "text": "主力狂出24亿",
+            "kind": "metric"
+          }
+        ],
+        "motion": {
+          "livingStill": {
+            "enabled": true,
+            "pushTo": 1.035,
+            "perspective": 1400,
+            "rotY": [
+              -1.8,
+              1.8
+            ],
+            "rotX": [
+              0.8,
+              -0.5
+            ],
+            "fullDriftFrames": 150,
+            "sheenStrength": 0.14,
+            "sheenFrames": 54,
+            "sheenEvery": 180,
+            "sheenMax": 2,
+            "travel": 14,
+            "pattern": "yaw",
+            "dir": -1
+          },
+          "bridge": {
+            "enabled": true,
+            "frames": 6,
+            "scale": 1.03,
+            "shift": 6,
+            "blur": 2.5,
+            "entryStyle": "pull",
+            "handoff": true,
+            "in": true,
+            "out": true,
+            "inStyle": "pull",
+            "inDir": 1,
+            "outStyle": "push",
+            "outDir": -1
+          }
+        }
+      },
+      "tier": "A",
+      "media_density": {
+        "clips/08_华胜天成K线分时走势.png": "dense",
+        "clips/26_华胜天成竞价红绿灯风向标数据.png": "dense",
+        "clips/09_华胜天成主力资金流出榜TOP8.png": "dense",
+        "clips/10_华胜天成主力流出超前四对比表.png": "dense",
+        "clips/11_芯片产业链晶圆光模块实景.jpg": "light",
+        "clips/14_红盘天量背离排雷法公式数据.png": "dense",
+        "clips/15_五粮液真合力锚资金对比总览.png": "dense"
+      },
+      "hero_density": "dense",
+      "motion_note": "pull→push",
+      "entities": [
+        {
+          "name": "华胜天成",
+          "f": 5,
+          "declared": true,
+          "images": [
+            "clips/26_华胜天成竞价红绿灯风向标数据.png",
+            "clips/08_华胜天成K线分时走势.png"
+          ]
+        }
+      ]
+    },
+    {
+      "clip_id": "clip_05",
+      "order": 5,
+      "start_sec": 29.642,
+      "end_sec": 36.38,
+      "duration": 6.738,
+      "start_frame": 889,
+      "end_frame": 1091,
+      "total_frames": 202,
+      "native_frames": 132,
+      "hold_frames": 70,
+      "shot_key": "crash-zoom-punch",
+      "card": "crash-zoom-punch",
+      "role": "camera",
+      "energy_level": "peak",
+      "is_impact": true,
+      "match_reason": "用户点菜单智能排片 (camera · peak)",
+      "text": "当前唯一核心矛盾很清晰 海外AI算力遭遇业绩与财报双杀 叠加年末公募保收益结账",
+      "theme": "lime",
+      "render_mode": "parameterized",
+      "props": {
+        "shotKey": "crash-zoom-punch",
+        "durationInFrames": 202,
+        "nativeFrames": 132,
+        "theme": "lime",
+        "renderMode": "parameterized",
+        "anchorTitle": "算力双杀",
+        "subtitle": "海外AI算力遭遇业绩双杀",
+        "kicker": "逍遥雷达 · 12.07 复盘",
+        "bullets": [
+          "当前唯一核心矛盾很清晰",
+          "叠加年末公募保收益结账",
+          "当前唯一核心矛盾很清晰",
+          "叠加年末公募保收益结账"
+        ],
+        "metricValue": "",
+        "metricLabel": "",
+        "mediaUrls": [
+          "clips/06_海外AI算力机房实景.jpg"
+        ],
+        "videoUrl": "",
+        "clipIndex": 4,
+        "brand": {
+          "profile": "stock",
+          "name": "逍遥雷达",
+          "short": "逍遥雷达",
+          "decor": [
+            "自选股",
+            "龙虎榜",
+            "资金流",
+            "板块轮动",
+            "复盘笔记",
+            "盘口异动",
+            "分时承接",
+            "量能",
+            "情绪周期",
+            "主线",
+            "北向",
+            "风控"
+          ],
+          "decorLong": [
+            "主力资金净流向跟踪",
+            "板块轮动强度观察",
+            "情绪周期温度计",
+            "尾盘异动扫描",
+            "连板梯队晋级率",
+            "量价共振信号",
+            "龙头分歧承接观察",
+            "风控纪律清单"
+          ],
+          "pitch": {
+            "motto": "量化织网收散户，逍遥雷达指明路",
+            "taglines": [
+              "逍遥雷达 · 每日复盘",
+              "数据说话，纪律先行",
+              "多因子雷达 · 看清盘面底牌",
+              "复盘不追高，计划再出手"
+            ],
+            "features": [
+              "资金流向",
+              "情绪周期",
+              "板块轮动",
+              "龙头梯队",
+              "量能结构",
+              "风控纪律"
+            ],
+            "works": "逍遥雷达多因子复盘 · 仅为个人逻辑分享"
+          }
+        },
+        "profile": "stock",
+        "tier": "B",
+        "motion": {
+          "livingStill": {
+            "enabled": true,
+            "pushTo": 1.035,
+            "perspective": 1400,
+            "rotY": [
+              -1.8,
+              1.8
+            ],
+            "rotX": [
+              0.8,
+              -0.5
+            ],
+            "fullDriftFrames": 150,
+            "sheenStrength": 0.14,
+            "sheenFrames": 54,
+            "sheenEvery": 180,
+            "sheenMax": 2,
+            "travel": 14,
+            "pattern": "yaw",
+            "dir": 1
+          },
+          "bridge": {
+            "enabled": true,
+            "frames": 6,
+            "scale": 1.03,
+            "shift": 6,
+            "blur": 2.5,
+            "entryStyle": "push",
+            "handoff": true,
+            "in": true,
+            "out": true,
+            "inStyle": "push",
+            "inDir": -1,
+            "outStyle": "push",
+            "outDir": 1
+          }
+        }
+      },
+      "tier": "B",
+      "media_density": {
+        "clips/06_海外AI算力机房实景.jpg": "light"
+      },
+      "hero_density": "light",
+      "motion_note": "push→push",
+      "entities": []
+    },
+    {
+      "clip_id": "clip_06",
+      "order": 6,
+      "start_sec": 36.38,
+      "end_sec": 42.246,
+      "duration": 5.866,
+      "start_frame": 1091,
+      "end_frame": 1267,
+      "total_frames": 176,
+      "native_frames": 140,
+      "hold_frames": 36,
+      "shot_key": "neon-frame-forerun",
+      "card": "neon-frame-forerun",
+      "role": "entrance",
+      "energy_level": "high",
+      "is_impact": false,
+      "match_reason": "用户点菜单智能排片 (entrance · high)",
+      "text": "主力借缩量狂抛科技硬件 强行切向政治局会议定调 扩内需的大消费与缩圈高标",
+      "theme": "lime",
+      "render_mode": "parameterized",
+      "props": {
+        "shotKey": "neon-frame-forerun",
+        "durationInFrames": 176,
+        "nativeFrames": 140,
+        "theme": "lime",
+        "renderMode": "parameterized",
+        "anchorTitle": "主力切大消费",
+        "subtitle": "主力借缩量狂抛科技硬件",
+        "kicker": "逍遥雷达 · 12.07 复盘",
+        "bullets": [
+          "主力借缩量狂抛科技硬件",
+          "强行切向政治局会议定调",
+          "扩内需的大消费与缩圈高标",
+          "狂抛科技硬件",
+          "切向大消费"
+        ],
+        "metricValue": "",
+        "metricLabel": "",
+        "mediaUrls": [
+          "clips/18_扩内需大消费城市实景.jpg"
+        ],
+        "videoUrl": "",
+        "clipIndex": 5,
+        "brand": {
+          "profile": "stock",
+          "name": "逍遥雷达",
+          "short": "逍遥雷达",
+          "decor": [
+            "自选股",
+            "龙虎榜",
+            "资金流",
+            "板块轮动",
+            "复盘笔记",
+            "盘口异动",
+            "分时承接",
+            "量能",
+            "情绪周期",
+            "主线",
+            "北向",
+            "风控"
+          ],
+          "decorLong": [
+            "主力资金净流向跟踪",
+            "板块轮动强度观察",
+            "情绪周期温度计",
+            "尾盘异动扫描",
+            "连板梯队晋级率",
+            "量价共振信号",
+            "龙头分歧承接观察",
+            "风控纪律清单"
+          ],
+          "pitch": {
+            "motto": "量化织网收散户，逍遥雷达指明路",
+            "taglines": [
+              "逍遥雷达 · 每日复盘",
+              "数据说话，纪律先行",
+              "多因子雷达 · 看清盘面底牌",
+              "复盘不追高，计划再出手"
+            ],
+            "features": [
+              "资金流向",
+              "情绪周期",
+              "板块轮动",
+              "龙头梯队",
+              "量能结构",
+              "风控纪律"
+            ],
+            "works": "逍遥雷达多因子复盘 · 仅为个人逻辑分享"
+          }
+        },
+        "profile": "stock",
+        "tier": "A",
+        "beats": [
+          {
+            "f": 6,
+            "text": "狂抛科技硬件",
+            "kind": "keyword"
+          },
+          {
+            "f": 42,
+            "text": "切向大消费",
+            "kind": "keyword"
+          }
+        ],
+        "motion": {
+          "livingStill": {
+            "enabled": true,
+            "pushTo": 1.035,
+            "perspective": 1400,
+            "rotY": [
+              -1.8,
+              1.8
+            ],
+            "rotX": [
+              0.8,
+              -0.5
+            ],
+            "fullDriftFrames": 150,
+            "sheenStrength": 0.14,
+            "sheenFrames": 54,
+            "sheenEvery": 180,
+            "sheenMax": 2,
+            "travel": 14,
+            "pattern": "tilt",
+            "dir": -1
+          },
+          "bridge": {
+            "enabled": true,
+            "frames": 6,
+            "scale": 1.03,
+            "shift": 6,
+            "blur": 2.5,
+            "entryStyle": "push",
+            "handoff": true,
+            "in": true,
+            "out": true,
+            "inStyle": "push",
+            "inDir": 1,
+            "outStyle": "rise",
+            "outDir": -1
+          }
+        }
+      },
+      "tier": "A",
+      "media_density": {
+        "clips/18_扩内需大消费城市实景.jpg": "light"
+      },
+      "hero_density": "light",
+      "motion_note": "push→rise",
+      "entities": []
+    },
+    {
+      "clip_id": "clip_07",
+      "order": 7,
+      "start_sec": 42.246,
+      "end_sec": 47.405,
+      "duration": 5.159,
+      "start_frame": 1267,
+      "end_frame": 1422,
+      "total_frames": 155,
+      "native_frames": 156,
+      "hold_frames": 0,
+      "shot_key": "scanline-assemble-flyin",
+      "card": "scanline-assemble-flyin",
+      "role": "entrance",
+      "energy_level": "high",
+      "is_impact": false,
+      "match_reason": "V5.1 semantic_pass 换镜：点菜覆盖",
+      "text": "龙虎榜尚未披露 直接用收盘 主力资金和公告硬证据解剖4只票",
+      "theme": "lime",
+      "render_mode": "parameterized",
+      "props": {
+        "shotKey": "scanline-assemble-flyin",
+        "durationInFrames": 155,
+        "nativeFrames": 156,
+        "theme": "lime",
+        "renderMode": "parameterized",
+        "anchorTitle": "主力资金解剖",
+        "subtitle": "龙虎榜尚未披露",
+        "kicker": "逍遥雷达 · 12.07 复盘",
+        "bullets": [
+          "龙虎榜尚未披露",
+          "直接用收盘",
+          "龙虎榜尚未披露",
+          "直接用收盘"
+        ],
+        "metricValue": "4只",
+        "metricLabel": "龙虎榜尚未披",
+        "mediaUrls": [
+          "clips/09_华胜天成主力资金流出榜TOP8.png"
+        ],
+        "videoUrl": "",
+        "clipIndex": 6,
+        "brand": {
+          "profile": "stock",
+          "name": "逍遥雷达",
+          "short": "逍遥雷达",
+          "decor": [
+            "自选股",
+            "龙虎榜",
+            "资金流",
+            "板块轮动",
+            "复盘笔记",
+            "盘口异动",
+            "分时承接",
+            "量能",
+            "情绪周期",
+            "主线",
+            "北向",
+            "风控"
+          ],
+          "decorLong": [
+            "主力资金净流向跟踪",
+            "板块轮动强度观察",
+            "情绪周期温度计",
+            "尾盘异动扫描",
+            "连板梯队晋级率",
+            "量价共振信号",
+            "龙头分歧承接观察",
+            "风控纪律清单"
+          ],
+          "pitch": {
+            "motto": "量化织网收散户，逍遥雷达指明路",
+            "taglines": [
+              "逍遥雷达 · 每日复盘",
+              "数据说话，纪律先行",
+              "多因子雷达 · 看清盘面底牌",
+              "复盘不追高，计划再出手"
+            ],
+            "features": [
+              "资金流向",
+              "情绪周期",
+              "板块轮动",
+              "龙头梯队",
+              "量能结构",
+              "风控纪律"
+            ],
+            "works": "逍遥雷达多因子复盘 · 仅为个人逻辑分享"
+          }
+        },
+        "profile": "stock",
+        "tier": "B",
+        "motion": {
+          "livingStill": {
+            "enabled": true,
+            "pushTo": 1.035,
+            "perspective": 1400,
+            "rotY": [
+              -1.8,
+              1.8
+            ],
+            "rotX": [
+              0.8,
+              -0.5
+            ],
+            "fullDriftFrames": 150,
+            "sheenStrength": 0.14,
+            "sheenFrames": 54,
+            "sheenEvery": 180,
+            "sheenMax": 2,
+            "travel": 14,
+            "pattern": "yaw",
+            "dir": 1
+          },
+          "bridge": {
+            "enabled": true,
+            "frames": 6,
+            "scale": 1.03,
+            "shift": 6,
+            "blur": 2.5,
+            "entryStyle": "rise",
+            "handoff": true,
+            "in": true,
+            "out": true,
+            "inStyle": "rise",
+            "inDir": -1,
+            "outStyle": "spin",
+            "outDir": 1
+          }
+        }
+      },
+      "tier": "B",
+      "media_density": {
+        "clips/09_华胜天成主力资金流出榜TOP8.png": "dense"
+      },
+      "hero_density": "dense",
+      "motion_note": "rise→spin",
+      "entities": []
+    },
+    {
+      "clip_id": "clip_08",
+      "order": 8,
+      "start_sec": 47.405,
+      "end_sec": 53.737,
+      "duration": 6.332,
+      "start_frame": 1422,
+      "end_frame": 1612,
+      "total_frames": 190,
+      "native_frames": 168,
+      "hold_frames": 22,
+      "shot_key": "carousel-3d",
+      "card": "carousel-3d",
+      "role": "entrance",
+      "energy_level": "medium",
+      "is_impact": false,
+      "match_reason": "V5.1 semantic_pass 换镜：点菜覆盖",
+      "text": "先看假强派发雷区 华胜天成 华胜天成 逆势涨3.6% 成交126.5亿",
+      "theme": "lime",
+      "render_mode": "parameterized",
+      "props": {
+        "shotKey": "carousel-3d",
+        "durationInFrames": 190,
+        "nativeFrames": 168,
+        "theme": "lime",
+        "renderMode": "parameterized",
+        "anchorTitle": "华胜天成",
+        "subtitle": "先看假强派发雷区",
+        "kicker": "逍遥雷达 · 12.07 复盘",
+        "bullets": [
+          "先看假强派发雷区",
+          "华胜天成",
+          "逆势涨3.6%",
+          "成交126.5亿"
+        ],
+        "metricValue": "3.6%",
+        "metricLabel": "先看假强派发",
+        "mediaUrls": [
+          "clips/08_华胜天成K线分时走势.png",
+          "clips/26_华胜天成竞价红绿灯风向标数据.png",
+          "clips/09_华胜天成主力资金流出榜TOP8.png",
+          "clips/10_华胜天成主力流出超前四对比表.png",
+          "clips/09_华胜天成主力资金流出榜TOP8.png",
+          "clips/10_华胜天成主力流出超前四对比表.png",
+          "clips/08_华胜天成K线分时走势.png",
+          "clips/26_华胜天成竞价红绿灯风向标数据.png"
+        ],
+        "videoUrl": "",
+        "clipIndex": 7,
+        "brand": {
+          "profile": "stock",
+          "name": "逍遥雷达",
+          "short": "逍遥雷达",
+          "decor": [
+            "自选股",
+            "龙虎榜",
+            "资金流",
+            "板块轮动",
+            "复盘笔记",
+            "盘口异动",
+            "分时承接",
+            "量能",
+            "情绪周期",
+            "主线",
+            "北向",
+            "风控"
+          ],
+          "decorLong": [
+            "主力资金净流向跟踪",
+            "板块轮动强度观察",
+            "情绪周期温度计",
+            "尾盘异动扫描",
+            "连板梯队晋级率",
+            "量价共振信号",
+            "龙头分歧承接观察",
+            "风控纪律清单"
+          ],
+          "pitch": {
+            "motto": "量化织网收散户，逍遥雷达指明路",
+            "taglines": [
+              "逍遥雷达 · 每日复盘",
+              "数据说话，纪律先行",
+              "多因子雷达 · 看清盘面底牌",
+              "复盘不追高，计划再出手"
+            ],
+            "features": [
+              "资金流向",
+              "情绪周期",
+              "板块轮动",
+              "龙头梯队",
+              "量能结构",
+              "风控纪律"
+            ],
+            "works": "逍遥雷达多因子复盘 · 仅为个人逻辑分享"
+          }
+        },
+        "profile": "stock",
+        "tier": "S",
+        "heroIndex": 0,
+        "heroUrl": "clips/08_华胜天成K线分时走势.png",
+        "heroTitle": "华胜天成",
+        "heroLabel": "派发雷区",
+        "bayStartFrame": 48,
+        "beats": [
+          {
+            "f": 98,
+            "text": "逆势涨3.6%",
+            "kind": "metric"
+          },
+          {
+            "f": 142,
+            "text": "成交126.5亿",
+            "kind": "metric"
+          }
+        ],
+        "rollcall": [
+          {
+            "f": 48,
+            "name": "华胜天成",
+            "images": [
+              "clips/26_华胜天成竞价红绿灯风向标数据.png",
+              "clips/08_华胜天成K线分时走势.png"
+            ]
+          }
+        ],
+        "bayVariant": "rollcall",
+        "worldStage": {
+          "enabled": true,
+          "leadFrames": 22,
+          "preMax": 4,
+          "blur": 7.0,
+          "opacity": 0.52,
+          "tilt": 4.0,
+          "saturate": 0.82
+        },
+        "motion": {
+          "livingStill": {
+            "enabled": true,
+            "pushTo": 1.035,
+            "perspective": 1400,
+            "rotY": [
+              -1.8,
+              1.8
+            ],
+            "rotX": [
+              0.8,
+              -0.5
+            ],
+            "fullDriftFrames": 150,
+            "sheenStrength": 0.14,
+            "sheenFrames": 54,
+            "sheenEvery": 180,
+            "sheenMax": 2,
+            "travel": 14,
+            "pattern": "yaw",
+            "dir": -1
+          },
+          "bridge": {
+            "enabled": true,
+            "frames": 6,
+            "scale": 1.03,
+            "shift": 6,
+            "blur": 2.5,
+            "entryStyle": "spin",
+            "handoff": true,
+            "in": true,
+            "out": true,
+            "inStyle": "spin",
+            "inDir": 1,
+            "outStyle": "push",
+            "outDir": -1,
+            "cardExit": 12
+          }
+        }
+      },
+      "tier": "S",
+      "media_density": {
+        "clips/08_华胜天成K线分时走势.png": "dense",
+        "clips/26_华胜天成竞价红绿灯风向标数据.png": "dense",
+        "clips/09_华胜天成主力资金流出榜TOP8.png": "dense",
+        "clips/10_华胜天成主力流出超前四对比表.png": "dense"
+      },
+      "hero_density": "dense",
+      "motion_note": "spin→push",
+      "entities": [
+        {
+          "name": "华胜天成",
+          "f": 44,
+          "declared": true,
+          "images": [
+            "clips/26_华胜天成竞价红绿灯风向标数据.png",
+            "clips/08_华胜天成K线分时走势.png"
+          ]
+        }
+      ]
+    },
+    {
+      "clip_id": "clip_09",
+      "order": 9,
+      "start_sec": 53.737,
+      "end_sec": 59.86,
+      "duration": 6.123,
+      "start_frame": 1612,
+      "end_frame": 1796,
+      "total_frames": 184,
+      "native_frames": 150,
+      "hold_frames": 34,
+      "shot_key": "letterform-zoom",
+      "card": "transition-travel",
+      "role": "transition",
+      "energy_level": "medium",
+      "is_impact": false,
+      "match_reason": "用户点菜单智能排片 (transition · medium)",
+      "text": "换手超33% 主力却狂出24.29亿 单只流出超全场流入前四之和",
+      "theme": "lime",
+      "render_mode": "parameterized",
+      "props": {
+        "shotKey": "letterform-zoom",
+        "durationInFrames": 184,
+        "nativeFrames": 150,
+        "theme": "lime",
+        "renderMode": "parameterized",
+        "anchorTitle": "主力巨额派发",
+        "subtitle": "单只流出超全场流入前四之和",
+        "kicker": "逍遥雷达 · 12.07 复盘",
+        "bullets": [
+          "换手超33%",
+          "主力却狂出24.29亿",
+          "主力出24.29亿",
+          "换手超33%"
+        ],
+        "metricValue": "33%",
+        "metricLabel": "换手超33%",
+        "mediaUrls": [
+          "clips/10_华胜天成主力流出超前四对比表.png"
+        ],
+        "videoUrl": "",
+        "clipIndex": 8,
+        "brand": {
+          "profile": "stock",
+          "name": "逍遥雷达",
+          "short": "逍遥雷达",
+          "decor": [
+            "自选股",
+            "龙虎榜",
+            "资金流",
+            "板块轮动",
+            "复盘笔记",
+            "盘口异动",
+            "分时承接",
+            "量能",
+            "情绪周期",
+            "主线",
+            "北向",
+            "风控"
+          ],
+          "decorLong": [
+            "主力资金净流向跟踪",
+            "板块轮动强度观察",
+            "情绪周期温度计",
+            "尾盘异动扫描",
+            "连板梯队晋级率",
+            "量价共振信号",
+            "龙头分歧承接观察",
+            "风控纪律清单"
+          ],
+          "pitch": {
+            "motto": "量化织网收散户，逍遥雷达指明路",
+            "taglines": [
+              "逍遥雷达 · 每日复盘",
+              "数据说话，纪律先行",
+              "多因子雷达 · 看清盘面底牌",
+              "复盘不追高，计划再出手"
+            ],
+            "features": [
+              "资金流向",
+              "情绪周期",
+              "板块轮动",
+              "龙头梯队",
+              "量能结构",
+              "风控纪律"
+            ],
+            "works": "逍遥雷达多因子复盘 · 仅为个人逻辑分享"
+          }
+        },
+        "profile": "stock",
+        "tier": "A",
+        "beats": [
+          {
+            "f": 6,
+            "text": "换手超33%",
+            "kind": "metric"
+          },
+          {
+            "f": 42,
+            "text": "主力出24.29亿",
+            "kind": "metric"
+          }
+        ],
+        "motion": {
+          "livingStill": {
+            "enabled": true,
+            "pushTo": 1.035,
+            "perspective": 1400,
+            "rotY": [
+              -1.8,
+              1.8
+            ],
+            "rotX": [
+              0.8,
+              -0.5
+            ],
+            "fullDriftFrames": 150,
+            "sheenStrength": 0.14,
+            "sheenFrames": 54,
+            "sheenEvery": 180,
+            "sheenMax": 2,
+            "travel": 14,
+            "pattern": "tilt",
+            "dir": 1
+          },
+          "bridge": {
+            "enabled": true,
+            "frames": 6,
+            "scale": 1.03,
+            "shift": 6,
+            "blur": 2.5,
+            "entryStyle": "push",
+            "handoff": true,
+            "in": true,
+            "out": true,
+            "inStyle": "push",
+            "inDir": -1,
+            "outStyle": "slide-down",
+            "outDir": 1
+          }
+        }
+      },
+      "tier": "A",
+      "media_density": {
+        "clips/10_华胜天成主力流出超前四对比表.png": "dense"
+      },
+      "hero_density": "dense",
+      "motion_note": "push→slide-down",
+      "entities": []
+    },
+    {
+      "clip_id": "clip_10",
+      "order": 10,
+      "start_sec": 59.86,
+      "end_sec": 64.466,
+      "duration": 4.606,
+      "start_frame": 1796,
+      "end_frame": 1934,
+      "total_frames": 138,
+      "native_frames": 140,
+      "hold_frames": 0,
+      "shot_key": "neon-frame-orbit-drop",
+      "card": "neon-frame-orbit-drop",
+      "role": "entrance",
+      "energy_level": "high",
+      "is_impact": false,
+      "match_reason": "V5.1 semantic_pass 换镜：点菜覆盖",
+      "text": "叠加前三季度亏损 且连发4份异动公告 纯属借红盘派发筹码",
+      "theme": "lime",
+      "render_mode": "parameterized",
+      "props": {
+        "shotKey": "neon-frame-orbit-drop",
+        "durationInFrames": 138,
+        "nativeFrames": 140,
+        "theme": "lime",
+        "renderMode": "parameterized",
+        "anchorTitle": "借红盘派发",
+        "subtitle": "三季报亏损连发4份异动公告",
+        "kicker": "逍遥雷达 · 12.07 复盘",
+        "bullets": [
+          "叠加前三季度亏损",
+          "且连发4份异动公告",
+          "纯属借红盘派发筹码",
+          "连发4份异动"
+        ],
+        "metricValue": "",
+        "metricLabel": "",
+        "mediaUrls": [
+          "clips/09_华胜天成主力资金流出榜TOP8.png"
+        ],
+        "videoUrl": "",
+        "clipIndex": 9,
+        "brand": {
+          "profile": "stock",
+          "name": "逍遥雷达",
+          "short": "逍遥雷达",
+          "decor": [
+            "自选股",
+            "龙虎榜",
+            "资金流",
+            "板块轮动",
+            "复盘笔记",
+            "盘口异动",
+            "分时承接",
+            "量能",
+            "情绪周期",
+            "主线",
+            "北向",
+            "风控"
+          ],
+          "decorLong": [
+            "主力资金净流向跟踪",
+            "板块轮动强度观察",
+            "情绪周期温度计",
+            "尾盘异动扫描",
+            "连板梯队晋级率",
+            "量价共振信号",
+            "龙头分歧承接观察",
+            "风控纪律清单"
+          ],
+          "pitch": {
+            "motto": "量化织网收散户，逍遥雷达指明路",
+            "taglines": [
+              "逍遥雷达 · 每日复盘",
+              "数据说话，纪律先行",
+              "多因子雷达 · 看清盘面底牌",
+              "复盘不追高，计划再出手"
+            ],
+            "features": [
+              "资金流向",
+              "情绪周期",
+              "板块轮动",
+              "龙头梯队",
+              "量能结构",
+              "风控纪律"
+            ],
+            "works": "逍遥雷达多因子复盘 · 仅为个人逻辑分享"
+          }
+        },
+        "profile": "stock",
+        "tier": "A",
+        "beats": [
+          {
+            "f": 39,
+            "text": "连发4份异动",
+            "kind": "metric"
+          }
+        ],
+        "motion": {
+          "livingStill": {
+            "enabled": true,
+            "pushTo": 1.035,
+            "perspective": 1400,
+            "rotY": [
+              -1.8,
+              1.8
+            ],
+            "rotX": [
+              0.8,
+              -0.5
+            ],
+            "fullDriftFrames": 150,
+            "sheenStrength": 0.14,
+            "sheenFrames": 54,
+            "sheenEvery": 180,
+            "sheenMax": 2,
+            "travel": 14,
+            "pattern": "yaw",
+            "dir": -1
+          },
+          "bridge": {
+            "enabled": true,
+            "frames": 6,
+            "scale": 1.03,
+            "shift": 6,
+            "blur": 2.5,
+            "entryStyle": "slide-down",
+            "handoff": true,
+            "in": true,
+            "out": true,
+            "inStyle": "slide-down",
+            "inDir": 1,
+            "outStyle": "push",
+            "outDir": -1
+          }
+        }
+      },
+      "tier": "A",
+      "media_density": {
+        "clips/09_华胜天成主力资金流出榜TOP8.png": "dense"
+      },
+      "hero_density": "dense",
+      "motion_note": "slide-down→push",
+      "entities": []
+    },
+    {
+      "clip_id": "clip_11",
+      "order": 11,
+      "start_sec": 64.466,
+      "end_sec": 71.055,
+      "duration": 6.589,
+      "start_frame": 1934,
+      "end_frame": 2132,
+      "total_frames": 198,
+      "native_frames": 165,
+      "hold_frames": 33,
+      "shot_key": "circle-match-iris",
+      "card": "circle-match-iris",
+      "role": "transition",
+      "energy_level": "high",
+      "is_impact": false,
+      "match_reason": "用户点菜单智能排片 (transition · high)",
+      "text": "芯片产业链全天净流出超178亿 中际旭创 单日流出21.3亿 直接砸穿双创指数",
+      "theme": "lime",
+      "render_mode": "parameterized",
+      "props": {
+        "shotKey": "circle-match-iris",
+        "durationInFrames": 198,
+        "nativeFrames": 165,
+        "theme": "lime",
+        "renderMode": "parameterized",
+        "anchorTitle": "中际砸穿双创",
+        "subtitle": "芯片产业链全天流出超178亿",
+        "kicker": "逍遥雷达 · 12.07 复盘",
+        "bullets": [
+          "中际旭创",
+          "单日流出21.3亿",
+          "直接砸穿双创指数",
+          "芯片流出178亿",
+          "中际出21.3亿"
+        ],
+        "metricValue": "178亿",
+        "metricLabel": "芯片产业链全",
+        "mediaUrls": [
+          "clips/12_中际旭创K线分时走势.png",
+          "clips/13_双创指数科创创业50走势.png"
+        ],
+        "videoUrl": "",
+        "clipIndex": 10,
+        "brand": {
+          "profile": "stock",
+          "name": "逍遥雷达",
+          "short": "逍遥雷达",
+          "decor": [
+            "自选股",
+            "龙虎榜",
+            "资金流",
+            "板块轮动",
+            "复盘笔记",
+            "盘口异动",
+            "分时承接",
+            "量能",
+            "情绪周期",
+            "主线",
+            "北向",
+            "风控"
+          ],
+          "decorLong": [
+            "主力资金净流向跟踪",
+            "板块轮动强度观察",
+            "情绪周期温度计",
+            "尾盘异动扫描",
+            "连板梯队晋级率",
+            "量价共振信号",
+            "龙头分歧承接观察",
+            "风控纪律清单"
+          ],
+          "pitch": {
+            "motto": "量化织网收散户，逍遥雷达指明路",
+            "taglines": [
+              "逍遥雷达 · 每日复盘",
+              "数据说话，纪律先行",
+              "多因子雷达 · 看清盘面底牌",
+              "复盘不追高，计划再出手"
+            ],
+            "features": [
+              "资金流向",
+              "情绪周期",
+              "板块轮动",
+              "龙头梯队",
+              "量能结构",
+              "风控纪律"
+            ],
+            "works": "逍遥雷达多因子复盘 · 仅为个人逻辑分享"
+          }
+        },
+        "profile": "stock",
+        "tier": "S",
+        "heroIndex": 0,
+        "heroUrl": "clips/12_中际旭创K线分时走势.png",
+        "heroTitle": "中际旭创",
+        "heroLabel": "硬件重挫",
+        "bayStartFrame": 70,
+        "beats": [
+          {
+            "f": 86,
+            "text": "芯片流出178亿",
+            "kind": "metric"
+          },
+          {
+            "f": 108,
+            "text": "中际出21.3亿",
+            "kind": "metric"
+          }
+        ],
+        "rollcall": [
+          {
+            "f": 85,
+            "name": "中际旭创",
+            "images": [
+              "clips/12_中际旭创K线分时走势.png"
+            ]
+          },
+          {
+            "f": 176,
+            "name": "双创指数",
+            "images": [
+              "clips/13_双创指数科创创业50走势.png"
+            ]
+          }
+        ],
+        "bayVariant": "spotlight",
+        "motion": {
+          "livingStill": {
+            "enabled": true,
+            "pushTo": 1.035,
+            "perspective": 1400,
+            "rotY": [
+              -1.8,
+              1.8
+            ],
+            "rotX": [
+              0.8,
+              -0.5
+            ],
+            "fullDriftFrames": 150,
+            "sheenStrength": 0.14,
+            "sheenFrames": 54,
+            "sheenEvery": 180,
+            "sheenMax": 2,
+            "travel": 14,
+            "pattern": "tilt",
+            "dir": -1
+          },
+          "bridge": {
+            "enabled": true,
+            "frames": 6,
+            "scale": 1.03,
+            "shift": 6,
+            "blur": 2.5,
+            "entryStyle": "push",
+            "handoff": true,
+            "in": true,
+            "out": true,
+            "inStyle": "push",
+            "inDir": -1,
+            "outStyle": "rise",
+            "outDir": 1,
+            "cardExit": 12
+          }
+        }
+      },
+      "tier": "S",
+      "media_density": {
+        "clips/12_中际旭创K线分时走势.png": "dense",
+        "clips/13_双创指数科创创业50走势.png": "dense"
+      },
+      "hero_density": "dense",
+      "motion_note": "push→rise",
+      "entities": [
+        {
+          "name": "中际旭创",
+          "f": 88,
+          "declared": true,
+          "images": [
+            "clips/12_中际旭创K线分时走势.png"
+          ]
+        },
+        {
+          "name": "双创指数",
+          "f": 179,
+          "declared": true,
+          "images": [
+            "clips/13_双创指数科创创业50走势.png"
+          ]
+        }
+      ]
+    },
+    {
+      "clip_id": "clip_12",
+      "order": 12,
+      "start_sec": 71.055,
+      "end_sec": 81.036,
+      "duration": 9.981,
+      "start_frame": 2132,
+      "end_frame": 2431,
+      "total_frames": 299,
+      "native_frames": 246,
+      "hold_frames": 53,
+      "shot_key": "title-demote-to-label",
+      "card": "title-demote-to-label",
+      "role": "typography",
+      "energy_level": "low",
+      "is_impact": false,
+      "match_reason": "V5.1 semantic_pass 换镜：点菜覆盖",
+      "text": "送你一条值得收藏的看盘干货 红盘天量背离排雷法 缩量普跌日高位股 逆势收红别当弱转强 若放巨量 换手超30%且主力狂出",
+      "theme": "lime",
+      "render_mode": "parameterized",
+      "props": {
+        "shotKey": "title-demote-to-label",
+        "durationInFrames": 299,
+        "nativeFrames": 246,
+        "theme": "lime",
+        "renderMode": "parameterized",
+        "anchorTitle": "天量背离排雷",
+        "subtitle": "缩量普跌高位收红别当弱转强",
+        "kicker": "逍遥雷达 · 12.07 复盘",
+        "bullets": [
+          "红盘天量背离排雷法",
+          "缩量普跌日高位股",
+          "逆势收红别当弱转强",
+          "若放巨量",
+          "换手超30%且主力狂出",
+          "高位逆势收红"
+        ],
+        "metricValue": "30%",
+        "metricLabel": "送你一条值得",
+        "mediaUrls": [
+          "clips/14_红盘天量背离排雷法公式数据.png",
+          "clips/15_五粮液真合力锚资金对比总览.png"
+        ],
+        "videoUrl": "",
+        "clipIndex": 11,
+        "brand": {
+          "profile": "stock",
+          "name": "逍遥雷达",
+          "short": "逍遥雷达",
+          "decor": [
+            "自选股",
+            "龙虎榜",
+            "资金流",
+            "板块轮动",
+            "复盘笔记",
+            "盘口异动",
+            "分时承接",
+            "量能",
+            "情绪周期",
+            "主线",
+            "北向",
+            "风控"
+          ],
+          "decorLong": [
+            "主力资金净流向跟踪",
+            "板块轮动强度观察",
+            "情绪周期温度计",
+            "尾盘异动扫描",
+            "连板梯队晋级率",
+            "量价共振信号",
+            "龙头分歧承接观察",
+            "风控纪律清单"
+          ],
+          "pitch": {
+            "motto": "量化织网收散户，逍遥雷达指明路",
+            "taglines": [
+              "逍遥雷达 · 每日复盘",
+              "数据说话，纪律先行",
+              "多因子雷达 · 看清盘面底牌",
+              "复盘不追高，计划再出手"
+            ],
+            "features": [
+              "资金流向",
+              "情绪周期",
+              "板块轮动",
+              "龙头梯队",
+              "量能结构",
+              "风控纪律"
+            ],
+            "works": "逍遥雷达多因子复盘 · 仅为个人逻辑分享"
+          }
+        },
+        "profile": "stock",
+        "tier": "S",
+        "heroIndex": 0,
+        "heroUrl": "clips/14_红盘天量背离排雷法公式数据.png",
+        "heroTitle": "背离排雷法",
+        "heroLabel": "看盘干货",
+        "bayStartFrame": 48,
+        "beats": [
+          {
+            "f": 66,
+            "text": "高位逆势收红",
+            "kind": "keyword"
+          },
+          {
+            "f": 221,
+            "text": "换手超30%",
+            "kind": "metric"
+          },
+          {
+            "f": 233,
+            "text": "主力狂出排雷",
+            "kind": "keyword"
+          }
+        ],
+        "readingBayVariant": "glass-card",
+        "motion": {
+          "livingStill": {
+            "enabled": true,
+            "pushTo": 1.035,
+            "perspective": 1400,
+            "rotY": [
+              -1.8,
+              1.8
+            ],
+            "rotX": [
+              0.8,
+              -0.5
+            ],
+            "fullDriftFrames": 150,
+            "sheenStrength": 0.14,
+            "sheenFrames": 54,
+            "sheenEvery": 180,
+            "sheenMax": 2,
+            "travel": 14,
+            "pattern": "tilt",
+            "dir": -1
+          },
+          "bridge": {
+            "enabled": true,
+            "frames": 6,
+            "scale": 1.03,
+            "shift": 6,
+            "blur": 2.5,
+            "entryStyle": "rise",
+            "handoff": true,
+            "in": true,
+            "out": true,
+            "inStyle": "rise",
+            "inDir": 1,
+            "outStyle": "rise",
+            "outDir": -1,
+            "cardExit": 12
+          }
+        }
+      },
+      "tier": "S",
+      "media_density": {
+        "clips/14_红盘天量背离排雷法公式数据.png": "dense",
+        "clips/15_五粮液真合力锚资金对比总览.png": "dense"
+      },
+      "hero_density": "dense",
+      "motion_note": "rise→rise",
+      "entities": []
+    },
+    {
+      "clip_id": "clip_13",
+      "order": 13,
+      "start_sec": 81.036,
+      "end_sec": 89.283,
+      "duration": 8.247,
+      "start_frame": 2431,
+      "end_frame": 2678,
+      "total_frames": 247,
+      "native_frames": 252,
+      "hold_frames": 0,
+      "shot_key": "Photo-Folders",
+      "card": "Photo-Folders",
+      "role": "entrance",
+      "energy_level": "high",
+      "is_impact": false,
+      "match_reason": "V5.1 semantic_pass 换镜：点菜覆盖",
+      "text": "次日极易核按钮 再看真资金合力锚 五粮液 五粮液 逆势涨3.2% 主力净流入7.05亿登顶全场第一",
+      "theme": "lime",
+      "render_mode": "parameterized",
+      "props": {
+        "shotKey": "Photo-Folders",
+        "durationInFrames": 247,
+        "nativeFrames": 252,
+        "theme": "lime",
+        "renderMode": "parameterized",
+        "anchorTitle": "五粮液真合力",
+        "subtitle": "主力净流入7.05亿登顶第一",
+        "kicker": "逍遥雷达 · 12.07 复盘",
+        "bullets": [
+          "次日极易核按钮",
+          "再看真资金合力锚",
+          "五粮液",
+          "逆势涨3.2%",
+          "净流入7.05亿"
+        ],
+        "metricValue": "3.2%",
+        "metricLabel": "次日极易核按",
+        "mediaUrls": [
+          "clips/16_五粮液K线分时走势.png",
+          "clips/15_五粮液真合力锚资金对比总览.png",
+          "clips/17_五粮液普五产品实拍.png"
+        ],
+        "videoUrl": "",
+        "clipIndex": 12,
+        "brand": {
+          "profile": "stock",
+          "name": "逍遥雷达",
+          "short": "逍遥雷达",
+          "decor": [
+            "自选股",
+            "龙虎榜",
+            "资金流",
+            "板块轮动",
+            "复盘笔记",
+            "盘口异动",
+            "分时承接",
+            "量能",
+            "情绪周期",
+            "主线",
+            "北向",
+            "风控"
+          ],
+          "decorLong": [
+            "主力资金净流向跟踪",
+            "板块轮动强度观察",
+            "情绪周期温度计",
+            "尾盘异动扫描",
+            "连板梯队晋级率",
+            "量价共振信号",
+            "龙头分歧承接观察",
+            "风控纪律清单"
+          ],
+          "pitch": {
+            "motto": "量化织网收散户，逍遥雷达指明路",
+            "taglines": [
+              "逍遥雷达 · 每日复盘",
+              "数据说话，纪律先行",
+              "多因子雷达 · 看清盘面底牌",
+              "复盘不追高，计划再出手"
+            ],
+            "features": [
+              "资金流向",
+              "情绪周期",
+              "板块轮动",
+              "龙头梯队",
+              "量能结构",
+              "风控纪律"
+            ],
+            "works": "逍遥雷达多因子复盘 · 仅为个人逻辑分享"
+          }
+        },
+        "profile": "stock",
+        "tier": "S",
+        "heroIndex": 0,
+        "heroUrl": "clips/16_五粮液K线分时走势.png",
+        "heroTitle": "五粮液",
+        "heroLabel": "真合力锚",
+        "bayStartFrame": 75,
+        "beats": [
+          {
+            "f": 136,
+            "text": "逆势涨3.2%",
+            "kind": "metric"
+          },
+          {
+            "f": 182,
+            "text": "净流入7.05亿",
+            "kind": "metric"
+          }
+        ],
+        "readingBayVariant": "split-panel",
+        "motion": {
+          "livingStill": {
+            "enabled": true,
+            "pushTo": 1.035,
+            "perspective": 1400,
+            "rotY": [
+              -1.8,
+              1.8
+            ],
+            "rotX": [
+              0.8,
+              -0.5
+            ],
+            "fullDriftFrames": 150,
+            "sheenStrength": 0.14,
+            "sheenFrames": 54,
+            "sheenEvery": 180,
+            "sheenMax": 2,
+            "travel": 14,
+            "pattern": "pull",
+            "dir": 1
+          },
+          "bridge": {
+            "enabled": true,
+            "frames": 6,
+            "scale": 1.03,
+            "shift": 6,
+            "blur": 2.5,
+            "entryStyle": "rise",
+            "handoff": true,
+            "in": true,
+            "out": true,
+            "inStyle": "rise",
+            "inDir": -1,
+            "outStyle": "pull",
+            "outDir": 1,
+            "cardExit": 12
+          }
+        }
+      },
+      "tier": "S",
+      "media_density": {
+        "clips/16_五粮液K线分时走势.png": "dense",
+        "clips/15_五粮液真合力锚资金对比总览.png": "dense",
+        "clips/17_五粮液普五产品实拍.png": "light"
+      },
+      "hero_density": "dense",
+      "motion_note": "rise→pull",
+      "entities": [
+        {
+          "name": "五粮液",
+          "f": 114,
+          "declared": true,
+          "images": [
+            "clips/16_五粮液K线分时走势.png"
+          ]
+        }
+      ]
+    },
+    {
+      "clip_id": "clip_14",
+      "order": 14,
+      "start_sec": 89.283,
+      "end_sec": 96.028,
+      "duration": 6.745,
+      "start_frame": 2678,
+      "end_frame": 2881,
+      "total_frames": 203,
+      "native_frames": 150,
+      "hold_frames": 53,
+      "shot_key": "integration-hub-map",
+      "card": "integration-hub-map",
+      "role": "entrance",
+      "energy_level": "high",
+      "is_impact": false,
+      "match_reason": "用户点菜单智能排片 (entrance · high)",
+      "text": "既有双11动销回暖 更有今日会议定调 扩内需的政策护城河 最后看短线生死开关 格尔软件",
+      "theme": "lime",
+      "render_mode": "parameterized",
+      "props": {
+        "shotKey": "integration-hub-map",
+        "durationInFrames": 203,
+        "nativeFrames": 150,
+        "theme": "lime",
+        "renderMode": "parameterized",
+        "anchorTitle": "扩内需护城河",
+        "subtitle": "双11动销回暖叠加扩内需政策",
+        "kicker": "逍遥雷达 · 12.07 复盘",
+        "bullets": [
+          "既有双11动销回暖",
+          "更有今日会议定调",
+          "扩内需的政策护城河",
+          "最后看短线生死开关",
+          "格尔软件"
+        ],
+        "metricValue": "",
+        "metricLabel": "",
+        "mediaUrls": [
+          "clips/19_后量子迁移制冷机实景.jpg",
+          "clips/17_五粮液普五产品实拍.png",
+          "clips/18_扩内需大消费城市实景.jpg",
+          "clips/19_后量子迁移制冷机实景.jpg"
+        ],
+        "videoUrl": "",
+        "clipIndex": 13,
+        "brand": {
+          "profile": "stock",
+          "name": "逍遥雷达",
+          "short": "逍遥雷达",
+          "decor": [
+            "自选股",
+            "龙虎榜",
+            "资金流",
+            "板块轮动",
+            "复盘笔记",
+            "盘口异动",
+            "分时承接",
+            "量能",
+            "情绪周期",
+            "主线",
+            "北向",
+            "风控"
+          ],
+          "decorLong": [
+            "主力资金净流向跟踪",
+            "板块轮动强度观察",
+            "情绪周期温度计",
+            "尾盘异动扫描",
+            "连板梯队晋级率",
+            "量价共振信号",
+            "龙头分歧承接观察",
+            "风控纪律清单"
+          ],
+          "pitch": {
+            "motto": "量化织网收散户，逍遥雷达指明路",
+            "taglines": [
+              "逍遥雷达 · 每日复盘",
+              "数据说话，纪律先行",
+              "多因子雷达 · 看清盘面底牌",
+              "复盘不追高，计划再出手"
+            ],
+            "features": [
+              "资金流向",
+              "情绪周期",
+              "板块轮动",
+              "龙头梯队",
+              "量能结构",
+              "风控纪律"
+            ],
+            "works": "逍遥雷达多因子复盘 · 仅为个人逻辑分享"
+          }
+        },
+        "profile": "stock",
+        "tier": "B",
+        "motion": {
+          "livingStill": {
+            "enabled": true,
+            "pushTo": 1.035,
+            "perspective": 1400,
+            "rotY": [
+              -1.8,
+              1.8
+            ],
+            "rotX": [
+              0.8,
+              -0.5
+            ],
+            "fullDriftFrames": 150,
+            "sheenStrength": 0.14,
+            "sheenFrames": 54,
+            "sheenEvery": 180,
+            "sheenMax": 2,
+            "travel": 14,
+            "pattern": "yaw",
+            "dir": -1
+          },
+          "bridge": {
+            "enabled": true,
+            "frames": 6,
+            "scale": 1.03,
+            "shift": 6,
+            "blur": 2.5,
+            "entryStyle": "pull",
+            "handoff": true,
+            "in": true,
+            "out": true,
+            "inStyle": "pull",
+            "inDir": 1,
+            "outStyle": "push",
+            "outDir": -1
+          }
+        }
+      },
+      "tier": "B",
+      "media_density": {
+        "clips/19_后量子迁移制冷机实景.jpg": "light",
+        "clips/17_五粮液普五产品实拍.png": "light",
+        "clips/18_扩内需大消费城市实景.jpg": "light"
+      },
+      "hero_density": "light",
+      "motion_note": "pull→push",
+      "entities": [
+        {
+          "name": "格尔软件",
+          "f": 182,
+          "declared": true,
+          "images": [
+            "clips/25_格尔软件竞价红绿灯风向标数据.png",
+            "clips/20_格尔软件K线分时走势.png",
+            "clips/19_后量子迁移制冷机实景.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "clip_id": "clip_15",
+      "order": 15,
+      "start_sec": 96.028,
+      "end_sec": 103.619,
+      "duration": 7.591,
+      "start_frame": 2881,
+      "end_frame": 3109,
+      "total_frames": 228,
+      "native_frames": 234,
+      "hold_frames": 0,
+      "shot_key": "Brand-Kit",
+      "card": "Brand-Kit",
+      "role": "ui",
+      "energy_level": "high",
+      "is_impact": false,
+      "match_reason": "V5.1 semantic_pass 换镜：点菜覆盖",
+      "text": "格尔软件 受海外AI巨头提前后 量子迁移刺激走出6天5板 早盘封单5.72亿 竞价换手仅0.52%",
+      "theme": "lime",
+      "render_mode": "parameterized",
+      "props": {
+        "shotKey": "Brand-Kit",
+        "durationInFrames": 228,
+        "nativeFrames": 234,
+        "theme": "lime",
+        "renderMode": "parameterized",
+        "anchorTitle": "格尔6天5板",
+        "subtitle": "后量子催化封单5.72亿",
+        "kicker": "逍遥雷达 · 12.07 复盘",
+        "bullets": [
+          "格尔软件",
+          "受海外AI巨头提前后",
+          "量子迁移刺激走出6天5板",
+          "早盘封单5.72亿",
+          "竞价换手仅0.52%",
+          "封单5.72亿"
+        ],
+        "metricValue": "6天",
+        "metricLabel": "格尔软件受海",
+        "mediaUrls": [
+          "clips/19_后量子迁移制冷机实景.jpg"
+        ],
+        "videoUrl": "",
+        "clipIndex": 14,
+        "brand": {
+          "profile": "stock",
+          "name": "逍遥雷达",
+          "short": "逍遥雷达",
+          "decor": [
+            "自选股",
+            "龙虎榜",
+            "资金流",
+            "板块轮动",
+            "复盘笔记",
+            "盘口异动",
+            "分时承接",
+            "量能",
+            "情绪周期",
+            "主线",
+            "北向",
+            "风控"
+          ],
+          "decorLong": [
+            "主力资金净流向跟踪",
+            "板块轮动强度观察",
+            "情绪周期温度计",
+            "尾盘异动扫描",
+            "连板梯队晋级率",
+            "量价共振信号",
+            "龙头分歧承接观察",
+            "风控纪律清单"
+          ],
+          "pitch": {
+            "motto": "量化织网收散户，逍遥雷达指明路",
+            "taglines": [
+              "逍遥雷达 · 每日复盘",
+              "数据说话，纪律先行",
+              "多因子雷达 · 看清盘面底牌",
+              "复盘不追高，计划再出手"
+            ],
+            "features": [
+              "资金流向",
+              "情绪周期",
+              "板块轮动",
+              "龙头梯队",
+              "量能结构",
+              "风控纪律"
+            ],
+            "works": "逍遥雷达多因子复盘 · 仅为个人逻辑分享"
+          }
+        },
+        "profile": "stock",
+        "tier": "A",
+        "beats": [
+          {
+            "f": 136,
+            "text": "封单5.72亿",
+            "kind": "metric"
+          },
+          {
+            "f": 182,
+            "text": "换手仅0.52%",
+            "kind": "metric"
+          }
+        ],
+        "motion": {
+          "livingStill": {
+            "enabled": true,
+            "pushTo": 1.035,
+            "perspective": 1400,
+            "rotY": [
+              -1.8,
+              1.8
+            ],
+            "rotX": [
+              0.8,
+              -0.5
+            ],
+            "fullDriftFrames": 150,
+            "sheenStrength": 0.14,
+            "sheenFrames": 54,
+            "sheenEvery": 180,
+            "sheenMax": 2,
+            "travel": 14,
+            "pattern": "yaw",
+            "dir": 1
+          },
+          "bridge": {
+            "enabled": true,
+            "frames": 6,
+            "scale": 1.03,
+            "shift": 6,
+            "blur": 2.5,
+            "entryStyle": "push",
+            "handoff": true,
+            "in": true,
+            "out": true,
+            "inStyle": "push",
+            "inDir": -1,
+            "outStyle": "push",
+            "outDir": 1
+          }
+        }
+      },
+      "tier": "A",
+      "media_density": {
+        "clips/19_后量子迁移制冷机实景.jpg": "light"
+      },
+      "hero_density": "dense",
+      "motion_note": "push→push",
+      "entities": [
+        {
+          "name": "格尔软件",
+          "f": 5,
+          "declared": true,
+          "images": [
+            "clips/25_格尔软件竞价红绿灯风向标数据.png",
+            "clips/20_格尔软件K线分时走势.png",
+            "clips/19_后量子迁移制冷机实景.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "clip_id": "clip_16",
+      "order": 16,
+      "start_sec": 103.619,
+      "end_sec": 110.798,
+      "duration": 7.179,
+      "start_frame": 3109,
+      "end_frame": 3324,
+      "total_frames": 215,
+      "native_frames": 73,
+      "hold_frames": 142,
+      "shot_key": "type-and-filter",
+      "card": "type-and-filter",
+      "role": "ui",
+      "energy_level": "high",
+      "is_impact": false,
+      "match_reason": "V5.1 semantic_pass 换镜：点菜覆盖",
+      "text": "但盘后已亮三道红线 10日涨79.23%逼近 100%异动线 业绩亏损且实控人减持未完",
+      "theme": "lime",
+      "render_mode": "parameterized",
+      "props": {
+        "shotKey": "type-and-filter",
+        "durationInFrames": 215,
+        "nativeFrames": 73,
+        "theme": "lime",
+        "renderMode": "parameterized",
+        "anchorTitle": "格尔三道红线",
+        "subtitle": "但盘后已亮三道红线",
+        "kicker": "逍遥雷达 · 12.07 复盘",
+        "bullets": [
+          "但盘后已亮三道红线",
+          "10日涨79.23%逼近",
+          "100%异动线",
+          "业绩亏损且实控人减持未完",
+          "10日涨79.23%",
+          "逼近100%异动"
+        ],
+        "metricValue": "79.23%",
+        "metricLabel": "盘后已亮三道",
+        "mediaUrls": [
+          "clips/21_格尔软件三道红线风险数据.png",
+          "clips/22_美股纳斯达克夜盘实景.jpg",
+          "clips/23_明天两大排雷区与资金切换总览.png"
+        ],
+        "videoUrl": "",
+        "clipIndex": 15,
+        "brand": {
+          "profile": "stock",
+          "name": "逍遥雷达",
+          "short": "逍遥雷达",
+          "decor": [
+            "自选股",
+            "龙虎榜",
+            "资金流",
+            "板块轮动",
+            "复盘笔记",
+            "盘口异动",
+            "分时承接",
+            "量能",
+            "情绪周期",
+            "主线",
+            "北向",
+            "风控"
+          ],
+          "decorLong": [
+            "主力资金净流向跟踪",
+            "板块轮动强度观察",
+            "情绪周期温度计",
+            "尾盘异动扫描",
+            "连板梯队晋级率",
+            "量价共振信号",
+            "龙头分歧承接观察",
+            "风控纪律清单"
+          ],
+          "pitch": {
+            "motto": "量化织网收散户，逍遥雷达指明路",
+            "taglines": [
+              "逍遥雷达 · 每日复盘",
+              "数据说话，纪律先行",
+              "多因子雷达 · 看清盘面底牌",
+              "复盘不追高，计划再出手"
+            ],
+            "features": [
+              "资金流向",
+              "情绪周期",
+              "板块轮动",
+              "龙头梯队",
+              "量能结构",
+              "风控纪律"
+            ],
+            "works": "逍遥雷达多因子复盘 · 仅为个人逻辑分享"
+          }
+        },
+        "profile": "stock",
+        "tier": "S",
+        "heroIndex": 0,
+        "heroUrl": "clips/21_格尔软件三道红线风险数据.png",
+        "heroTitle": "三道红线",
+        "heroLabel": "风险预警",
+        "bayStartFrame": 48,
+        "beats": [
+          {
+            "f": 64,
+            "text": "10日涨79.23%",
+            "kind": "metric"
+          },
+          {
+            "f": 105,
+            "text": "逼近100%异动",
+            "kind": "metric"
+          },
+          {
+            "f": 147,
+            "text": "实控人减持",
+            "kind": "keyword"
+          }
+        ],
+        "readingBayVariant": "glass-card",
+        "motion": {
+          "livingStill": {
+            "enabled": true,
+            "pushTo": 1.035,
+            "perspective": 1400,
+            "rotY": [
+              -1.8,
+              1.8
+            ],
+            "rotX": [
+              0.8,
+              -0.5
+            ],
+            "fullDriftFrames": 150,
+            "sheenStrength": 0.14,
+            "sheenFrames": 54,
+            "sheenEvery": 180,
+            "sheenMax": 2,
+            "travel": 14,
+            "pattern": "yaw",
+            "dir": -1
+          },
+          "bridge": {
+            "enabled": true,
+            "frames": 6,
+            "scale": 1.03,
+            "shift": 6,
+            "blur": 2.5,
+            "entryStyle": "push",
+            "handoff": true,
+            "in": true,
+            "out": true,
+            "inStyle": "push",
+            "inDir": 1,
+            "outStyle": "push",
+            "outDir": -1,
+            "cardExit": 12
+          }
+        }
+      },
+      "tier": "S",
+      "media_density": {
+        "clips/21_格尔软件三道红线风险数据.png": "dense",
+        "clips/22_美股纳斯达克夜盘实景.jpg": "light",
+        "clips/23_明天两大排雷区与资金切换总览.png": "dense"
+      },
+      "hero_density": "dense",
+      "motion_note": "push→push",
+      "entities": []
+    },
+    {
+      "clip_id": "clip_17",
+      "order": 17,
+      "start_sec": 110.798,
+      "end_sec": 118.96,
+      "duration": 8.162,
+      "start_frame": 3324,
+      "end_frame": 3569,
+      "total_frames": 245,
+      "native_frames": 240,
+      "hold_frames": 5,
+      "shot_key": "Gallery-Journey",
+      "card": "Gallery-Journey",
+      "role": "camera",
+      "energy_level": "high",
+      "is_impact": false,
+      "match_reason": "用户点菜单智能排片 (camera · high)",
+      "text": "明天先看两大排雷区 英伟达 财报落地前叠加美股23小时 夜盘实时联动 海外AI光模块无量反抽严禁接飞刀",
+      "theme": "lime",
+      "render_mode": "parameterized",
+      "props": {
+        "shotKey": "Gallery-Journey",
+        "durationInFrames": 245,
+        "nativeFrames": 240,
+        "theme": "lime",
+        "renderMode": "parameterized",
+        "anchorTitle": "英伟达排雷区",
+        "subtitle": "明天先看两大排雷区",
+        "kicker": "逍遥雷达 · 12.07 复盘",
+        "bullets": [
+          "明天先看两大排雷区",
+          "英伟达",
+          "夜盘实时联动",
+          "美股23小时",
+          "严禁接飞刀"
+        ],
+        "metricValue": "23小时",
+        "metricLabel": "明天先看两大",
+        "mediaUrls": [
+          "clips/07_英伟达黄仁勋GPU实拍.jpg",
+          "clips/22_美股纳斯达克夜盘实景.jpg"
+        ],
+        "videoUrl": "",
+        "clipIndex": 16,
+        "brand": {
+          "profile": "stock",
+          "name": "逍遥雷达",
+          "short": "逍遥雷达",
+          "decor": [
+            "自选股",
+            "龙虎榜",
+            "资金流",
+            "板块轮动",
+            "复盘笔记",
+            "盘口异动",
+            "分时承接",
+            "量能",
+            "情绪周期",
+            "主线",
+            "北向",
+            "风控"
+          ],
+          "decorLong": [
+            "主力资金净流向跟踪",
+            "板块轮动强度观察",
+            "情绪周期温度计",
+            "尾盘异动扫描",
+            "连板梯队晋级率",
+            "量价共振信号",
+            "龙头分歧承接观察",
+            "风控纪律清单"
+          ],
+          "pitch": {
+            "motto": "量化织网收散户，逍遥雷达指明路",
+            "taglines": [
+              "逍遥雷达 · 每日复盘",
+              "数据说话，纪律先行",
+              "多因子雷达 · 看清盘面底牌",
+              "复盘不追高，计划再出手"
+            ],
+            "features": [
+              "资金流向",
+              "情绪周期",
+              "板块轮动",
+              "龙头梯队",
+              "量能结构",
+              "风控纪律"
+            ],
+            "works": "逍遥雷达多因子复盘 · 仅为个人逻辑分享"
+          }
+        },
+        "profile": "stock",
+        "tier": "A",
+        "beats": [
+          {
+            "f": 45,
+            "text": "美股23小时",
+            "kind": "metric"
+          },
+          {
+            "f": 161,
+            "text": "严禁接飞刀",
+            "kind": "keyword"
+          }
+        ],
+        "motion": {
+          "livingStill": {
+            "enabled": true,
+            "pushTo": 1.035,
+            "perspective": 1400,
+            "rotY": [
+              -1.8,
+              1.8
+            ],
+            "rotX": [
+              0.8,
+              -0.5
+            ],
+            "fullDriftFrames": 150,
+            "sheenStrength": 0.14,
+            "sheenFrames": 54,
+            "sheenEvery": 180,
+            "sheenMax": 2,
+            "travel": 14,
+            "pattern": "yaw",
+            "dir": 1
+          },
+          "bridge": {
+            "enabled": true,
+            "frames": 6,
+            "scale": 1.03,
+            "shift": 6,
+            "blur": 2.5,
+            "entryStyle": "push",
+            "handoff": true,
+            "in": true,
+            "out": true,
+            "inStyle": "push",
+            "inDir": -1,
+            "outStyle": "flash",
+            "outDir": 1
+          }
+        }
+      },
+      "tier": "A",
+      "media_density": {
+        "clips/07_英伟达黄仁勋GPU实拍.jpg": "light",
+        "clips/22_美股纳斯达克夜盘实景.jpg": "light"
+      },
+      "hero_density": "light",
+      "motion_note": "push→flash",
+      "entities": [
+        {
+          "name": "英伟达",
+          "f": 50,
+          "declared": true,
+          "images": [
+            "clips/07_英伟达黄仁勋GPU实拍.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "clip_id": "clip_18",
+      "order": 18,
+      "start_sec": 118.96,
+      "end_sec": 123.909,
+      "duration": 4.949,
+      "start_frame": 3569,
+      "end_frame": 3717,
+      "total_frames": 148,
+      "native_frames": 140,
+      "hold_frames": 8,
+      "shot_key": "paparazzi-flash",
+      "card": "beat-cut-moves",
+      "role": "emphasis",
+      "energy_level": "high",
+      "is_impact": false,
+      "match_reason": "V5.1 semantic_pass 换镜：点菜覆盖",
+      "text": "量子后排 尾盘炸板的地产及航展兑现的军工 明早高开严防量化砸盘",
+      "theme": "lime",
+      "render_mode": "parameterized",
+      "props": {
+        "shotKey": "paparazzi-flash",
+        "durationInFrames": 148,
+        "nativeFrames": 140,
+        "theme": "lime",
+        "renderMode": "parameterized",
+        "anchorTitle": "严防量化砸盘",
+        "subtitle": "量子后排",
+        "kicker": "逍遥雷达 · 12.07 复盘",
+        "bullets": [
+          "量子后排",
+          "明早高开严防量化砸盘",
+          "量子后排排雷",
+          "高开防砸盘"
+        ],
+        "metricValue": "",
+        "metricLabel": "",
+        "mediaUrls": [
+          "clips/23_明天两大排雷区与资金切换总览.png"
+        ],
+        "videoUrl": "",
+        "clipIndex": 17,
+        "brand": {
+          "profile": "stock",
+          "name": "逍遥雷达",
+          "short": "逍遥雷达",
+          "decor": [
+            "自选股",
+            "龙虎榜",
+            "资金流",
+            "板块轮动",
+            "复盘笔记",
+            "盘口异动",
+            "分时承接",
+            "量能",
+            "情绪周期",
+            "主线",
+            "北向",
+            "风控"
+          ],
+          "decorLong": [
+            "主力资金净流向跟踪",
+            "板块轮动强度观察",
+            "情绪周期温度计",
+            "尾盘异动扫描",
+            "连板梯队晋级率",
+            "量价共振信号",
+            "龙头分歧承接观察",
+            "风控纪律清单"
+          ],
+          "pitch": {
+            "motto": "量化织网收散户，逍遥雷达指明路",
+            "taglines": [
+              "逍遥雷达 · 每日复盘",
+              "数据说话，纪律先行",
+              "多因子雷达 · 看清盘面底牌",
+              "复盘不追高，计划再出手"
+            ],
+            "features": [
+              "资金流向",
+              "情绪周期",
+              "板块轮动",
+              "龙头梯队",
+              "量能结构",
+              "风控纪律"
+            ],
+            "works": "逍遥雷达多因子复盘 · 仅为个人逻辑分享"
+          }
+        },
+        "profile": "stock",
+        "tier": "A",
+        "beats": [
+          {
+            "f": 12,
+            "text": "量子后排排雷",
+            "kind": "keyword"
+          },
+          {
+            "f": 42,
+            "text": "高开防砸盘",
+            "kind": "keyword"
+          }
+        ],
+        "motion": {
+          "livingStill": {
+            "enabled": true,
+            "pushTo": 1.035,
+            "perspective": 1400,
+            "rotY": [
+              -1.8,
+              1.8
+            ],
+            "rotX": [
+              0.8,
+              -0.5
+            ],
+            "fullDriftFrames": 150,
+            "sheenStrength": 0.14,
+            "sheenFrames": 54,
+            "sheenEvery": 180,
+            "sheenMax": 2,
+            "travel": 14,
+            "pattern": "yaw",
+            "dir": -1
+          },
+          "bridge": {
+            "enabled": true,
+            "frames": 6,
+            "scale": 1.03,
+            "shift": 6,
+            "blur": 2.5,
+            "entryStyle": "flash",
+            "handoff": true,
+            "in": true,
+            "out": true,
+            "inStyle": "flash",
+            "inDir": 1,
+            "outStyle": "push",
+            "outDir": -1
+          }
+        }
+      },
+      "tier": "A",
+      "media_density": {
+        "clips/23_明天两大排雷区与资金切换总览.png": "dense"
+      },
+      "hero_density": "dense",
+      "motion_note": "flash→push",
+      "entities": []
+    },
+    {
+      "clip_id": "clip_19",
+      "order": 19,
+      "start_sec": 123.909,
+      "end_sec": 131.877,
+      "duration": 7.968,
+      "start_frame": 3717,
+      "end_frame": 3956,
+      "total_frames": 239,
+      "native_frames": 240,
+      "hold_frames": 0,
+      "shot_key": "Reference-Picker",
+      "card": "Reference-Picker",
+      "role": "ui",
+      "energy_level": "high",
+      "is_impact": false,
+      "match_reason": "V5.1 semantic_pass 换镜：点菜覆盖",
+      "text": "明早9 25 只盯两只风向标 第一只 格尔 若一字封单超4亿 或高开5%到8%",
+      "theme": "lime",
+      "render_mode": "parameterized",
+      "props": {
+        "shotKey": "Reference-Picker",
+        "durationInFrames": 239,
+        "nativeFrames": 240,
+        "theme": "lime",
+        "renderMode": "parameterized",
+        "anchorTitle": "格尔竞价锚点",
+        "subtitle": "只盯两只风向标",
+        "kicker": "逍遥雷达 · 12.07 复盘",
+        "bullets": [
+          "明早9",
+          "25",
+          "只盯两只风向标",
+          "第一只",
+          "格尔",
+          "若一字封单超4亿"
+        ],
+        "metricValue": "25只",
+        "metricLabel": "明早925",
+        "mediaUrls": [
+          "clips/25_格尔软件竞价红绿灯风向标数据.png",
+          "clips/20_格尔软件K线分时走势.png",
+          "clips/19_后量子迁移制冷机实景.jpg",
+          "clips/24_明早两只风向标格尔华胜对比总览.png"
+        ],
+        "videoUrl": "",
+        "clipIndex": 18,
+        "brand": {
+          "profile": "stock",
+          "name": "逍遥雷达",
+          "short": "逍遥雷达",
+          "decor": [
+            "自选股",
+            "龙虎榜",
+            "资金流",
+            "板块轮动",
+            "复盘笔记",
+            "盘口异动",
+            "分时承接",
+            "量能",
+            "情绪周期",
+            "主线",
+            "北向",
+            "风控"
+          ],
+          "decorLong": [
+            "主力资金净流向跟踪",
+            "板块轮动强度观察",
+            "情绪周期温度计",
+            "尾盘异动扫描",
+            "连板梯队晋级率",
+            "量价共振信号",
+            "龙头分歧承接观察",
+            "风控纪律清单"
+          ],
+          "pitch": {
+            "motto": "量化织网收散户，逍遥雷达指明路",
+            "taglines": [
+              "逍遥雷达 · 每日复盘",
+              "数据说话，纪律先行",
+              "多因子雷达 · 看清盘面底牌",
+              "复盘不追高，计划再出手"
+            ],
+            "features": [
+              "资金流向",
+              "情绪周期",
+              "板块轮动",
+              "龙头梯队",
+              "量能结构",
+              "风控纪律"
+            ],
+            "works": "逍遥雷达多因子复盘 · 仅为个人逻辑分享"
+          }
+        },
+        "profile": "stock",
+        "tier": "S",
+        "heroIndex": 0,
+        "heroUrl": "clips/25_格尔软件竞价红绿灯风向标数据.png",
+        "heroTitle": "格尔风向标",
+        "heroLabel": "9:25锚点",
+        "bayStartFrame": 75,
+        "beats": [
+          {
+            "f": 118,
+            "text": "一字封单超4亿",
+            "kind": "metric"
+          },
+          {
+            "f": 182,
+            "text": "高开5%到8%",
+            "kind": "metric"
+          }
+        ],
+        "rollcall": [
+          {
+            "f": 107,
+            "name": "格尔软件",
+            "images": [
+              "clips/25_格尔软件竞价红绿灯风向标数据.png",
+              "clips/20_格尔软件K线分时走势.png"
+            ]
+          }
+        ],
+        "bayVariant": "rollcall",
+        "worldStage": {
+          "enabled": true,
+          "leadFrames": 22,
+          "preMax": 4,
+          "blur": 7.0,
+          "opacity": 0.52,
+          "tilt": 4.0,
+          "saturate": 0.82
+        },
+        "motion": {
+          "livingStill": {
+            "enabled": true,
+            "pushTo": 1.035,
+            "perspective": 1400,
+            "rotY": [
+              -1.8,
+              1.8
+            ],
+            "rotX": [
+              0.8,
+              -0.5
+            ],
+            "fullDriftFrames": 150,
+            "sheenStrength": 0.14,
+            "sheenFrames": 54,
+            "sheenEvery": 180,
+            "sheenMax": 2,
+            "travel": 14,
+            "pattern": "truck",
+            "dir": -1
+          },
+          "bridge": {
+            "enabled": true,
+            "frames": 6,
+            "scale": 1.03,
+            "shift": 6,
+            "blur": 2.5,
+            "entryStyle": "push",
+            "handoff": true,
+            "in": true,
+            "out": true,
+            "inStyle": "push",
+            "inDir": -1,
+            "outStyle": "slide-left",
+            "outDir": 1,
+            "cardExit": 12
+          }
+        }
+      },
+      "tier": "S",
+      "media_density": {
+        "clips/25_格尔软件竞价红绿灯风向标数据.png": "dense",
+        "clips/20_格尔软件K线分时走势.png": "dense",
+        "clips/19_后量子迁移制冷机实景.jpg": "light",
+        "clips/24_明早两只风向标格尔华胜对比总览.png": "dense"
+      },
+      "hero_density": "dense",
+      "motion_note": "push→slide-left",
+      "entities": [
+        {
+          "name": "格尔软件",
+          "f": 110,
+          "declared": true,
+          "images": [
+            "clips/25_格尔软件竞价红绿灯风向标数据.png",
+            "clips/20_格尔软件K线分时走势.png",
+            "clips/19_后量子迁移制冷机实景.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "clip_id": "clip_20",
+      "order": 20,
+      "start_sec": 131.877,
+      "end_sec": 138.034,
+      "duration": 6.157,
+      "start_frame": 3956,
+      "end_frame": 4141,
+      "total_frames": 185,
+      "native_frames": 190,
+      "hold_frames": 0,
+      "shot_key": "line-carry-transition",
+      "card": "line-carry-transition",
+      "role": "transition",
+      "energy_level": "medium",
+      "is_impact": false,
+      "match_reason": "V5.1 semantic_pass 换镜：点菜覆盖",
+      "text": "竞价1.2亿到2.5亿 且开盘15分钟不破4%涨幅并回封 就是绿灯",
+      "theme": "lime",
+      "render_mode": "parameterized",
+      "props": {
+        "shotKey": "line-carry-transition",
+        "durationInFrames": 185,
+        "nativeFrames": 190,
+        "theme": "lime",
+        "renderMode": "parameterized",
+        "anchorTitle": "格尔绿灯条件",
+        "subtitle": "竞价1.2到2.5亿回封绿灯",
+        "kicker": "逍遥雷达 · 12.07 复盘",
+        "bullets": [
+          "竞价1.2亿到2.5亿",
+          "就是绿灯",
+          "1.2到2.5亿",
+          "15分钟不破4%"
+        ],
+        "metricValue": "1.2亿",
+        "metricLabel": "竞价1.2亿",
+        "mediaUrls": [
+          "clips/03_上交所两市缩量实景.jpg",
+          "clips/27_央行黄金避险金库实景.jpg"
+        ],
+        "videoUrl": "",
+        "clipIndex": 19,
+        "brand": {
+          "profile": "stock",
+          "name": "逍遥雷达",
+          "short": "逍遥雷达",
+          "decor": [
+            "自选股",
+            "龙虎榜",
+            "资金流",
+            "板块轮动",
+            "复盘笔记",
+            "盘口异动",
+            "分时承接",
+            "量能",
+            "情绪周期",
+            "主线",
+            "北向",
+            "风控"
+          ],
+          "decorLong": [
+            "主力资金净流向跟踪",
+            "板块轮动强度观察",
+            "情绪周期温度计",
+            "尾盘异动扫描",
+            "连板梯队晋级率",
+            "量价共振信号",
+            "龙头分歧承接观察",
+            "风控纪律清单"
+          ],
+          "pitch": {
+            "motto": "量化织网收散户，逍遥雷达指明路",
+            "taglines": [
+              "逍遥雷达 · 每日复盘",
+              "数据说话，纪律先行",
+              "多因子雷达 · 看清盘面底牌",
+              "复盘不追高，计划再出手"
+            ],
+            "features": [
+              "资金流向",
+              "情绪周期",
+              "板块轮动",
+              "龙头梯队",
+              "量能结构",
+              "风控纪律"
+            ],
+            "works": "逍遥雷达多因子复盘 · 仅为个人逻辑分享"
+          }
+        },
+        "profile": "stock",
+        "tier": "A",
+        "beats": [
+          {
+            "f": 12,
+            "text": "1.2到2.5亿",
+            "kind": "metric"
+          },
+          {
+            "f": 61,
+            "text": "15分钟不破4%",
+            "kind": "metric"
+          }
+        ],
+        "motion": {
+          "livingStill": {
+            "enabled": true,
+            "pushTo": 1.035,
+            "perspective": 1400,
+            "rotY": [
+              -1.8,
+              1.8
+            ],
+            "rotX": [
+              0.8,
+              -0.5
+            ],
+            "fullDriftFrames": 150,
+            "sheenStrength": 0.14,
+            "sheenFrames": 54,
+            "sheenEvery": 180,
+            "sheenMax": 2,
+            "travel": 14,
+            "pattern": "yaw",
+            "dir": -1
+          },
+          "bridge": {
+            "enabled": true,
+            "frames": 6,
+            "scale": 1.03,
+            "shift": 6,
+            "blur": 2.5,
+            "entryStyle": "slide-left",
+            "handoff": true,
+            "in": true,
+            "out": true,
+            "inStyle": "slide-left",
+            "inDir": 1,
+            "outStyle": "spin",
+            "outDir": -1
+          }
+        }
+      },
+      "tier": "A",
+      "media_density": {
+        "clips/03_上交所两市缩量实景.jpg": "light",
+        "clips/27_央行黄金避险金库实景.jpg": "light"
+      },
+      "hero_density": "light",
+      "motion_note": "slide-left→spin",
+      "entities": []
+    },
+    {
+      "clip_id": "clip_21",
+      "order": 21,
+      "start_sec": 138.034,
+      "end_sec": 143.041,
+      "duration": 5.007,
+      "start_frame": 4141,
+      "end_frame": 4291,
+      "total_frames": 150,
+      "native_frames": 156,
+      "hold_frames": 0,
+      "shot_key": "magician-card-flourish",
+      "card": "magician-card-flourish",
+      "role": "opening",
+      "energy_level": "high",
+      "is_impact": false,
+      "match_reason": "V5.1 semantic_pass 换镜：点菜覆盖",
+      "text": "此时重点观察受后 量子迁移催化的低位换手 以及扩内需大消费轮动",
+      "theme": "lime",
+      "render_mode": "parameterized",
+      "props": {
+        "shotKey": "magician-card-flourish",
+        "durationInFrames": 150,
+        "nativeFrames": 156,
+        "theme": "lime",
+        "renderMode": "parameterized",
+        "anchorTitle": "观察低位轮动",
+        "subtitle": "后量子低位与扩内需消费轮动",
+        "kicker": "逍遥雷达 · 12.07 复盘",
+        "bullets": [
+          "此时重点观察受后",
+          "量子迁移催化的低位换手",
+          "以及扩内需大消费轮动",
+          "此时重点观察受后"
+        ],
+        "metricValue": "",
+        "metricLabel": "",
+        "mediaUrls": [
+          "clips/18_扩内需大消费城市实景.jpg"
+        ],
+        "videoUrl": "",
+        "clipIndex": 20,
+        "brand": {
+          "profile": "stock",
+          "name": "逍遥雷达",
+          "short": "逍遥雷达",
+          "decor": [
+            "自选股",
+            "龙虎榜",
+            "资金流",
+            "板块轮动",
+            "复盘笔记",
+            "盘口异动",
+            "分时承接",
+            "量能",
+            "情绪周期",
+            "主线",
+            "北向",
+            "风控"
+          ],
+          "decorLong": [
+            "主力资金净流向跟踪",
+            "板块轮动强度观察",
+            "情绪周期温度计",
+            "尾盘异动扫描",
+            "连板梯队晋级率",
+            "量价共振信号",
+            "龙头分歧承接观察",
+            "风控纪律清单"
+          ],
+          "pitch": {
+            "motto": "量化织网收散户，逍遥雷达指明路",
+            "taglines": [
+              "逍遥雷达 · 每日复盘",
+              "数据说话，纪律先行",
+              "多因子雷达 · 看清盘面底牌",
+              "复盘不追高，计划再出手"
+            ],
+            "features": [
+              "资金流向",
+              "情绪周期",
+              "板块轮动",
+              "龙头梯队",
+              "量能结构",
+              "风控纪律"
+            ],
+            "works": "逍遥雷达多因子复盘 · 仅为个人逻辑分享"
+          }
+        },
+        "profile": "stock",
+        "tier": "B",
+        "motion": {
+          "livingStill": {
+            "enabled": true,
+            "pushTo": 1.035,
+            "perspective": 1400,
+            "rotY": [
+              -1.8,
+              1.8
+            ],
+            "rotX": [
+              0.8,
+              -0.5
+            ],
+            "fullDriftFrames": 150,
+            "sheenStrength": 0.14,
+            "sheenFrames": 54,
+            "sheenEvery": 180,
+            "sheenMax": 2,
+            "travel": 14,
+            "pattern": "yaw",
+            "dir": 1
+          },
+          "bridge": {
+            "enabled": true,
+            "frames": 6,
+            "scale": 1.03,
+            "shift": 6,
+            "blur": 2.5,
+            "entryStyle": "spin",
+            "handoff": true,
+            "in": true,
+            "out": true,
+            "inStyle": "spin",
+            "inDir": -1,
+            "outStyle": "push",
+            "outDir": 1
+          }
+        }
+      },
+      "tier": "B",
+      "media_density": {
+        "clips/18_扩内需大消费城市实景.jpg": "light"
+      },
+      "hero_density": "light",
+      "motion_note": "spin→push",
+      "entities": []
+    },
+    {
+      "clip_id": "clip_22",
+      "order": 22,
+      "start_sec": 143.041,
+      "end_sec": 152.055,
+      "duration": 9.014,
+      "start_frame": 4291,
+      "end_frame": 4562,
+      "total_frames": 271,
+      "native_frames": 140,
+      "hold_frames": 131,
+      "shot_key": "neon-frame-forerun",
+      "card": "neon-frame-forerun",
+      "role": "entrance",
+      "energy_level": "high",
+      "is_impact": false,
+      "match_reason": "V5.1 semantic_pass 换镜：点菜覆盖",
+      "text": "若封单低于1.5亿 或高开不足3% 爆量超3.5亿并砸破昨日收盘价 就是红灯 全面回避高位连板",
+      "theme": "lime",
+      "render_mode": "parameterized",
+      "props": {
+        "shotKey": "neon-frame-forerun",
+        "durationInFrames": 271,
+        "nativeFrames": 140,
+        "theme": "lime",
+        "renderMode": "parameterized",
+        "anchorTitle": "格尔红灯回避",
+        "subtitle": "封单低且爆量破昨收即回避",
+        "kicker": "逍遥雷达 · 12.07 复盘",
+        "bullets": [
+          "若封单低于1.5亿",
+          "或高开不足3%",
+          "就是红灯",
+          "全面回避高位连板",
+          "封单低于1.5亿",
+          "爆量超3.5亿"
+        ],
+        "metricValue": "1.5亿",
+        "metricLabel": "若封单低于1",
+        "mediaUrls": [
+          "clips/23_明天两大排雷区与资金切换总览.png"
+        ],
+        "videoUrl": "",
+        "clipIndex": 21,
+        "brand": {
+          "profile": "stock",
+          "name": "逍遥雷达",
+          "short": "逍遥雷达",
+          "decor": [
+            "自选股",
+            "龙虎榜",
+            "资金流",
+            "板块轮动",
+            "复盘笔记",
+            "盘口异动",
+            "分时承接",
+            "量能",
+            "情绪周期",
+            "主线",
+            "北向",
+            "风控"
+          ],
+          "decorLong": [
+            "主力资金净流向跟踪",
+            "板块轮动强度观察",
+            "情绪周期温度计",
+            "尾盘异动扫描",
+            "连板梯队晋级率",
+            "量价共振信号",
+            "龙头分歧承接观察",
+            "风控纪律清单"
+          ],
+          "pitch": {
+            "motto": "量化织网收散户，逍遥雷达指明路",
+            "taglines": [
+              "逍遥雷达 · 每日复盘",
+              "数据说话，纪律先行",
+              "多因子雷达 · 看清盘面底牌",
+              "复盘不追高，计划再出手"
+            ],
+            "features": [
+              "资金流向",
+              "情绪周期",
+              "板块轮动",
+              "龙头梯队",
+              "量能结构",
+              "风控纪律"
+            ],
+            "works": "逍遥雷达多因子复盘 · 仅为个人逻辑分享"
+          }
+        },
+        "profile": "stock",
+        "tier": "A",
+        "beats": [
+          {
+            "f": 6,
+            "text": "封单低于1.5亿",
+            "kind": "metric"
+          },
+          {
+            "f": 87,
+            "text": "爆量超3.5亿",
+            "kind": "metric"
+          }
+        ],
+        "motion": {
+          "livingStill": {
+            "enabled": true,
+            "pushTo": 1.035,
+            "perspective": 1400,
+            "rotY": [
+              -1.8,
+              1.8
+            ],
+            "rotX": [
+              0.8,
+              -0.5
+            ],
+            "fullDriftFrames": 150,
+            "sheenStrength": 0.14,
+            "sheenFrames": 54,
+            "sheenEvery": 180,
+            "sheenMax": 2,
+            "travel": 14,
+            "pattern": "yaw",
+            "dir": -1
+          },
+          "bridge": {
+            "enabled": true,
+            "frames": 6,
+            "scale": 1.03,
+            "shift": 6,
+            "blur": 2.5,
+            "entryStyle": "push",
+            "handoff": true,
+            "in": true,
+            "out": true,
+            "inStyle": "push",
+            "inDir": 1,
+            "outStyle": "flash",
+            "outDir": -1
+          }
+        }
+      },
+      "tier": "A",
+      "media_density": {
+        "clips/23_明天两大排雷区与资金切换总览.png": "dense"
+      },
+      "hero_density": "dense",
+      "motion_note": "push→flash",
+      "entities": []
+    },
+    {
+      "clip_id": "clip_23",
+      "order": 23,
+      "start_sec": 152.055,
+      "end_sec": 162.934,
+      "duration": 10.879,
+      "start_frame": 4562,
+      "end_frame": 4888,
+      "total_frames": 326,
+      "native_frames": 336,
+      "hold_frames": 0,
+      "shot_key": "100k",
+      "card": "100k",
+      "role": "data",
+      "energy_level": "high",
+      "is_impact": false,
+      "match_reason": "用户点菜单智能排片 (data · high)",
+      "text": "第二只 华胜 若温和开在1%到3% 竞价2亿到3.8亿 且15分钟稳住昨日阳线中轴 就是绿灯 观察受大单验证的国产算力低位修复",
+      "theme": "lime",
+      "render_mode": "parameterized",
+      "props": {
+        "shotKey": "100k",
+        "durationInFrames": 326,
+        "nativeFrames": 336,
+        "theme": "lime",
+        "renderMode": "parameterized",
+        "anchorTitle": "华胜竞价锚点",
+        "subtitle": "温和开1%到3%稳住阳线中轴",
+        "kicker": "逍遥雷达 · 12.07 复盘",
+        "bullets": [
+          "第二只",
+          "华胜",
+          "若温和开在1%到3%",
+          "竞价2亿到3.8亿",
+          "就是绿灯",
+          "温和开1%到3%"
+        ],
+        "metricValue": "1%",
+        "metricLabel": "第二只华胜",
+        "mediaUrls": [
+          "clips/26_华胜天成竞价红绿灯风向标数据.png",
+          "clips/08_华胜天成K线分时走势.png",
+          "clips/27_央行黄金避险金库实景.jpg"
+        ],
+        "videoUrl": "",
+        "clipIndex": 22,
+        "brand": {
+          "profile": "stock",
+          "name": "逍遥雷达",
+          "short": "逍遥雷达",
+          "decor": [
+            "自选股",
+            "龙虎榜",
+            "资金流",
+            "板块轮动",
+            "复盘笔记",
+            "盘口异动",
+            "分时承接",
+            "量能",
+            "情绪周期",
+            "主线",
+            "北向",
+            "风控"
+          ],
+          "decorLong": [
+            "主力资金净流向跟踪",
+            "板块轮动强度观察",
+            "情绪周期温度计",
+            "尾盘异动扫描",
+            "连板梯队晋级率",
+            "量价共振信号",
+            "龙头分歧承接观察",
+            "风控纪律清单"
+          ],
+          "pitch": {
+            "motto": "量化织网收散户，逍遥雷达指明路",
+            "taglines": [
+              "逍遥雷达 · 每日复盘",
+              "数据说话，纪律先行",
+              "多因子雷达 · 看清盘面底牌",
+              "复盘不追高，计划再出手"
+            ],
+            "features": [
+              "资金流向",
+              "情绪周期",
+              "板块轮动",
+              "龙头梯队",
+              "量能结构",
+              "风控纪律"
+            ],
+            "works": "逍遥雷达多因子复盘 · 仅为个人逻辑分享"
+          }
+        },
+        "profile": "stock",
+        "tier": "S",
+        "heroIndex": 0,
+        "heroUrl": "clips/26_华胜天成竞价红绿灯风向标数据.png",
+        "heroTitle": "华胜风向标",
+        "heroLabel": "9:25锚点",
+        "bayStartFrame": 60,
+        "beats": [
+          {
+            "f": 78,
+            "text": "温和开1%到3%",
+            "kind": "metric"
+          },
+          {
+            "f": 98,
+            "text": "竞价2到3.8亿",
+            "kind": "metric"
+          },
+          {
+            "f": 118,
+            "text": "稳住阳线中轴",
+            "kind": "keyword"
+          }
+        ],
+        "rollcall": [
+          {
+            "f": 60,
+            "name": "华胜天成",
+            "images": [
+              "clips/26_华胜天成竞价红绿灯风向标数据.png",
+              "clips/08_华胜天成K线分时走势.png"
+            ]
+          }
+        ],
+        "bayVariant": "spotlight",
+        "motion": {
+          "livingStill": {
+            "enabled": true,
+            "pushTo": 1.035,
+            "perspective": 1400,
+            "rotY": [
+              -1.8,
+              1.8
+            ],
+            "rotX": [
+              0.8,
+              -0.5
+            ],
+            "fullDriftFrames": 150,
+            "sheenStrength": 0.14,
+            "sheenFrames": 54,
+            "sheenEvery": 180,
+            "sheenMax": 2,
+            "travel": 14,
+            "pattern": "tilt",
+            "dir": 1
+          },
+          "bridge": {
+            "enabled": true,
+            "frames": 6,
+            "scale": 1.03,
+            "shift": 6,
+            "blur": 2.5,
+            "entryStyle": "flash",
+            "handoff": true,
+            "in": true,
+            "out": true,
+            "inStyle": "flash",
+            "inDir": -1,
+            "outStyle": "slide-down",
+            "outDir": 1,
+            "cardExit": 12
+          }
+        }
+      },
+      "tier": "S",
+      "media_density": {
+        "clips/26_华胜天成竞价红绿灯风向标数据.png": "dense",
+        "clips/08_华胜天成K线分时走势.png": "dense",
+        "clips/27_央行黄金避险金库实景.jpg": "light"
+      },
+      "hero_density": "dense",
+      "motion_note": "flash→slide-down",
+      "entities": [
+        {
+          "name": "华胜天成",
+          "f": 24,
+          "declared": true,
+          "images": [
+            "clips/26_华胜天成竞价红绿灯风向标数据.png",
+            "clips/08_华胜天成K线分时走势.png"
+          ]
+        }
+      ]
+    },
+    {
+      "clip_id": "clip_24",
+      "order": 24,
+      "start_sec": 162.934,
+      "end_sec": 169.766,
+      "duration": 6.832,
+      "start_frame": 4888,
+      "end_frame": 5093,
+      "total_frames": 205,
+      "native_frames": 140,
+      "hold_frames": 65,
+      "shot_key": "neon-frame-orbit-drop",
+      "card": "neon-frame-orbit-drop",
+      "role": "entrance",
+      "energy_level": "high",
+      "is_impact": false,
+      "match_reason": "V5.1 semantic_pass 换镜：点菜覆盖",
+      "text": "若低开超3% 或高开超5%且爆量超5.5亿 15分钟跌破昨日开盘价 就是红灯",
+      "theme": "lime",
+      "render_mode": "parameterized",
+      "props": {
+        "shotKey": "neon-frame-orbit-drop",
+        "durationInFrames": 205,
+        "nativeFrames": 140,
+        "theme": "lime",
+        "renderMode": "parameterized",
+        "anchorTitle": "华胜红灯条件",
+        "subtitle": "低开超3%或爆量破昨开即红灯",
+        "kicker": "逍遥雷达 · 12.07 复盘",
+        "bullets": [
+          "若低开超3%",
+          "15分钟跌破昨日开盘价",
+          "就是红灯",
+          "低开超3%红灯",
+          "爆量超5.5亿"
+        ],
+        "metricValue": "3%",
+        "metricLabel": "若低开超3%",
+        "mediaUrls": [
+          "clips/06_海外AI算力机房实景.jpg"
+        ],
+        "videoUrl": "",
+        "clipIndex": 23,
+        "brand": {
+          "profile": "stock",
+          "name": "逍遥雷达",
+          "short": "逍遥雷达",
+          "decor": [
+            "自选股",
+            "龙虎榜",
+            "资金流",
+            "板块轮动",
+            "复盘笔记",
+            "盘口异动",
+            "分时承接",
+            "量能",
+            "情绪周期",
+            "主线",
+            "北向",
+            "风控"
+          ],
+          "decorLong": [
+            "主力资金净流向跟踪",
+            "板块轮动强度观察",
+            "情绪周期温度计",
+            "尾盘异动扫描",
+            "连板梯队晋级率",
+            "量价共振信号",
+            "龙头分歧承接观察",
+            "风控纪律清单"
+          ],
+          "pitch": {
+            "motto": "量化织网收散户，逍遥雷达指明路",
+            "taglines": [
+              "逍遥雷达 · 每日复盘",
+              "数据说话，纪律先行",
+              "多因子雷达 · 看清盘面底牌",
+              "复盘不追高，计划再出手"
+            ],
+            "features": [
+              "资金流向",
+              "情绪周期",
+              "板块轮动",
+              "龙头梯队",
+              "量能结构",
+              "风控纪律"
+            ],
+            "works": "逍遥雷达多因子复盘 · 仅为个人逻辑分享"
+          }
+        },
+        "profile": "stock",
+        "tier": "A",
+        "beats": [
+          {
+            "f": 6,
+            "text": "低开超3%红灯",
+            "kind": "metric"
+          },
+          {
+            "f": 38,
+            "text": "爆量超5.5亿",
+            "kind": "metric"
+          }
+        ],
+        "motion": {
+          "livingStill": {
+            "enabled": true,
+            "pushTo": 1.035,
+            "perspective": 1400,
+            "rotY": [
+              -1.8,
+              1.8
+            ],
+            "rotX": [
+              0.8,
+              -0.5
+            ],
+            "fullDriftFrames": 150,
+            "sheenStrength": 0.14,
+            "sheenFrames": 54,
+            "sheenEvery": 180,
+            "sheenMax": 2,
+            "travel": 14,
+            "pattern": "yaw",
+            "dir": -1
+          },
+          "bridge": {
+            "enabled": true,
+            "frames": 6,
+            "scale": 1.03,
+            "shift": 6,
+            "blur": 2.5,
+            "entryStyle": "slide-down",
+            "handoff": true,
+            "in": true,
+            "out": true,
+            "inStyle": "slide-down",
+            "inDir": 1,
+            "outStyle": "flash",
+            "outDir": -1
+          }
+        }
+      },
+      "tier": "A",
+      "media_density": {
+        "clips/06_海外AI算力机房实景.jpg": "light"
+      },
+      "hero_density": "light",
+      "motion_note": "slide-down→flash",
+      "entities": []
+    },
+    {
+      "clip_id": "clip_25",
+      "order": 25,
+      "start_sec": 169.766,
+      "end_sec": 176.418,
+      "duration": 6.652,
+      "start_frame": 5093,
+      "end_frame": 5293,
+      "total_frames": 200,
+      "native_frames": 140,
+      "hold_frames": 60,
+      "shot_key": "paparazzi-flash",
+      "card": "beat-cut-moves",
+      "role": "emphasis",
+      "energy_level": "high",
+      "is_impact": false,
+      "match_reason": "V5.1 semantic_pass 换镜：点菜覆盖",
+      "text": "仓位向大消费及央行连增 25个月支撑的黄金避险收缩 风控紧盯前30分钟推演量能",
+      "theme": "lime",
+      "render_mode": "parameterized",
+      "props": {
+        "shotKey": "paparazzi-flash",
+        "durationInFrames": 200,
+        "nativeFrames": 140,
+        "theme": "lime",
+        "renderMode": "parameterized",
+        "anchorTitle": "黄金消费避险",
+        "subtitle": "向大消费与央行黄金避险收缩",
+        "kicker": "逍遥雷达 · 12.07 复盘",
+        "bullets": [
+          "仓位向大消费及央行连增",
+          "30分钟",
+          "仓位向大消费及央行连增",
+          "30分钟"
+        ],
+        "metricValue": "30分钟",
+        "metricLabel": "仓位向大消费",
+        "mediaUrls": [
+          "clips/27_央行黄金避险金库实景.jpg"
+        ],
+        "videoUrl": "",
+        "clipIndex": 24,
+        "brand": {
+          "profile": "stock",
+          "name": "逍遥雷达",
+          "short": "逍遥雷达",
+          "decor": [
+            "自选股",
+            "龙虎榜",
+            "资金流",
+            "板块轮动",
+            "复盘笔记",
+            "盘口异动",
+            "分时承接",
+            "量能",
+            "情绪周期",
+            "主线",
+            "北向",
+            "风控"
+          ],
+          "decorLong": [
+            "主力资金净流向跟踪",
+            "板块轮动强度观察",
+            "情绪周期温度计",
+            "尾盘异动扫描",
+            "连板梯队晋级率",
+            "量价共振信号",
+            "龙头分歧承接观察",
+            "风控纪律清单"
+          ],
+          "pitch": {
+            "motto": "量化织网收散户，逍遥雷达指明路",
+            "taglines": [
+              "逍遥雷达 · 每日复盘",
+              "数据说话，纪律先行",
+              "多因子雷达 · 看清盘面底牌",
+              "复盘不追高，计划再出手"
+            ],
+            "features": [
+              "资金流向",
+              "情绪周期",
+              "板块轮动",
+              "龙头梯队",
+              "量能结构",
+              "风控纪律"
+            ],
+            "works": "逍遥雷达多因子复盘 · 仅为个人逻辑分享"
+          }
+        },
+        "profile": "stock",
+        "tier": "B",
+        "motion": {
+          "livingStill": {
+            "enabled": true,
+            "pushTo": 1.035,
+            "perspective": 1400,
+            "rotY": [
+              -1.8,
+              1.8
+            ],
+            "rotX": [
+              0.8,
+              -0.5
+            ],
+            "fullDriftFrames": 150,
+            "sheenStrength": 0.14,
+            "sheenFrames": 54,
+            "sheenEvery": 180,
+            "sheenMax": 2,
+            "travel": 14,
+            "pattern": "yaw",
+            "dir": 1
+          },
+          "bridge": {
+            "enabled": true,
+            "frames": 6,
+            "scale": 1.03,
+            "shift": 6,
+            "blur": 2.5,
+            "entryStyle": "flash",
+            "handoff": true,
+            "in": true,
+            "out": true,
+            "inStyle": "flash",
+            "inDir": -1,
+            "outStyle": "push",
+            "outDir": 1
+          }
+        }
+      },
+      "tier": "B",
+      "media_density": {
+        "clips/27_央行黄金避险金库实景.jpg": "light"
+      },
+      "hero_density": "light",
+      "motion_note": "flash→push",
+      "entities": []
+    },
+    {
+      "clip_id": "clip_26",
+      "order": 26,
+      "start_sec": 176.418,
+      "end_sec": 186.118,
+      "duration": 9.7,
+      "start_frame": 5293,
+      "end_frame": 5584,
+      "total_frames": 291,
+      "native_frames": 300,
+      "hold_frames": 0,
+      "shot_key": "SVG-Fly-in",
+      "card": "SVG-Fly-in",
+      "role": "entrance",
+      "energy_level": "high",
+      "is_impact": false,
+      "match_reason": "V5.1 semantic_pass 换镜：点菜覆盖",
+      "text": "预估跌破1.4万亿严禁追高 放量站上1.75 万亿才提升观察比重 个股跌破分时均线与昨日 中轴且15分钟收不回就防守",
+      "theme": "lime",
+      "render_mode": "parameterized",
+      "props": {
+        "shotKey": "SVG-Fly-in",
+        "durationInFrames": 291,
+        "nativeFrames": 300,
+        "theme": "lime",
+        "renderMode": "parameterized",
+        "anchorTitle": "量能风控红线",
+        "subtitle": "紧盯前30分钟推演成交量能",
+        "kicker": "逍遥雷达 · 12.07 复盘",
+        "bullets": [
+          "放量站上1.75",
+          "万亿才提升观察比重",
+          "个股跌破分时均线与昨日",
+          "破1.4万亿禁追",
+          "站上1.75万亿",
+          "15分钟收不回"
+        ],
+        "metricValue": "1.4万",
+        "metricLabel": "预估跌破1.",
+        "mediaUrls": [
+          "clips/28_前30分钟量能风控刻度数据.png",
+          "clips/29_明天选1大消费选2科技高标对比.png",
+          "clips/01_诱多红阳线实景.jpg",
+          "clips/02_两市骤缩1.57万亿退潮核按钮总览.png",
+          "clips/03_上交所两市缩量实景.jpg"
+        ],
+        "videoUrl": "",
+        "clipIndex": 25,
+        "brand": {
+          "profile": "stock",
+          "name": "逍遥雷达",
+          "short": "逍遥雷达",
+          "decor": [
+            "自选股",
+            "龙虎榜",
+            "资金流",
+            "板块轮动",
+            "复盘笔记",
+            "盘口异动",
+            "分时承接",
+            "量能",
+            "情绪周期",
+            "主线",
+            "北向",
+            "风控"
+          ],
+          "decorLong": [
+            "主力资金净流向跟踪",
+            "板块轮动强度观察",
+            "情绪周期温度计",
+            "尾盘异动扫描",
+            "连板梯队晋级率",
+            "量价共振信号",
+            "龙头分歧承接观察",
+            "风控纪律清单"
+          ],
+          "pitch": {
+            "motto": "量化织网收散户，逍遥雷达指明路",
+            "taglines": [
+              "逍遥雷达 · 每日复盘",
+              "数据说话，纪律先行",
+              "多因子雷达 · 看清盘面底牌",
+              "复盘不追高，计划再出手"
+            ],
+            "features": [
+              "资金流向",
+              "情绪周期",
+              "板块轮动",
+              "龙头梯队",
+              "量能结构",
+              "风控纪律"
+            ],
+            "works": "逍遥雷达多因子复盘 · 仅为个人逻辑分享"
+          }
+        },
+        "profile": "stock",
+        "tier": "S",
+        "heroIndex": 0,
+        "heroUrl": "clips/28_前30分钟量能风控刻度数据.png",
+        "heroTitle": "量能风控线",
+        "heroLabel": "防守红线",
+        "bayStartFrame": 62,
+        "beats": [
+          {
+            "f": 80,
+            "text": "破1.4万亿禁追",
+            "kind": "metric"
+          },
+          {
+            "f": 100,
+            "text": "站上1.75万亿",
+            "kind": "metric"
+          },
+          {
+            "f": 225,
+            "text": "15分钟收不回",
+            "kind": "metric"
+          }
+        ],
+        "readingBayVariant": "split-panel",
+        "motion": {
+          "livingStill": {
+            "enabled": true,
+            "pushTo": 1.035,
+            "perspective": 1400,
+            "rotY": [
+              -1.8,
+              1.8
+            ],
+            "rotX": [
+              0.8,
+              -0.5
+            ],
+            "fullDriftFrames": 150,
+            "sheenStrength": 0.14,
+            "sheenFrames": 54,
+            "sheenEvery": 180,
+            "sheenMax": 2,
+            "travel": 14,
+            "pattern": "tilt",
+            "dir": -1
+          },
+          "bridge": {
+            "enabled": true,
+            "frames": 6,
+            "scale": 1.03,
+            "shift": 6,
+            "blur": 2.5,
+            "entryStyle": "push",
+            "handoff": true,
+            "in": true,
+            "out": true,
+            "inStyle": "push",
+            "inDir": 1,
+            "outStyle": "slide-up",
+            "outDir": -1,
+            "cardExit": 12
+          }
+        }
+      },
+      "tier": "S",
+      "media_density": {
+        "clips/28_前30分钟量能风控刻度数据.png": "dense",
+        "clips/29_明天选1大消费选2科技高标对比.png": "dense",
+        "clips/01_诱多红阳线实景.jpg": "light",
+        "clips/02_两市骤缩1.57万亿退潮核按钮总览.png": "dense",
+        "clips/03_上交所两市缩量实景.jpg": "light"
+      },
+      "hero_density": "dense",
+      "motion_note": "push→slide-up",
+      "entities": []
+    },
+    {
+      "clip_id": "clip_27",
+      "order": 27,
+      "start_sec": 186.118,
+      "end_sec": 192.66,
+      "duration": 6.542,
+      "start_frame": 5584,
+      "end_frame": 5780,
+      "total_frames": 196,
+      "native_frames": 150,
+      "hold_frames": 46,
+      "shot_key": "page-waterfall-wall",
+      "card": "page-waterfall-wall",
+      "role": "entrance",
+      "energy_level": "medium",
+      "is_impact": false,
+      "match_reason": "用户点菜单智能排片 (entrance · medium)",
+      "text": "以上全是基于公开盘面和 资金数据的个人复盘推演 绝不构成任何投资买卖建议 股市有风险",
+      "theme": "lime",
+      "render_mode": "parameterized",
+      "props": {
+        "shotKey": "page-waterfall-wall",
+        "durationInFrames": 196,
+        "nativeFrames": 150,
+        "theme": "lime",
+        "renderMode": "parameterized",
+        "anchorTitle": "投资风险提示",
+        "subtitle": "绝不构成任何投资买卖建议",
+        "kicker": "逍遥雷达 · 12.07 复盘",
+        "bullets": [
+          "以上全是基于公开盘面和",
+          "资金数据的个人复盘推演",
+          "绝不构成任何投资买卖建议",
+          "股市有风险"
+        ],
+        "metricValue": "",
+        "metricLabel": "",
+        "mediaUrls": [
+          "clips/21_格尔软件三道红线风险数据.png",
+          "clips/22_美股纳斯达克夜盘实景.jpg",
+          "clips/23_明天两大排雷区与资金切换总览.png",
+          "clips/24_明早两只风向标格尔华胜对比总览.png",
+          "clips/25_格尔软件竞价红绿灯风向标数据.png",
+          "clips/26_华胜天成竞价红绿灯风向标数据.png",
+          "clips/27_央行黄金避险金库实景.jpg",
+          "clips/28_前30分钟量能风控刻度数据.png",
+          "clips/29_明天选1大消费选2科技高标对比.png",
+          "clips/01_诱多红阳线实景.jpg"
+        ],
+        "videoUrl": "",
+        "clipIndex": 26,
+        "brand": {
+          "profile": "stock",
+          "name": "逍遥雷达",
+          "short": "逍遥雷达",
+          "decor": [
+            "自选股",
+            "龙虎榜",
+            "资金流",
+            "板块轮动",
+            "复盘笔记",
+            "盘口异动",
+            "分时承接",
+            "量能",
+            "情绪周期",
+            "主线",
+            "北向",
+            "风控"
+          ],
+          "decorLong": [
+            "主力资金净流向跟踪",
+            "板块轮动强度观察",
+            "情绪周期温度计",
+            "尾盘异动扫描",
+            "连板梯队晋级率",
+            "量价共振信号",
+            "龙头分歧承接观察",
+            "风控纪律清单"
+          ],
+          "pitch": {
+            "motto": "量化织网收散户，逍遥雷达指明路",
+            "taglines": [
+              "逍遥雷达 · 每日复盘",
+              "数据说话，纪律先行",
+              "多因子雷达 · 看清盘面底牌",
+              "复盘不追高，计划再出手"
+            ],
+            "features": [
+              "资金流向",
+              "情绪周期",
+              "板块轮动",
+              "龙头梯队",
+              "量能结构",
+              "风控纪律"
+            ],
+            "works": "逍遥雷达多因子复盘 · 仅为个人逻辑分享"
+          }
+        },
+        "profile": "stock",
+        "tier": "C",
+        "motion": {
+          "livingStill": {
+            "enabled": true,
+            "pushTo": 1.035,
+            "perspective": 1400,
+            "rotY": [
+              -1.8,
+              1.8
+            ],
+            "rotX": [
+              0.8,
+              -0.5
+            ],
+            "fullDriftFrames": 150,
+            "sheenStrength": 0.14,
+            "sheenFrames": 54,
+            "sheenEvery": 180,
+            "sheenMax": 2,
+            "travel": 14,
+            "pattern": "truck",
+            "dir": -1
+          },
+          "bridge": {
+            "enabled": true,
+            "frames": 6,
+            "scale": 1.03,
+            "shift": 6,
+            "blur": 2.5,
+            "entryStyle": "slide-up",
+            "handoff": true,
+            "in": true,
+            "out": true,
+            "inStyle": "slide-up",
+            "inDir": -1,
+            "outStyle": "slide-left",
+            "outDir": 1
+          }
+        }
+      },
+      "tier": "C",
+      "media_density": {
+        "clips/21_格尔软件三道红线风险数据.png": "dense",
+        "clips/22_美股纳斯达克夜盘实景.jpg": "light",
+        "clips/23_明天两大排雷区与资金切换总览.png": "dense",
+        "clips/24_明早两只风向标格尔华胜对比总览.png": "dense",
+        "clips/25_格尔软件竞价红绿灯风向标数据.png": "dense",
+        "clips/26_华胜天成竞价红绿灯风向标数据.png": "dense",
+        "clips/27_央行黄金避险金库实景.jpg": "light",
+        "clips/28_前30分钟量能风控刻度数据.png": "dense",
+        "clips/29_明天选1大消费选2科技高标对比.png": "dense",
+        "clips/01_诱多红阳线实景.jpg": "light"
+      },
+      "hero_density": "dense",
+      "motion_note": "slide-up→slide-left",
+      "entities": []
+    },
+    {
+      "clip_id": "clip_28",
+      "order": 28,
+      "start_sec": 192.66,
+      "end_sec": 199.234,
+      "duration": 6.574,
+      "start_frame": 5780,
+      "end_frame": 5977,
+      "total_frames": 197,
+      "native_frames": 228,
+      "hold_frames": 0,
+      "shot_key": "Wall-Metrics",
+      "card": "Wall-Metrics",
+      "role": "data",
+      "energy_level": "high",
+      "is_impact": false,
+      "match_reason": "V5.1 semantic_pass 换镜：点菜覆盖",
+      "text": "决策请独立 政治局会议定调扩内需后 明天选1 切入大消费低位防御 还是选2",
+      "theme": "lime",
+      "render_mode": "parameterized",
+      "props": {
+        "shotKey": "Wall-Metrics",
+        "durationInFrames": 197,
+        "nativeFrames": 228,
+        "theme": "lime",
+        "renderMode": "parameterized",
+        "anchorTitle": "明日策略选择",
+        "subtitle": "选1大消费防御还是选2科技",
+        "kicker": "逍遥雷达 · 12.07 复盘",
+        "bullets": [
+          "决策请独立",
+          "政治局会议定调扩内需后",
+          "明天选1",
+          "切入大消费低位防御",
+          "还是选2"
+        ],
+        "metricValue": "",
+        "metricLabel": "",
+        "mediaUrls": [
+          "clips/29_明天选1大消费选2科技高标对比.png",
+          "clips/01_诱多红阳线实景.jpg",
+          "clips/02_两市骤缩1.57万亿退潮核按钮总览.png",
+          "clips/03_上交所两市缩量实景.jpg"
+        ],
+        "videoUrl": "",
+        "clipIndex": 27,
+        "brand": {
+          "profile": "stock",
+          "name": "逍遥雷达",
+          "short": "逍遥雷达",
+          "decor": [
+            "自选股",
+            "龙虎榜",
+            "资金流",
+            "板块轮动",
+            "复盘笔记",
+            "盘口异动",
+            "分时承接",
+            "量能",
+            "情绪周期",
+            "主线",
+            "北向",
+            "风控"
+          ],
+          "decorLong": [
+            "主力资金净流向跟踪",
+            "板块轮动强度观察",
+            "情绪周期温度计",
+            "尾盘异动扫描",
+            "连板梯队晋级率",
+            "量价共振信号",
+            "龙头分歧承接观察",
+            "风控纪律清单"
+          ],
+          "pitch": {
+            "motto": "量化织网收散户，逍遥雷达指明路",
+            "taglines": [
+              "逍遥雷达 · 每日复盘",
+              "数据说话，纪律先行",
+              "多因子雷达 · 看清盘面底牌",
+              "复盘不追高，计划再出手"
+            ],
+            "features": [
+              "资金流向",
+              "情绪周期",
+              "板块轮动",
+              "龙头梯队",
+              "量能结构",
+              "风控纪律"
+            ],
+            "works": "逍遥雷达多因子复盘 · 仅为个人逻辑分享"
+          }
+        },
+        "profile": "stock",
+        "tier": "C",
+        "motion": {
+          "livingStill": {
+            "enabled": true,
+            "pushTo": 1.035,
+            "perspective": 1400,
+            "rotY": [
+              -1.8,
+              1.8
+            ],
+            "rotX": [
+              0.8,
+              -0.5
+            ],
+            "fullDriftFrames": 150,
+            "sheenStrength": 0.14,
+            "sheenFrames": 54,
+            "sheenEvery": 180,
+            "sheenMax": 2,
+            "travel": 14,
+            "pattern": "yaw",
+            "dir": -1
+          },
+          "bridge": {
+            "enabled": true,
+            "frames": 6,
+            "scale": 1.03,
+            "shift": 6,
+            "blur": 2.5,
+            "entryStyle": "slide-left",
+            "handoff": true,
+            "in": true,
+            "out": true,
+            "inStyle": "slide-left",
+            "inDir": 1,
+            "outStyle": "push",
+            "outDir": -1
+          }
+        }
+      },
+      "tier": "C",
+      "media_density": {
+        "clips/29_明天选1大消费选2科技高标对比.png": "dense",
+        "clips/01_诱多红阳线实景.jpg": "light",
+        "clips/02_两市骤缩1.57万亿退潮核按钮总览.png": "dense",
+        "clips/03_上交所两市缩量实景.jpg": "light"
+      },
+      "hero_density": "dense",
+      "motion_note": "slide-left→push",
+      "entities": []
+    },
+    {
+      "clip_id": "clip_29",
+      "order": 29,
+      "start_sec": 199.234,
+      "end_sec": 206.0,
+      "duration": 6.766,
+      "start_frame": 5977,
+      "end_frame": 6180,
+      "total_frames": 203,
+      "native_frames": 180,
+      "hold_frames": 23,
+      "shot_key": "flying-words",
+      "card": "flying-words",
+      "role": "typography",
+      "energy_level": "high",
+      "is_impact": false,
+      "match_reason": "V5.1 semantic_pass 换镜：点菜覆盖",
+      "text": "紧盯科技高标博弈缩圈活口 评论区打1或2聊聊你的筹码逻辑 点个关注 明晚继续拆解底牌",
+      "theme": "lime",
+      "render_mode": "parameterized",
+      "props": {
+        "shotKey": "flying-words",
+        "durationInFrames": 203,
+        "nativeFrames": 180,
+        "theme": "lime",
+        "renderMode": "parameterized",
+        "anchorTitle": "关注拆解底牌",
+        "subtitle": "评论区打1或2聊聊筹码逻辑",
+        "kicker": "逍遥雷达 · 12.07 复盘",
+        "bullets": [
+          "紧盯科技高标博弈缩圈活口",
+          "点个关注",
+          "明晚继续拆解底牌",
+          "紧盯科技高标博弈缩圈活口"
+        ],
+        "metricValue": "",
+        "metricLabel": "",
+        "mediaUrls": [
+          "clips/29_明天选1大消费选2科技高标对比.png",
+          "clips/01_诱多红阳线实景.jpg",
+          "clips/02_两市骤缩1.57万亿退潮核按钮总览.png",
+          "clips/03_上交所两市缩量实景.jpg",
+          "clips/04_上证指数大盘分时走势.png",
+          "clips/05_主要宽基指数涨跌幅对比表.png",
+          "clips/06_海外AI算力机房实景.jpg",
+          "clips/07_英伟达黄仁勋GPU实拍.jpg",
+          "clips/08_华胜天成K线分时走势.png",
+          "clips/09_华胜天成主力资金流出榜TOP8.png",
+          "clips/10_华胜天成主力流出超前四对比表.png",
+          "clips/11_芯片产业链晶圆光模块实景.jpg",
+          "clips/12_中际旭创K线分时走势.png",
+          "clips/13_双创指数科创创业50走势.png",
+          "clips/14_红盘天量背离排雷法公式数据.png",
+          "clips/15_五粮液真合力锚资金对比总览.png",
+          "clips/16_五粮液K线分时走势.png",
+          "clips/17_五粮液普五产品实拍.png",
+          "clips/18_扩内需大消费城市实景.jpg",
+          "clips/19_后量子迁移制冷机实景.jpg",
+          "clips/20_格尔软件K线分时走势.png",
+          "clips/21_格尔软件三道红线风险数据.png",
+          "clips/22_美股纳斯达克夜盘实景.jpg",
+          "clips/23_明天两大排雷区与资金切换总览.png",
+          "clips/24_明早两只风向标格尔华胜对比总览.png",
+          "clips/25_格尔软件竞价红绿灯风向标数据.png",
+          "clips/26_华胜天成竞价红绿灯风向标数据.png",
+          "clips/27_央行黄金避险金库实景.jpg",
+          "clips/28_前30分钟量能风控刻度数据.png"
+        ],
+        "videoUrl": "",
+        "clipIndex": 28,
+        "brand": {
+          "profile": "stock",
+          "name": "逍遥雷达",
+          "short": "逍遥雷达",
+          "decor": [
+            "自选股",
+            "龙虎榜",
+            "资金流",
+            "板块轮动",
+            "复盘笔记",
+            "盘口异动",
+            "分时承接",
+            "量能",
+            "情绪周期",
+            "主线",
+            "北向",
+            "风控"
+          ],
+          "decorLong": [
+            "主力资金净流向跟踪",
+            "板块轮动强度观察",
+            "情绪周期温度计",
+            "尾盘异动扫描",
+            "连板梯队晋级率",
+            "量价共振信号",
+            "龙头分歧承接观察",
+            "风控纪律清单"
+          ],
+          "pitch": {
+            "motto": "量化织网收散户，逍遥雷达指明路",
+            "taglines": [
+              "逍遥雷达 · 每日复盘",
+              "数据说话，纪律先行",
+              "多因子雷达 · 看清盘面底牌",
+              "复盘不追高，计划再出手"
+            ],
+            "features": [
+              "资金流向",
+              "情绪周期",
+              "板块轮动",
+              "龙头梯队",
+              "量能结构",
+              "风控纪律"
+            ],
+            "works": "逍遥雷达多因子复盘 · 仅为个人逻辑分享"
+          }
+        },
+        "profile": "stock",
+        "tier": "C",
+        "motion": {
+          "livingStill": {
+            "enabled": true,
+            "pushTo": 1.035,
+            "perspective": 1400,
+            "rotY": [
+              -1.8,
+              1.8
+            ],
+            "rotX": [
+              0.8,
+              -0.5
+            ],
+            "fullDriftFrames": 150,
+            "sheenStrength": 0.14,
+            "sheenFrames": 54,
+            "sheenEvery": 180,
+            "sheenMax": 2,
+            "travel": 14,
+            "pattern": "yaw",
+            "dir": 1
+          },
+          "bridge": {
+            "enabled": true,
+            "frames": 6,
+            "scale": 1.03,
+            "shift": 6,
+            "blur": 2.5,
+            "entryStyle": "push",
+            "handoff": true,
+            "in": true,
+            "out": false,
+            "inStyle": "push",
+            "inDir": -1
+          }
+        }
+      },
+      "tier": "C",
+      "media_density": {
+        "clips/29_明天选1大消费选2科技高标对比.png": "dense",
+        "clips/01_诱多红阳线实景.jpg": "light",
+        "clips/02_两市骤缩1.57万亿退潮核按钮总览.png": "dense",
+        "clips/03_上交所两市缩量实景.jpg": "light",
+        "clips/04_上证指数大盘分时走势.png": "dense",
+        "clips/05_主要宽基指数涨跌幅对比表.png": "dense",
+        "clips/06_海外AI算力机房实景.jpg": "light",
+        "clips/07_英伟达黄仁勋GPU实拍.jpg": "light",
+        "clips/08_华胜天成K线分时走势.png": "dense",
+        "clips/09_华胜天成主力资金流出榜TOP8.png": "dense",
+        "clips/10_华胜天成主力流出超前四对比表.png": "dense",
+        "clips/11_芯片产业链晶圆光模块实景.jpg": "light",
+        "clips/12_中际旭创K线分时走势.png": "dense",
+        "clips/13_双创指数科创创业50走势.png": "dense",
+        "clips/14_红盘天量背离排雷法公式数据.png": "dense",
+        "clips/15_五粮液真合力锚资金对比总览.png": "dense",
+        "clips/16_五粮液K线分时走势.png": "dense",
+        "clips/17_五粮液普五产品实拍.png": "light",
+        "clips/18_扩内需大消费城市实景.jpg": "light",
+        "clips/19_后量子迁移制冷机实景.jpg": "light",
+        "clips/20_格尔软件K线分时走势.png": "dense",
+        "clips/21_格尔软件三道红线风险数据.png": "dense",
+        "clips/22_美股纳斯达克夜盘实景.jpg": "light",
+        "clips/23_明天两大排雷区与资金切换总览.png": "dense",
+        "clips/24_明早两只风向标格尔华胜对比总览.png": "dense",
+        "clips/25_格尔软件竞价红绿灯风向标数据.png": "dense",
+        "clips/26_华胜天成竞价红绿灯风向标数据.png": "dense",
+        "clips/27_央行黄金避险金库实景.jpg": "light",
+        "clips/28_前30分钟量能风控刻度数据.png": "dense"
+      },
+      "hero_density": "dense",
+      "motion_note": "push→片尾",
+      "entities": []
+    }
+  ],
+  "semantic_pass_version": "v5.5",
+  "semantic_profile": "stock",
+  "semantic_rules": {
+    "cooldown": 4,
+    "max_uses": 2,
+    "min_read_frames": 60,
+    "title_max": 8,
+    "bad_end_chars": "的了到超和与在是第",
+    "decor_wallpaper_tiers": [
+      "C",
+      "S"
+    ],
+    "brand_unsafe_shots": [],
+    "entity_strict_tiers": [
+      "A",
+      "B",
+      "S"
+    ],
+    "card_sync_tol_frames": 30
+  },
+  "selection_coverage": {
+    "picked": 26,
+    "covered": 26,
+    "uncovered": [],
+    "borrowed": [],
+    "uses": {
+      "100k": 1,
+      "Brand-Kit": 1,
+      "Endless-Zoom": 1,
+      "Gallery-Journey": 1,
+      "Photo-Folders": 1,
+      "Photo-Letters": 1,
+      "Reference-Picker": 1,
+      "SVG-Fly-in": 1,
+      "Wall-Metrics": 1,
+      "carousel-3d": 1,
+      "circle-match-iris": 1,
+      "crash-zoom-punch": 1,
+      "flying-words": 1,
+      "integration-hub-map": 1,
+      "letterform-zoom": 1,
+      "line-carry-transition": 1,
+      "magician-card-flourish": 1,
+      "neon-frame-forerun": 2,
+      "neon-frame-orbit-drop": 2,
+      "page-waterfall-wall": 1,
+      "paparazzi-flash": 2,
+      "photo-wall": 1,
+      "scanline-assemble-flyin": 1,
+      "spotlight-hero-card": 1,
+      "title-demote-to-label": 1,
+      "type-and-filter": 1
+    }
+  },
+  "entity_catalog": {
+    "格尔软件": {
+      "images": [
+        "clips/25_格尔软件竞价红绿灯风向标数据.png",
+        "clips/20_格尔软件K线分时走势.png",
+        "clips/19_后量子迁移制冷机实景.jpg"
+      ],
+      "declared": true,
+      "source": "declared"
+    },
+    "华胜天成": {
+      "images": [
+        "clips/26_华胜天成竞价红绿灯风向标数据.png",
+        "clips/08_华胜天成K线分时走势.png"
+      ],
+      "declared": true,
+      "source": "declared"
+    },
+    "中际旭创": {
+      "images": [
+        "clips/12_中际旭创K线分时走势.png"
+      ],
+      "declared": true,
+      "source": "declared"
+    },
+    "双创指数": {
+      "images": [
+        "clips/13_双创指数科创创业50走势.png"
+      ],
+      "declared": true,
+      "source": "declared"
+    },
+    "五粮液": {
+      "images": [
+        "clips/16_五粮液K线分时走势.png"
+      ],
+      "declared": true,
+      "source": "declared"
+    },
+    "英伟达": {
+      "images": [
+        "clips/07_英伟达黄仁勋GPU实拍.jpg"
+      ],
+      "declared": true,
+      "source": "declared"
+    }
+  },
+  "tier_stats": {
+    "S": 8,
+    "A": 12,
+    "B": 5,
+    "C": 4
+  }
+}

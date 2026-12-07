@@ -1,0 +1,136 @@
+{
+  "shotKey": "flying-words",
+  "durationInFrames": 203,
+  "nativeFrames": 180,
+  "theme": "lime",
+  "renderMode": "parameterized",
+  "anchorTitle": "关注拆解底牌",
+  "subtitle": "评论区打1或2聊聊筹码逻辑",
+  "kicker": "逍遥雷达 · 12.07 复盘",
+  "bullets": [
+    "紧盯科技高标博弈缩圈活口",
+    "点个关注",
+    "明晚继续拆解底牌",
+    "紧盯科技高标博弈缩圈活口"
+  ],
+  "metricValue": "",
+  "metricLabel": "",
+  "mediaUrls": [
+    "_episode_media/1207/img_1f29b90a.png",
+    "_episode_media/1207/img_d6231ad7.jpg",
+    "_episode_media/1207/img_e3e5f2f0.png",
+    "_episode_media/1207/img_fe636b8a.jpg",
+    "_episode_media/1207/img_7e9abc64.png",
+    "_episode_media/1207/img_2b129c54.png",
+    "_episode_media/1207/img_00b641b9.jpg",
+    "_episode_media/1207/img_ad98ddee.jpg",
+    "_episode_media/1207/img_0e26229c.png",
+    "_episode_media/1207/img_8889877f.png",
+    "_episode_media/1207/img_f14bec4e.png",
+    "_episode_media/1207/img_f9d70a96.jpg",
+    "_episode_media/1207/img_7e864d8c.png",
+    "_episode_media/1207/img_6d8621d2.png",
+    "_episode_media/1207/img_07de7a4f.png",
+    "_episode_media/1207/img_0e3b37be.png",
+    "_episode_media/1207/img_fa565ca5.png",
+    "_episode_media/1207/img_1b194f2e.png",
+    "_episode_media/1207/img_97ae3302.jpg",
+    "_episode_media/1207/img_96632b4e.jpg",
+    "_episode_media/1207/img_ebfe564e.png",
+    "_episode_media/1207/img_eb5fdf83.png",
+    "_episode_media/1207/img_e8cb2809.jpg",
+    "_episode_media/1207/img_d928a542.png",
+    "_episode_media/1207/img_fae6857d.png",
+    "_episode_media/1207/img_ccf011f3.png",
+    "_episode_media/1207/img_d014cdb7.png",
+    "_episode_media/1207/img_3ebb55a1.jpg",
+    "_episode_media/1207/img_6c0b4b1f.png"
+  ],
+  "videoUrl": "",
+  "clipIndex": 28,
+  "brand": {
+    "profile": "stock",
+    "name": "逍遥雷达",
+    "short": "逍遥雷达",
+    "decor": [
+      "自选股",
+      "龙虎榜",
+      "资金流",
+      "板块轮动",
+      "复盘笔记",
+      "盘口异动",
+      "分时承接",
+      "量能",
+      "情绪周期",
+      "主线",
+      "北向",
+      "风控"
+    ],
+    "decorLong": [
+      "主力资金净流向跟踪",
+      "板块轮动强度观察",
+      "情绪周期温度计",
+      "尾盘异动扫描",
+      "连板梯队晋级率",
+      "量价共振信号",
+      "龙头分歧承接观察",
+      "风控纪律清单"
+    ],
+    "pitch": {
+      "motto": "量化织网收散户，逍遥雷达指明路",
+      "taglines": [
+        "逍遥雷达 · 每日复盘",
+        "数据说话，纪律先行",
+        "多因子雷达 · 看清盘面底牌",
+        "复盘不追高，计划再出手"
+      ],
+      "features": [
+        "资金流向",
+        "情绪周期",
+        "板块轮动",
+        "龙头梯队",
+        "量能结构",
+        "风控纪律"
+      ],
+      "works": "逍遥雷达多因子复盘 · 仅为个人逻辑分享"
+    }
+  },
+  "profile": "stock",
+  "tier": "C",
+  "motion": {
+    "livingStill": {
+      "enabled": true,
+      "pushTo": 1.035,
+      "perspective": 1400,
+      "rotY": [
+        -1.8,
+        1.8
+      ],
+      "rotX": [
+        0.8,
+        -0.5
+      ],
+      "fullDriftFrames": 150,
+      "sheenStrength": 0.14,
+      "sheenFrames": 54,
+      "sheenEvery": 180,
+      "sheenMax": 2,
+      "travel": 14,
+      "pattern": "yaw",
+      "dir": 1
+    },
+    "bridge": {
+      "enabled": true,
+      "frames": 6,
+      "scale": 1.03,
+      "shift": 6,
+      "blur": 2.5,
+      "entryStyle": "push",
+      "handoff": true,
+      "in": true,
+      "out": false,
+      "inStyle": "push",
+      "inDir": -1
+    }
+  }
+}

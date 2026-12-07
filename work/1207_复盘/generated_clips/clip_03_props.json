@@ -1,0 +1,124 @@
+{
+  "shotKey": "Endless-Zoom",
+  "durationInFrames": 234,
+  "nativeFrames": 240,
+  "theme": "lime",
+  "renderMode": "parameterized",
+  "anchorTitle": "复核格尔晋级",
+  "subtitle": "49股跌停进入退潮核按钮期",
+  "kicker": "逍遥雷达 · 12.07 复盘",
+  "bullets": [
+    "49股跌停",
+    "正式进入退潮核按钮期",
+    "先复核上期红绿灯",
+    "格尔软件",
+    "封单超5.7亿"
+  ],
+  "metricValue": "5.7亿",
+  "metricLabel": "49股跌停",
+  "mediaUrls": [
+    "_episode_media/1207/img_96632b4e.jpg",
+    "_episode_media/1207/img_00b641b9.jpg"
+  ],
+  "videoUrl": "",
+  "clipIndex": 2,
+  "brand": {
+    "profile": "stock",
+    "name": "逍遥雷达",
+    "short": "逍遥雷达",
+    "decor": [
+      "自选股",
+      "龙虎榜",
+      "资金流",
+      "板块轮动",
+      "复盘笔记",
+      "盘口异动",
+      "分时承接",
+      "量能",
+      "情绪周期",
+      "主线",
+      "北向",
+      "风控"
+    ],
+    "decorLong": [
+      "主力资金净流向跟踪",
+      "板块轮动强度观察",
+      "情绪周期温度计",
+      "尾盘异动扫描",
+      "连板梯队晋级率",
+      "量价共振信号",
+      "龙头分歧承接观察",
+      "风控纪律清单"
+    ],
+    "pitch": {
+      "motto": "量化织网收散户，逍遥雷达指明路",
+      "taglines": [
+        "逍遥雷达 · 每日复盘",
+        "数据说话，纪律先行",
+        "多因子雷达 · 看清盘面底牌",
+        "复盘不追高，计划再出手"
+      ],
+      "features": [
+        "资金流向",
+        "情绪周期",
+        "板块轮动",
+        "龙头梯队",
+        "量能结构",
+        "风控纪律"
+      ],
+      "works": "逍遥雷达多因子复盘 · 仅为个人逻辑分享"
+    }
+  },
+  "profile": "stock",
+  "tier": "A",
+  "beats": [
+    {
+      "f": 6,
+      "text": "49股跌停",
+      "kind": "metric"
+    },
+    {
+      "f": 159,
+      "text": "封单超5.7亿",
+      "kind": "metric"
+    }
+  ],
+  "motion": {
+    "livingStill": {
+      "enabled": true,
+      "pushTo": 1.035,
+      "perspective": 1400,
+      "rotY": [
+        -1.8,
+        1.8
+      ],
+      "rotX": [
+        0.8,
+        -0.5
+      ],
+      "fullDriftFrames": 150,
+      "sheenStrength": 0.14,
+      "sheenFrames": 54,
+      "sheenEvery": 180,
+      "sheenMax": 2,
+      "travel": 14,
+      "pattern": "pull",
+      "dir": 1
+    },
+    "bridge": {
+      "enabled": true,
+      "frames": 6,
+      "scale": 1.03,
+      "shift": 6,
+      "blur": 2.5,
+      "entryStyle": "push",
+      "handoff": true,
+      "in": true,
+      "out": true,
+      "inStyle": "push",
+      "inDir": -1,
+      "outStyle": "pull",
+      "outDir": 1
+    }
+  }
+}
