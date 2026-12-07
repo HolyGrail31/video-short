@@ -80,16 +80,28 @@ def wall_repetition_penalty(c: Dict[str, Any], s: Dict[str, Any]) -> float:
     的段落。只是打分项、不是硬性门禁——只影响 assign_with_coverage/pick_alternative 在
     已通过 feasible()/valid() 硬约束之后的相对排序，池内确实没有其他合规动效可换时，
     这类墙仍会被选中（软保底，不会导致"无镜可选"）。
+
+    V9.3 修复：原先统一用 len(set(c["_media_all"])) 统计"有效图数"，但 _media_all 是密度过滤
+    前的全量实体图池。对 multi-decor/icons 这类走 slot_check() light-only 过滤的动效，真正能
+    进槏位的只有 c["_light_avail_count"]（semantic_pass.py 第 5 步算好的只读标志）；对非
+    decor_like 但同样属于"大容量相册"的动效（如 Reference-Picker，side-card + max_images=5，
+    slot_check() 走的是不受 light 过滤的通用分支），仍用全量 _media_all 计数。C/S（当
+    decor_under_bay=true 时 S 已在 wallpaper_tiers 里）用 c["_is_wall_tier"] 统一豁免，
+    不再只硬编码判断 tier=="C"（避免误伤 S 级阅读舱背景墙纸）。
     """
     ro = s.get("image_readability")
     asset = s.get("asset")
     mx = int(s.get("max_images") or 0)
-    is_big_wall = ro == "multi-decor" or (mx >= 5 and asset in ("image-set", "mixed"))
+    decor_like = ro == "multi-decor" or asset == "icons"
+    is_big_wall = decor_like or (mx >= 5 and asset in ("image-set", "mixed"))
     if not is_big_wall:
         return 0.0
-    if c.get("tier") == "C":
-        return 0.0  # C 级/墙纸段天然可借全片素材，不受此扣分影响
-    n_avail = len(set(c.get("_media_all") or []))
+    if c.get("_is_wall_tier"):
+        return 0.0  # C 级，或 S 级（decor_under_bay=true 时）天然可借全片/宽松素材，不受此扣分影响
+    if decor_like:
+        n_avail = int(c.get("_light_avail_count") or 0)
+    else:
+        n_avail = len(set(c.get("_media_all") or []))
     if n_avail <= 0 or n_avail >= 4:
         return 0.0  # 0 张是素材缺口的另一个问题（不归这里管）；>=4 张已经够铺满，不扣分
     return -18.0 * (4 - n_avail)
@@ -134,6 +146,86 @@ def fit_score(c: Dict[str, Any], s: Dict[str, Any], i: int, n: int) -> float:
     return sc
 
 
+def _reduce_adjacent_collisions(
+    clips: List[Dict[str, Any]],
+    director: Dict[str, Dict[str, Any]],
+    assign: Dict[int, str],
+    style_of: Dict[str, str],
+    cooldown: int,
+    feasible: Callable[[Dict[str, Any], Dict[str, Any]], Tuple[bool, str]],
+    window: int = 4,
+) -> List[str]:
+    """V9.4 铁律2：相邻防连撞（局部交换后处理）。
+
+    全局匈牙利指派（上面的覆盖步骤）与补位循环都只看单段 fit_score，看不到相邻段，
+    可能连续撞脸（同一运镜方向 style 或同一 role 的动效背靠背出现，见 1207_复盘
+    真实数据 clip_06→07→08 连续三段同 role）。必须等覆盖 + 补位全部结束、assign
+    已经是最终形态后才做这一步纯局部交换——只交换两个已分配 key 的位置，不新增/
+    减少任何 key 的使用次数，不影响点菜覆盖率统计。
+
+    三条保护：
+      1) 不换 is_impact/peak 动效，也不换首段(i=0)/尾段(i=n-1)；
+      2) 交换后必须让 (i-1,i)/(i,i+1)/(j-1,j)/(j,j+1) 四条邻接边的总撞脸数严格下降
+         （防止拆东墙补西墙）；
+      3) 交换后必须仍通过 feasible() 硬约束，且不违反各自 key 的冷却间距。
+    一段的 outStyle 恒等于下段的 inStyle，所以"撞脸"只需比较 style_of(key) 是否相同
+    （或 role 是否相同），不需要分别比较 in/outStyle。
+    """
+    n = len(clips)
+
+    def collide(a: int, b: int) -> bool:
+        ka, kb = assign.get(a), assign.get(b)
+        if not ka or not kb:
+            return False
+        if style_of.get(ka, "focus") == style_of.get(kb, "focus"):
+            return True
+        return director.get(ka, {}).get("role") == director.get(kb, {}).get("role")
+
+    def edges_around(idx: int) -> List[Tuple[int, int]]:
+        es = []
+        if idx - 1 >= 0:
+            es.append((idx - 1, idx))
+        if idx + 1 < n:
+            es.append((idx, idx + 1))
+        return es
+
+    def cooldown_ok(idx: int, key: str) -> bool:
+        return all(abs(p - idx) >= cooldown for p, k in assign.items() if k == key and p != idx)
+
+    swap_log: List[str] = []
+    for i in range(1, n - 1):
+        if i not in assign:
+            continue
+        ki = assign[i]
+        si = director.get(ki, {})
+        if si.get("is_impact") or si.get("energy_level") == "peak":
+            continue
+        if not any(collide(a, b) for a, b in edges_around(i)):
+            continue
+        for j in range(max(1, i - window), min(n - 1, i + window + 1)):
+            if j == i or j not in assign:
+                continue
+            kj = assign[j]
+            sj = director.get(kj, {})
+            if sj.get("is_impact") or sj.get("energy_level") == "peak":
+                continue
+            affected = list(dict.fromkeys(edges_around(i) + edges_around(j)))
+            before = sum(1 for a, b in affected if collide(a, b))
+            assign[i], assign[j] = kj, ki  # 试换
+            ok_i, _ = feasible(director.get(kj, {"key": kj}), clips[i])
+            ok_j, _ = feasible(director.get(ki, {"key": ki}), clips[j])
+            cd_ok = cooldown_ok(i, kj) and cooldown_ok(j, ki)
+            after = sum(1 for a, b in affected if collide(a, b))
+            if ok_i and ok_j and cd_ok and after < before:
+                swap_log.append(
+                    f"{clips[i].get('clip_id')}\u21c6{clips[j].get('clip_id')}: "
+                    f"{ki}\u21c6{kj}\uff08\u76f8\u90bb\u9632\u8fde\u649e\u5c40\u90e8\u4ea4\u6362\uff0c\u649e\u8138 {before}\u2192{after}\uff09"
+                )
+                break
+            assign[i], assign[j] = ki, kj  # \u8fd8\u539f
+    return swap_log
+
+
 def assign_with_coverage(
     clips: List[Dict[str, Any]],
     director: Dict[str, Dict[str, Any]],
@@ -143,6 +235,7 @@ def assign_with_coverage(
     max_uses: int = 2,
     peak_max: int = 3,
     peak_gap_sec: float = 25.0,
+    style_of: Optional[Dict[str, str]] = None,
 ) -> Dict[str, Any]:
     """返回 {assign: {clip_idx: key}, covered: [...], uncovered: [{key, reason}], borrowed: [{clip, key}], log: [...]}"""
     n = len(clips)
@@ -274,4 +367,13 @@ def assign_with_coverage(
         else:
             log.append(f"ERROR {c.get('clip_id')}: 池内外均无合规动效，保留原镜头")
     _ = peak_times
+    # V9.4 铁律2：补位循环（上面的第 2 步）全部结束、assign 是最终形态后，才做相邻防连撞
+    # 局部交换——必须晚于覆盖与补位两步，否则补位阶段新填的段落仍会撞脸（见上一轮方案的
+    # 时机纠偏）。style_of 为空（旧调用方未传参）时直接跳过，不改变任何既有行为。
+    if style_of:
+        swap_log = _reduce_adjacent_collisions(clips, director, assign, style_of, cooldown, feasible)
+        log.extend(swap_log)
+        uses.clear()
+        for k in assign.values():
+            uses[k] = uses.get(k, 0) + 1
     return {"assign": assign, "covered": covered, "uncovered": uncovered, "borrowed": borrowed, "log": log, "uses": uses}

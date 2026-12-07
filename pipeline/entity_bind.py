@@ -243,7 +243,7 @@ def order_images(imgs: List[str], prefer: str = "photo") -> List[str]:
 
 
 def bind_clip(c: Dict[str, Any], cat: Dict[str, Dict[str, Any]], mentions: List[Dict[str, Any]],
-              declared: Optional[List[str]], fps: int) -> Dict[str, Any]:
+              declared: Optional[List[str]], fps: int, seg_images: Optional[Dict[str, List[str]]] = None) -> Dict[str, Any]:
     """计算一段的实体出场：返回 {ents: [{name,f,declared,images}], pool: [按出场轮转排序的实体图]}"""
     st, ed = float(c["start_sec"]), float(c["end_sec"])
     seen: Dict[str, Dict[str, Any]] = {}
@@ -260,7 +260,11 @@ def bind_clip(c: Dict[str, Any], cat: Dict[str, Dict[str, Any]], mentions: List[
     for e in ents:
         v = cat.get(e["name"], {})
         e["declared"] = bool(v.get("declared"))
-        e["images"] = [x for x in v.get("images", [])]
+        # V9.3 修复：本段 narrative.json 若对该实体显式声明了非空 images，本段局部 e["images"]
+        # 优先锁死为本段声明图，不污染全局 cat[name]["images"]（那份全集池仍保留给其它段用）。
+        # 没写 images 时无缝回退到全集池，与改动前行为完全一致（customs auto_infer 场景）。
+        seg_imgs = (seg_images or {}).get(e["name"])
+        e["images"] = list(seg_imgs) if seg_imgs else [x for x in v.get("images", [])]
         e["display"] = v.get("display") or e["name"]
     pool: List[str] = []
     lists = [order_images(e["images"], "photo") for e in ents]

@@ -477,6 +477,12 @@ def slot_check(
     decor_like = asset == "icons" or ro == "multi-decor"
     if decor_like:
         wall = tier in wallpaper_tiers
+        # V9.3 修复：图文错位根因之二——以前这里只靠 light 过滤池凑数量门槛，若凑够了就直接
+        # return True，从未检查本段真正的 dense 主图是否被静默踢出画面（如 K线/竞价表被过滤掉，
+        # 只剩一张无关实拍图铺满 12~18 格）。A/B 级（非 wall）且 hero 是 dense 时直接拒绝该
+        # decor_like 动效，让这类数据型段落天然换到 489 行已有判断覆盖的 hero-clear/S 阅读舱。
+        if not wall and hero and dens.get(hero) == "dense":
+            return False, [], "高密度主图不进 multi-decor/icons 槏位（仅 hero-clear 或 S 级阅读舱可接收）"
         pool = list(media_all) if wall else [m for m in media_all if dens.get(m) == "light"]
         # 墙纸级别（C 氛围段 / S 阅读舱背景）：装饰槽可循环复用本段图铺满（V5.4）
         got = _fill(pool, mn, True, 0.2, 1) if wall else _fill(pool, mn, fill, fill_ratio)
@@ -923,6 +929,12 @@ def run_semantic_pass(
         for c in clips:
             u = c.get("_unit") or {}
             decl: Optional[List[str]] = None
+            # V9.3 修复：图文错位根因之一——entity_bind.bind_clip() 原先只用全局 cat[name]["images"]
+            # 全集池拼出本段 e["images"]，导致主图/点名卡/关系网/轻量展示 4 条链路都可能借到
+            # "本段完全没提过、只是同实体在别的段声明过"的无关实拍图。这里从本段 u["entities"]
+            # 的原始声明里单独提取"本段自己声明的图"，与下面 decl（仅实体名列表）并行传给
+            # bind_clip，不改写 cat 本身（全局池继续原样服务其它段）。
+            seg_images: Dict[str, List[str]] = {}
             if isinstance(u.get("entities"), list) and u["entities"]:
                 decl = []
                 for e in u["entities"]:
@@ -930,8 +942,16 @@ def run_semantic_pass(
                     hit = next((k for k, v in cat.items() if k == nm or nm in v.get("aliases", [])), None)
                     if hit:
                         decl.append(hit)
+                        if isinstance(e, dict):
+                            imgs = []
+                            for im in e.get("images") or []:
+                                rel = im if str(im).startswith("clips/") else f"clips/{im}"
+                                if (episode_dir / rel).is_file():
+                                    imgs.append(rel)
+                            if imgs:
+                                seg_images[hit] = list(dict.fromkeys(imgs))
                 decl = list(dict.fromkeys(decl)) or None
-            b = bind_clip(c, cat, mentions, decl, fps)
+            b = bind_clip(c, cat, mentions, decl, fps, seg_images=seg_images)
             c["_ents"] = b["ents"]
             # V5.7 修复：text-only（纯文字排版，屏幕上不展示任何图）段落并未真正"出图"，
             # 不该把它算进下一段的"防重复换图"判断——否则会像 clip_17/23 这样，污染下一段
@@ -1033,6 +1053,14 @@ def run_semantic_pass(
         for m in c["_media_all"]:
             dens.setdefault(m, image_density(m, rules, prof_name))
 
+    # V9.3 修复：给 shot_assign.wall_repetition_penalty() 预算两个只读标志，避免它改函数签名
+    # 就能拿到 slot_check() 真实会用到的过滤口径——C/S（decor_under_bay=true 时）已在
+    # wallpaper_tiers 里，decor_like 分支走 wall=True 用全量 media_all，不受此扣分影响；
+    # A/B 级的 decor_like 动效走 light-only 过滤，真正能进槏位的只有这个数。
+    for c in clips:
+        c["_is_wall_tier"] = c["tier"] in wallpaper_tiers
+        c["_light_avail_count"] = len({m for m in c["_media_all"] if dens.get(m) == "light"})
+
     # 6. 防重复 + 槽位硬规则 + 标题容量 + 品牌安全
     n = len(clips)
     cooldown = int(vr.get("cooldown_clips", 4))
@@ -1071,6 +1099,12 @@ def run_semantic_pass(
             return False, f"标题最多 {capk} 字放不下完整说法"
         return True, ""
 
+    # V9.4 铁律2：相邻防连撞需要在覆盖指派阶段就知道各动效的真实入场方向，提前加载一次
+    # shot_motion.json（与下方 V8.1 衔接语法用的 smotion 变量名分开，避免重复加载产生副作用，
+    # 该文件很小，重复读取成本可忽略）。
+    _motion_for_swap = load_shot_motion()
+    style_of = {k: shot_style(k, director, _motion_for_swap) for k in director}
+
     if picks and sel_cfg.get("guarantee", True):
         # V5.4 点菜覆盖模式：全局指派保证每款合规点菜至少上片一次，补位只在池内
         res = assign_with_coverage(
@@ -1079,6 +1113,7 @@ def run_semantic_pass(
             max_uses=int(sel_cfg.get("max_uses", 2)),
             peak_max=int(sel_cfg.get("peak_max", 3)),
             peak_gap_sec=float(sel_cfg.get("peak_gap_sec", 25.0)),
+            style_of=style_of,
         )
         log.extend(res["log"])
         for i, c in enumerate(clips):

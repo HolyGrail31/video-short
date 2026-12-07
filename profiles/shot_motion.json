@@ -72,6 +72,13 @@
     "neon-frame-forerun": "push",
     "neon-frame-orbit-drop": "slide-down",
     "page-waterfall-wall": "slide-up",
-    "product-card-progressive-assemble": "rise"
+    "product-card-progressive-assemble": "rise",
+    "Brand-Kit": "rise",
+    "Endless-Zoom": "push",
+    "Gallery-Journey": "slide-left",
+    "Photo-Folders": "rise",
+    "Photo-Letters": "push",
+    "Reference-Picker": "slide-left",
+    "Wall-Metrics": "slide-up"
   }
 }
